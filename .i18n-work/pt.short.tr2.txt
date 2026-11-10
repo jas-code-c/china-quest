@@ -1,0 +1,100 @@
+101|Rua Oeste
+102|Morro da Lua
+103|Espetáculo ao ar livre «Impressão Liu Sanjie»
+104|Macarrão de arroz de Yangshuo
+105|Leques pintados de Yangshuo
+106|Reino Oceânico de Chimelong
+107|Novo Palácio Yuanming
+108|Grande Teatro de Zhuhai
+109|Caranguejo de lama de Zhuhai
+110|Compras livres de impostos em Hengqin
+111|Jardim Qinghui
+112|Serra de Xiqiao
+113|Kung fu e dança do leão de Foshan
+114|Peixe cru de Shunde
+115|Cerâmica de Shiwan
+116|Parque de Queshi
+117|Residência de Chen Cihong
+118|Ópera teochew
+119|Sopa de macarrão de arroz de Chaoshan
+120|Jogo de chá gongfu de Chaoshan
+121|Muralhas da dinastia Song
+122|Torre de Yuejiang
+123|Fabricação de pedras de tinta Duan
+124|Miúdos de boi de Zhaoqing
+125|Pedras de tinta Duan
+126|Beco antigo de Zhuji
+127|Grande Cânion de Ruyuan
+128|Cultura chan do sexto patriarca
+129|Pato prensado de Nanxiong
+130|Lingzhi de Shaoguan
+131|Serra de Mangshan
+132|Campo do lago Yangtian
+133|Kunqu de Hunan
+134|Pato ao sangue de Chenzhou
+135|Peixe seco do Dongjiang
+136|Teleférico de Nanyue
+137|Academia de Shigu
+138|Feira do templo de Nanyue
+139|Caracóis de rio de Hengyang
+140|Chá de névoa de Nanyue
+141|Templo de Qu Yuan
+142|Vila de Zhangguying
+143|Corrida de barcos-dragão
+144|Bolinhos de camarão de Yueyang
+145|Chá de agulhas de prata de Junshan
+146|Templo do Grande Buda
+147|Grande Cânion do lago Pingshan
+148|Cultura yugur
+149|Tigela de arroz com carne de boi de Zhangye
+150|Vinho de Zhangye
+151|Primeira torre da Grande Muralha
+152|Vinícola Zixuan
+153|Cultura de fronteira da Grande Muralha
+154|Macarrão frito de Jiayuguan
+155|Taças de jade luminoso
+156|Penhasco dos Imortais
+157|Templo de Nanguo
+158|Cerimônia em honra de Fuxi
+159|Malatang de Tianshui
+160|Laca entalhada de Tianshui
+161|Karez, canais subterrâneos
+162|Cidade antiga de Gaochang
+163|Os doze Muqam
+164|Samsa de Turpan
+165|Uvas-passas de Turpan
+166|Vila de Baihaba
+167|Praia Colorida
+168|Cultura tuva
+169|Peixe de água fria de Altay
+170|Pedras preciosas de Altay
+171|Yangjialing
+172|Cachoeira de Hukou no rio Amarelo
+173|Dança do tambor de cintura de Ansai
+174|Batata ralada de Yan'an
+175|Tâmaras vermelhas de Yan'an
+176|Dzong de Gyantse
+177|Mosteiro de Pelkor Chode
+178|Ópera tibetana
+179|Pães de cevada de Shigatse
+180|Tapetes tibetanos
+181|Parque geológico vulcânico de Tengchong
+182|Vila dos ginkgos
+183|Teatro de sombras de Tengchong
+184|Panela de barro de Tengchong
+185|Jade de Tengchong
+186|Tunpu de Tianlong
+187|Rio Getu
+188|Ópera ao ar livre tunpu
+189|Pães folhados de Anshun
+190|Batik de Anshun
+191|Vila antiga de Zhenyuan
+192|Serra de Yuntai
+193|Forja de prata miao
+194|Macarrão em caldo azedo de Kaili
+195|Bordado miao
+196|Caverna de Jiulong
+197|Cidade do rei miao
+198|Ópera nuo
+199|Macarrão de arroz crocante de Tongren
+200|Chá verde Cuifeng de Fanjingshan

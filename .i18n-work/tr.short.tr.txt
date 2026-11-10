@@ -1,0 +1,200 @@
+1087|Wuyi kaya çayı
+1272|Dev Buddha'nın altında tekne turu
+1273|Luocheng antik kenti
+1274|Sichuan operasında yüz değiştirme
+1275|Bobo tavuk şiş
+1276|Zhanggongqiao yemek sokağı
+1277|Wannian Tapınağı
+1278|Qingyin Köşkü
+1279|Emei dövüş sanatları
+1280|Emei tofu tatlısı
+1281|Emei dağ çayı
+1282|Dai Tapınağı
+1283|On Sekiz Viraj
+1284|Fengshan tören gösterisi
+1285|Taishan kırmızı pullu sazanı
+1286|Taishan yeşimi
+1287|Nishan Kutsal Toprakları
+1288|Zhou Dükü Tapınağı
+1289|Konfüçyüs anma müziği ve dansı
+1290|Kong ailesi konağı hamur işleri
+1291|Kaimu ahşap oymaları
+1292|Huayan Tapınağı
+1293|Datong surları
+1294|Datong bakır işçiliği
+1295|Datong sarı darı keki
+1296|Datong kömür oymacılığı
+1297|Shuanglin Tapınağı
+1298|Zhenguo Tapınağı
+1299|“Pingyao'yu Yeniden Gör” deneyim tiyatrosu
+1300|Pingyao wantuo eriştesi
+1301|Pingyao cilalı lake işleri
+1302|Tayuan Tapınağı
+1303|Pusa Zirvesi
+1304|Wutai Budist müziği
+1305|Wutai vejetaryen eriştesi
+1306|Taishan kuru mantarı
+1307|Yantai Tepesi
+1308|Changyu Şarap Kültürü Müzesi
+1309|Sekiz Ölümsüz efsanesi
+1310|Yantai uskumru mantısı
+1311|Changyu şarabı
+1312|Chengshan Burnu
+1313|Huaxia Şehri
+1314|1894 Deniz Savaşı anıtı
+1315|Weihai deniz hıyarı çorbası
+1316|Weihai olta takımı
+1317|Dongji Adası
+1318|Taohua Adası
+1319|Putuo Guanyin kültürü
+1320|Zhoushan kuşak balığı
+1321|Zhoushan kuru deniz ürünleri
+1322|Güney Gölü kırmızı teknesi
+1323|Yuehe tarihi bölgesi
+1324|Wuzhen Tiyatro Festivali
+1325|Jiaxing kızarmış ördeği
+1326|Wufangzhai pirinç sarması
+1327|Anji Bambu Fuar Parkı
+1328|Xiazhu Gölü sulak alanı
+1329|Hu fırçası yapımı
+1330|Huzhou tofu yaprağı sarması
+1331|Hu yazı fırçaları
+1332|Jiangxin Adası
+1333|Taishun kapalı köprüleri
+1334|Wenzhou guci hikâye anlatımı
+1335|Wenzhou yağsız et köftesi
+1336|Ou fırını porseleni
+1337|Da Hong Pao mesire alanı
+1338|Yixiantian yarığı
+1339|Wuyi çay seremonisi
+1340|Wuyi kuru bambu filizi
+1341|Shangxiahang tarihi bölgesi
+1342|Pingtan Adası
+1343|Min operası
+1344|Fuzhou rouyan mantısı
+1345|Shoushan taş oymaları
+1346|Sanxia Renjia mesire alanı
+1347|Qingjiang Galerisi
+1348|Üç Boğaz kayıkçı türküleri
+1349|Yichang turp mantısı
+1350|Üç Boğaz manzara taşları
+1351|Nanyan Sarayı
+1352|Taiji Gölü
+1353|Wudang taiji dövüş sanatı
+1354|Shiyan ekşi çorba eriştesi
+1355|Wudang Taoist çayı
+1356|Luyuanping vadisi
+1357|Pingshan Kanyonu
+1358|Tujia el sallama dansı
+1359|Enshi yağlı çay çorbası
+1360|Enshi Yulu çayı
+1361|Shennong Sunağı
+1362|Tiansheng Köprüsü
+1363|Shennongjia yabani adam efsanesi
+1364|Shennongjia tuzlanmış domuz eti
+1365|Shennongjia bitkisel ilacı
+1366|Beihai eski sokağı
+1367|Guantouling Burnu
+1368|Tanka tekne sakinleri kültürü
+1369|Beihai karides keki
+1370|Güney Denizi incileri
+1371|Yangshuo Batı Sokağı
+1372|Ay Tepesi
+1373|“Impression Liu Sanjie” açık hava gösterisi
+1374|Yangshuo pirinç eriştesi
+1375|Yangshuo boyalı yelpazeleri
+1376|Chimelong Ocean Kingdom
+1377|Yeni Yuanming Sarayı
+1378|Zhuhai Büyük Tiyatrosu
+1379|Zhuhai çamur yengeci
+1380|Hengqin gümrüksüz alışveriş
+1381|Qinghui Bahçesi
+1382|Xiqiao Dağı
+1383|Foshan kung fu ve aslan dansı
+1384|Shunde çiğ balık dilimi
+1385|Shiwan seramiği
+1386|Queshi mesire alanı
+1387|Chen Cihong Konağı
+1388|Teochew operası
+1389|Chaoshan erişte çorbası
+1390|Chaoshan gongfu çay takımı
+1391|Song hanedanı surları
+1392|Yuejiang Kulesi
+1393|Duan mürekkep taşı yapımı
+1394|Zhaoqing dana sakatatı
+1395|Duanxi mürekkep taşı
+1396|Zhuji eski sokağı
+1397|Ruyuan Büyük Kanyonu
+1398|Altıncı Patrik Zen kültürü
+1399|Nanxiong bastırılmış ördeği
+1400|Shaoguan lingzhi mantarı
+1401|Mangshan Dağı
+1402|Yangtian Gölü çayırı
+1403|Hunan Kunqu operası
+1404|Chenzhou kanlı ördeği
+1405|Dongjiang kuru balığı
+1406|Nanyue teleferiği
+1407|Shigu Akademisi
+1408|Nanyue tapınak panayırı
+1409|Hengyang nehir salyangozu
+1410|Nanyue sis çayı
+1411|Qu Yuan Tapınağı
+1412|Zhangguying köyü
+1413|Ejderha kayığı yarışı
+1414|Yueyang karides keki
+1415|Junshan gümüş iğne çayı
+1416|Dev Buddha Tapınağı
+1417|Pingshan Gölü Büyük Kanyonu
+1418|Yugur etnik kültürü
+1419|Zhangye dana etli pilav kasesi
+1420|Zhangye şarabı
+1421|Çin Seddi'nin ilk iskelesi
+1422|Zixuan Şarap Şatosu
+1423|Çin Seddi sınır kültürü
+1424|Jiayuguan kızarmış erişte rulosu
+1425|Işıldayan yeşim kadehler
+1426|Xianren Kayalığı
+1427|Nanguo Tapınağı
+1428|Fuxi anma töreni
+1429|Tianshui malatangı
+1430|Tianshui oymalı lake işleri
+1431|Karez yeraltı kanalları
+1432|Gaochang antik kenti
+1433|On İki Muqam müziği
+1434|Turpan samsası
+1435|Turpan kuru üzümü
+1436|Baihaba köyü
+1437|Renkli Plaj
+1438|Tuva kültürü
+1439|Altay soğuk su balığı
+1440|Altay değerli taşları
+1441|Yangjialing
+1442|Hukou Şelalesi
+1443|Ansai bel davulu dansı
+1444|Yanan rendelenmiş patatesi
+1445|Yanan kırmızı hurması
+1446|Gyantse Kalesi
+1447|Pelkor Chode Manastırı
+1448|Tibet operası
+1449|Shigatse arpa keki
+1450|Tibet halısı
+1451|Tengchong Volkan Jeoparkı
+1452|Ginkgo Köyü
+1453|Tengchong gölge kuklası
+1454|Tengchong toprak kap güveci
+1455|Tengchong yeşimi
+1456|Tianlong Tunpu
+1457|Getu Nehri
+1458|Tunpu toprak operası
+1459|Anshun katmerli çöreği
+1460|Anshun batik kumaşı
+1461|Zhenyuan antik kenti
+1462|Yuntai Dağı
+1463|Miao gümüş dövme
+1464|Kaili ekşi çorba eriştesi
+1465|Miao nakışı
+1466|Jiulong Mağarası
+1467|Miao Kral Kenti
+1468|Nuo operası
+1469|Tongren çıtır pirinç eriştesi
+1470|Fanjingshan yeşil çayı

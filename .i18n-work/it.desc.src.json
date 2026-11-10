@@ -1,0 +1,2081 @@
+[
+ {
+  "i": 1,
+  "en": "Aken improvisation is the Kazakh folk art, the singer with a dombra, playing as they sing, the songs mostly love songs and ballads with a lot of improvised text. The Kazakh yurt and embroidery keep the shape of life on the grassland, and the yurt is round and can be taken down and rebuilt when the herd moves.",
+  "zh": "阿肯弹唱是哈萨克族的民间艺术，弹唱者怀抱冬不拉，边弹边唱，曲目多为情歌与歌谣，即兴成分多。哈萨克毡房与刺绣保留了草原生活的形态，毡房是圆的，移动时能拆装。",
+  "keys": [
+   "route_yili_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 2,
+  "en": "Milk tea and naan are the everyday here: brick tea boiled strong, salted, with butter, and a piece of naan torn off to soak in it. Naan is baked in a tandoor, thick at the edge and thin in the middle, and the thick part can be broken off and dipped. Latiaozi is hand-pulled noodles, and no two are the same width or shape.",
+  "zh": "伊犁的奶茶与馕是日常，砖茶煮成浓奶茶，加盐与酥油，配一块烤馕，泡着吃。馕是馕坑现烤的，边缘厚中间薄，最厚的部分能掰下来泡汤。拉条子就是手工拉的面条，粗细与形状各不相同。",
+  "keys": [
+   "route_yili_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 3,
+  "en": "Sayram Lake sits on the western frontier and is the highest alpine lake in Xinjiang, the water an intense blue, meeting snow peaks and grassland. The road right around it suits both driving and cycling, and the flowering season and autumn are when it photographs best. Yurts stand by the shore, and the stars are very dense at night.",
+  "zh": "赛里木湖在新疆西部的边境线上，是新疆海拔最高的高山湖，湖水极蓝，与雪山草原相接。环湖公路是自驾与骑行都合适的路线，花季与秋季最出片。湖边有毡房可以住宿，夜里星星很密。",
+  "keys": [
+   "route_yili_attr_4_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 4,
+  "en": "Nalati Grassland is the largest grassland in the Ili valley, with open grazing land, yurts and herds scattered across the slopes. In summer the flowers turn the whole hillside into colour, and the spruce forest along the back edge frames it. Kazakh and Mongolian herders rotate their flocks here, and riding out across the grass is how the day goes.",
+  "zh": "那拉提草原是伊犁河谷最大的草原，草场平缓，毡房与牧群散在坡上。夏季花开时整片草原彩色，云杉林在后山形成边界。哈萨克与蒙古的牧民在这里轮牧，骑马放牧是日常。",
+  "keys": [
+   "route_yili_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 5,
+  "en": "The Twelve Muqam is the Uyghur classical suite, joining song, dance and instrumental music, and it is on the heritage list. Uyghur pottery and Atlas silk weaving are two more traditional crafts, the latter using tied resist and silk thread for its patterns, and Atlas silk is on the heritage list too.",
+  "zh": "十二木卡姆是维吾尔族的古典音乐套曲，集歌、舞、乐于一体，被列入非遗。维吾尔族土陶器与艾德莱斯绸织造是两项传统手艺，后者用扎染与丝线做花。艾德莱斯绸已列入非遗。",
+  "keys": [
+   "route_kashi_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 6,
+  "en": "Baked buns are the Kashgar signature, lamb and onion wrapped in dough and stuck to the wall of a tandoor, the base crisp. Jar meat is lamb and potato stewed in a large urn, and it keeps well for travelling. Hand-pulled rice comes with fried carrot and mutton. Grilled lamb skewers with beer finish it.",
+  "zh": "烤包子是喀什的招牌，羊肉洋葱包在面皮里贴在馕坑壁上烤，底部焦脆。缸子肉是大缸炖的羊肉与土豆，保温好带得走。手抓饭是手抓羊肉配油炸胡萝卜与米饭。烤羊肉串配啤酒。",
+  "keys": [
+   "route_kashi_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 7,
+  "en": "The Fragrant Concubine's Tomb east of Kashgar is the tomb of the Qianlong-era consort, built in a form that mixes Chinese and Islamic elements. Karakul Lake on the Pamir Plateau puts a white lake against snow, and the Muztagh viewing platform looks out at Muztagh and Kongur together. The Pamir scenery is a different country from the Kashgar old city.",
+  "zh": "香妃墓在喀什东郊，是乾隆时期香妃的陵墓，有维汉合璧的形制。卡拉库里湖在帕米尔高原，白色湖面与雪山相对，是高原湖泊的代表。慕士塔格峰观景台能看到慕士塔格与公格尔峰。帕米尔的风光与喀什的城完全不同。",
+  "keys": [
+   "route_kashi_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 8,
+  "en": "The Kashgar old city is the heart of the city, and its high-dwelling Uyghur houses are built of earth walls and timber balconies stacked on each other along narrow winding lanes. The Id Kah Mosque is one of the largest in Xinjiang, its gate and minaret finely worked. The lanes are at their best early in the morning and at dusk.",
+  "zh": "喀什噶尔老城是喀什的核心，高台民居是维吾尔族传统住宅，土坯墙与木构阳台层层叠叠，巷道窄而曲折。艾提尕尔清真寺是新疆最大的清真寺之一，寺门与宣礼楼精美。古城清晨与傍晚的巷子最有生活气。",
+  "keys": [
+   "route_kashi_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 9,
+  "en": "Hui hua'er songs are the folk music of Ningxia, sung about life and feeling. Muslim festivals such as Eid al-Fitr and Eid al-Adha have their own observances, and a session on Western Xia script brings a lost writing system back within reach. Hui custom keeps its own traditions of marriage, mourning and food.",
+  "zh": "回族花儿是宁夏一带的民歌，唱的是生活与感情。穆斯林节庆如开斋节与古尔邦节有具体的礼仪，西夏文字书法体验可以接触失传的文字。回族民俗有自己的婚丧与饮食传统。",
+  "keys": [
+   "route_yinchuan_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 10,
+  "en": "Yangzasui is the Yinchuan breakfast, chopped sheep head, stomach and lung boiled together, with a spoon of chilli oil and spring onion, and a bowl of it starts the day. Huixiaoxiang includes the offal, sheep blood and noodles. The snacks are done the Ningxia way. Shahu fish head is the local lake fish.",
+  "zh": "羊杂碎是银川的早餐，羊头羊肚羊肺切碎同煮，配一勺辣油与葱花，早上吃一碗。烩小吃里有羊杂、羊血与粉条。小吃是宁夏的做法。沙湖鱼头是当地湖鱼。",
+  "keys": [
+   "route_yinchuan_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 11,
+  "en": "Zhenbeibu Western Film Studio west of the city was a location for westerns, and A Chinese Odyssey was shot here; the streets and sets are kept as they were, so you can find the corners from the film as you walk. Yinchuan itself is a clean, orderly city with many plane trees. Hui culture has a strong presence here, with Najiahu and Tongxin the places to see it.",
+  "zh": "镇北堡西部影城在银川西部，是拍西部片的基地，《大话西游》在此拍摄，街道与场景保持原样，可以边看边找画面里的角落。银川的街道整洁，梧桐树多。回族文化在银川影响很大，纳家户与同心是看点。",
+  "keys": [
+   "route_yinchuan_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 12,
+  "en": "The Western Xia mausoleums west of Yinchuan are the tombs of the Tangut people, earth mounds and stone works, and often called the Eastern Pompeii. The Helan Mountain rock art lies along the eastern foot, carved with hunting and ritual scenes in spare lines. Shahu has lake and sand together in one place.",
+  "zh": "西夏王陵在银川西面，是党项族留下的陵墓群，方形土堆与石构件组成，规模宏大，被称作东方庞贝。贺兰山岩画在贺兰山东麓，岩面上刻着狩猎与祭祀的场景，线条简练。沙湖是湖泊与沙地共存。",
+  "keys": [
+   "route_yinchuan_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 13,
+  "en": "Butter sculpture is a Tibetan offering, built from clarified butter and colouring into flowers and the eight auspicious symbols, and the workmanship is minute. Hua'er songs are the folk music of this part of Qinghai, sung in call and response between men and women, the melodies high. The Anzhao dance belongs to Tibetan ritual.",
+  "zh": "酥油花是藏传佛教供品，用酥油与色素在酥油盘中塑造花与八宝图形，制作精细。花儿民歌是青海一带的民歌，男女对唱，旋律高亢。安召舞则是藏族仪式的舞蹈。",
+  "keys": [
+   "route_xining_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 14,
+  "en": "Qinghai yoghurt is made in small workshops from yak milk, sour in a way that is frankly sour, and eaten with sugar and honey. Ganmianpian are hand-torn noodle pieces dropped into soup with lamb and tomato. Niangpi and the oil cake known locally by a joking name are breakfast, and Tibetan-style earth hotpot is the choice for a group.",
+  "zh": "青海老酸奶是手工作坊的，用牦牛奶发酵，酸得地道，加白糖与蜂蜜吃。尕面片是手工面片下锅，配羊肉与西红柿。酿皮与狗浇尿油饼则是早点。青海土火锅是聚会的选择。",
+  "keys": [
+   "route_xining_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 15,
+  "en": "Dongguan Mosque to the east of Xining is among the larger mosques in the northwest. Qinghai Lake lies to the west, ringed by rape fields and grassland and at its best in July and August. Chaka Salt Lake is the mirror of the sky, the brine and the sky joining into one. The provincial museum holds Majiayao painted pottery.",
+  "zh": "东关清真大寺在西宁东面，是西北规模较大的清真寺之一。青海湖在西宁西侧，环湖是油菜花与草原，七八月最好。茶卡盐湖是天空之镜，卤水与天空连成一片。青海省博物馆有马家窑文化彩陶。",
+  "keys": [
+   "route_xining_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 16,
+  "en": "Kumbum Monastery southwest of Xining is one of the six great Gelugpa monasteries, the birthplace of Tsongkhapa, with golden roofs on the small Golden Hall and the Longevity Hall. Outside is the scripture-drying terrace, extremely busy at the Buddha-Exposing Festival. The monastery and Qinghai Lake are separated by Riyue Mountain, the boundary between the Hehuang culture and Tibet.",
+  "zh": "塔尔寺在西宁西南，是格鲁派六大寺之一，宗喀巴的诞生地，寺内小金瓦与祈寿殿金顶。寺外有晒经台，晒佛节时非常热闹。塔尔寺与青海湖之间还有日月山，是河湟文化与藏区的分界。",
+  "keys": [
+   "route_xining_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 17,
+  "en": "The large peace drum is a Gansu instrument, big-diameter and loud, carried and beaten at festivals. Lanzhou guzi leads with drum and suona in Silk Road music. The Yellow River boatmen's songs and the waterwheels together make the rhythm of life on the upper river.",
+  "zh": "太平鼓是甘肃的乐器，鼓面大，声音洪亮，节庆时舞动。兰州鼓子则是丝路音乐，唢呐与鼓领奏。黄河号子与水车文化一起，构成了黄河上游的生活节奏。",
+  "keys": [
+   "route_lanzhou_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 18,
+  "en": "Lanzhou beef noodles are the city's signature: clear broth, white radish, red oil, green herbs, yellow noodles, with the first broth carrying the flavour and the chilli oil fragrant rather than hot, the radish lifting it. Noodle shops are everywhere in the country, but a Lanzhou original is another thing. Sweet fermented grains and grey bean soup are the local desserts.",
+  "zh": "兰州牛肉面是兰州的招牌，一清二白三红四绿五黄，头汤是精华，辣椒油香而不辣，萝卜片提鲜。牛肉面馆遍布全国，但兰州本地的是另一回事。甜醅子与灰豆子是本地甜点。",
+  "keys": [
+   "route_lanzhou_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 19,
+  "en": "Xinglong Mountain and Guantangou are in the hills outside the city, useful for summer. The waterwheels of the Yellow River are a Lanzhou feature, with reconstructed wheels and sheepskin rafts, the last rafts to run this river. The Yellow River Mother sculpture stands on the bank and is the city's landmark.",
+  "zh": "兴隆山与官滩沟在兰州郊区，是山与林的所在，夏天避暑。黄河水车文化是兰州的特色，沿河有仿古水车与羊皮筏子，是黄河上仅存的漂流方式。黄河母亲雕塑在河岸，是兰州的地标。",
+  "keys": [
+   "route_lanzhou_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 20,
+  "en": "Lanzhou is the only provincial capital the Yellow River runs through, and the Zhongshan Bridge, the old iron bridge, was the first permanent bridge over the river, its white steelwork very visible against the water. White Pagoda Mountain and the Gansu Museum stand on the north bank, and the museum holds the Galloping Horse. The bridge is lit at night.",
+  "zh": "兰州是唯一黄河穿城而过的省会，中山桥又名黄河铁桥，建于清末，是第一座永久性黄河桥梁，白色钢架在河上很醒目。白塔山与甘肃省博物馆在北岸，博物馆有马踏飞燕等文物。中山桥夜里灯光亮起。",
+  "keys": [
+   "route_lanzhou_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 21,
+  "en": "Murals copying is the most famous hands-on experience in Dunhuang, and at the copying studios you can work on a section of a ceiling or a bodhisattva. Modelling sessions let you work in clay. The Silk Road shows combine Dunhuang music with instruments from further west.",
+  "zh": "壁画临摹是敦煌最有名的体验，在临摹基地可以学着画一段藻井或菩萨。彩塑制作体验则是用泥做小件。丝路乐舞的演出结合敦煌乐与西域乐器。",
+  "keys": [
+   "route_dunhuang_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 22,
+  "en": "Donkey meat with yellow noodles is the Dunhuang dish, diced donkey fried with firm noodles. Lamb noodle soup and the scallion beef cake are home cooking. Dunhuang niangpi is steamed flour dough, eaten with sour and hot dressing. Noodles weigh more heavily in the food of the Silk Road than they do inland.",
+  "zh": "驴肉黄面是敦煌的特色，驴肉切丁与面条同炒，面条筋道。羊肉粉汤与沙葱牛肉饼则是家常。敦煌酿皮用面粉蒸制，酸辣口。丝路饮食中面食的比例高于内地。",
+  "keys": [
+   "route_dunhuang_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 23,
+  "en": "Yumen Pass and Yang Pass were the gates out of the Han and Tang territory, and now only earth platforms and beacon towers remain in a great deal of wind and sand. The yardang land northwest of Dunhuang has been carved by wind into castles and ridges, and the light is best in the late afternoon. Silk Road music and dance performances run in summer, usually at the yardang or at Yang Pass.",
+  "zh": "玉门关与阳关是汉唐出塞的关口，如今只剩土台与烽燧，风大沙多。雅丹地貌在敦煌西北，被风蚀成城堡与土垄的形状，傍晚光线最好。丝路乐舞的演出在夏季，多在雅丹或阳关的场地。",
+  "keys": [
+   "route_dunhuang_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 24,
+  "en": "The Mogao Caves southeast of Dunhuang are a group of grottoes along the Silk Road, with murals and painted sculpture running through a thousand years and differing in style and colour from dynasty to dynasty. You go in with a guide or through the digital caves, and the number of caves open at a time is limited. The Singing Sand dunes and Crescent Lake sit on the same stretch of sand, ridges sharp as blades and the lake never drying.",
+  "zh": "莫高窟在敦煌东南，是丝绸之路上的石窟群，壁画与彩塑延续千年，造型与用色在各朝代不同。需跟随讲解或看数字展示洞窟，全窟依次进洞窟的数量有限制。鸣沙山月牙泉在同一片沙地，沙脊如刃，月牙泉不涸。",
+  "keys": [
+   "route_dunhuang_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 25,
+  "en": "The Gongbu arrow game is a local pastime, the arrows made of soft wood and hide so they land with a sharp noise in the grass targets. Lulang's herder households keep a way of life that mixes farming with pastoralism. Circling Benzhishan is a route where belief and scenery are the same walk.",
+  "zh": "工布响箭体验是林芝的传统娱乐，箭是软木与皮条制成，射在草靶上声音响亮。鲁朗牧家民俗保留了农耕与放牧结合的生活方式。苯日神山转山则是信仰与风光结合的路线。",
+  "keys": [
+   "route_linzhi_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 26,
+  "en": "Lulang stone-pot chicken is the local speciality, yak and matsutake cooked in a granite pot so the stone holds the flavour and the broth comes out thick. Roast pork from the Tibetan fragrant pig, raised loose at altitude, is the other speciality. Matsutake chicken and Bomi mushroom noodle soup are local products too.",
+  "zh": "鲁朗石锅鸡是林芝的名菜，用当地花岗岩石锅炖牦鸡肉与松茸，石头吸味，汤浓。藏香猪烤肉是特色，猪是散养在高海拔的。松茸炖鸡与波密菌汤面则是当地产物。",
+  "keys": [
+   "route_linzhi_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 27,
+  "en": "Midui Glacier is above Bomi, its terminus close enough to the village to walk up to. Gangyansu forest is the largest primeval forest in Tibet, the trees very tall. Benzhishan has a pilgrimage circuit, and from the top you look over the great bend of the Yarlung Tsangpo. Southeastern Tibet is the wet, green Tibet.",
+  "zh": "米堆冰川在波密，末端离村庄很近，可以走近看。岗云杉林是西藏最大的原始林区，林木高大。苯日神山有转山道，山顶可俯瞰雅鲁藏布江第一大拐弯。西藏的江南就在林芝。",
+  "keys": [
+   "route_linzhi_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 28,
+  "en": "Basongcuo is the high plateau lake near Linzhi, its water a deep green, with Cuogao Lake and the village of Jieba on the shore, and the colour changes through the year. Lulang is the belt where forest gives way to meadow, with pines, streams and boardwalks. The Yarlung Tsangpo Grand Canyon is the deepest in the world, and the drop from its viewing platform is enormous.",
+  "zh": "巴松措是林芝的高原湖泊，湖水深绿，湖畔有措高湖与结巴村，四季色彩不同。鲁朗林海是高山与草甸的过渡带，松林与溪水，木栈道穿行。雅鲁藏布大峡谷是世界最深的峡谷，观景平台落差极大。",
+  "keys": [
+   "route_linzhi_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 29,
+  "en": "Tibetan calligraphy sessions let you try the script, which has its own brush method. The circumambulation ritual is clockwise around the stupa with the six-syllable mantra, and it is part of daily practice here. Tibetan opera at Drepung and Sera is usually in the afternoon, with the masks and vocal style both unlike anything else in Chinese theatre.",
+  "zh": "藏文书法体验可以学写藏字，笔法独特。转经礼仪包括顺时针绕塔与念六字真言，藏传佛教的日常实践。藏戏在哲蚌寺与色拉寺的演出多在午后，面具与唱腔都很特殊。",
+  "keys": [
+   "route_lasa_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 30,
+  "en": "Tibetan noodles are the everyday here, barley noodles in yak bone broth with chilli and meat. Sweet tea is made from brick tea and milk, and the sweetness is adjusted to taste, and it is the main drink on the plateau. Stone-pot chicken and Tibetan yoghurt are the usual dishes to serve guests.",
+  "zh": "藏面是拉萨的日常，青稞面煮成，佐以牦牛骨汤，配辣椒与肉臊。藏式甜茶用砖茶与牛奶煮，甜度可调，是高原上的主要饮品。藏式石锅鸡与藏式酸奶是常见的待客菜。",
+  "keys": [
+   "route_lasa_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 31,
+  "en": "Jokhang Temple in the old city is the centre of Tibetan Buddhism, holding a statue of the Buddha at twelve years old that came from Nepal with a princess, according to the story. The circumambulation road runs around it with the Barkhor market. Norbulingka was the summer palace, its gardens and painted work finely done.",
+  "zh": "大昭寺在拉萨老城，是藏传佛教的中心，释迦牟尼十二岁等身像供奉其中，据说像是由尼泊尔公主带来的。寺前的广场是转经道，八廓街环绕。罗布林卡是达赖的夏宫，园林与建筑融合，唐卡与彩绘精美。",
+  "keys": [
+   "route_lasa_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 32,
+  "en": "The Potala Palace in Lhasa is a group of palaces built in sequence, the White Palace and Red Palace set against the mountain, with the Pabonka Hermitage above. Inside are murals and the many stupas of successive Dalai Lamas, the golden roofs bright. Entry is strictly limited and tickets must be booked in advance.",
+  "zh": "布达拉宫在拉萨，是连续建成的宫殿群，白宫与红宫依山而建，上方是药王山观景台。宫内壁画与灵塔众多，供奉历代达赖的灵塔金顶辉煌。参观有严格规定与限流，票要提前预约。",
+  "keys": [
+   "route_lasa_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 33,
+  "en": "The Dai village lets you see stilted houses and the Water Splashing Festival, and the palm-leaf scriptures of the Dai are a tradition of writing Buddhist texts on palm leaves. The elephant-foot drum dance uses a tall narrow drum, the movement following the beat, and the rhythm is sharply marked.",
+  "zh": "傣族园民俗可看吊脚楼与泼水节，贝叶经文化是傣族用贝叶书写佛经的传统。象脚鼓舞以细长象脚鼓为乐器，舞姿与鼓点配合，节奏鲜明。",
+  "keys": [
+   "route_xishuangbanna_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 34,
+  "en": "Lemongrass grilled fish is the local signature, the grass scent soaking into the flesh. Pineapple rice is steamed in a hollowed-out fruit, sweet and sour together. Dai-style wrapped grilling cooks spiced meat in a banana leaf, and the leaf's fragrance comes through. Pounded chicken feet are a cold, sour and hot dish.",
+  "zh": "香茅草烤鱼是版纳的招牌，草香渗入鱼肉。菠萝紫米饭把菠萝挖空盛米蒸，酸甜。傣味包烧用芭蕉叶包住香料与肉烤，蕉叶的清香。舂鸡脚是凉拌的鸡脚，酸辣。",
+  "keys": [
+   "route_xishuangbanna_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 35,
+  "en": "Elephant Valley in Mengyang holds the Asian elephants of the area, with viewing points inside the park where herds can be seen moving in the forest. Manting Park and the Total Buddha Temple were the old royal garden, with a white pagoda among the palms. The valley and the golden pagoda are two different Xishuangbanna: forest, and light.",
+  "zh": "野象谷在勐养，亚洲象是这里的住客，景区设有观象点，能看到象群在林中活动。曼听公园与总佛寺是傣王御花园的旧址，白塔与佛寺在棕榈中。野象谷与告庄大金塔是两种版纳：山林与灯火。",
+  "keys": [
+   "route_xishuangbanna_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 36,
+  "en": "The Tropical Botanical Garden outside Xishuangbanna collects plants from the region and from the tropics, with aloes, the dancing grass and giant water lilies among them. The garden is in two sections, and the lake area has pavilions built in Dai style. The Golden Pagoda in Gaozhuang is lit in gold at night and is the city's marker.",
+  "zh": "热带植物园在西双版纳，收集了西双版纳与热带地区的植物，龙舌兰、跳舞草与王莲都能看到。园内分东区西区，湖区有傣族建筑风格的亭子。告庄大金塔在告庄西双景，夜景灯光金色，是版纳的标志。",
+  "keys": [
+   "route_xishuangbanna_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 37,
+  "en": "The Tibetan and Qiang song-and-dance show is what runs in the evening, with Tibetan and Qiang dancing on the same stage. Qiang embroidery is fine and dense, its patterns taken from nature. Mani piles and prayer flags mark the Tibetan Buddhist presence, and the five-coloured flags move in the wind across the slopes.",
+  "zh": "藏羌歌舞晚会是景区晚间的表演，藏舞与羌舞同台。羌族刺绣以细密著称，图案多取自自然。玛尼堆与经幡是藏传佛教的标志，五色经幡在山间与风中飘。",
+  "keys": [
+   "route_jiuzhaigou_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 38,
+  "en": "Tibetan-style earth hotpot is the main way of eating in the valley, yak meat and potatoes stewed until the broth is thick. Potato and tsampa cakes are the local snack, boiled potato mashed with tsampa and dressed with butter or sugar. Mushroom soup and the north-west Sichuan stir-fries are the everyday dishes.",
+  "zh": "藏式土火锅是沟内的主要吃法，牦牛肉与土豆同炖，汤底浓。洋芋糍粑是藏族小吃，土豆煮熟捣碎加糌粑，油拌或糖拌。九寨菌汤与川西北风味小炒则是家常。",
+  "keys": [
+   "route_jiuzhaigou_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 39,
+  "en": "Huanglong Scenic Area near Jiuzhaigou is a cascade of calcite pools stepping down the slope, the water an opaque blue-green, and it is the strangest piece of high-altitude karst in the country. The colour is best in sunlight, and reaching it means walking uphill for a while. Songpan Old Town on the way was a major stop on the Tea Horse Road, its walls and old gate still standing.",
+  "zh": "黄龙风景区在九寨沟附近，钙化池群层层叠叠向下铺展，池水乳蓝，是高海拔喀斯特的奇观。出太阳时水色最好，需要走一段上坡栈道。松潘古城在途中，是茶马古道上的重镇，城墙与古门仍在。",
+  "keys": [
+   "route_jiuzhaigou_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 40,
+  "en": "What Jiuzhaigou is known for is the water: Five Flower Lake, Long Lake and the Shuzheng lakes were formed by calcite deposits, and the water runs from blue-green to milky white depending on the minerals and the light, with unusual clarity. Autumn is the best season, the colour of the trees doubled in the water. The boardwalks inside the valley are level, and at over two thousand metres walking is easy.",
+  "zh": "九寨沟的看点是水，五花海、长海与树正群海由钙化堆积形成，湖水因矿物与光线呈现蓝绿到乳白的多重色彩，透明度极高。秋季是最美的时候，彩林倒映在水中。沟内栈道平缓，海拔两千多米，步行无难度。",
+  "keys": [
+   "route_jiuzhaigou_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 41,
+  "en": "The Tibetan guozhuang dance is a circle dance on the square, dancers joined by hand, singing as they go, with the rhythm set by the drum and the lead dancer. Thangka painting workshops near the monastery will let you try a piece, and Tibetan carpet weaving is a major source of income for local families.",
+  "zh": "藏族锅庄舞是广场上的集体舞，舞者手拉手绕圈，边跳边唱，节奏由鼓点与领舞者控制。唐卡绘制体验可以在寺院附近的工作室参与，画的是藏传佛教题材。藏毯编织是当地家庭的重要收入来源。",
+  "keys": [
+   "route_xianggelila_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 42,
+  "en": "Yak hotpot is the main meat on the plateau, the flesh firm and the broth usually made from yak bone. Butter tea and tsampa are the everyday, with barley flatbreads and Tibetan pasta as other staples. Eating out here is limited, which concentrates what there is.",
+  "zh": "牦牛肉火锅是高原的主要荤食，肉质紧实，锅底多用牛骨。酥油茶与糌粑是藏区的日常，青稞饼与藏式面块也是常见主食。高原上餐饮选择少，特色反而集中。",
+  "keys": [
+   "route_xianggelila_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 43,
+  "en": "Pudacuo National Park is part of the Three Parallel Rivers World Heritage area, with plateau lakes and old forest along boardwalks. Tiger Leaping Gorge on the Jinsha River is extremely narrow, the walls close and the drop deep, and the trail is a real hike. The First Bend of the Yangtze at Shigu is where the river changes direction.",
+  "zh": "普达措国家公园是三江并流的核心区之一，高原湖泊与原始森林，栈道沿着水面走。虎跳峡在金沙江上，两岸崖壁极窄，峡谷很深，徒步路线有一定难度。长江第一湾在石鼓，是江流转向的地方。",
+  "keys": [
+   "route_xianggelila_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 44,
+  "en": "Ganden Sumtseling Monastery outside Shangri-La is the largest Gelugpa Tibetan Buddhist monastery in Yunnan, its gilded roofs and red walls startling against the plateau light. The murals and thangkas inside are worth a walk with a monk as guide. Napa Lake lies just outside town, a plateau lake in grassland, with black-necked cranes in spring and yak herds in summer.",
+  "zh": "松赞林寺在香格里拉城外，是云南最大的藏传佛教格鲁派寺院，金顶与红墙在高原阳光下极为醒目。寺内壁画与唐卡丰富，可跟随僧人参观。纳帕海在城外，是高原湖泊与草甸，春秋有黑颈鹤，夏季牦牛成群。",
+  "keys": [
+   "route_xianggelila_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 45,
+  "en": "Naxi ancient music is often called a living fossil, playing old Naxi tunes with musicians mostly elderly, in dress and instruments kept to old forms. Dongba script is the Naxi pictographic writing, used for scriptures and divination, and the woodblock Dongba paintings are also on sale in the old town. The Naxi courtyard itself, with its raised walkways and open courts, is part of the culture.",
+  "zh": "纳西古乐被称为音乐活化石，演奏的是纳西族古老的曲牌，樂师多为年长者，服装与乐器保留古制。东巴文字是纳西族的象形文字，用于经书与占卜，木刻的东巴画也在古城可看。纳西族民居的悬空吊脚与天井也是文化的一部分。",
+  "keys": [
+   "route_lijiang_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 46,
+  "en": "Cured rib hotpot is the city's main dish, air-dried ribs stewed to a milky broth, which on the plateau is as much about warming up as about eating. Chickpea jelly is a local snack, sour and hot. Lijiang baba is a fried rice cake that keeps well. Butter tea is drunk by both Naxi and Tibetan communities.",
+  "zh": "腊排骨火锅是丽江的头牌，腌制风干的排骨炖出奶白汤底，是高原上暖身的好选择。鸡豆凉粉是本地小吃，酸辣口。丽江粑粑是油煎的米饼，耐存放。酥油茶是藏区与纳西人都喝的热饮。",
+  "keys": [
+   "route_lijiang_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 47,
+  "en": "Shuhe Old Town is Lijiang's quieter village, with the Naxi courtyard plan still readable, and Black Dragon Pool north of the old town gives the classic view of the snow mountain reflected in clear meltwater, best from around the Locking-Green Bridge. The water here runs off the mountain and is unusually clear.",
+  "zh": "束河古镇是丽江的另一个古村，比大研古城安静，纳西民居的格局保存着。黑龙潭在古城北，可以拍玉龙雪山的倒影，最佳角度是锁翠桥一带。水是清澈的雪山融水。",
+  "keys": [
+   "route_lijiang_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 48,
+  "en": "Lijiang Old Town is a World Heritage site, with Sifang Square at its centre and the Mufu Palace, the former chieftain's residence, its eaves and painted work finely done. Jade Dragon Snow Mountain lies to the north, and the cable car goes up to four or five thousand metres, where the glaciers and the ropeway itself are the main sight. The old town is busy and commercial at night.",
+  "zh": "丽江古城是世界遗产，四方街是中心，木府是当年的土司官邸，屋檐与彩绘精细。玉龙雪山在北面，大索道可上到海拔四五千米，脚下冰川与索道是主要景观。古城夜里灯火，商业化较重。",
+  "keys": [
+   "route_lijiang_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 49,
+  "en": "Three-course tea is the Bai way of receiving guests, the three infusions bitter, sweet and lingering, meant as a reading of life. Tie-dye uses indigo and a resisted pattern, so no two pieces are the same. Bai song and dance are usually seen as part of a three-course tea performance.",
+  "zh": "白族三道茶是待客的礼数，三道茶分别苦、甜、回味，寓意人生。扎染用板蓝根染布，扎出纹样后浸染，每件都独一无二。白族歌舞在三道茶表演中可以看到。",
+  "keys": [
+   "route_dali_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 50,
+  "en": "Clay pot fish is the Bai method, fish cooked in a clay pot with local spices so the broth stays sweet and clean. Erkuai is a Yunnan speciality made from rice, and can be fried, grilled or boiled. Cold chicken rice noodles are the summer dish, sour and hot, and Xizhou's posu baba is a layered pastry filled with rose and sweet oil.",
+  "zh": "砂锅鱼是白族做法，鱼在陶砂锅里加本地香料煮，汤鲜。饵块是云南特有的米制品，可以炒、烤、煮。凉鸡米线是夏天的凉拌米线，酸辣口。破酥粑粑是喜洲的点心，层次多，内馅有玫瑰与油糖。",
+  "keys": [
+   "route_dali_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 51,
+  "en": "Dali Old Town is to the south, where the Bai culture and the Foreigner Street sit side by side, the latter now mostly craft shops and cafés. Cangshan is on the west and the Gangtong cable car goes partway up. Mountain, lake and old town forming a triangle is what makes Dali different from anywhere else.",
+  "zh": "大理古城在南面，是白族文化与洋人街的所在，洋人街原是洋人聚居，现在多是手作店与咖啡馆。苍山在西边，可乘感通索道上山。山海同框是大理的独特之处，古城与洱海、苍山构成三角。",
+  "keys": [
+   "route_dali_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 52,
+  "en": "Erhai is the lake that rings Dali, clear enough to see into. Cycling the shore is the most usual way round, with docks and old towns along the way and the nineteen peaks of Cangshan lined up along the west bank. Xizhou's Bai houses and its paddy fields are the best of the western shore.",
+  "zh": "洱海是环绕大理的白族湖泊，湖水清澈，能见度好。环海骑行是最流行的方式，沿湖有多个码头与古镇，苍山十九峰在西岸一字排开。喜洲古镇的白族民居与稻田景观是洱海西岸的代表。",
+  "keys": [
+   "route_dali_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 53,
+  "en": "The Torch Festival is Yunnan's biggest event, in the sixth lunar month, when villages light bonfires and dance the Datie. Dian opera is the local theatre, spoken in the northern Yunnan accent. Pu'er tea is the other name of the province, with old trees and sun-dried processing carried on to this day.",
+  "zh": "彝族火把节是云南最大的节庆，农历六月，寨子里烧火堆、跳达体舞。滇剧是云南地方戏，念白用滇北方言。普洱茶则是云南的另一个名片，古茶树与晒青工艺延续至今。",
+  "keys": [
+   "route_kunming_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 54,
+  "en": "Crossing-the-bridge noodles are the Yunnan signature: a large bowl of broth with noodles and raw ingredients, the oil on top holding in the heat, and the order matters, meat first, then vegetables. Flower cakes are the pastry to take away, rose and flour baked together, and the flowers smell better in winter. Steamed chicken in a Jianshui clay pot works on collected water vapour alone.",
+  "zh": "过桥米线是云南的招牌，一大碗汤里放米线与各种配料，滚烫的汤上盖着油，利用油封保温，按顺序先下荤再下菜。鲜花饼是云南点心的代表，玫瑰花与面粉烘烤，冬天的花比夏天香。汽锅鸡用建水陶汽锅蒸，滴水的鸡。",
+  "keys": [
+   "route_kunming_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 55,
+  "en": "Dianchi is Yunnan's largest lake, southwest of the city, wide open and clear enough to see across. Black-headed gulls arrive from Siberia each winter, and watching them along the shore is a fixed part of a Kunming winter. Haigeng Park and Western Hills face each other across the water, and the Yunnan Nationalities Village rebuilds the villages of the province's ethnic groups.",
+  "zh": "滇池是云南最大的湖，在昆明西南，湖面开阔，冬季有红嘴鸥从西伯利亚飞来，岸边观鸥是昆明冬天的固定节目。海埂公园与西山隔湖相望，滇池是昆明绕不开的地理。云南民族村按各民族村寨样貌重建。",
+  "keys": [
+   "route_kunming_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 56,
+  "en": "The Stone Forest south of Kunming is a limestone landscape where surface and underground rock was dissolved over tens of thousands of years, leaving dense pillars that look like people and animals. Guifeng and Sword Peak Pond are the main sections, and walking the circuit shows the shapes from different angles. Go early in the busy season to have it quieter.",
+  "zh": "石林是昆明南边的喀斯特石林地貌，地上与地下的石灰岩经万年溶蚀形成，柱状石峰密集，形状像人像与动物。圭峰与剑峰池是主要游览区，绕着走一圈看不同角度。旺季人多，早上去人少。",
+  "keys": [
+   "route_kunming_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 57,
+  "en": "Miao dance is known for the lusheng pipes and the range of steps. Buyi songs are sung in call and response in the villages, and the Dong great song is polyphonic choral singing with no conductor and no accompaniment, which is the pride of the Dong people. All three are ways a mountain people express themselves.",
+  "zh": "苗族歌舞以芦笙与舞步见长，舞姿多样。布依族民歌在寨子里对唱，侗族大歌是多声部合唱，不用指挥不用伴奏，是侗族的骄傲。三者都是山地民族的表达方式。",
+  "keys": [
+   "route_guiyang_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 58,
+  "en": "Changwang noodles are Guiyang's signature, the noodles boiled with braised pork intestine and blood curd, and the intestine is what gives the scent. Small-pot rice noodles are the local everyday, ordered with whatever topping you like, and a small bowl goes quickly. Siwawa wraps vegetables in a thin pancake to dip in sour soup, and the tofu in sour soup is a partner dish.",
+  "zh": "肠旺面是贵阳的招牌，面条与肠旺、血旺同煮，肠旺是卤猪大肠，香味浓。小锅米线是本地人的日常，按个人要求加不同的臊子，一小碗吃完很快。丝娃娃是蔬菜卷饼皮，蘸酸汤吃清爽。恋爱豆腐果是酸汤煮豆腐。",
+  "keys": [
+   "route_guiyang_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 59,
+  "en": "Qingyan Old Town south of Guiyang is a stone-walled garrison town of the Ming and Qing, with its walls, paved lanes and grid plan intact. Inside are the scholar's residence and a Christian church standing side by side. Tofu and trotters are the common snacks, and the place is busiest in the evening.",
+  "zh": "青岩古镇在贵阳南郊，是明清军事屯堡式的石头古城，城墙与石板路保存完好，街巷布局像棋盘。镇上有状元府与基督教堂，中西并存。镇里的豆腐与猪脚是常见小吃，夜游客多。",
+  "keys": [
+   "route_guiyang_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 60,
+  "en": "Qianlingshan Park is the mountain inside Guiyang, with the winding Nine-Bend Path and the Hongfu Temple, and the macaques on the hill are used to people now. From up there you can look over the city and the Jiaxiu Tower, and in spring the azaleas cover the slopes. Entry is cheap and it is where local people walk and get away from the heat.",
+  "zh": "黔灵山公园在贵阳城内，是市区里的大山，有九曲径与弘福寺，山上猕猴多，与人相处已习惯。山上可俯瞰贵阳城景与甲秀楼，春天杜鹃花开满山。公园门票不贵，是本地人晨练与避暑的地方。",
+  "keys": [
+   "route_guiyang_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 61,
+  "en": "Gui opera is Guangxi's local theatre, sung in the northern Guangxi accent with plays from the traditional repertory. The Zhuang song market is a Guangxi habit, young people singing antiphonal songs on market days. The culture of shanshui, the mountains and water, runs through the city's poetry and painting as much as its scenery.",
+  "zh": "桂剧是广西的地方戏，唱腔带桂北口音，剧目多是传统折子。壮族歌圩是广西的歌唱习俗，赶圩日对唱山歌。桂林山水的文化则贯穿在诗与画中，山水画派与这座城市关系密切。",
+  "keys": [
+   "route_guilin_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 62,
+  "en": "Guilin rice noodles are an everyday dish and the brine is the point, simmered from pork bone and spices, the noodles fine and slippery. They come with braised toppings or in soup, with pickled bamboo shoots and chilli oil to add yourself. Yangshuo beer fish is cooked in beer with local river fish, sour and hot, and Lipu taro pork and Gongcheng oil tea are the other local flavours.",
+  "zh": "桂林米粉是桂林的日常，卤水是灵魂，用猪骨与香料熬，粉条细滑。米粉分卤菜粉与汤粉，酸笋与辣椒油是自取。阳朔啤酒鱼用漓江鱼配啤酒烧，酸辣带香。荔浦芋扣肉与恭城油茶也是本地风味。",
+  "keys": [
+   "route_guilin_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 63,
+  "en": "West Street in Yangshuo and Elephant Trunk Hill are the city's signatures. West Street is a pedestrian lane of bars and craft shops that comes alive at night, and Elephant Trunk Hill stands on the Li with the shape of an elephant drinking, marking where the river cruises start and finish. Silver Cave and the Longji terraces are the other two Guilins, one a cave and one a hillside of fields.",
+  "zh": "阳朔西街与象鼻山是桂林的代表。西街是酒吧与手作店集中的步行街，夜里热闹。象鼻山在漓江边，山形像吸水的大象，是漓江游船的起点与终点。银子岩与龙脊梯田则是另两种桂林，溶洞与梯田。",
+  "keys": [
+   "route_guilin_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 64,
+  "en": "The Li River is the backbone of Guilin, best seen by boat or by riding the riverside path, with karst peaks on both banks, the water slow-moving and the reflections clear. The scene on the back of the twenty-yuan note was taken from here. The Li joins the Yulong River and Ten-Mile Gallery into one continuous route.",
+  "zh": "漓江是桂林的骨架，乘船或骑行漓江水道，两岸是喀斯特峰林，水面平缓，倒影清楚。二十元人民币背面的山水就取自这里。漓江与遇龙河、十里画廊连在一起，是桂林最核心的游览线。",
+  "keys": [
+   "route_guilin_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 65,
+  "en": "Coconut carving works the shell of the fruit into objects with distinct layers. The Li and Miao are Hainan's ethnic minorities, and the Li brocade is distinctive in both pattern and technique, now on the heritage list. Qiong opera is the local theatre, plainly sung, with plays drawn from ordinary life.",
+  "zh": "椰雕是用椰子壳雕成的工艺品，层次分明。黎族与苗族是海南的少数民族，黎锦的图案与织法独特，已列入非遗。琼剧是海南地方戏，唱腔朴素，剧目多是生活故事。",
+  "keys": [
+   "route_haikou_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 66,
+  "en": "Hainan rice noodles are dressed with peanut paste, sesame paste and a sweet sauce, the noodles fine and slippery, everything mixed before eating, with garlic and fried peanuts alongside. Coconut chicken is the local signature, the bird simmered in coconut water for sweetness and fragrance. Baoba tea is a way of life: a morning shop with steamers and a pot.",
+  "zh": "海南粉是用腌粉与花生酱、芝麻酱、甜酱等调成的酱，粉条细韧，拌匀吃，配蒜蓉与油炸花生。椰子鸡是海南的招牌，用椰子水炖鸡，鲜甜清香。老爸茶是海口的生活方式，早茶铺里点心与茶一笼一壶。",
+  "keys": [
+   "route_haikou_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 67,
+  "en": "Holiday Beach and the Leizhou volcanic field surround Haikou. The beach is for swimming and sunrise, while the volcanic field is the only place in China where the sea has cut volcanic rock into columns, the basalt's jointing clear in the rock face. Volcanic stone villages and the Qilou arcades are two entirely different Hainan landscapes, and the provincial museum covers the history and the Li culture.",
+  "zh": "假日海滩与雷琼火山群在海口周边，海滩是游泳与看日出的去处，火山群则是中国唯一的火山海蚀地貌，玄武岩柱状节理清晰。海口骑楼与火山石村落是海南两种不同的景致。海南省博物馆展示本地历史与黎族文化。",
+  "keys": [
+   "route_haikou_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 68,
+  "en": "The Qilou Old Street in Haikou is a row of Nanyang-style shophouses with covered arcades below, so you can walk in shade from column to column, and the columns and plasterwork are decorated along the frontage. It is where modern Hainan urbanisation began and the most atmospheric part of the old city. The tea houses around it are where local life happens.",
+  "zh": "骑楼老街在海口，是南洋风格的老建筑群，连续的骑楼下有廊道可以遮雨，柱廊与雕花装点着街面。这里是海南近代城市化的起点，也是老海口最有味道的地方。老爸茶店多在附近，是本地人的日常。",
+  "keys": [
+   "route_haikou_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 69,
+  "en": "Herbal tea is a Lingnan habit, five-flower tea and twenty-four-bit prescriptions taken according to season, with shops displaying their drawers on the street. Fishing villages and the walled villages of the New Territories keep older traditions, and the film culture of the last twenty years has become an industry of its own.",
+  "zh": "凉茶文化是岭南的日常，五花茶与廿四味按季节喝，店铺门口挂满药材。渔村与新界的围村传统保留着，影视文化则是近二十年的产业。",
+  "keys": [
+   "route_hongkong_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 70,
+  "en": "The cha chaan teng is Hong Kong's everyday, with a pineapple bun and milk tea as the standard order and the egg sandwich and baked pork chop rice both solidly made. Wonton noodles depend on a stock of dried flounder and shrimp roe, and the noodles are bamboo-pressed for their bounce. Roast goose and typhoon-shelter seafood are for tables rather than quick meals.",
+  "zh": "茶餐厅是香港的日常，菠萝包与奶茶组合是标配，餐蛋包与焗猪扒饭味道扎实。云吞面讲究汤底用大地鱼与虾子熬，面条竹升面弹牙。烧鹅与避风塘海鲜则是聚餐时的选择。",
+  "keys": [
+   "route_hongkong_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 71,
+  "en": "The two sides of Victoria Harbour are Hong Kong's densest piece of city: the towers of Central and Wan Chai, the convention centre and Golden Bauhinia Square all in one line. The Hong Kong Museum of History and Kowloon Park are a different register, holding the port's and the colonial period side by side. Lantau is unlike any of it, being mountains and beaches.",
+  "zh": "维多利亚港两岸是香港最密集的建筑界面，中环与湾仔的写字楼、湾仔会展与金紫荆广场连成一线。香港历史博物馆与九龙公园是另一类看点，港式与殖民时期的痕迹并存。大屿山则完全不同，是山与海滩的自然地带。",
+  "keys": [
+   "route_hongkong_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 72,
+  "en": "Victoria Peak is the classic Hong Kong viewpoint, and at night the towers on both sides of the harbour with their reflections make the city's representative image. A cable car and the Lion Pavilion sit at the top, with Garden Road and the square below acting as the city's green lung. On a clear day you can see Lantau in the distance.",
+  "zh": "太平山顶是香港的经典观景点，夜里看维港两岸的高楼，灯光与海面倒影构成香港的代表性画面。山顶有缆车与狮子亭，山下的花园道与广场则是市区的绿肺。天气好时能看到远处的大屿山。",
+  "keys": [
+   "route_hongkong_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 73,
+  "en": "Gongfu tea is the tea ritual of Chaoshan: a small pot and small cups, boiling water poured over the pot again and again, and a series of repeated infusions is the point, with a full set for a guest. Chaozhou opera and the local woodcarving are the other two crafts, the carving used mostly on shrines and altars.",
+  "zh": "潮州工夫茶是潮汕的茶礼，用小壶小杯，沸水反复淋壶，讲究多次连续冲泡，客来时一套茶具一套茶单。潮剧与潮州木雕是本地非遗，木雕多用于祠庙与神龛。",
+  "keys": [
+   "route_chaozhou_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 74,
+  "en": "Chaozhou beef balls are hand-beaten beef, springy and meant to be chewed, in a broth of beef bone and galangal. Kway teow is the Chaoshan rice noodle, either fried dry or in soup. Oyster omelette uses fresh oysters bound with sweet potato starch so the edges go crisp, and amu nian is a sweet soup of herbs and chewy balls.",
+  "zh": "潮州牛肉丸是手打牛肉制成，弹牙有嚼劲，汤底用牛骨与南姜熬。粿条是潮汕的米粉制品，可干炒或做汤。蚝烙用生蚝与薯粉煎制，边缘焦脆。鸭母捻是一种甜汤，药材与粉圆同煮。",
+  "keys": [
+   "route_chaozhou_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 75,
+  "en": "Hanwengong Temple on Hanshan commemorates the Tang writer Han Yu, who was exiled to Chaozhou, and the compound is full of steles. Paifang Street carries more than twenty stone arches, each commemorating a local figure, and the old town plan is still legible in its lanes and arcades.",
+  "zh": "韩文公祠在韩山，是纪念唐代文学家韩愈的祠堂，他当年被贬潮州。祠内碑刻众多。牌坊街有二十多座石牌坊，每座纪念一位本地名人，潮州古城的基本格局还在，街巷与骑楼保留着。",
+  "keys": [
+   "route_chaozhou_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 76,
+  "en": "Guangji Bridge crosses the Han River at Chaozhou, combining beam spans, a floating section and arches on eighteen pontoon boats, which are cast off at night so shipping can pass and which hold in wind and rain. The pavilions and arches along it make the relationship between river and town easy to read, and it is the thing to look at closely in Chaozhou.",
+  "zh": "广济桥在潮州韩江上，是有梁桥、浮桥与拱桥组合的十八梭船桥，梭船晚上解开以便通航，风雨无阻可以过江。桥上的亭台与牌坊成排，从桥上看韩江与城区的关系一目了然，是潮州最值得细看的地方。",
+  "keys": [
+   "route_chaozhou_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 77,
+  "en": "Hakka custom is Shenzhen's other line, the ancestors who moved down from Meilin and Longgang having kept their ancestral halls and walled villages. Guanlan Printmaking Village has more recently become a cluster of print studios where you can watch the presses. The fishing customs belong to the sea life around Dapeng and Shekou.",
+  "zh": "客家民俗是深圳的另一条线，从梅林与龙岗迁来的客家人保留了宗祠与围屋。观澜版画村近年成了版画创作聚落，可以看印刷工坊。渔家民俗则属于大鹏与蛇口一带的海上生活。",
+  "keys": [
+   "route_shenzhen_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 78,
+  "en": "Chaoshan beef hotpot is the best-known eating here, with beef cut by part on separate plates, and the cuts behaving differently: the rounduan, the shouping, the five-flower toe. You dip each slice for a few seconds and go straight out, with a shacha dip. Roast goose is crisp-skinned and dripping, and Shajing oysters are large enough to eat grilled.",
+  "zh": "潮汕牛肉火锅是深圳最有名的吃法，牛肉按部位分盘，吊龙、匙柄、五花趾各有口感，下锅烫八秒就捞，蘸沙茶酱。烧鹅是深井烧鹅与客家做法，皮脆汁多。沙井蚝个头很大，烤着吃最鲜。",
+  "keys": [
+   "route_shenzhen_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 79,
+  "en": "Dapeng Fortress is a Ming-Qing garrison town whose walls and gate tower survive, and whose lanes still follow the old grid. The Window of the World next door puts miniature versions of world landmarks on a walk-through scale, and lights up at night, which suits a visit with children. Jiaochangwei and Dameisha are the beach side of the city.",
+  "zh": "大鹏所城是明清的海防军事城池，城墙与城楼保存完好，巷道仍是明清的格局。旁边的世界之窗按比例微缩了世界多处地标，晚上灯光亮起时适合带孩子看。较场尾与大梅沙则是看海与玩沙的地方。",
+  "keys": [
+   "route_shenzhen_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 80,
+  "en": "Lotus Hill Park in Futian is the place to climb for a view of the city: not a high hill, but facing the civic centre and the central business district, and the viewing platform at the top gives the whole skyline at night. The park is full of old banyans, the oldest over six hundred years, which is why it is also called the city's green lung.",
+  "zh": "莲花山公园在深圳福田，是登高看城区的首选，山不高但正对市民中心与中央商务区，夜景观景平台能看到整片天际线。公园里古榕树众多，最老的一株树龄超过六百年，公园因此又名城市绿肺。",
+  "keys": [
+   "route_shenzhen_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 81,
+  "en": "Miao silverwork covers forging, chasing and plating, and a set of tools for each, used mostly for headdresses and chest pieces. Yang opera combines Miao ritual theatre with western Hunan local drama, and the make-up is heavy. Miao drum dance keeps a fast, dense beat that the dancers move to.",
+  "zh": "苗族银饰锻造是苗家的重要手艺，锻打、錾刻、镀银各有一道工，多用于头饰与胸牌。阳戏是苗族傩堂戏与湘西地方戏的结合，妆面浓重。苗族鼓舞节奏快，鼓点密集。",
+  "keys": [
+   "route_fenghuang_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 82,
+  "en": "Blood cake duck is the Fenghuang dish, duck cooked with glutinous rice and blood cake, either fried or steamed, and the rice soaks up the fat. Miao sour fish is cooked in a fermented sour broth, sour and hot enough to wake you up. Rice tofu and communal rice are the other local foods, the latter made with wild greens and cured pork.",
+  "zh": "血粑鸭是凤凰名菜，用鸭肉与糯米、血粑同炒或同蒸，糯米吸油香。苗家酸汤鱼用发酵的酸汤煮鱼，酸辣开胃。米豆腐与社饭是当地小吃，社饭常用野菜与腊肉。",
+  "keys": [
+   "route_fenghuang_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 83,
+  "en": "Shen Congwen's former home and the Miaorengu village both sit inside the old town. The house is a grey-brick courtyard kept close to its original arrangement, and Miaorengu rebuilds a Miao village, with stilted houses, drums and silverwork to see. The old walls and stone lanes still show what the Qing-period town was fortified like.",
+  "zh": "沈从文故居与苗人谷苗寨在凤凰城内。故居是青砖小院，保持着当年的陈设。苗人谷按苗族村寨的样子重建，可以看吊脚楼、苗鼓与银饰。古城墙与石板街仍能看出清代城防的样子。",
+  "keys": [
+   "route_fenghuang_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 84,
+  "en": "The Tuo River is what Fenghuang was built around, with stilted houses on both banks and the lower storey left open to the water. A night boat is the thing to do, the lights on both banks doubled in the water. Rainbow Bridge and the Wanning Pagoda are the markers on shore, and the river boat ride is not to be skipped.",
+  "zh": "沱江是凤凰古城的命脉，吊脚楼沿江两侧而建，临水的一层多架空。夜里乘船夜游，两岸灯火倒映水面，是凤凰最值得看的景象。虹桥与万名塔是岸上的标志，沱江泛舟是必坐的项目。",
+  "keys": [
+   "route_fenghuang_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 85,
+  "en": "Jiujiang has several kinds of folk singing, with fishing drums and daoqin heard in the docks and teahouses. Lushan cloud-and-mist tea is a green tea from the higher slopes, with limited production. The fishing customs of the Yangtze and Poyang Lake keep the working rhythm of a river life.",
+  "zh": "九江民间曲艺有多种，渔鼓与道情在码头与茶馆常见。庐山云雾茶是绿茶名品，生长在海拔较高的山上，产量有限。渔家民俗则保留了长江与鄱阳湖渔业的生活节奏。",
+  "keys": [
+   "route_jiujiang_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 86,
+  "en": "Jiujiang tea cakes are a Jiangxi speciality, pressed with tea-seed oil and tea powder so the finished cake smells strongly of tea. Lushan stone chicken is a mountain-stream bird, stir-fried with chilli and garlic, the meat firm. Poyang Lake big-head carp is enormous, one fish enough for a table. Stir-fried noodles are the breakfast.",
+  "zh": "九江茶饼是江西的传统糕点，用茶籽油与茶粉压制，成品茶香浓郁。庐山石鸡是山溪里的野味，用辣椒与蒜爆炒，肉质紧实。鄱阳湖胖鱼头鱼头极大，一条可做一桌。炒粉则是早餐。",
+  "keys": [
+   "route_jiujiang_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 87,
+  "en": "Xunyang Tower stands on the Yangtze at Jiujiang, known from Su Shi's poem written when he passed by, and it faces the Suojiang Tower across the water, both lit at night. The Jiujiang Museum next door covers the city's history and its ceramics. Lushan West Sea is Jiangxi's only large lake, an island-and-channel pattern best seen by boat.",
+  "zh": "浔阳楼在九江长江边，因宋代苏轼的《浔阳江头夜送客》而知名，楼与锁江楼对望，夜间灯火与江面同框。九江博物馆在浔阳楼附近，介绍本地历史与陶瓷。庐山西海是江西唯一的大型湖泊，岛屿与水路交织。",
+  "keys": [
+   "route_jiujiang_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 88,
+  "en": "Lushan above Jiujiang is a mountain wrapped in cloud, with Guling town on it as a summer resort, full of villas and churches from the Republican period. Hanpokou looks out over where the Poyang Lake and the Yangtze meet, and it is the best view on the mountain. Santei Waterfall drops in three stages, with the most water in summer and real cool air below it.",
+  "zh": "庐山在九江，是一座被云雾环绕的山体，山上牯岭镇是避暑地，民国时期别墅与教堂多。含鄱口看鄱阳湖与长江在此汇合，是山上的最佳观景点。三叠泉瀑布分三级跌落，夏季水量最大，瀑布下凉爽。",
+  "keys": [
+   "route_jiujiang_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 89,
+  "en": "Yiyang qiang is a local opera form that took shape in the Yuan period, sung in a high register with drum and gong accompaniment, and it is among the oldest surviving operatic vocal styles in China. The Taoist culture of Sanqingshan and the farming-and-study culture of Wuyuan are different traditions, one about stillness, the other about lineage and academies.",
+  "zh": "弋阳腔是元代形成的地方戏曲，唱腔高亢，锣鼓帮腔，是现存最古老的戏曲声腔之一。三清山道教文化与婺源的耕读文化不同，前者讲清静无为，后者是徽派宗族与书院传统。",
+  "keys": [
+   "route_shangrao_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 90,
+  "en": "Shangrao chicken legs are brined until the skin is crisp and the meat tender enough to drip when cut. Qingming cakes and lamp-shaped rice cakes are made for the Qingming festival, with mugwort and rice flour, green and fragrant. Yiyang rice cake is milled from rice and eaten fried in slices.",
+  "zh": "上饶鸡腿是本地名菜，卤制后皮酥肉嫩，切开有卤汁。清明果与灯盏粿是清明时节的米制点心，艾草与米粉同做，绿色清香。弋阳年糕米香足，切片煎着吃。",
+  "keys": [
+   "route_shangrao_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 91,
+  "en": "Wuyuan's Jiangling terraces and Guifeng are both in the Shangrao area. Wuyuan is famous for oilseed rape, and in spring the terraces are gold from ridge to ridge, a photography draw; in autumn the drying chillies turn red against white walls and black tiles. Guifeng is Danxia landform, with red cliffs in unusual shapes, and climbing it for sunrise gives a very wide view.",
+  "zh": "婺源江岭与龟峰在上饶境内。婺源是油菜花的故乡，春天梯田里满坡金黄，是摄影热点；秋天晒秋的红辣椒与白墙黑瓦相衬。龟峰是丹霞地貌，红色崖壁造型奇特，登山看日出视野极好。",
+  "keys": [
+   "route_shangrao_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 92,
+  "en": "Sanqingshan, above Shangrao in Jiangxi, is a sacred Taoist mountain whose main peak, Yujing, is outlined in a way that recalls the three Pure Ones, and the rock is granite, so the landscape is odd peaks and pines rather than rounded hills. The cable car saves the climb, after which a walkway runs tight against the cliff. Summer is cool here, and the cloud sea is common.",
+  "zh": "三清山在江西上饶，是道教名山，主峰玉京峰的轮廓像道教的三清天尊，山体是花岗岩峰林，奇峰怪石与松树为主。索道上山后沿步道上行，栈道贴着崖壁走，视野开阔。夏天是避暑地，云海多发。",
+  "keys": [
+   "route_shangrao_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 93,
+  "en": "Tujia brocade is the craft of the western Hunan highlands, worked in diamonds and cloud patterns, mainly in red and black, and used for household goods. The Sangzhi folk songs are pitched high and were often sung in call and response while working. Customs such as the crying-away ceremony and the daolizi ensemble keep a mountain people's way of expressing things.",
+  "zh": "土家织锦是湘西土家族的传统手艺，图案多用菱形与云纹，红黑为主，多织家居用品。桑植民歌调子高亢，常在劳作时对唱。土家民俗中的哭嫁与打溜子，也保留了山地民族的表达方式。",
+  "keys": [
+   "route_zhangjiajie_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 94,
+  "en": "Sanguo guo is the western Hunan method: pork intestine, tofu and dried chillies cooked down in one pan, with different combinations available, and it is built for drinking. Tujia sour fish uses a rice-fermented sour broth, the flesh firm and sour-scented. Mountain chicken with rock fungus and kudzu starch are the other local dishes.",
+  "zh": "三下锅是湘西的做法，肥肠、豆腐与干锅同烧，可以选不同搭配，是下酒的硬菜。土家酸鱼用稻米发酵做酸汤，鱼肉紧实带酸香。岩耳炖鸡与葛根粉则是山货。",
+  "keys": [
+   "route_zhangjiajie_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 95,
+  "en": "Tianmen Mountain rises directly out of Zhangjiajie city, a mountain of enormous vertical relief, with a glass walkway and the Tianmen Cave at the top, a natural opening straight through the rock. The cable car is one of the longest high-mountain runs anywhere, and the walk at the summit is wide open. Huanglong Cave is a limestone cave whose stalactites take different shapes under the lights.",
+  "zh": "天门山在张家界市区，是一座垂直落差巨大的山，山顶有玻璃栈道与天门洞，天门洞是穿山天然形成的门。乘世界最长高山客运索道上山，山顶步道走一圈，视野开阔。黄龙洞是溶洞，灯光下钟乳石形态各异。",
+  "keys": [
+   "route_zhangjiajie_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 96,
+  "en": "The centre of Zhangjiajie National Forest Park is a quartz sandstone peak forest, with sheer drops and pillar-shaped peaks packed close together, so that when cloud rises the summits float above it. Yuanjiajie and Yangjiajie are the main areas, and Golden Whip Stream runs between the cliffs with water clear enough to see the bottom. It is a fine place to be in summer.",
+  "zh": "张家界国家森林公园的核心是石英砂岩峰林，垂直落差大、柱子状山峰密集，云雾起时峰顶浮在云上。袁家界与杨家界是主要游览区，金鞭溪沿溪穿行，两侧是陡峭岩壁。金鞭溪水清见底，夏天避暑极好。",
+  "keys": [
+   "route_zhangjiajie_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 97,
+  "en": "Xiang opera and Xiang embroidery are Hunan's two signatures, the theatre sung in the local accent with plays about ordinary town life, and the embroidery worked in silk on a ground, usually lions, tigers, birds and flowers, finely stitched. Changsha danyan is a sung form where one performer works small clappers while narrating.",
+  "zh": "湘剧与湘绣是湖南的两张名片，湘剧唱腔带湖南乡音，剧目多是市井小戏。湘绣用丝线在底料上绣，狮虎与花鸟是常见题材，针法细密。长沙弹词则是说唱，一个人抱简板边敲边讲。",
+  "keys": [
+   "route_changsha_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 98,
+  "en": "Changsha stinky tofu is fermented with fermented beans, then fried so the outside is dark and crisp and the inside soft, and served with garlic and chilli oil, either hot or cold. Crawfish is the summer standard, wok-fried in large pans and eaten with beer. Tanguoyiba is the sweet one, rice dough fried and coated in syrup.",
+  "zh": "长沙臭豆腐用豆腐与豆豉一同发酵，外皮炸得焦黄内里软嫩，浇蒜汁与辣椒油，热的吃、凉的吃都有人爱。口味虾是夏夜的标配，大锅现炒小龙虾配啤酒。糖油粑粑是甜口小吃，米制品炸后裹糖浆。",
+  "keys": [
+   "route_changsha_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 99,
+  "en": "The Hunan Museum in Changsha is built around the Mawangdui Han tombs and the Chu burials of the province: the plain gauze gown of Lady Xin Zhui and the silk banner from her tomb are among the finest surviving Han finds. Reconstructed architecture and a facsimile of the tomb pit sit in the same complex, and the route runs from the Warring States to the modern period.",
+  "zh": "湖南博物院在长沙，展品以马王堆汉墓与湖南楚墓为主：辛追夫人墓的素纱襌衣与帛画是镇馆之物，完整度极高。院内仿古建筑与马王堆汉墓的复原墓坑在同一片区，参观动线从战国到近代。",
+  "keys": [
+   "route_changsha_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 100,
+  "en": "Yuelu Mountain stands on the east bank of the Xiang River and is Changsha's mountain, with the Aiwan Pavilion and Yuelu Academy as its centres. The academy was one of the four great Song academies, its courtyards plain and its lecture hall and steles still showing how the academy system was run. Below is the river and Orange Isle, and an evening along the bank is the best of it.",
+  "zh": "岳麓山在湘江东岸，是长沙的名山，山上爱晚亭与岳麓书院是核心。岳麓书院是宋代四大书院之一，院落古朴，讲堂与碑刻保留着书院制度的样子。山下是湘江与橘子洲，隔江相望，傍晚江边散步最舒服。",
+  "keys": [
+   "route_changsha_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 101,
+  "en": "Luju is Anhui's local theatre, plainly sung, with many plays about village life. The fishing customs of Chaohu shaped a rhythm of its own for the people who lived on the boats. A number of local heritage crafts have been gathered in recent years and can be booked for hands-on sessions.",
+  "zh": "庐剧是安徽地方戏，唱腔朴实，剧目多反映乡村生活。合肥的渔家民俗与巢湖渔业相关，渔民船上生活形成了自己的节奏。近年整理了一批本地非遗项目，可以预约体验。",
+  "keys": [
+   "route_hefei_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 102,
+  "en": "Crayfish are Hefei's summer institution, with stalls along the street at night serving them braised or steamed, and the broth poured over noodles is the part most people reach for. Luzhou roast duck follows the local school, crisp skin and tender meat. Huainan beef soup is built on a bone broth with sweet potato noodles and tofu skin.",
+  "zh": "合肥小龙虾是夏天的招牌，夜里满街大排档，红烧与清蒸都做，汤汁拌面更受欢迎。庐州烤鸭是本地烤鸭流派，皮脆肉嫩。淮南牛肉汤以牛骨熬汤，粉丝与千张同煮。",
+  "keys": [
+   "route_hefei_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 103,
+  "en": "Li Hongzhang's former residence stands beside Huaihe Road, a large late Qing compound of the Jiangnan region, with covered walkways and fine woodwork at the scale his rank demanded. Chaohu is Anhui's largest lake, wide and hazy and not far from the city. The Anhui Museum's Huizhou architecture and Chu-Han objects are worth a longer look.",
+  "zh": "李鸿章故居与淮河路步行街相邻，是晚清江淮地区的大宅院，走马楼与木雕都是当年规格。巢湖是安徽境内最大的湖泊，烟波浩淼与市区距离不远。安徽博物院的徽州古建与楚汉展品值得一看。",
+  "keys": [
+   "route_hefei_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 104,
+  "en": "Bao Park in Hefei was built in honour of Bao Zheng, and its core is the shrine with his statue and the guillotine blade. Baohe and Qingxi meet here, and the story goes that the water runs clean here, fit for washing away injustice. Bamboo groves and waterside pavilions give the place a Jiangnan garden feel despite being in Anhui's north.",
+  "zh": "包公园在合肥，是为纪念包拯而建，园内有包公祠与清心亭，祠中的包公像与铡刀是核心。包河与清溪汇于此，相传是包河无污染、可以洗冤的水。园中竹林与水榭构成江南园林的气质。",
+  "keys": [
+   "route_hefei_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 105,
+  "en": "Shaolin martial arts are not one style: the tradition sets fighting, Chan practice and medicine together, and the temple hosts a world martial arts invitational each autumn with competitors from China and abroad. Yu opera is Henan's main theatre, strongly local in character, and often performed on village stages. Yellow River boatmen's songs are the work rhythm of the river crews, strong and plain.",
+  "zh": "少林功夫不只一种拳，禅武医三位一体，少林寺每年秋天有世界武术邀请赛，国内外好手来切磋。豫剧是河南的主要剧种，乡土气息浓，常在乡村舞台演出。黄河号子则是船工劳动时的号子，节奏强。",
+  "keys": [
+   "route_zhengzhou_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 106,
+  "en": "Zhengzhou stewed noodles use stock with hand-pulled noodles and toppings of lamb, kelp and tofu balls, and the flavour is heavy and warm. Peppery soup and oil-spiral buns are breakfast, the soup strong enough with pepper to start a sweat in winter. Geji stewed flatbread is a local staple, the bread cooked down with the vegetables together.",
+  "zh": "郑州烩面用高汤煮手工面，浇头有羊肉与海带豆腐丸子，味道厚重。糊辣汤与油旋馍是早餐，胡辣汤胡椒味冲，冬季喝一碗从里出汗。葛记焖饼是本地面食，饼与菜一起焖。",
+  "keys": [
+   "route_zhengzhou_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 107,
+  "en": "The Henan Museum is the strongest museum in the province, and its bronzes come from Erlitou and the Shang, with the Fu Hao owl zun and the Lotus and Crane Square Pot among the famous pieces. The Yellow River scenic area north of the city commemorates the flood-control works, and statues of the Yellow Emperor stand by the water up there.",
+  "zh": "河南博物院是河南最有分量的博物馆，展出的九鼎、编钟与青铜器出自二里头与商代，妇好鸮尊与莲鹤方壶是镇馆之物。黄河风景名胜区在城北，是治黄工程的纪念地，炎黄二帝塑像在北部的黄河边。",
+  "keys": [
+   "route_zhengzhou_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 108,
+  "en": "Shaolin Temple at the foot of Songshan is the ancestral seat of Chan Buddhism and the home of Shaolin martial arts, with daily demonstrations covering fists, staffs, sabres and swords. The Pagoda Forest is the burial ground of the abbots' generations, over a thousand small pagodas from the Tang to the Qing standing among the hills, set apart from the monastery itself.",
+  "zh": "少林寺在嵩山脚下，是禅宗祖庭与少林功夫的发源地，寺院常备武术表演，拳、棍、刀、剑、棍法与器械套路都有展示。塔林是历代僧人的墓塔群，千余座唐至清的小塔立在山间，与寺院本身分隔。",
+  "keys": [
+   "route_zhengzhou_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 109,
+  "en": "Hanju is the local Hubei theatre, sharing origins with Peking opera and using mostly xipi melodies, with refined literary texts. Hubei dagu is a sung form with one performer beating a drum while narrating. Han embroidery follows the Chu tradition, its patterns based on phoenixes and cloud scrolls, and the colours are strong.",
+  "zh": "汉剧是湖北的地方戏，与京剧同源，唱腔多用西皮，词文雅致。湖北大鼓则是说唱，一人抱鼓边敲边讲。汉绣传承楚绣传统，图案多凤鸟与云气，配色鲜明。",
+  "keys": [
+   "route_wuhan_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 110,
+  "en": "Hot dry noodles are the Wuhan breakfast: boiled noodles rinsed and mixed with cool oil, then dipped in boiling water for a few seconds and topped with sesame paste, diced radish, spring onion and pickled beans. A bowl costs a few yuan and fills you up. Wuhan people eat different breakfasts from dawn to midnight, and the morning stalls are the city's daily foundation.",
+  "zh": "热干面是武汉的早餐，面条煮熟后过凉油拌匀，吃时把面在滚水里烫几秒，捞出加芝麻酱、萝卜丁、葱花与酸豆角，一碗几块钱，管饱。武汉人一天可以从早吃到晚不重样，早餐摊是这座城市的日常底色。",
+  "keys": [
+   "route_wuhan_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 111,
+  "en": "The Hubei Provincial Museum stands beside East Lake, and its centrepiece is the Marquis Yi of Zeng chime-bell set, rediscovered in the 1980s after a thousand years lost, with an astonishing range. The Goujian sword and a substantial group of Chu objects sit alongside it. The East Lake greenway runs from the museum door out to the islands in the middle of the water.",
+  "zh": "湖北省博物馆在东湖边，其曾侯乙编钟是代表，镇馆之宝是那套失传千年、在八十年代重新发现的编钟，音域宽广。馆内还有越王勾践剑与楚国文物。东湖绿道可从博物馆旁骑行到湖中各岛。",
+  "keys": [
+   "route_wuhan_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 112,
+  "en": "Yellow Crane Tower stands on Snake Hill on the south bank of the Yangtze in Wuhan, destroyed and rebuilt so many times that the present structure follows the Qing form, five storeys with upturned eaves. The plaques and couplets inside keep the stories of immortals and of a vanished dynasty's pretensions. Paths climb the hill, and on a clear day you can see the river and the bridge together.",
+  "zh": "黄鹤楼在武汉长江南岸蛇山，屡毁屡建，如今是依据清代形制重建的楼阁，五层飞檐。楼上有匾额与楹联，王气与仙人传说都留在这里。周围是蛇山步道与长江大桥，天气好时能看到江面与桥的全貌。",
+  "keys": [
+   "route_wuhan_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 113,
+  "en": "Woodblock New Year prints are made by inking a pear-wood block and printing from it, with heavy black lines and bright colour, and the subjects are door gods, opera scenes and good-luck designs. Bian embroidery follows the Song tradition, its compositions dense without being confused, with a silk sheen on the surface. Kaifeng ban-gu is the drum beaten at festivals, loud enough to be heard across a street.",
+  "zh": "木版年画是开封的民间印刷品，画在梨木板上刷印，线条粗黑，色彩鲜亮，题材多是门神、戏曲与吉庆图案。汴绣传承宋绣，构图满而不乱，绣面有丝光。开封盘鼓则是节庆时敲打的乐器，声音洪亮。",
+  "keys": [
+   "route_kaifeng_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 114,
+  "en": "Kaifeng soup dumplings have a thin skin, a full filling and plenty of broth, and you open a window in the top before you sip, lifting with chopsticks without breaking the skin. Braised carp noodles use the broth from the fish with noodles added, an old Kaifeng way. Peanut cakes and barrel chicken are the dishes that appear at New Year and on banquet tables.",
+  "zh": "灌汤包是开封的招牌，皮薄馅大汤多，吃时要先开窗后喝汤，筷子轻提皮不动。鲤鱼焙面用焖鱼块的卤汁加烩面同吃，是老开封的做法。花生糕与桶子鸡是节日礼盒与宴席上的常见菜。",
+  "keys": [
+   "route_kaifeng_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 115,
+  "en": "Daxiangguo Temple and the Iron Pagoda Park are the two Song survivals in Kaifeng. Daxiangguo was a royal monastery of the Northern Song, and its sutra library still holds surviving woodblocks from the Buddhist canon. The Iron Pagoda, built at Youguo Temple, is fifteen storeys of glazed brick, and every level carries a different set of figures and patterns if you look closely enough.",
+  "zh": "大相国寺与铁塔公园是开封的两处宋代遗存。大相国寺曾是北宋皇家寺院，藏经阁内存有木刻大藏经残卷。铁塔建于祐国寺，塔身琉璃砖砌成，十五层，从下往上看砖上每层都有不同的佛像与图案。",
+  "keys": [
+   "route_kaifeng_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 116,
+  "en": "Millennium City Park was built to recreate the Along the River During the Qingming Festival, with Bianjing Street and Rainbow Bridge laid out in Song style, shops and performances throughout. Kaifeng was capital under eight dynasties, and the park stages daily processions of officials and historical figures in period dress.",
+  "zh": "清明上河园是为重现《清明上河图》而建的主题园，园内按宋代风貌修建了汴京街市与虹桥，商铺与表演都在其中。开封是中国八朝古都之一，园内每天定时有包公巡游、岳飞打道一类演出。",
+  "keys": [
+   "route_kaifeng_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 117,
+  "en": "Tang sancai is the glazed pottery Luoyang is known for, in yellow, green and cream, unearthed from Tang tombs in the area. It is a low-fired glazed ware, and where the glazes meet after firing they run and blend, giving the figures their full rounded look. The peony is the city flower, and the peony festival each spring fills the city with it.",
+  "zh": "唐三彩是洛阳的陶器代表，釉色以黄、绿、白三色为主，出土于洛阳的唐墓。制作工艺是低温釉陶，烧成后釉色流淌交融，形象丰满。牡丹是洛阳的市花，牡丹文化节每年春天举办。",
+  "keys": [
+   "route_luoyang_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 118,
+  "en": "A Luoyang water banquet serves twenty-four courses in order, with soups and stews between them and a sweet soup to finish. The rules are strict: the soup is never turned over and the lids are never lifted, and every dish carries a meaning. The name refers to the broth that must not be overturned, and jiangmiantiao and the peony leaf dish are the home versions.",
+  "zh": "洛阳水席是整套宴席的做法，二十四道菜按顺序上，中间以汤与烩菜衔接，甜汤压轴。水席讲究不翻汤、不掀盖，每道都有寓意。不翻汤是洛阳水席的名字来源，浆面条与牡丹燕菜是家常版本。",
+  "keys": [
+   "route_luoyang_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 119,
+  "en": "White Horse Temple east of Luoyang is called the first temple in China, founded in the Eastern Han as the earliest official monastery after Buddhism reached the country. The axial layout of halls and pagoda courts is clear, and halls built with Burmese and Indian help stand in the side courtyards. The White Horse Drinking Pool and the steles in front record how the story is told.",
+  "zh": "白马寺在洛阳东面，被称为中国第一古刹，始建于东汉，是佛教传入中国后最早建立的官寺。寺内佛殿与塔院的中轴布局清楚，缅甸与印度合作建造的佛殿在侧院。寺前的白马饮池与碑刻记录着历史。",
+  "keys": [
+   "route_luoyang_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 120,
+  "en": "The Longmen Grottoes face each other across the Yi River south of Luoyang, carved from the Northern Wei through the high Tang and now holding more than two thousand niches. The Vairocana Buddha in the Fengxian Cave stands over seventeen metres and is the high point of Tang sculpture. Walking north along the cliff, the figures change steadily as you go, and the night lighting gives the whole thing a different gravity.",
+  "zh": "龙门石窟在洛阳南面的伊河两岸，开凿于北魏到盛唐之间，存有窟龛两千多个，其中卢舍那大佛高十七米多，是唐代造像的顶点。沿山体自南向北上行，崖壁上佛像渐次变化，夜景灯光另有一种肃穆。",
+  "keys": [
+   "route_luoyang_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 121,
+  "en": "Qingdao beer is the city's product, brewed with water from the Laoshan hills, light in body with a fine head, and sold in plastic bags to carry and drink as you walk. The brewery museum traces a century from the German founding to the local version. The Daoist culture of Laoshan is the other layer of the city's history.",
+  "zh": "青岛啤酒是这里的城市名片，用崂山泉水酿造，口感清淡但泡沫细腻，塑料袋装是本地常见的带法，可以边走边喝。青岛啤酒博物馆展示了从德式到本土的百年变迁。崂山道教文化则是崂山一带的历史底色。",
+  "keys": [
+   "route_qingdao_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 122,
+  "en": "Spanish mackerel dumplings are the Qingdao speciality: the fish is meaty and has few bones, and chopped and seasoned into a filling, one dumpling holding what two or three would elsewhere. Spicy clams fried in garlic are cooked with local Qingdao clams and go down well with a jug of beer. Ribs with rice and seafood noodles are the local fast food.",
+  "zh": "鲅鱼饺子是青岛的特色，鲅鱼肉多刺少，剁碎调成馅包成饺子，一个能吃出两三个的量。辣炒蛤蜊用青岛本地海蛤，蒜香与辣味足，啤酒一扎就是一顿。排骨米饭与海鲜卤面是本地快餐。",
+  "keys": [
+   "route_qingdao_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 123,
+  "en": "Badaguan is the finest district in Qingdao, more than twenty villas set along the shore and the low hills, German and British styles mixed, with walls of trees and flowers along the roads. It is the city's best group of modern villas, and it joins up with the beaches nearby to make a complete waterfront. The bare branches in winter make it even better for pictures.",
+  "zh": "八大关是青岛最漂亮的街区，二十多栋别墅沿海岸与山丘而建，德式与英式风格混杂，路边是成排的树与花墙。这里是青岛近代别墅的代表，与附近的海水浴场构成完整的海滨风景。冬天落叶后更适合拍照。",
+  "keys": [
+   "route_qingdao_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 124,
+  "en": "Zhanqiao Pier is the city's emblem, and at dusk the Huilan Pavilion and the dark mass of Taiping Mountain behind it make the silhouette everyone photographs. The wave-breaking pavilions and covered walkway run out into the water, and two stone lions sit at the end of the pier. In spring the gulls come through in flocks.",
+  "zh": "栈桥是青岛的标志，黄昏时回澜阁与远处的太平山构成一幅剪影，回澜阁两侧的避浪亭与廊桥伸入海中，是拍摄青岛老城最经典的机位。尽头有两只石狮，海鸥在春天成群飞过。",
+  "keys": [
+   "route_qingdao_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 125,
+  "en": "Minnan custom centres on ancestor worship and welcoming the gods, with important festivals in the third and ninth months of the lunar calendar. Lacquer-line carving is the local ornamental craft, fine lines of lacquer built up into patterns for halls and temples. Bobing is a Mid-Autumn game of throwing dice for prizes, still widely played across southern Fujian.",
+  "zh": "闽南民俗以祭祖与迎神为主，农历三月与九月都有重要的节庆。漆线雕是闽南的装饰工艺，用细漆线堆塑出纹样，多用于祠堂与庙宇。博饼是中秋的民俗游戏，以掷骰子的方式博取彩头，在闽南地区广泛流传。",
+  "keys": [
+   "route_xiamen_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 126,
+  "en": "Shacha noodles are the Xiamen dish: a stock of fish and bones with satay sauce, and you choose your own toppings, pig's heart and duck blood being the most common. Oyster omelette uses local oysters bound with sweet potato starch, crisp outside and soft within. Peanut soup is a late-night sweet, the beans cooked down to a paste.",
+  "zh": "沙茶面是厦门汤面的代表，用沙茶酱与骨头汤煮高汤，厦门人根据自己偏好选择不同的配料，猪心与鸭血最为常见。海蛎煎用本地海蛎与地瓜粉煎制，外酥内嫩。花生汤是消夜的甜汤，花豆煮到起沙。",
+  "keys": [
+   "route_xiamen_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 127,
+  "en": "Nanputuo Temple sits on the island next to Xiamen University and is one of southern Fujian's most important Buddhist temples, its vegetarian canteen well known. The island road runs with the sea on one side and the hills on the other, which makes it the first choice for cycling. Jimei and Aoyuan were built with money from Tan Kah Kee, their roofs and walls covered in Minnan ornament.",
+  "zh": "南普陀寺在厦门岛内，紧邻厦大，是闽南最重要的佛教寺院之一，寺内素斋有名。环岛路沿海而建，一边是海岸线一边是山，是骑行的首选。集美学村与鳌园由陈嘉庚出资兴建，屋脊与墙面有成排的闽南屋顶装饰。",
+  "keys": [
+   "route_xiamen_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 128,
+  "en": "Gulangyu is Xiamen's best-known sight, an island with no cars where you walk up sloping lanes between villas and the shoreline, with the Piano Island, Sunlight Rock and Shuzhuang Garden as the main stops. The island is quiet at night, the sound of the surf keeping the city's lights at a distance.",
+  "zh": "鼓浪屿是厦门最著名的景点，岛上没有车，行走在坡道与小巷之间，洋楼与红花岗的老别墅夹着海岸线。琴岛、日光岩与菽庄花园是主要看点。夜里岛上安静，海浪声与远处的城市灯火相隔开来。",
+  "keys": [
+   "route_xiamen_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 129,
+  "en": "Blue-and-white porcelain is what Jingdezhen is known for, painted in cobalt on the body and fired so the blues stay sharply separated, with the wash graded through several depths of tone. A hands-on session can take you from throwing and painting through to firing, and it needs booking ahead. Painting your own blue-and-white piece is particularly popular with visitors.",
+  "zh": "青花瓷是景德镇的招牌，以钴料在坯上绘出纹样，烧成后蓝白分明，青花分水有深浅浓淡多个层次。手工制瓷体验可以从拉坯、画坯一直做到烧成，通常需要提前预约。青花瓷绘制体验尤其受外国游客欢迎。",
+  "keys": [
+   "route_jingdezhen_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 130,
+  "en": "Jingdezhen lengfen is the local breakfast: rice noodles steamed, rinsed in cold water, and dressed with a mixed sauce and chilli oil, which is cooling in summer. Jiaoziba and jianshuiba are the usual rice-based snacks, and youtiao wrapped around mochi is a common way to start the day.",
+  "zh": "景德镇冷粉是本地早餐，用米粉蒸熟后过冷水，浇上调好的酱汁与辣椒油，夏天吃着凉快。饺子粑与碱水粑是常见的米制品小吃，油条包麻糍则是常见的早点组合。",
+  "keys": [
+   "route_jingdezhen_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 131,
+  "en": "Yaoli Old Town and the Sanbao International Ceramic Village sit near Jingdezhen. Yaoli keeps its Ming and Qing streets and Huizhou-style houses; Sanbao is a valley where potters have gathered and is called the ceramic valley of China. Studios and small bars have clustered there in recent years, so besides porcelain there is a living scene of work going on.",
+  "zh": "瑶里古镇与三宝国际陶艺村在景德镇近郊，瑶里保留着明清的古街与徽式民居，三宝则是陶艺家聚居的山谷，被称为中国的陶艺谷。近年艺术家工作室与小酒馆密集，瓷器之外还有一种活着的创作气氛。",
+  "keys": [
+   "route_jingdezhen_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 132,
+  "en": "The Ancient Kiln Folk Park in central Jingdezhen works as a living museum, with the sites of kilns from every period and master potters throwing and painting on the spot. The Qing imperial zhen kiln is still firing, and a single firing can take a thousand pieces. Porcelain paintings and carved porcelain in the park are worth a look as well.",
+  "zh": "古窑民俗博览区在景德镇市区，是一座活的主题博物馆，可以看到历代古窑的遗址与老艺人现场拉坯、画坯。清代御窑厂的镇窑仍在使用，一次能烧成上千件器物。景区内瓷板画与瓷雕也值得留意。",
+  "keys": [
+   "route_jingdezhen_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 133,
+  "en": "Nanyin music comes from the court music of the Tang, slow in rhythm and gentle in voice, accompanied by a bamboo flute and wooden clappers, and it is often called a living fossil of Chinese music. Marionette theatre is strong here, the heads carved in fine detail, and a single puppeteer works seven to twelve figures at once by wires.",
+  "zh": "泉州南音源自唐代的宫廷音乐，节奏缓慢、唱腔柔美，用洞箫与拍板伴奏，被称为音乐活化石，现已列入非遗。提线木偶戏在泉州很兴盛，戏偶偶头雕刻精细，表演时由一人牵线操纵七至十二个偶人同时动作。",
+  "keys": [
+   "route_quanzhou_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 134,
+  "en": "Mianxianhu is the Quanzhou breakfast, a thickened broth of vermicelli with pork intestine, shrimp, dough stick and stewed pork, and you add what you like before eating the dough stick alongside. Ginger duck is a southern Fujian tonic stewed slowly in a clay pot, and the winter dish that warms you through. Su Tun Dong is set with a sea creature, smooth and savoury.",
+  "zh": "面线糊是泉州早餐，勾芡的糊汤里放面线、大肠、虾、油条与醋肉，可按喜好自己加料，吃完再配油条蘸着吃。姜母鸭是闽南药膳，用砂锅慢炖老姜与鸭肉，是冬天的暖身菜。土笋冻是海生动物熬制，爽滑带鲜。",
+  "keys": [
+   "route_quanzhou_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 135,
+  "en": "Luoyang Bridge, the Quanzhou Bell Tower and Kaiyuan Temple are the city's three landmarks. Luoyang Bridge was built in the Northern Song as a stone bridge across the tidal channel, its piers shaped like rafts to take the current, with old inscriptions to the officials who built it. The Zhongshan Road arcade street runs for a kilometre, the longest row of Nanyang-style shophouses in the country.",
+  "zh": "洛阳桥与泉州钟楼、开元寺并称泉州的三大地标。洛阳桥建于北宋，是当时的跨海石桥，桥面以石块铺成，桥墩做成筏形抵抗潮流，桥上曾有姜母与蔡襄的石刻。老城区中山路骑楼街连续千米，是南洋风格建筑群。",
+  "keys": [
+   "route_quanzhou_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 136,
+  "en": "Kaiyuan Temple is Quanzhou's largest Buddhist complex, and its twin pagodas are built of granite and have stood through earthquakes and fires, being among the tallest stone pagodas still standing in China. Inside, flying apsaras on the main hall and columns in a Hindu style stand side by side, which is the clearest evidence of how many religions met in this city.",
+  "zh": "开元寺是泉州规模最大的佛寺，东西双塔用花岗岩砌成，经历多次地震与火灾仍矗立不倒，是中国现存最高石塔之一。寺内大殿飞天乐伎的浮雕与印度教风格的石柱共存，是泉州多元宗教交汇的实证。",
+  "keys": [
+   "route_quanzhou_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 137,
+  "en": "Shandong kuaishu is the storytelling form of central Shandong, the performer working two half-disc clappers and a block while speaking, and the subjects tend to be street life. Jinan shadow play uses life-size figures with realistic carving. Lao She wrote some of his best work during the years he lived in Jinan, and the city has kept that literary note ever since.",
+  "zh": "山东快书是流行于鲁中的曲艺，艺人一手持两块半圆木板、一手持醒木，边敲边说，内容多是市井故事。济南皮影多用真人大小的皮影影人，造型写实。老舍在济南写下的作品让这座城市的文学气息也留了下来。",
+  "keys": [
+   "route_jinan_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 138,
+  "en": "Bazirou is Jinan's way with fatty pork: belly with bands of fat and lean, fried then stewed until a chopstick through it breaks the meat apart and the fat melts at once. Tianmo is a breakfast unique to the city, a corn gruel thickened with peanut, sesame and dried shrimp, and the smell of ginger is strong. Locals start the day with a bowl.",
+  "zh": "把子肉是济南的肥肉做法，肥瘦相间的五花肉先炸后炖，炖到用筷子一夹就断，肥肉部分入口即化。甜沫是泉城独有的早餐，用糁子熬成糊状，加花生、芝麻与虾皮，姜香很冲，本地人早上喝一碗才开工。",
+  "keys": [
+   "route_jinan_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 139,
+  "en": "Daming Lake and Thousand Buddha Mountain face each other across the old city. Daming is a lake within the city, ringed by lotus and willow, with the Lixia Pavilion and Tiejia Shrine on its shore. Thousand Buddha Mountain carries Northern Wei stone carvings halfway up and looks over the whole city from the top. Lao She's A Winter in Jinan opens with this lake, and his years here left the city a literary reputation too.",
+  "zh": "大明湖与千佛山隔济南老城相望，大明湖是城中湖，荷叶与柳树环绕，湖畔有历下亭与铁公祠。千佛山在半山腰有北魏时期的石刻造像，登山可俯瞰全城。老舍的《济南的冬天》开头写的就是大明湖的冬景。",
+  "keys": [
+   "route_jinan_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 140,
+  "en": "Baotu Spring is Jinan's best-known spring, welling up in a stone pool where Luoyuan Hall and Eying Temple recall the Song poet Li Qingzhao, who read by the water here. The springs cluster closely together, and in winter the pool freezes while the water keeps moving. The temperature holds near eighteen degrees all year, so it is worth visiting in any season.",
+  "zh": "趵突泉是济南最著名的泉，泉眼在泉池中涌出，池边的泺源堂与娥英祠纪念曾在此读书的宋代女词人李清照。泉群密集，冬天池面结冰而泉水不冻，旁边石碑林立。泉水温度常年保持在摄氏十八度左右，四季都可看。",
+  "keys": [
+   "route_jinan_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 141,
+  "en": "The three carvings of Huizhou are brick, wood and stone, worked finely for gate towers, window lattices and ancestral halls. Hui opera is the local theatre, plainly sung, with many plays about ordinary life. At Tunxi Old Street the festivals bring masked performers and lantern displays that are worth timing a visit around.",
+  "zh": "徽州三雕指砖雕、木雕与石雕，雕工精细，多用于门楼、窗棂与祠堂。徽剧是本地戏曲，唱腔朴实，剧目多是生活小戏。屯溪老街的徽州民俗如跳钟馗与灯会，是节庆时的看点。",
+  "keys": [
+   "route_huangshan_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 142,
+  "en": "Stinky mandarin fish is the signature of Huizhou cooking, fermented in a wooden barrel before being steamed or braised, so the flesh stays firm and the dish carries a distinctive fermented aroma. Hairy tofu grows a white mould on the surface and is fried until crisp outside. Huangshan flatbreads and the Huizhou hotpot are home cooking rather than restaurant dishes.",
+  "zh": "臭鳜鱼是徽菜的招牌，用木桶发酵腌制后再清蒸或红烧，鱼肉紧实如蒜瓣，带有独特的发酵香气。毛豆腐表面长满白色菌丝，油煎后外焦里嫩。黄山烧饼与徽州一品锅都是家常味道。",
+  "keys": [
+   "route_huangshan_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 143,
+  "en": "Hongcun and Xidi are the two best-known villages of the Huizhou region, with white walls and black tiles built along the water. Hongcun's engineered water system and crescent pond are particularly refined, while Xidi's horse-head walls and stone lanes carry more of the merchant-town feel. Both sit in valleys, and the villages are at their best when the trees turn colour in autumn.",
+  "zh": "宏村与西递是徽州古村落的代表，白墙黑瓦的民居沿水系而建，宏村的人工水系与半月形池塘尤其精巧，西递的马头墙与石板巷更有徽商气韵。两村都在山谷里，秋天层林转色时最好看。",
+  "keys": [
+   "route_huangshan_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 144,
+  "en": "Huangshan is known for four things: the strange pines, the odd rocks, the sea of clouds and the hot springs. Lotus Peak and Brightness Summit are the summits to aim for, and many of the pines grow out of cracks in the rock, which is what gives them their shapes. A cable car saves two hours of climbing from the foot, and sunrise means staying on the mountain the night before.",
+  "zh": "黄山风景区以奇松、怪石、云海与温泉四绝著称，莲花峰与光明顶是登临必到，山上松树多生于石缝，形态奇崛。自山脚乘缆车上山可省两个多小时体力，看日出需提前一晚住山上观景旅馆或营地。",
+  "keys": [
+   "route_huangshan_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 145,
+  "en": "Ningbo zoushu is a local sung form in which one performer sits with a sanxian and four bamboo slats, the voice clear and carrying. Yue kiln celadon is the city's ceramic tradition, its green glaze shown on pieces from the kiln site in the museum. The fishing villages and sea rituals of eastern Zhejiang culture are the other local thread.",
+  "zh": "宁波走书是当地说唱，一人抱三弦与四块竹板坐唱，声音清亮。越窑青瓷是宁波的陶瓷传统，釉色青绿，越窑址的标本可以在博物馆看到。浙东民俗中的渔村与海祭也别有特色。",
+  "keys": [
+   "route_ningbo_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 146,
+  "en": "Ningbo glutinous rice balls are filled with black sesame, the centre soft enough to run, the skin made of glutinous rice and the filling rich without being heavy, and they are the southern version of the dish. Steamed yellow croaker with preserved mustard greens is the first dish of Ningbo cooking, the salt cutting the fishiness in a dish that takes little doing. Rice cakes and three-delicacy noodles are the morning staples.",
+  "zh": "宁波汤圆是黑芝麻的，馅心流心，油而不腻，皮用糯米制成，是南方汤圆的代表。雪菜大汤黄鱼是宁波菜的头牌，雪菜咸鲜刚好解鱼肉的腥，做法不复杂但很见功夫。年糕与三鲜面都是本地早点。",
+  "keys": [
+   "route_ningbo_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 147,
+  "en": "Ningbo's Old Bund stands on the river, a row of European buildings from around the treaty ports of the 1860s, facing modern towers across the water, and it condenses the city's modern history. After dark the lights of the old buildings and the new towers overlap on the surface, and the spot is more compact than Shanghai's.",
+  "zh": "宁波老外滩在江边，1860 年前后开埠时留下的欧式建筑群，与对岸的现代楼群相对，是宁波近代史的缩影。夜里灯亮后，老建筑与新楼的灯光在水面上交叠，位置比外滩更紧凑。",
+  "keys": [
+   "route_ningbo_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 148,
+  "en": "Tianyi Pavilion is the oldest surviving library in Ningbo, begun by Fan Qin in the Jiajing era of the Ming to hold books, and it now keeps a collection of ancient volumes along with local gazetteers from the Ming and Qing. Controlling moisture and fire is what has allowed a library of this age to survive at all.",
+  "zh": "天一阁是宁波现存最古的藏书楼，始建于明嘉靖年间，范钦建来收藏图书，如今只剩陈列与新建的园林。阁内仍有大量古籍，其中还有明清地方志。防潮与防火是这个千年藏书楼能保存下来的关键。",
+  "keys": [
+   "route_ningbo_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 149,
+  "en": "Huishan clay figures are made from the black clay found at the foot of the hill, and the best known is Big Afu, originally made to pray against illness. Studios still work the craft and you can watch figures being shaped. Xi opera is the local dialect theatre, its singing carrying the softness of Jiangnan folk tunes.",
+  "zh": "惠山泥人是无锡的名特产，用惠山脚下特有的黑泥捏制，最有名的是大阿福，最初是为祈福禳灾而做。现在仍有人工作室在制作，可以看现场捏制。锡剧是本地方言剧，唱腔带江南小调的柔和。",
+  "keys": [
+   "route_wuxi_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 150,
+  "en": "Wuxi xiaolong is judged on a thin skin, plenty of broth and a full filling, with the dough cut rather than leavened so each bao comes out right. Wuxi braised spare ribs are red-brown, salty-sweet and fall off the bone at the end. The Three Whites of Lake Tai, white fish, white shrimp and silver fish, are the local catch, and the season is short.",
+  "zh": "无锡小笼以皮薄、汤多、馅足见长，讲究用刀切面不用发面，蒸得一口一个正好。无锡酱排骨是本地红烧排骨，酱色深红，咸中带甜，收汁后骨肉易脱。太湖三白是白鱼、白虾、银鱼，产量不多。",
+  "keys": [
+   "route_wuxi_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 151,
+  "en": "Huishan Old Town lies between Huishan and Xishan, with ancestral halls and gardens running along the foot of the hill. Erquan Yingyue and the Second Spring Under Heaven are both here, and Jichang Garden, one of Jiangnan's noted gardens, has imitations built at the Summer Palace in Beijing and in Qufu.",
+  "zh": "惠山古镇在无锡锡惠区，惠山与锡山夹峙，祠堂群与园林沿山脚排开，二泉映月与天下第二泉的井都在这里。镇上的寄畅园是江南名园，曲阜与北京颐和园都有它的仿作。",
+  "keys": [
+   "route_wuxi_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 152,
+  "en": "Yuantouzhu sits on the edge of Lake Tai, Wuxi's best-known spot, a headland out into the water with Chongshan Yinxiu on one side and Luding Yinghui on the other. In spring the slopes fill with cherry blossom over the lake, and Yuantouzhu is also one of the best places to see the lake itself, China's third largest freshwater body.",
+  "zh": "鼋头渚在太湖边，是无锡最有名的一处，伸入湖中的半岛上有充山隐秀与鹿顶迎晖，春天樱花满坡，湖光与花色交映。太湖是中国的第三大淡水湖，鼋头渚也是看太湖最好的位置之一。",
+  "keys": [
+   "route_wuxi_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 153,
+  "en": "Yue opera began in Shengzhou, Shaoxing, and is the theatre of the Jiangnan region, sung mostly by women in a lyrical, restrained style. Shaoxing Lianhua Lotus is a folk form in which the performer claps four bamboo slats while singing, and the subjects tend to be ordinary household matters.",
+  "zh": "越剧发源于绍兴嵊州，是流行于江浙沪一带的戏曲，女声为主，唱腔抒情婉转，演员多出自女性。绍兴莲花落则是民间说唱，艺人抱着四块竹板边敲边唱，内容多是家常小事。",
+  "keys": [
+   "route_shaoxing_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 154,
+  "en": "Shaoxing wine is the city's signature, brewed from glutinous rice, amber in colour, strongly fragrant and mellow rather than fierce. Fennel beans are the snack Lu Xun wrote about, broad beans simmered with fennel until soft. Stinky tofu and preserved mustard greens are the other local staples, and all three are sold from the same old streets.",
+  "zh": "绍兴黄酒是绍兴的名片，用糯米酿造，酒色琥珀，香气浓郁，醇厚而不烈。茴香豆是鲁迅笔下写过的零食，用蚕豆加茴香煮得软糯，是典型的绍兴街头小食。臭豆腐与霉干菜同样是本地常客。",
+  "keys": [
+   "route_shaoxing_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 155,
+  "en": "Lanting, southwest of Shaoxing, is where Wang Xizhi and his companions met in the ninth year of the Yonghe era to cleanse themselves and float wine cups down a winding stream, the origin of the Orchid Pavilion gathering. The Goose Pool stele and Ink Pond are the markers here. Calligraphy exhibitions are often held in the pavilion, among inscriptions and pavilions set in scholar-landscape scenery.",
+  "zh": "兰亭在绍兴西南，是晋代王羲之等人在永和九年会稽山阴兰亭修禊、曲水流觞之地，鹅池碑与墨池是标志。兰亭书法展常在此举办，园内碑石与亭台错落，一派文人山水的气象。",
+  "keys": [
+   "route_shaoxing_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 156,
+  "en": "Lu Xun's former residence stands on Luxun Middle Road in Shaoxing, a two-courtyard house of the old style, now a memorial museum that keeps his rooms and study from his youth. The streets around it sell Shaoxing wine and fennel beans and draw most of the visitors. Hundred-Plant Garden and Three-Flavour Study are both close by.",
+  "zh": "鲁迅故里在绍兴鲁迅中路，是一座两进的旧式宅院，现已改为纪念馆，保留了鲁迅青少年时期的房间与书房。故里周边有绍兴黄酒与茴香豆，是游客最集中的街区。百草园与三味书屋也在附近，可以一并看。",
+  "keys": [
+   "route_shaoxing_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 157,
+  "en": "Yangzhou qingqu and Yangzhou pinghua are local singing and storytelling arts, both carried in a clear, rhymed voice, and the storytelling relies on the performer's mouth rather than on movement. Yangzhou is also known for lacquerware, with mother-of-pearl inlaid into a wooden body in patterns fine enough to examine closely.",
+  "zh": "扬州清曲与扬州评话都是当地说唱艺术，唱腔清丽，词句带韵，评话多用扬州方言讲故事，不靠动作，靠嘴皮子功夫。扬州还以漆器闻名，螺钿与点螺嵌在木胎上，图案细致。",
+  "keys": [
+   "route_yangzhou_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 158,
+  "en": "Yangzhou fried rice is famous well beyond the city: day-old rice fried so the grains stay separate, with every ingredient diced small, and shrimp, egg, bamboo shoot, ham and peas going into the wok together until each grain is coated. Lard rather than vegetable oil is the point, and that is where the fragrance comes from.",
+  "zh": "扬州炒饭名声在外，用隔夜米饭粒粒分明，配料切成细丁，松子、虾仁、蛋花、笋丁、火腿与青豆一齐下锅，炒到每粒米都包上蛋黄色。讲究用猪油而非色拉油，炒出来才有那股香。",
+  "keys": [
+   "route_yangzhou_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 159,
+  "en": "Geyuan and Heyuan are the two representative private gardens of Yangzhou. Geyuan is known for its rockeries built for the four seasons, each a small scene of bamboo and stone, while Heyuan is famous for its covered walkways linking the buildings and for a Western-style house added alongside. They are close enough to visit together, and comparing them shows two quite different ways of designing a garden.",
+  "zh": "个园与何园是扬州私家园林的两座代表，个园以春夏秋冬四季假山著称，四季各有不同的竹石小景；何园则以复道回廊与中西合璧的洋楼见长。两园相距不远，可连着看，比较两种园林思路。",
+  "keys": [
+   "route_yangzhou_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 160,
+  "en": "Slender West Lake is Yangzhou's best-known garden lake, and it is unlike a square ornamental lake: a long narrow channel links buildings and willows on both banks, while Small Golden Hill and Fishing Pavilion break the water into sections, with Dragon Bridge and the White Pagoda as landmarks. In spring the willow catkins come down like snow, and a boat is the usual way to see it.",
+  "zh": "瘦西湖是扬州最著名的园林湖景，区别于常规的方形湖面，它以狭长水道串起两岸建筑与垂柳，小金山与钓鱼台把湖面分段，五龙桥与白塔是标志。春天烟花三月沿途柳絮如雪，遊船是主要的游览方式。",
+  "keys": [
+   "route_yangzhou_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 161,
+  "en": "Dalian shell craft uses natural shells, laying the shell's own patterns out into birds, flowers and landscapes, so the colour is in the material rather than painted on. The history of Lüshun and the working port is the other thread here: buildings and harbour facilities left by the Russian and Japanese periods record what this city went through.",
+  "zh": "大连贝雕以天然贝壳为材料，把壳纹拼成花鸟与风景图案，色彩是贝壳本身的，不是画上去的。旅顺的历史与港区生活是另一种看点，近代俄日留下的建筑与港口设施记录着这座城市的经历。",
+  "keys": [
+   "route_dalian_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 162,
+  "en": "Sea urchin dumplings are a dish Dalian has to itself, fresh urchin wrapped in dumpling skin and steamed, then dipped in soy sauce with ginger. The first mouthful tastes of the sea's sweetness. The urchin season runs in spring and autumn, so if you are in Dalian at either time, try it, with a cold seaweed salad to cut the richness.",
+  "zh": "海胆饺子是大连独有的吃法，用鲜海胆包进饺子皮，蒸熟后蘸酱油与姜末，一口下去是海水的鲜甜。海胆季节在春秋两季，春秋来大连一定要尝尝，配一碗海菜凉菜更清爽。",
+  "keys": [
+   "route_dalian_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 163,
+  "en": "Bangchuidao lies on the coast and is a good place for the sea and for sunrise, with a path round the island and seafood restaurants on it. At low tide reef stones appear along the sand, which is where most people set up for photos, and the island is one of the few places in Dalian where sea and cliffs are both in view.",
+  "zh": "棒棰岛在海岸边，是一处看海与看日出的好地方，岛上有环岛步道与海鲜餐厅。退潮时沙滩上有礁石，是常见的拍照位置，也是大连少数能同时看海与看崖的地方。",
+  "keys": [
+   "route_dalian_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 164,
+  "en": "Laohutan Ocean Park is Dalian's long-standing aquarium and marine show complex, with many venues and frequent performances, the dolphin and beluga shows being the draws, plus seals on the ice in winter. The site runs along the coast on a gentle slope, so walking the whole park takes most of a day.",
+  "zh": "老虎滩海洋公园是大连老牌的海洋馆，场馆多、表演多，海豚与白鲸表演是招牌项目，冬天有海豹冰上活动。园区依海而建、步道缓坡向上，逛一圈需要大半天。",
+  "keys": [
+   "route_dalian_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 165,
+  "en": "The Harbin Ice and Snow World is the centre of the winter season, and when the lights come on at night the ice castles and slides are wrapped in colour, like a city out of an ice fairy tale. Coming down the ice slide is the must-do, and most visitors rent a coat and gloves at the gate. The ice lantern garden is the other thing worth the cold.",
+  "zh": "冰雪大世界是哈尔滨冬季的核心项目，晚上灯带全部亮起时，城堡与滑道被彩灯缠绕，像童话里的冰雪城市。冰滑梯从山顶滑下来是必玩项目，园内租大衣与手套，冰灯游园也是看点。",
+  "keys": [
+   "route_haerbin_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 166,
+  "en": "Harbin red sausage is a local smoked sausage made of pork with a mixture of spices, wrinkled skin and firm, even meat inside. Sliced thin and eaten cold, it is on the table every New Year here, and goes down well with kvass or with beet soup. The smoke is the point, and a good one tastes of neither too much salt nor too much fat.",
+  "zh": "哈尔滨红肠是本地烟熏香肠，用猪肉与多种香料熏制，外皮有褶皱，里面肉质紧实。切成薄片冷吃，是哈尔滨人过年必备的菜，配上格瓦斯或红菜汤，是北方的经典组合。",
+  "keys": [
+   "route_haerbin_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 167,
+  "en": "Central Street is Harbin's best-known thoroughfare, about 1.5 kilometres long, with buildings of the early twentieth century on both sides and a floor of flat granite blocks that polish shiny in winter. Cafes and old shops fill the street, and walking it end to end reads like a walk through the city's modern history.",
+  "zh": "中央大街是哈尔滨最有名的一条街，全长一千五百米，两旁是各种建于二十世纪的老建筑，面包石铺就的地面在冬天被磨得发亮。街两边分布着咖啡馆与老店，走一遍能看出这座城市的近代史。",
+  "keys": [
+   "route_haerbin_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 168,
+  "en": "Saint Sophia Cathedral is Harbin's most recognisable building, standing on its square in the city centre, an Orthodox church whose onion dome and green copper cupolas look best with snow on the ground. It was built in the early twentieth century, pigeons are usually on the square, and in winter the space in front becomes a skating rink.",
+  "zh": "圣索菲亚教堂是哈尔滨最有标志性的建筑，位于市中心的索菲亚广场，是一座东正教堂，洋葱顶与绿铜穹顶在雪天尤其醒目。教堂建于二十世纪初，广场上常有鸽子，冬天有滑冰场。",
+  "keys": [
+   "route_haerbin_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 169,
+  "en": "The long drum dance is the most representative of Korean ethnic dance: the drummer ties the drum across the chest and waist and both dances and beats it, with wide, energetic movement. As the dancer turns, the straps shift with the body, and the rhythm is set entirely by the drummer. Performances usually include drumming and singing together.",
+  "zh": "朝鲜族长鼓舞是朝鲜族最具代表性的舞蹈，鼓手系着鼓边跳边击，长鼓的绳系在胸前与腰间，动作幅度大。跳起来时鼓声与人声一齐，长鼓的绳随动作变化，节奏由鼓手控制。",
+  "keys": [
+   "route_yanji_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 170,
+  "en": "Korean cold noodles are Yanji's signature: buckwheat noodles boiled, rinsed in cold water, topped with beef broth and arranged with egg, pear slices, cucumber and chilli, the more garnishes the better. Cold noodles are a summer dish, and eating them with spicy marinated pollock is how a Yanji summer tastes. The broth is the part worth judging the shop on.",
+  "zh": "朝鲜族冷面是延吉的招牌，荞麦面条煮好后过冷水，浇上牛肉汤底，配鸡蛋、梨片、黄瓜与辣椒，配菜越多越好。冷面是夏天的吃法，热天里来一碗，配着辣拌明太鱼，是延吉的夏天。",
+  "keys": [
+   "route_yanji_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 171,
+  "en": "The Korean Folk Village outside Yanji gathers the everyday life of the Korean ethnic group into one place, with folk houses, a modelled village and the seesaw, swing and other games. You can look inside a typical dwelling, taste rice cakes and rice wine, and watch the traditional games that elders and children still play here.",
+  "zh": "朝鲜族民俗园在延吉市郊，是集中展示朝鲜族生活方式的园区，民俗屋、村落与跳板、秋千等游戏设施都在这里。可以看典型的民居、尝打糕与米酒，也能看老年人的传统游戏。",
+  "keys": [
+   "route_yanji_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 172,
+  "en": "Errenzhuan and the culture of the Guandong region together form the northeast's signature, and Guandong means the land east of Shanhaiguan across Liaoning, Jilin and Heilongjiang. Ice and snow culture is what Changchun has on its own: through the winter festival the city's sculptures and lights come on, and the ice park and ski slopes run a whole season of activity.",
+  "zh": "东北二人转与关东文化一起成为东北的标志，关东指山海关以东的辽吉黑一带。冰雪文化则是长春独有的，冰雪节期间市内雕塑与灯光齐上，冰雪大世界与滑雪场构成一整季的体验。",
+  "keys": [
+   "route_changchun_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 173,
+  "en": "Dingfengzhen is Changchun's old pastry shop, known for sachima, plum-blossom cakes and the range of traditional Chinese sweets, all made by old methods so the crumb stays fine and not too oily. Changchun families still come here for their cakes, and the shop does steady trade through the year and peaks around the festivals.",
+  "zh": "鼎丰真是长春的老字号糕点铺，以萨其马、梅花糕与各种中式酥点见长，用的是老式技法，糕体绵密、油性不大。长春人买点心习惯去这里，节庆时家庭采购常年不断。",
+  "keys": [
+   "route_changchun_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 174,
+  "en": "The Changchun Film Studio site is the old home of what became a cradle of Chinese cinema, and it keeps the original sound stages and workshops. Equipment and sets from the early years are still on display, and the museum traces Chinese film from black and white through colour to animation. It is the place to understand how the country's film industry began.",
+  "zh": "长影旧址博物馆是中国电影制片厂的老址，也是新中国电影的摇篮，保留了早期的摄影棚与厂房。园区里可看到老式设备与场景，博物馆陈列了中国电影从黑白到彩色再到动画的发展脉络。",
+  "keys": [
+   "route_changchun_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 175,
+  "en": "The Puppet Manchukuo Palace Museum in Changchun's Kuancheng district covers the palace and gardens of the period, with architecture mixing Japanese and Chinese forms, and the second floor holding the living quarters of the imperial couple. Underground, traces of the geological surveys of the period are preserved. The site is compact, but the details are worth taking in: this is a modern history site rather than a museum replica.",
+  "zh": "伪满皇宫博物院在长春宽城区，是伪满洲国时期的宫苑建筑群，宫殿与庭院带有日式与中式混杂的样式，二楼是伪满皇帝与皇后起居处。地下还保留着当年地质调查的遗迹，园区不大但细节不少，是近代史的现场。",
+  "keys": [
+   "route_changchun_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 176,
+  "en": "Errenzhuan is the most widely performed folk theatre of the northeast, a duet in which a man and a woman take the roles, known for its short acts and its handkerchief, fan and ribbon work. The songs are plain and the rhythm quick, and because the form is so flexible it plays on a proper stage as readily as in a village yard. Today it is mostly seen in theatres.",
+  "zh": "二人转是东北最普及的民间戏曲，一男一女两位演员分饰角色，以折子戏与手绢、扇子等道具功夫见长，唱腔俚俗、节奏明快。表现形式灵活，场地可以是戏台也可以是田头院坝，现在多在剧场演出。",
+  "keys": [
+   "route_shenyang_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 177,
+  "en": "Guobaorou is the best-known dish of the northeast, pork battered and fried until golden and crisp, then tossed at speed in a sweet-and-sour sauce so the crust stays crackling and the meat inside stays tender. It softens as it cools, so it is fried to order. Sliced with ginger and coriander to cut the sweetness, it is on every family's New Year table here.",
+  "zh": "锅包肉是东北菜的代表，猪肉挂糊下油锅炸至金黄酥脆，再以糖醋汁快速翻炒，讲究外酥里嫩、酸甜不腻，凉了会回软所以要现做现吃。配上姜丝与香菜解腻，是东北人年夜饭上必有的一道。",
+  "keys": [
+   "route_shenyang_food_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 178,
+  "en": "The Zhang Family Mansion was the residence of Zhang Zuolin and Zhang Xueliang, built as a mixture of Chinese and Western styles: grey brick and tile outside, and courtyards with carved beams and painted detail within, standing apart from the three traditional halls in front. The former residence of Zhang Xueliang is now a memorial museum within it.",
+  "zh": "张氏帅府是近代张作霖与张学良的府邸，主体建筑为青砖灰瓦的中西合璧式，青砖墙内是雕梁画栋的硬山式院落，与前面的三进式传统官宅风格各异。府内现已辟为张学良旧居纪念馆。",
+  "keys": [
+   "route_shenyang_attr_2_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 179,
+  "en": "The Shenyang Imperial Palace was begun in the Tianming era of the Qing and holds the Hall of Great Affairs and the Phoenix Tower, and it is among the most complete palace complexes of the early Qing still standing. Yellow and green glazed tiles share the roofs, the halls carry both Manchu and Chinese script, and the square in front is lined with pillars for the Eight Banners. This is where the city of Shenyang began.",
+  "zh": "沈阳故宫始建于清天命年间，是清王朝早期的大政殿与凤凰楼所在，也是中国现存最完整的清代早期宫殿建筑群之一。屋顶黄绿两色琉璃瓦共生，殿内满文与汉文并存，广场上立着八旗柱，是沈阳的城市原点。",
+  "keys": [
+   "route_shenyang_attr_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 180,
+  "en": "Fishing village life on this coast still keeps rice and fish in separate pots rather than cooking them together, and soaking rice in fish broth is the standard way to finish a meal. The boat-shaped roofs and drying racks in a fisherman's courtyard keep the habits of the harbour visible, and nets and floats are usually stacked in the yard. Life on this coast runs to its own rhythm, quite unlike inland towns.",
+  "zh": "渔家民俗是秦皇岛海岸线的传统，与内地不同，米饭与鱼分锅煮，不混在一起，鱼汤泡饭是常见的吃法。渔家院里的船型屋与晾晒的海货保留了港口生活的痕迹，院里常堆着渔网与浮球。沿海的生活节奏与内地不同。",
+  "keys": [
+   "route_qinhuangdao_cul_1_desc"
+  ],
+  "need": false
+ },
+ {
+  "i": 181,
+  "en": "Qinhuangdao's cornmeal flatbreads are a local staple: leavened maize dough filled with red bean or meat and pressed onto a griddle until crisp outside and soft within. They are sold from stalls across town and are best at breakfast with a bowl of soft tofu or a soy milk. The sweetness of the corn against the sandy texture of the bean paste is a typical northern small-town morning.",
+  "zh": "长城饽椤饼是秦皇岛一带的地方主食，用玉米面发面后夹豆沙或肉馅，压在铁板上烙制，外脆内软。街头巷尾常见，早餐配一碗豆腐脑或豆浆最合适。玉米的甜香与豆沙的沙感搭配，是北方小镇的典型早点。",
+  "keys": [
+   "route_qinhuangdao_food_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 182,
+  "en": "Laolongtou stands on the seaward end of the wall, where the Ming Great Wall runs into the water and the Chenghai Tower meets it. From the dragon's head you look one way at the old city and one way at the sea, taking in the whole way the wall enters the water. The nearby Jinshanling section is steeper and noticeably quieter, and better if you want to walk at your own pace.",
+  "zh": "老龙头在山海关南侧，是明长城伸入海中的尽头，澄海楼与万里长城在此相接，站在龙头上左看古城右看海，一眼能看尽长城入海的全貌。附近的金山岭长城山势更险，游客相对少些，适合慢慢走。",
+  "keys": [
+   "route_qinhuangdao_attr_2_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 183,
+  "en": "Shanhaiguan is where the Ming Great Wall reaches the sea and the site of the First Pass Under Heaven, with the fortress, its barbican and arrow towers forming one intact layout. Climb the arrow tower and the Jiao Mountains and the Bohai appear in the same view on a clear day. It is the one place where the wall and the sea meet, and the line between inside and outside the pass runs through it.",
+  "zh": "山海关是明长城东端起点与天下第一关所在地，关城与长城、敌楼连为一体，瓮城与箭楼格局完整。登上箭楼可望角山与渤海，天气好时能同时看到山与海。是长城与海相接的独特景观，也是关内外风物的分界。",
+  "keys": [
+   "route_qinhuangdao_attr_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 184,
+  "en": "Mongolian song divides into long song and short song. The long form is pitched wide and slow, sung outdoors on the grassland, and the words take up very little of the length. The usual subjects are horses, milk tea and journeys, and the drawn-out tail carries a long way across open ground. Short songs tell more of a story and are used at feasts and holiday gatherings.",
+  "zh": "蒙古族民歌以长调与短调两类为主，长调音高辽阔悠远，多在草原上放声高唱，词只占极少比重。歌里常唱骏马、奶茶与远行，逐句拉长的尾音在开阔地带能传出很远。短调则叙事性强，多用于宴席与节日聚会。",
+  "keys": [
+   "route_huhehaote_cul_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 185,
+  "en": "Hand-held mutton is how Mongol families receive guests: the lamb is cut in large plain pieces and boiled with barely any seasoning, so it tastes of the animal and nothing else. It is eaten with pepper salt or a chive sauce, alongside milk tea and fried milk skin, and is the most straightforward cooking on the steppe. The meat is left in large pieces on purpose, and served that way it counts as proper hospitality.",
+  "zh": "手把肉是蒙古族待客的常用做法，羊肉切大块不加过多香料白煮，只取原味，不放膻味重的调料。蘸椒盐或韭菜花酱食用，配奶茶与奶皮子，是草原上最本真的吃法。客人来了手把肉是不可省的，看得见肉的形状才叫好。",
+  "keys": [
+   "route_huhehaote_food_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 186,
+  "en": "Xilamuren grassland is the open country around Hulunbuir, sitting at roughly a thousand metres above sea level with a very long sightline. Riding, archery and sleeping in a yurt are the usual activities. In summer the grass reads as a green carpet under an enormous sky; in winter it lies under snow, which is a different kind of view. Weather here turns fast, so pack something windproof.",
+  "zh": "希拉穆仁草原是呼伦贝尔一带开阔的草原地带，海拔约在一千米上下，视野极远，骑马、射箭与蒙古包住宿是主要体验。夏季绿草如毡，天空大得没有边际；冬季覆雪，是另一种景致。草原上天气多变，需备防风衣物。",
+  "keys": [
+   "route_huhehaote_attr_3_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 187,
+  "en": "Dazhao Temple is Hohhot's largest Tibetan Buddhist monastery, its silver statues and gilding startlingly bright in direct sun, and the dim inside of the prayer hall makes that brightness all the more striking. The murals and the carved Vajra throne are finely finished, and yurts stand beside the pagoda, which makes it the most representative temple of the northern grasslands. You can climb the silver pagoda behind for a view over the city.",
+  "zh": "大召寺是呼和浩特规模最大的藏传佛教寺院，银佛与鎏金装饰在阳光下极为醒目，佛殿内部昏暗与殿外强光形成对比。寺内壁画与金刚座雕工精细，蒙古包与佛塔并置，是塞北古刹的代表作。寺后银佛塔可登高看城区。",
+  "keys": [
+   "route_huhehaote_attr_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 188,
+  "en": "Lahua is a folk dance of the Jingxing area, where lines of dancers swing long scarves to throw flower patterns into the air, the colours and formations changing constantly. Jingxing is a country of hills, and the formations play against the slopes behind them. At festivals the villages turn out in full lines, and once the gongs start the whole place is loud.",
+  "zh": "井陉拉花是流传于井陉一带的民间歌舞，队舞时舞者以巾带的摆动变换出各种花式，颜色与队形变化丰富。井陉是多山之地，拉花的队形与山势相互映衬。每到节庆，村里常能看到成队的表演，锣鼓一响就热闹起来。",
+  "keys": [
+   "route_shijiazhuang_cul_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 189,
+  "en": "Jinfeng roast chicken is an old Shijiazhuang brand, boiled, fried and then steamed in stages until the skin and meat are both tender and deeply golden, and it tastes better once cool. The method is common across the north, but this shop has run for decades on a stable recipe. Locals put it in the gift boxes they carry home at New Year, and it turns up on everyday tables too.",
+  "zh": "金凤扒鸡是石家庄老字号，先煮再炸再蒸，工序繁复，成品皮酥骨酥、色泽金黄，凉了吃更入味。这个做法北方其他城市也常见，但石家庄的这家有几十年历史，配方稳定。当地人过节、探亲的礼盒里常出现，是本地佐餐的常见肉食。",
+  "keys": [
+   "route_shijiazhuang_food_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 190,
+  "en": "Longxing Temple in Zhengding is a well-preserved Song dynasty monastery whose Main Hall projects porches on all four sides, a layout rarely seen in Chinese architecture. Its Song murals and revolving sutra cabinet survive in place, the cabinet being a rotating bookcase built with remarkable precision. Stone inscriptions and sculpture inside make it working material for the study of Song Buddhist architecture.",
+  "zh": "隆兴寺位于正定，是保存较完整的宋代寺院，摩尼殿形制独特，四面出抱厦，是中国古建中少见的布局。殿内宋代壁画与转轮藏保存至今，转轮藏是可旋转的经橱，构造精巧。寺内还存有碑刻与塑，是研究宋代佛教建筑的实物资料。",
+  "keys": [
+   "route_shijiazhuang_attr_2_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 191,
+  "en": "Zhaozhou Bridge, built in the Sui dynasty to a design attributed to Li Chun, is the oldest surviving open-spandrel stone arch bridge, and the four extra arches opened at the shoulders save stone while letting floodwater through. The form is rare in the whole history of bridge building. Fourteen centuries of traffic later, the deck stones are visibly hollowed by wheels.",
+  "zh": "赵州桥建于隋代，由李春设计，是现存最早的敞肩式石拱桥，桥肩用四道敞开的弧形券，既省石料又利于泄洪。这种敞肩形式在世界桥梁史上很少见。一千四百多年过去仍在通行，桥面石板已被车轮磨出浅浅凹痕。",
+  "keys": [
+   "route_shijiazhuang_attr_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 192,
+  "en": "The Eight Outer Temples stand outside the Mountain Resort, built in the Qing period to hold peace with the Mongol tribes, and made up of eight monasteries that mix Tibetan and Chinese architectural styles. Inside, the murals and statues are finely worked, and the woodcarving of riders on phoenixes in the Pavilion of the Great Vehicle is worth a close look. This is the earliest group of Tibetan Buddhist temples built by the Qing court.",
+  "zh": "避暑山庄外的普宁寺外八庙是清代为安抚蒙古各部而建的一组寺庙，由八座汉藏合璧的寺庙组成，藏式与汉式建筑并存。寺内壁画与造像工艺精细，大乘之阁的木雕乘鸾驭凤造像值得细看。这是清王朝留下的最早一组藏传佛教寺庙群。",
+  "keys": [
+   "route_chengde_cul_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 193,
+  "en": "Pingquan lamb soup is simmered until the broth turns milky white with almost no visible fat, and it does not taste lamby because almost nothing is added but scallion, ginger and salt. What matters is the heat and the time. Eaten with a flatbread or grain cake, a steaming bowl in winter warms you from the inside, which is exactly what the wind outside the pass calls for.",
+  "zh": "平泉羊汤是承德代表性风味，以羊肉熬制，汤色奶白，几乎不见油花，喝起来不膻。做法简单，只放葱姜与盐，讲究的是火候。佐以烧饼或杂粮饼同吃，冬日里喝上一碗从里暖到外，塞外风夜里尤其对症。",
+  "keys": [
+   "route_chengde_food_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 194,
+  "en": "Jinshanling is a major section of the Great Wall along the Yan Mountains, winding along a ridge with dense watchtowers and views out to the peaks on either side. Autumn brings red into the forest and the wall runs straight through the colour, when most people come to photograph it. Below the ridge there is rafting and a toboggan run, and the wild peach blossom makes spring good too.",
+  "zh": "金山岭长城是燕山长城的重要段落，蜿蜒于山脊之上，敌楼密集、瞭望视野开阔，能看到两侧山峦连绵。秋日层林尽染，城墙与红叶相接， 也是全年拍照人最多的时候。山下有漂流与滑道，春天山桃花开时也是好时机。",
+  "keys": [
+   "route_chengde_attr_3_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 195,
+  "en": "The Mountain Resort was begun under the Kangxi emperor and is the largest surviving imperial garden, laid out in a lakes district, a plain and a mountain district, ringed by hills on all sides. The water and willow country at the south end looks like Jiangnan, the middle opens into grassland and yurts, and the ground rises steadily toward the north. Each season looks different, and Qing emperors governed the empire from here for decades.",
+  "zh": "避暑山庄始建于清康熙年间，是现存最大的皇家园林，由湖区、平原区与山岳区组成，四面环山。湖区一进去就是江南水乡的景致，平原区是草地与毡房，越往北山势越高。四季景色各异，清代皇帝曾在此处理政务达数十年。",
+  "keys": [
+   "route_chengde_attr_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 196,
+  "en": "Xiangsheng is Tianjin's signature art, a comic duet of straight man and feed man built on singing, recitation, acting and mimicry, with a fast tempo and jokes packed close together. In an old teahouse, over tea and a pastry, the performers trade one routine after another until the room is laughing and someone slaps the table. Coming to Tianjin without hearing a comic duet is a mistake.",
+  "zh": "相声是天津的招牌艺术，逗哏与捧哏一逗一捧，靠说学逗唱四功抖包袱，节奏快、包袱密。老茶馆里一杯茶一块糕点，台上段子一个接一个，观众的笑声和拍桌声连成一片。去天津不听一场相声，等于没来过。",
+  "keys": [
+   "route_tianjin_cul_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 197,
+  "en": "Begou buns date to the mid-nineteenth century and are known for a thin skin, a full filling and exactly eighteen pleats, counted on every bun and neither one more nor less. The ratio of fat to lean in the pork matters, and so does the lye in the dough. Eating them still warm from an old shop's kitchen, with vinegar and chilli oil on the side, is the proper way, and the pleats are there to be counted.",
+  "zh": "狗不理包子起于清咸丰年间，以薄皮大馅十八褶著称，褶口匀称，每个包子都要十八个褶子不能多也不能少。用的猪肉讲究肥瘦比例，制皮的碱水比例也有讲究。老字号在店堂现做现蒸最为地道，配一碟醋和一碟辣油，褶数可以数给你看。",
+  "keys": [
+   "route_tianjin_food_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 198,
+  "en": "Ancient Culture Street lies just outside the old city's east gate, a commercial lane of Qing-style folk architecture where painted gate towers and carved beams run in a continuous row, among the largest of its kind in China. The shops sell mud figures, New Year prints and fried dough twists, and the theatre next door stages opera and comic duets, with lion dances at the festivals.",
+  "zh": "古文化街位于天津老城东门外，是仿清民间建筑商业街，彩绘牌楼与雕梁画栋连成一片，规模在国内同类街中居前。街上多售泥人张彩塑、杨柳青年画与麻花等民俗物件，戏楼常有评剧和相声演出，节庆时舞狮表演最为热闹。",
+  "keys": [
+   "route_tianjin_attr_2_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 199,
+  "en": "The Tianjin Eye Ferris wheel stands on the Yongle Bridge, one of very few wheels ever built on a bridge, and the joined structure is unusual in itself. At its highest point it looks over both banks of the Hai River, and after dark the wheel and bridge lights double in the water, making it one of the city's most photographed nightscapes. The wheel carries 48 cabins of a dozen-odd people each, and a full turn takes about half an hour.",
+  "zh": "天津之眼摩天轮建在永乐桥上，是世界上少数建在桥上的摩天轮之一，桥与轮合一的结构相当独特。转动时最高处可俯瞰海河两岸，夜里灯光与桥梁亮起后倒映水中，是天津最上镜的夜景之一。轮体有 48 个吊舱，每个可容纳十几人，转一圈约三十分钟。",
+  "keys": [
+   "route_tianjin_attr_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 200,
+  "en": "Sanya seafood is prized for freshness, with sea urchins, shrimp, crab, lobster, shellfish and grouper landed every morning. The cooking keeps the original flavour, mostly blanched or steamed, and the dip is garlic, vinegar and small green chillies. Duty-free kitchens will cook what you buy, but the first market is fresher, cheaper to have cooked, and the one locals use.",
+  "zh": "三亚海鲜以新鲜著称，海胆、虾蟹、龙虾、贝类与石斑鱼每日现捕上岸。做法讲究原味，白灼、清蒸最多，蘸料是蒜泥、醋与小米辣。三亚有免税海鲜加工可代客烹制，但第一市场一带更新鲜也更便宜，加工费也低得多。",
+  "keys": [
+   "route_sanya_food_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 201,
+  "en": "Tianya Haijiao, west of Sanya, is a cluster of reef rocks at the southernmost tip of Hainan, with the name carved into boulders in verses by poets exiled there. It has become shorthand for having genuinely been to the island. Waves break along the shore all year, palms line the sand, and the winter months are the most comfortable time of all.",
+  "zh": "天涯海角位于三亚市以西，是海南最南端的礁石群，天涯、海角两字刻在巨石上，源自古代贬谪文人的题咏。它如今成了不到天涯海角不算到过海南的代名词。海浪终年拍岸，椰影沿岸成行，冬季气温最宜人，是全年最好的到访季节。",
+  "keys": [
+   "route_sanya_attr_2_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 202,
+  "en": "Cantonese opera grew from a blend of Yiyang and Kun styles with local Nanyin music, whose smooth phrasing colours the whole thing. Roles divide among xiaosheng, xiaodan, zhengyin huadan and wusheng, and the singing is driven by the bangzi and erhuang modes in call and response, with gong and drum patterns running the length of the play.",
+  "zh": "粤剧是广东地方剧种，由弋阳腔、昆腔与本地南音融合而成，南音的婉转是底色。行当分为小生、小旦、正印花旦、武生等，唱腔以梆子与二黄为主，一唱一和，锣鼓经贯穿全剧。红木家具与戏棚的旧影，如今在荔湾与佛山仍可觅见。",
+  "keys": [
+   "route_guangzhou_cul_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 203,
+  "en": "Guangzhou morning tea follows the rule of one pot and two baskets: a pot of light tea with baskets of shrimp dumplings, siu mai, chicken feet, rice noodle rolls and egg tarts. At dawn the tea house fills with steam, voices and the clatter of bamboo, and a sitting takes two or three hours. Dim sum also travels in paper bags, and eating it standing or on the move loses nothing.",
+  "zh": "广州早茶是一种生活仪式，讲究一盅两件：一壶清茶配几笼点心，从虾饺、干蒸烧卖到凤爪、肠粉、蛋挞。清晨的茶楼蒸汽弥漫，人声与竹器声交错，一盅一笼要吃上两三小时。点心也可用纸袋打包，站着吃或边走边吃一样地道。",
+  "keys": [
+   "route_guangzhou_food_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 204,
+  "en": "The Chen Clan Ancestral Hall, begun in the late Qing, is the outstanding example of Lingnan architecture, famous for carving in brick, stone, wood, iron and plaster. The wooden relief in the central hall is assembled without a single nail, all joined by mortise and tenon, and the figures along the ridges are crowded with characters. It is the most complete ancestral hall surviving in Guangzhou.",
+  "zh": "陈家祠始建于清光绪年间，是岭南建筑艺术的代表，以砖雕、石雕、木雕、铁铸与灰塑五绝闻名。中进聚贤堂的木雕整幅作品无一钉铆，全靠榫卯拼接，花脊上的陶塑人物众多。整座祠堂是广州现存最完整的宗祠建筑群，屋脊剪瓷与灰塑值得细看。",
+  "keys": [
+   "route_guangzhou_attr_2_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 205,
+  "en": "Bayu folk custom is the base of Chongqing's regional culture: wharf life, the Paoge brotherhoods, the hillside steps and stilted houses together shaped this mountain city's unyielding character. Boatmen's work songs, tea-picking tunes and open-air Sichuan opera passed between riverside teahouses for generations. Much of it is now kept up in folk villages and old streets, and staged at festival times.",
+  "zh": "巴渝民俗是重庆地域文化的底色，码头文化、袍哥与哥老会、梯坎与吊脚楼，共同塑造了这座山城不服输的性格。号子、采茶调与川剧清唱在江边茶馆里代代相传。如今这些表演多在民俗村与老街保留下来，节庆时能看到集中展演。",
+  "keys": [
+   "route_chongqing_cul_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 206,
+  "en": "Chongqing noodles are the local breakfast staple: alkaline noodles in broth with peas and greens, in four weights and four widths, red chilli or clear. Sichuan pepper decides how numbing the dish is and chilli how fragrant, and every shop keeps its own ratio. The morning shops steam with open doors, the most direct look at life in this mountain city, and when you order, the width you name is how thick the noodles are.",
+  "zh": "重庆小面是本地人的日常早餐，以碱水为底，佐以豌豆与青菜，分二两、宽、细、扁四种规格，红汤或清汤皆可。配料里的花椒决定麻度、辣椒决定香度，各家有各家的比例。清晨的面馆蒸汽腾腾，最见山城烟火气，点单时说的宽窄指的就是面条粗细。",
+  "keys": [
+   "route_chongqing_food_2_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 207,
+  "en": "Hongyadong's stilted houses clinging to the cliff are Chongqing's signature night scene, standing on the site of a small market by the old wharf and rebuilt as an eleven-storey complex. By day it reads as stacked dwellings; after dark it is lit from end to end, and from Qiansimen Bridge the whole thing looks like a pile of palaces fixed to the rock and doubled in the river.",
+  "zh": "洪崖洞依山而建的吊脚楼群是重庆夜景的标志，前身是码头边的小商品市场，后经改造成为十一层商业综合体。白天看是层层叠叠的民居，夜里灯火通明，从千厮门大桥上看，整片建筑贴在崖壁上倒映江中，层叠如宫阙。",
+  "keys": [
+   "route_chongqing_attr_4_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 208,
+  "en": "The Qinhuai Lantern Festival has been a great occasion in Jinling since the Six Dynasties, with the lantern market running on for days around the fifteenth of the first month. It settled into a fixed folk celebration where painted pleasure boats, lantern displays and local snacks all share the same streets. The river of oars and lantern light is now one of the most cinematic scenes in Nanjing.",
+  "zh": "秦淮灯会自六朝起便是金陵盛事，正月十五前后灯市连绵，沿秦淮河两岸挂满花灯。此后逐渐成为固定的民俗节庆，画舫、灯彩与地方小吃一同热闹。桨声灯影里的秦淮河，如今是南京最具画面感的场景之一。",
+  "keys": [
+   "route_nanjing_cul_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 209,
+  "en": "Nanjing salted duck is made from that year's young birds through four stages: dry-salted in hot salt, held in brine, simmered, then hung to air-dry. The skin is the point, whiting and setting into a layer of gelatin, so the bird is rich without being heavy. It comes into season after the Start of Autumn and is eaten with thin pancakes or lotus root, the first taste of the Nanjing autumn.",
+  "zh": "南京盐水鸭是金陵名菜，选用当年新鸭，以炒盐、腌卤、卤煮、晾干四道工序制成，讲究皮白肉嫩、咸香适中。鸭皮是这道菜的灵魂，晾干后胶质凝结，肥而不腻。立秋之后上市，配薄饼或莲藕同吃，是南京秋天最早的味觉记忆。",
+  "keys": [
+   "route_nanjing_food_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 210,
+  "en": "The Sun Yat-sen Mausoleum stands on the southern slope of Purple Mountain, designed by Lü Yanchi and completed in 1931, blending a Chinese ceremonial gateway with a Western tomb plan. Behind the memorial hall the approach turns three times on its way up, 392 steps in all. From the top the whole complex lies below you, and the mood along the cypress avenue is one of quiet formality.",
+  "zh": "中山陵是近代史上最重要的纪念建筑之一，位于钟山南麓，由吕彦直设计，一九三一年落成。设计融合中式牌楼与西方陵墓形制，祭堂后的陵道分三段折转而上行，共三百九十二级台阶。登顶后可俯瞰全陵格局，柏荫夹道时肃穆感尤强。",
+  "keys": [
+   "route_nanjing_attr_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 211,
+  "en": "Su embroidery is one of China's four great embroideries and is prized above all for fineness: a single silk thread can be split into forty-eight strands, fine enough for the thinnest brush line. Subjects run to flowers, birds, figures and garden scenes, and the stitch works to eight principles of evenness, smoothness and lustre. Double-sided work and the random stitch are the hardest techniques, taking months or years for one piece.",
+  "zh": "苏绣是中国四大名绣之一，以细密见长，一根丝线可劈成四十八丝之一，用于绣出极细的笔触。题材多取自花鸟、人物与园林，针法讲究平、齐、细、密、匀、顺、光八字诀。双面绣与乱针绣属较难的工艺，一方绣品需数月到数年。",
+  "keys": [
+   "route_suzhou_cul_2_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 212,
+  "en": "Crab xiaolongbao are the refined form of the soup dumpling, a thin skin holding crab roe and pork, eaten by opening the window on top and then sipping the broth. June to September is when the crab is fullest, and the filling is made to order so the aroma stays sharp. With warm huangjiu and a little shredded ginger to cut the fishiness, it is the most carefully made meal of an autumn in Jiangnan.",
+  "zh": "蟹粉小笼是苏帮点心的精细做法，薄皮里灌入蟹粉与猪肉调成的馅汁，讲究先开窗后喝汤。六月到九月是蟹黄最饱满的季节，讲究现拆现做，蟹粉的香气才够。配一壶黄酒与姜丝，既去腥也提味，是江南秋日最讲究的一餐。",
+  "keys": [
+   "route_suzhou_food_3_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 213,
+  "en": "The Humble Administrator's Garden was begun in the Zhengde era of the Ming and is the largest of Suzhou's three classical gardens, rebuilt several times over the centuries. It divides into eastern, central and western sections, arranged around water with corridors and islets holding the composition open. The windows are cut in diamonds and every turn of the covered walk frames a view, so each season shows a different garden.",
+  "zh": "拙政园始建于明正德年间，是三座苏州古典园林中最大的一座，前后经历多次重修。全园分东、中、西三部分，以水为中心，用廊桥与岛屿串起疏朗的布局。窗框多作菱形，廊道转折处皆有画意，移步换景，四季各有不同看头。",
+  "keys": [
+   "route_suzhou_attr_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 214,
+  "en": "Longjing is Hangzhou's signature green tea, grown in the gardens around Lion Peak and the Dragon Well itself, and prized for four things: early picking, tenderness, flat leaves and a smooth sheen. Water around 85 degrees suits it, since hotter water scaldst the leaf. Brewed in glass you can watch the buds open, and the cup is light, bean-scented and quick to sweeten.",
+  "zh": "龙井茶是杭州绿茶的代表，采自狮峰与龙井一带的茶园，讲究早采、细嫩、扁平、光滑四字诀。冲泡水温约八十五摄氏度，水温过高会闷熟叶底。玻璃杯冲泡能看见嫩芽舒展，茶香清淡带豆香，回甘很快，配西湖景致最相宜。",
+  "keys": [
+   "route_hangzhou_cul_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 215,
+  "en": "Dongpo pork uses skin-on belly simmered, cut into blocks, then braised with Shaoxing wine and soy sauce until the glaze turns amber. It falls apart without collapsing, glossy but not greasy, layering fat and lean and staying bright rather than heavy. Served over rice it shows what the dish can do, and it is the Hangzhou taste visitors remember most clearly.",
+  "zh": "东坡肉是杭州招牌，用带皮五花肉先煮后切，加绍兴黄酒与酱油慢炖，收汁后呈琥珀色。入口酥而不散、亮而不腻，肥瘦相间，浓油赤酱之外不失清爽。配一碗米饭同吃最见功力，是外地人最容易记住的杭州味道。",
+  "keys": [
+   "route_hangzhou_food_2_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 216,
+  "en": "Broken Bridge lies at the east end of Bai Causeway and became a symbol of love through the legend of the White Snake, though the bridge itself is short. The view is wide: the hill and rooflines of Beishan Street on one side, the open lake and the willows of Su Causeway on the other. Early morning or after snow the bridge empties out, and in winter the lingering snow that gives it its name is worth the cold.",
+  "zh": "西湖断桥位于白堤东端，因白蛇传而成为爱情符号，桥本身并不长。视野却极开阔：一侧是孤山与北山街的楼影，另一侧是浩渺湖面与苏堤的垂柳。清晨或雪后人少，断桥残雪的说法尤其贴切，冬天残雪未消时拍照最经典。",
+  "keys": [
+   "route_hangzhou_attr_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 217,
+  "en": "The qipao is the emblematic modern garment of Shanghai women, its stand collar, frog fastenings, side slits and fitted waist tracing a distinctly Chinese line. Fabrics run from silk and brocade to wool and jacquard, and a hand-finished piece can take days. Choosing one that pairs Suzhou embroidery with frog closures keeps the craft alive in something you can actually wear, and it serves as occasion dress too.",
+  "zh": "旗袍是近现代上海女性服饰的代表，立领、盘扣、开衩与收腰共同勾勒出东方线条。面料多用丝、锦、羊毛与提花织物，手工缝制一件可达数日。选用苏绣与盘扣结合的款式，既保留传统工艺，又适合当代日常穿着，也是重要的礼装。",
+  "keys": [
+   "route_shanghai_cul_3_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 218,
+  "en": "Shanghainese braised pork belly is fried first to set the shape, then simmered gently for nearly an hour with the skin on. The sauce reduces to a glossy red, the fat melts away in the mouth, and it is best with greens or preserved-egg shumai. The dish turns up on family tables at New Year, and carries the taste of an ordinary Shanghai household.",
+  "zh": "本帮红烧肉是上海菜的代表，先将带皮五花肉炸至定型，再以小火慢焖近一小时。收汁后色泽红亮，肥肉入口即化而不腻，配青菜或咸蛋烧卖同吃最佳。这道菜多在逢年过节的家宴上出现，是本地人记忆里的家常味道。",
+  "keys": [
+   "route_shanghai_food_2_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 219,
+  "en": "The Bund is Shanghai's waterfront promenade along the Huangpu River, 1.5 kilometres from Yan'an East Road to the mouth of Suzhou Creek. Some fifty historic buildings of different styles face the water, a row long known as the Bund of architecture. After dark their lights come on together, facing the Lujiazui skyline across the river in the city's most recognisable view.",
+  "zh": "外滩是上海沿黄浦江的滨水大道，东起延安东路，西至苏州河口，全长约一点五公里。五十余栋风格各异的历史建筑隔江相望，万国建筑博览群是它的别称。夜幕降临后灯光全开，与陆家嘴的摩天楼天际线隔江对峙，构成上海最标志性的一组景观。",
+  "keys": [
+   "route_shanghai_attr_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 220,
+  "en": "Lianhuan, the instant face-changing of Sichuan opera, is its most famous stunt: performers swap painted faces in an instant before the audience, with no visible movement or mechanism. It is often paired with fire-spitting, spinning lanterns and hat tricks, so one evening can cover several signature skills. The Jinjiang Theatre performs it nightly, and an hour there is the quickest way into the genre.",
+  "zh": "川剧变脸是川剧最著名的绝技，演员在众目睽睽下于瞬间变换脸谱，全程不露痕迹、不见动作。常与吐火、滚灯、变帽等节目同台表演，一台戏看完能连着见识多项绝活。锦江剧场每晚都有演出，约一小时，是最快看懂川剧的方式。",
+  "keys": [
+   "route_chengdu_cul_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 221,
+  "en": "The Chengdu Research Base on the northern edge of the city is the largest and most stable captive breeding ground for giant pandas in the world. They are liveliest around nine in the morning, and cubs cluster in the Sunshine Nursery and the Juvenile Garden, visible from the glass viewing rooms. Newborns arrive pink and hairless, grow their black-and-white coat within a month, and go outside only at about three months.",
+  "zh": "大熊猫繁育研究基地位于成都北郊，是全球规模最大、种群最稳定的大熊猫迁地保护基地。上午九点前后最活跃，幼崽多集中在太阳产房和幼年园，可通过玻璃观察室看育幼过程。刚出生时粉白无毛，一个月后长出黑白绒毛，三个月大才开始外出活动。",
+  "keys": [
+   "route_chengdu_attr_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 222,
+  "en": "Shadow puppetry carves figures from animal hide and lights them against a screen, a theatre that began in the Han period and flourished in the Guanzhong plain. Performers work the rods behind the screen, singing and voicing every character themselves as gongs and drums follow the figures' movement. The shadow play of Huaxian in Shaanxi is bold in shape and bright in colour, and was listed among the first national intangible heritage items.",
+  "zh": "皮影戏是用兽皮刻出人物、以灯光投射到幕布上的传统戏曲，始于汉代，盛于关中地区。艺人在幕后操纵签杆，一边演唱一边为所有角色配音，锣鼓与唱腔配合影人的动作变化。陕西华县皮影造型夸张、色彩明快，已列入首批国家级非遗名录。",
+  "keys": [
+   "route_xian_cul_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 223,
+  "en": "Yangrou paomo is Xi'an's most emblematic dish, and the bread is torn by hand into pea-sized pieces before simmering in broth with lamb, so the soup stays rich and the crumbs fine. The tearing is done in two rounds, coarse then fine, though machines will do it for you. Take the first spoonful plain, then add pickled garlic, chilli sauce and coriander to taste.",
+  "zh": "羊肉泡馍是西安最具代表性的小吃，馍需自己动手掰成黄豆大小，再用高汤与羊肉同煮，讲究汤浓馍细。掰馍讲究二次分法，第一次粗掰、第二次细掰，餐厅有机器可代劳。食用时先尝原味，再按个人喜好加糖蒜、辣酱与香菜。",
+  "keys": [
+   "route_xian_food_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 224,
+  "en": "The Xi'an city wall is the largest and best-preserved ancient fortification in China, 13.74 kilometres around, with its moat, corner towers and arrow towers forming one continuous system. The bricks were repaired from the Tang through the Ming, and the joints show work from different periods. You can cycle the whole circuit or walk a section, and dusk on the wall gives the widest view of the old city.",
+  "zh": "西安城墙是现存规模最大、保存最完好的古代城垣，周长十三点七四公里，城墙与护城河、角楼、箭楼连成完整体系。城砖自唐至明清多次修补，砖缝间能看出不同时期的痕迹。可骑行环城一周，也可分段步行登墙，傍晚看落日时视野最为开阔。",
+  "keys": [
+   "route_xian_attr_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 225,
+  "en": "Peking opera took shape in the mid-Qing period, blending Hui, Han and Kun styles around the four skills of singing, recitation, acting and fighting. Roles divide into sheng, dan, jing and chou, and the singing rests on the xipi and erhuang modes with the jinghu fiddle leading. Performers such as Mei Lanfang carried it abroad in the last century, and it is now a national intangible heritage item.",
+  "zh": "京剧形成于清代中期，融合徽调、汉调与昆曲，讲究唱念做打四功与手眼身法步五法。行当分为生旦净丑四类，唱腔以西皮、二黄为主，伴奏以京胡为核心。梅兰芳等名家在上世纪将其推向全国并走向海外，如今已列入国家级非遗名录。",
+  "keys": [
+   "route_bj_cul_2_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 226,
+  "en": "Peking duck is the signature dish of the capital's finest restaurants, made from ducks force-fed for ten days and roasted about forty minutes over fruitwood, turned constantly for even heat. The skin is crisp and glossy, the meat tender, and it is wrapped in thin pancakes with sweet bean sauce and scallions. Carved tableside in an old shop is the proper way; a half duck suits a solo traveller.",
+  "zh": "北京烤鸭是京城名店的招牌，选用填喂十天的鸭子，以果木炉火烤制约四十分钟，中途需不断翻转使受热均匀。鸭皮酥脆冒油、鸭肉细嫩，配荷叶饼、甜面酱与葱段卷食。老字号在店堂现片现吃最地道，若是独自旅行点小份半只同样满足。",
+  "keys": [
+   "route_bj_food_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 227,
+  "en": "Badaling is the easternmost and best-preserved section of the Great Wall, named for its four gate towers and now the most visited stretch. The wall runs along the ridge past dense watchtowers, with the Yan Mountains beyond the parapet. Autumn brings red maple across the slopes, deepest after the frosts, and a cable car or toboggan can spare your legs.",
+  "zh": "八达岭是长城最东端、保存最完好的一段，因四个门洞得名，如今是游客最多的长城段落。城墙沿山脊蜿蜒，敌楼与烽火台密集，登顶后可远眺燕山余脉。秋日红叶铺满山坡，霜降之后颜色最浓，是全年最佳观赏期，附近有缆车与滑道可代步。",
+  "keys": [
+   "route_bj_attr_6_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 228,
+  "en": "The Temple of Heaven stands at the south end of Beijing's central axis, where emperors of two dynasties prayed to Heaven for good harvests. Its altar rises in three tiers of white marble, standing for heaven, earth and humanity. The gilded roof of the Hall of Prayer catches the light, and the echo wall and triple-stone acoustics are neat pieces of design. At dawn, voices carry through the cypress grove.",
+  "zh": "天坛位于北京中轴线南端，是明清两代皇帝祭天祈谷的场所，坛面为三层汉白玉圆坛，层层升高，对应天、地、人三才。祈年殿的鎏金宝顶在阳光下格外醒目，回音壁与三音石的声学设计也很有意思。清晨柏树林里常有人练声，皇家园林的庄重与市井的生气在此交汇。",
+  "keys": [
+   "route_bj_attr_3_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 229,
+  "en": "The imperial palace of the Ming and Qing dynasties, and the largest surviving wooden-structure complex in the world. Walk the central axis past the three great halls to the inner courts, where six centuries of imperial memory linger behind red walls and golden tiles.",
+  "zh": "明清两代的皇家宫殿，是世界上现存规模最大、保存最完整的木质结构古建筑群。沿中轴线走过三大殿与后寝，红墙黄瓦间沉淀着六百年皇城记忆。",
+  "keys": [
+   "route_bj_attr_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 230,
+  "en": "Known for its beef-tallow broth with Sichuan pepper and chilli: numbing, spicy and fragrant. Tripe and duck intestine are swished briefly and eaten at once, dipped in sesame oil and garlic to tame the heat — Chengdu’s first choice for hosting friends and late-night meals.",
+  "zh": "以牛油锅底配上花椒与辣椒闻名，麻辣鲜香、热气蒸腾。毛肚、黄喉、鸭肠入锅即烫即食，蘸香油蒜泥可解辣，是成都人待客与夜宵的头号选择。",
+  "keys": [
+   "route_chengdu_food_1_desc"
+  ],
+  "need": true
+ },
+ {
+  "i": 231,
+  "en": "A burial pit of the Qin Shi Huang mausoleum, discovered in 1974 by farmers digging a well. Thousands of clay warriors stand in underground formation, each with distinct faces, hairstyles and armour, hailed as the “Eighth Wonder of the World”.",
+  "zh": "秦始皇陵的陪葬坑，1974 年被当地农民打井时发现。数千陶俑列阵地下，面目、发式与甲衣各不相同，被誉为“世界第八大奇迹”。",
+  "keys": [
+   "route_xian_attr_3_desc"
+  ],
+  "need": true
+ }
+]

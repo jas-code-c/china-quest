@@ -1,0 +1,110 @@
+201|Pescado de hielo del Dongting
+202|Isla de Junshan
+203|Parrillada de Yueyang
+204|Zhangye
+205|Zhangye · Danxia Arcoíris
+206|El Danxia Arcoíris y el templo de Mati, un oasis del corredor de Hexi.
+207|Danxia Arcoíris
+208|Fideos cuoyu de Zhangye
+209|Templo de Mati
+210|Dátiles de Linze
+211|Jiayuguan
+212|Jiayuguan · El primer paso bajo el cielo
+213|El paso occidental de la Gran Muralla Ming, con sus torres y la muralla en el Gobi.
+214|Fortaleza de Jiayuguan
+215|Parrillada de Jiayuguan
+216|Gran Muralla colgante
+217|Estofado huguo
+218|Tianshui
+219|Tianshui · Maijishan
+220|Las grutas de barro de Maijishan, el templo de Fuxi y el Gansu verde.
+221|Grutas de Maijishan
+222|Guagua de Tianshui
+223|Templo de Fuxi
+224|Fideos jiangshui
+225|Turpan
+226|Turpan · Montañas de Fuego
+227|Las Montañas de Fuego, el valle de las Uvas y las ruinas de Jiaohe, un oasis de la Ruta de la Seda.
+228|Montañas de Fuego
+229|Fruta del valle de las Uvas
+230|Ruinas de Jiaohe
+231|Pollo a la gran bandeja
+232|Altay
+233|Altay · Kanas
+234|Lago Kanas y aldea de Hemu: colores de otoño del norte de Xinjiang y cultura tuva.
+235|Lago Kanas
+236|Cordero comido a mano
+237|Aldea de Hemu
+238|Queso seco
+239|Yan'an
+240|Yan'an · Colina de la Pagoda
+241|Un lugar sagrado de la revolución: la colina de la Pagoda, Zaoyuan y la meseta de loes.
+242|Colina de la Pagoda
+243|Gachas de mijo de Yan'an
+244|Zaoyuan
+245|Pan empapado con cordero
+246|Shigatse
+247|Shigatse · Tashilhunpo
+248|El corazón del Tsang: el monasterio de Tashilhunpo y la puerta del Everest.
+249|Monasterio de Tashilhunpo
+250|Fideos tibetanos
+251|Campamento base del Everest
+252|Té con mantequilla
+253|Tengchong
+254|Tengchong · Volcanes y aguas termales
+255|Volcanes, aguas termales, el casco antiguo de Heshun y el otoño dorado de los ginkgos.
+256|Mar Caliente
+257|Dajiujia
+258|Heshun
+259|Fideos ersi de Tengchong
+260|Anshun
+261|Anshun · Cascadas de Huangguoshu
+262|Las grandes cascadas de Huangguoshu, la cueva de Longgong y la cultura tunpu.
+263|Cascadas de Huangguoshu
+264|Rollitos de Anshun
+265|Longgong
+266|Fideos duoduo
+267|Kaili
+268|Kaili · Aldeas miao
+269|La aldea miao de Xijiang, la orfebrería en plata y los banquetes de mesa larga.
+270|Aldea miao de Xijiang
+271|Pescado en sopa agria
+272|Casco antiguo de Xiasi
+273|Banquete de mesa larga miao
+274|Tongren
+275|Tongren · Fanjingshan
+276|La roca del hongo y el mar de nubes del Fanjingshan, un santuario budista.
+277|Fanjingshan
+278|Fideos de judía mungo de Tongren
+279|Roca del hongo
+280|Arroz she
+281|Paseo en barco bajo el Gran Buda
+282|Casco antiguo de Luocheng
+283|Ópera de Sichuan: cambio de caras
+284|Brochetas de pollo bobo
+285|Calle gastronómica de Zhanggongqiao
+286|Templo de Wannian
+287|Pabellón Qingyin
+288|Artes marciales del Emei
+289|Tofu sedoso del Emei
+290|Té del monte Emei
+291|Templo de Dai
+292|Las Dieciocho Curvas
+293|Espectáculo del rito Fengshan
+294|Pez de escamas rojas del Taishan
+295|Jade del Taishan
+296|Tierra sagrada de Nishan
+297|Templo del duque de Zhou
+298|Música y danza en honor a Confucio
+299|Pastas de la residencia Kong
+300|Tallas de madera kaimu
+301|Templo de Huayan
+302|Murallas de Datong
+303|Cobre trabajado de Datong
+304|Pastel de mijo de Datong
+305|Talla en carbón de Datong
+306|Templo de Shuanglin
+307|Templo de Zhenguo
+308|Teatro inmersivo «Volver a ver Pingyao»
+309|Wantuo de Pingyao
+310|Laca pulida de Pingyao

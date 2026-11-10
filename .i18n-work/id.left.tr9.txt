@@ -1,0 +1,50 @@
+1122|Masakan desa setempat
+1123|Lahan basah Dajiuhu
+1128|Pantai Perak
+1129|Seafood Beihai
+1136|Ikan bir
+1137|Galeri Sepuluh Mil
+1138|Siput isi
+1143|Seafood Zhuhai
+1145|Tiram Hengqin
+1149|Kuil Leluhur Foshan
+1150|Puding susu Shunde
+1151|Tungku Nanfeng
+1156|Taman Kecil
+1159|Telur dadar tiram
+1163|Tujuh Bintang Batu
+1164|Bakcang Zhaoqing
+1166|Ikan mas Wenqing
+1168|Shaoguan · Danxia
+1170|Gunung Danxia
+1173|Babat dingin Longgui
+1184|Kuil Agung Nanyue
+1185|Mi ikan Hengyang
+1187|Masakan Hengdong
+1192|Ikan es Danau Dongting
+1194|Bakar-bakar Yueyang
+1198|Danxia pelangi
+1201|Kurma Linze
+1206|Kambing bakar Jiayuguan
+1208|Semur huguo
+1210|Tianshui · Maijishan
+1213|Guagua Tianshui
+1219|Gunung Api
+1220|Buah Lembah Anggur
+1221|Reruntuhan Jiaohe
+1224|Altay · Kanas
+1227|Kambing genggam
+1229|Keju kering
+1233|Bukit Pagoda
+1234|Bubur milet Yan'an
+1236|Paomo kambing
+1238|Shigatse · Tashilhunpo
+1247|Laut Panas
+1254|Air terjun Huangguoshu
+1255|Gulungan Anshun
+1261|Desa Miao Xijiang
+1262|Ikan kuah asam
+1264|Jamuan meja panjang
+1266|Tongren · Fanjingshan
+1269|Mi kacang hijau Tongren
+1270|Batu Jamur

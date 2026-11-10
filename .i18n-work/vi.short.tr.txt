@@ -1,0 +1,200 @@
+1087|Trà đá Vũ Di
+1272|Đi thuyền dưới chân Đại Phật Lạc Sơn
+1273|Phố cổ La Thành
+1274|Đổi mặt trong hí kịch Tứ Xuyên
+1275|Gà xiên Bát Bát
+1276|Phố ẩm thực Trương Công Kiều
+1277|Chùa Vạn Niên
+1278|Gác Thanh Âm
+1279|Võ thuật Nga Mi
+1280|Tào phớ Nga Mi
+1281|Trà núi Nga Mi
+1282|Đại Miếu Thái Sơn
+1283|Mười tám khúc quanh
+1284|Lễ Phong Thiện
+1285|Cá vảy đỏ Thái Sơn
+1286|Ngọc Thái Sơn
+1287|Thánh địa Ni Sơn
+1288|Đền Chu Công
+1289|Nhạc lễ tế Khổng Tử
+1290|Bánh ngọt phủ Khổng
+1291|Điêu khắc gỗ Khai Mộc
+1292|Chùa Hoa Nghiêm
+1293|Tường thành Đại Đồng
+1294|Đồ đồng Đại Đồng
+1295|Bánh kê vàng Đại Đồng
+1296|Chạm khắc than Đại Đồng
+1297|Chùa Song Lâm
+1298|Chùa Trấn Quốc
+1299|Vở diễn nhập vai “Gặp lại Bình Dao”
+1300|Mì oản thác Bình Dao
+1301|Đồ sơn mài mài bóng Bình Dao
+1302|Chùa Tháp Viện
+1303|Bồ Tát Đỉnh
+1304|Nhạc Phật giáo Ngũ Đài
+1305|Mì chay Ngũ Đài
+1306|Nấm khô Thái Sơn
+1307|Đồi Yên Đài
+1308|Bảo tàng văn hóa rượu vang Trương Dụ
+1309|Truyền thuyết Bát Tiên
+1310|Sủi cảo cá thu Yên Đài
+1311|Rượu vang Trương Dụ
+1312|Mũi Thành Sơn
+1313|Thành Hoa Hạ
+1314|Đài tưởng niệm hải chiến 1894
+1315|Súp hải sâm Uy Hải
+1316|Dụng cụ câu cá Uy Hải
+1317|Đảo Đông Cực
+1318|Đảo Đào Hoa
+1319|Văn hóa Quan Âm Phổ Đà
+1320|Cá hố Chu San
+1321|Hải sản khô Chu San
+1322|Thuyền đỏ Nam Hồ
+1323|Khu phố cổ Nguyệt Hà
+1324|Liên hoan sân khấu Ô Trấn
+1325|Vịt om Gia Hưng
+1326|Bánh ú Ngũ Phương Trai
+1327|Vườn tre An Cát
+1328|Đất ngập nước hồ Hạ Chử
+1329|Nghề làm bút lông Hồ Châu
+1330|Chả đậu bọc Hồ Châu
+1331|Bút lông Hồ Châu
+1332|Đảo Giang Tâm
+1333|Cầu có mái Thái Thuận
+1334|Hát kể chuyện cổ từ Ôn Châu
+1335|Viên thịt Ôn Châu
+1336|Gốm lò Âu
+1337|Khu danh thắng Đại Hồng Bào
+1338|Khe Một Đường Trời
+1339|Trà đạo Vũ Di
+1340|Măng khô Vũ Di
+1341|Khu phố cổ Thượng Hạ Hàng
+1342|Đảo Bình Đàm
+1343|Hí kịch Mân
+1344|Sủi cảo thịt Phúc Châu
+1345|Chạm khắc đá Thọ Sơn
+1346|Khu danh thắng Tam Hiệp Nhân Gia
+1347|Tranh cuộn Thanh Giang
+1348|Hò kéo thuyền Tam Hiệp
+1349|Sủi cảo củ cải Nghi Xương
+1350|Đá ngắm cảnh Tam Hiệp
+1351|Cung Nam Nham
+1352|Hồ Thái Cực
+1353|Thái Cực Võ Đang
+1354|Mì nước chua Thập Yển
+1355|Trà đạo giáo Võ Đang
+1356|Thung lũng Lô Uyên Bình
+1357|Hẻm núi Bình Sơn
+1358|Múa vẫy tay người Thổ Gia
+1359|Trà dầu Ân Thi
+1360|Trà Ngọc Lộ Ân Thi
+1361|Đàn tế Thần Nông
+1362|Cầu Thiên Sinh
+1363|Truyền thuyết người rừng Thần Nông Giá
+1364|Thịt muối Thần Nông Giá
+1365|Thuốc nam Thần Nông Giá
+1366|Phố cổ Bắc Hải
+1367|Mũi Quan Đầu Lĩnh
+1368|Văn hóa người ở thuyền Đản Gia
+1369|Bánh tôm Bắc Hải
+1370|Ngọc trai Biển Nam
+1371|Phố Tây Dương Thược
+1372|Núi Mặt Trăng
+1373|Show diễn ngoài trời “Ấn tượng Lưu Tam Tỷ”
+1374|Mì gạo Dương Thược
+1375|Quạt vẽ Dương Thược
+1376|Trường Long Ocean Kingdom
+1377|Cung Viên Minh Tân
+1378|Nhà hát lớn Chu Hải
+1379|Cua biển Chu Hải
+1380|Mua sắm miễn thuế Hoành Cầm
+1381|Vườn Thanh Huy
+1382|Núi Tây Tiều
+1383|Võ thuật và múa lân Phật Sơn
+1384|Gỏi cá Thuận Đức
+1385|Gốm Thạch Loan
+1386|Khu danh thắng Khuyết Thạch
+1387|Nhà thờ họ Trần Từ Hồng
+1388|Hí kịch Triều Châu
+1389|Bún nước Triều Sán
+1390|Bộ ấm trà công phu Triều Sán
+1391|Tường thành đời Tống
+1392|Lầu Duyệt Giang
+1393|Nghề làm nghiên mực Đoan
+1394|Lòng bò Triệu Khánh
+1395|Nghiên mực Đoan Khê
+1396|Ngõ cổ Chư Kỵ
+1397|Hẻm núi lớn Nhũ Nguyên
+1398|Văn hóa Thiền Tổ sư thứ sáu
+1399|Vịt ép Nam Hùng
+1400|Nấm linh chi Thiều Quan
+1401|Núi Mang Sơn
+1402|Đồng cỏ hồ Dương Thiên
+1403|Hí kịch Côn Khúc Hồ Nam
+1404|Vịt huyết Thần Châu
+1405|Cá khô Đông Giang
+1406|Cáp treo Nam Nhạc
+1407|Thư viện Thạch Cổ
+1408|Hội chùa Nam Nhạc
+1409|Ốc nước Hành Dương
+1410|Trà sương mây Nam Nhạc
+1411|Đền Khuất Nguyên
+1412|Làng Trương Cốc Anh
+1413|Đua thuyền rồng
+1414|Bánh tôm Nhạc Dương
+1415|Trà mầm bạc Quân Sơn
+1416|Chùa Đại Phật
+1417|Hẻm núi lớn hồ Bình Sơn
+1418|Văn hóa người Duy Cố
+1419|Cơm thịt bò Trương Dịch
+1420|Rượu Trương Dịch
+1421|Bến đầu tiên của Trường Thành
+1422|Nhà rượu Tử Hiên
+1423|Văn hóa biên ải Trường Thành
+1424|Bánh mì cuộn chiên Gia Dục Quan
+1425|Ly ngọc phát sáng
+1426|Vách đá Tiên Nhân
+1427|Chùa Nam Quách
+1428|Lễ tế Phục Hy
+1429|Malatang Thiên Thủy
+1430|Đồ sơn mài chạm Thiên Thủy
+1431|Kênh ngầm Karez
+1432|Cố thành Cao Xương
+1433|Nhạc Mộc Ca Mười Hai Bài
+1434|Samsa Thổ Lỗ Phiên
+1435|Nho khô Thổ Lỗ Phiên
+1436|Làng Bạch Cáp Ba
+1437|Bãi biển Ngũ Sắc
+1438|Văn hóa Tuva
+1439|Cá nước lạnh A Lặc Thái
+1440|Đá quý A Lặc Thái
+1441|Dương Gia Lĩnh
+1442|Thác Hồ Khẩu
+1443|Múa trống eo An Tái
+1444|Khoai tây bào Diên An
+1445|Táo đỏ Diên An
+1446|Pháo đài Giang Tư
+1447|Tu viện Bạch Cư
+1448|Hí kịch Tây Tạng
+1449|Bánh lúa mạch Nhật Khách Tắc
+1450|Thảm Tây Tạng
+1451|Công viên địa chất núi lửa Đằng Xung
+1452|Làng cây bạch quả
+1453|Múa rối bóng Đằng Xung
+1454|Món nồi đất Đằng Xung
+1455|Ngọc Đằng Xung
+1456|Thiên Long Đồn Bảo
+1457|Sông Cách Đồ
+1458|Hí kịch đất Đồn Bảo
+1459|Bánh nướng lớp An Thuận
+1460|Vải batik An Thuận
+1461|Phố cổ Trấn Viễn
+1462|Núi Vân Đài
+1463|Nghề rèn bạc người Mèo
+1464|Mì nước chua Khải Lý
+1465|Thêu người Mèo
+1466|Hang Cửu Long
+1467|Thành vua Mèo
+1468|Hí kịch Na
+1469|Mì gạo giòn Đồng Nhân
+1470|Trà xanh Phạn Tịnh Sơn

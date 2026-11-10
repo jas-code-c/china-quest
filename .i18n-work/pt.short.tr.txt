@@ -1,0 +1,200 @@
+1|Passeio de barco sob o Grande Buda
+2|Vila antiga de Luocheng
+3|Ópera de Sichuan: troca de máscaras
+4|Espetinhos de frango bobo
+5|Rua gastronômica de Zhanggongqiao
+6|Templo de Wannian
+7|Pavilhão de Qingyin
+8|Artes marciais de Emei
+9|Tofu cremoso de Emei
+10|Chá da serra de Emei
+11|Templo de Dai
+12|As Dezoito Curvas
+13|Espetáculo do ritual Fengshan
+14|Peixe de escamas vermelhas do Taishan
+15|Jade do Taishan
+16|Terra sagrada de Nishan
+17|Templo do Duque de Zhou
+18|Música e dança em homenagem a Confúcio
+19|Doces da casa de Kong
+20|Entalhes em madeira kaimu
+21|Templo de Huayan
+22|Muralhas de Datong
+23|Cobre trabalhado de Datong
+24|Bolo de milho de Datong
+25|Escultura em carvão de Datong
+26|Templo de Shuanglin
+27|Templo de Zhenguo
+28|Espetáculo imersivo «Pingyao de novo»
+29|Wantuo de Pingyao
+30|Laca polida de Pingyao
+31|Templo de Tayuan
+32|Pusa Ding
+33|Música budista de Wutai
+34|Macarrão vegetariano de Wutai
+35|Cogumelos tai secos
+36|Morro de Yantai
+37|Museu da Cultura do Vinho Changyu
+38|Lenda dos Oito Imortais
+39|Pastéis de cavala de Yantai
+40|Vinho Changyu
+41|Cabo Chengshan
+42|Cidade Huaxia
+43|Memorial da batalha naval de 1894
+44|Sopa clara de pepino-do-mar de Weihai
+45|Equipamentos de pesca de Weihai
+46|Ilha de Dongji
+47|Ilha de Taohua
+48|Cultura de Guanyin em Putuo
+49|Peixe-espada de Zhoushan
+50|Frutos do mar secos de Zhoushan
+51|Barco vermelho do lago Nanhu
+52|Bairro histórico de Yuehe
+53|Festival de teatro de Wuzhen
+54|Pato braseado de Jiaxing
+55|Zongzi de Wufangzhai
+56|Parque do bambu de Anji
+57|Zona úmida do lago Xiazhu
+58|Fabricação dos pincéis Hu
+59|Rolinho de folha de tofu de Huzhou
+60|Pincéis Hu
+61|Ilha de Jiangxin
+62|Pontes cobertas de Taishun
+63|Narrativa cantada guci de Wenzhou
+64|Almôndegas de carne magra de Wenzhou
+65|Porcelana dos fornos Ou
+66|Parque do Da Hong Pao
+67|Fenda Yixiantian
+68|Cerimônia do chá de Wuyi
+69|Broto de bambu seco de Wuyi
+70|Chá de rocha de Wuyi
+71|Bairro histórico de Shangxiahang
+72|Ilha de Pingtan
+73|Ópera min
+74|Pastéis rouyan de Fuzhou
+75|Esculturas em pedra de Shoushan
+76|Parque de Sanxia Renjia
+77|Galeria do Qingjiang
+78|Cantos dos barqueiros das Três Gargantas
+79|Pastéis de rabanete de Yichang
+80|Pedras curiosas das Três Gargantas
+81|Palácio de Nanyan
+82|Lago Taiji
+83|Artes marciais taiji de Wudang
+84|Macarrão em caldo azedo de Shiyan
+85|Chá taoísta de Wudang
+86|Vale de Luyuanping
+87|Desfiladeiro de Pingshan
+88|Dança das mãos dos tujia
+89|Sopa de chá com óleo de Enshi
+90|Chá Yulu de Enshi
+91|Altar de Shennong
+92|Ponte Tiansheng
+93|Lenda do homem selvagem de Shennongjia
+94|Carne suína defumada de Shennongjia
+95|Ervas medicinais de Shennongjia
+96|Rua antiga de Beihai
+97|Promontório de Guantouling
+98|Cultura dos tanka, o povo da água
+99|Bolinhos de camarão de Beihai
+100|Pérolas do Mar do Sul
+101|Rua Oeste
+102|Morro da Lua
+103|Espetáculo ao ar livre «Impressão Liu Sanjie»
+104|Macarrão de arroz de Yangshuo
+105|Leques pintados de Yangshuo
+106|Reino Oceânico de Chimelong
+107|Novo Palácio Yuanming
+108|Grande Teatro de Zhuhai
+109|Caranguejo de lama de Zhuhai
+110|Compras livres de impostos em Hengqin
+111|Jardim Qinghui
+112|Serra de Xiqiao
+113|Kung fu e dança do leão de Foshan
+114|Peixe cru de Shunde
+115|Cerâmica de Shiwan
+116|Parque de Queshi
+117|Residência de Chen Cihong
+118|Ópera teochew
+119|Sopa de macarrão de arroz de Chaoshan
+120|Jogo de chá gongfu de Chaoshan
+121|Muralhas da dinastia Song
+122|Torre de Yuejiang
+123|Fabricação de pedras de tinta Duan
+124|Miúdos de boi de Zhaoqing
+125|Pedras de tinta Duan
+126|Beco antigo de Zhuji
+127|Grande Cânion de Ruyuan
+128|Cultura chan do sexto patriarca
+129|Pato prensado de Nanxiong
+130|Lingzhi de Shaoguan
+131|Serra de Mangshan
+132|Campo do lago Yangtian
+133|Kunqu de Hunan
+134|Pato ao sangue de Chenzhou
+135|Peixe seco do Dongjiang
+136|Teleférico de Nanyue
+137|Academia de Shigu
+138|Feira do templo de Nanyue
+139|Caracóis de rio de Hengyang
+140|Chá de névoa de Nanyue
+141|Templo de Qu Yuan
+142|Vila de Zhangguying
+143|Corrida de barcos-dragão
+144|Bolinhos de camarão de Yueyang
+145|Chá de agulhas de prata de Junshan
+146|Templo do Grande Buda
+147|Grande Cânion do lago Pingshan
+148|Cultura yugur
+149|Tigela de arroz com carne de boi de Zhangye
+150|Vinho de Zhangye
+151|Primeira torre da Grande Muralha
+152|Vinícola Zixuan
+153|Cultura de fronteira da Grande Muralha
+154|Macarrão frito de Jiayuguan
+155|Taças de jade luminoso
+156|Penhasco dos Imortais
+157|Templo de Nanguo
+158|Cerimônia em honra de Fuxi
+159|Malatang de Tianshui
+160|Laca entalhada de Tianshui
+161|Karez, canais subterrâneos
+162|Cidade antiga de Gaochang
+163|Os doze Muqam
+164|Samsa de Turpan
+165|Uvas-passas de Turpan
+166|Vila de Baihaba
+167|Praia Colorida
+168|Cultura tuva
+169|Peixe de água fria de Altay
+170|Pedras preciosas de Altay
+171|Yangjialing
+172|Cachoeira de Hukou no rio Amarelo
+173|Dança do tambor de cintura de Ansai
+174|Batata ralada de Yan'an
+175|Tâmaras vermelhas de Yan'an
+176|Dzong de Gyantse
+177|Mosteiro de Pelkor Chode
+178|Ópera tibetana
+179|Pães de cevada de Shigatse
+180|Tapetes tibetanos
+181|Parque geológico vulcânico de Tengchong
+182|Vila dos ginkgos
+183|Teatro de sombras de Tengchong
+184|Panela de barro de Tengchong
+185|Jade de Tengchong
+186|Tunpu de Tianlong
+187|Rio Getu
+188|Ópera ao ar livre tunpu
+189|Pães folhados de Anshun
+190|Batik de Anshun
+191|Vila antiga de Zhenyuan
+192|Serra de Yuntai
+193|Forja de prata miao
+194|Macarrão em caldo azedo de Kaili
+195|Bordado miao
+196|Caverna de Jiulong
+197|Cidade do rei miao
+198|Ópera nuo
+199|Macarrão de arroz crocante de Tongren
+200|Chá verde Cuifeng de Fanjingshan

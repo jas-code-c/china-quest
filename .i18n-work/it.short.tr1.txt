@@ -1,0 +1,100 @@
+1|Gita in barca sotto il Grande Buddha
+2|Antico borgo di Luocheng
+3|Opera del Sichuan: cambio di maschere
+4|Spiedini di pollo bobo
+5|Via gastronomica di Zhanggongqiao
+6|Tempio di Wannian
+7|Padiglione Qingyin
+8|Arti marziali di Emei
+9|Tofu morbido di Emei
+10|Tè del monte Emei
+11|Tempio di Dai
+12|Le Diciotto Curve
+13|Spettacolo del rito Fengshan
+14|Pesce dalle scaglie rosse del Taishan
+15|Giada del Taishan
+16|Terra sacra di Nishan
+17|Tempio del Duca di Zhou
+18|Musica e danza in onore di Confucio
+19|Dolci della casa Kong
+20|Intagli in legno kaimu
+21|Tempio di Huayan
+22|Mura di Datong
+23|Rame lavorato di Datong
+24|Dolce di miglio di Datong
+25|Scultura nel carbone di Datong
+26|Tempio di Shuanglin
+27|Tempio di Zhenguo
+28|Spettacolo immersivo «Pingyao di nuovo»
+29|Wantuo di Pingyao
+30|Lacca lucidata di Pingyao
+31|Tempio di Tayuan
+32|Pusa Ding
+33|Musica buddista di Wutai
+34|Noodles vegetariani di Wutai
+35|Funghi tai essiccati
+36|Colle di Yantai
+37|Museo della cultura del vino Changyu
+38|Leggenda degli Otto Immortali
+39|Ravioli di sgombro di Yantai
+40|Vino Changyu
+41|Capo Chengshan
+42|Città di Huaxia
+43|Memoriale della battaglia navale del 1894
+44|Zuppa chiara di cetriolo di mare di Weihai
+45|Attrezzatura da pesca di Weihai
+46|Isola di Dongji
+47|Isola di Taohua
+48|Cultura di Guanyin a Putuo
+49|Pesce sciabola di Zhoushan
+50|Frutti di mare essiccati di Zhoushan
+51|Barca rossa del lago Nanhu
+52|Quartiere storico di Yuehe
+53|Festival teatrale di Wuzhen
+54|Anatra brasata di Jiaxing
+55|Zongzi di Wufangzhai
+56|Parco del bambù di Anji
+57|Zona umida del lago Xiazhu
+58|Lavorazione dei pennelli Hu
+59|Involtino di sfoglia di tofu di Huzhou
+60|Pennelli Hu
+61|Isola di Jiangxin
+62|Ponti coperti di Taishun
+63|Canto narrativo guci di Wenzhou
+64|Polpette di carne magra di Wenzhou
+65|Porcellana delle fornaci Ou
+66|Parco del Da Hong Pao
+67|Fenditura Yixiantian
+68|Cerimonia del tè di Wuyi
+69|Germogli di bambù essiccati di Wuyi
+70|Tè di roccia di Wuyi
+71|Quartiere storico di Shangxiahang
+72|Isola di Pingtan
+73|Opera min
+74|Ravioli rouyan di Fuzhou
+75|Sculture in pietra di Shoushan
+76|Parco di Sanxia Renjia
+77|Galleria del Qingjiang
+78|Canti dei barcaioli delle Tre Gole
+79|Ravioli di ravanello di Yichang
+80|Pietre curiose delle Tre Gole
+81|Palazzo di Nanyan
+82|Lago Taiji
+83|Arti marziali taiji di Wudang
+84|Noodles in brodo acido di Shiyan
+85|Tè taoista di Wudang
+86|Valle di Luyuanping
+87|Gola di Pingshan
+88|Danza delle mani dei tujia
+89|Zuppa di tè all'olio di Enshi
+90|Tè Yulu di Enshi
+91|Altare di Shennong
+92|Ponte Tiansheng
+93|Leggenda dell'uomo selvatico di Shennongjia
+94|Carne di maiale affumicata di Shennongjia
+95|Erbe medicinali di Shennongjia
+96|Via vecchia di Beihai
+97|Promontorio di Guantouling
+98|Cultura dei tanka, gente dell'acqua
+99|Focaccine ai gamberetti di Beihai
+100|Perle del Mar del Sud

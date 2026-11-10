@@ -1,0 +1,55 @@
+201|Poisson de glace du Dongting
+202|Île de Junshan
+203|Grillades de Yueyang
+204|Zhangye
+205|Zhangye · Danxia arc-en-ciel
+206|Le Danxia arc-en-ciel et le temple de Mati, oasis du corridor du Hexi.
+207|Danxia arc-en-ciel
+208|Nouilles cuoyu de Zhangye
+209|Temple de Mati
+210|Jujubes de Linze
+211|Jiayuguan
+212|Jiayuguan · Le premier col sous le ciel
+213|Le col occidental de la Grande Muraille des Ming, ses tours et le mur dans le Gobi.
+214|Forteresse de Jiayuguan
+215|Grillades de Jiayuguan
+216|Grande Muraille suspendue
+217|Ragoût huguo
+218|Tianshui
+219|Tianshui · Maijishan
+220|Les grottes de terre cuite de Maijishan, le temple de Fuxi et le Gansu verdoyant.
+221|Grottes de Maijishan
+222|Guagua de Tianshui
+223|Temple de Fuxi
+224|Nouilles jiangshui
+225|Tourfan
+226|Tourfan · Montagnes en flammes
+227|Les Montagnes en flammes, la vallée des raisins et les ruines de Jiaohe, oasis de la Route de la soie.
+228|Montagnes en flammes
+229|Fruits de la vallée des raisins
+230|Ruines de Jiaohe
+231|Poulet à la grande assiette
+232|Altay
+233|Altay · Kanas
+234|Lac Kanas et village de Hemu : couleurs d'automne du nord du Xinjiang et culture touva.
+235|Lac Kanas
+236|Agneau mangé à la main
+237|Village de Hemu
+238|Fromage séché
+239|Yan'an
+240|Yan'an · Colline de la Pagode
+241|Un haut lieu de la révolution : la colline de la Pagode, Zaoyuan et le plateau de lœss.
+242|Colline de la Pagode
+243|Bouillie de millet de Yan'an
+244|Zaoyuan
+245|Pain trempé à l'agneau
+246|Shigatse
+247|Shigatse · Tashilhunpo
+248|Le cœur du Tsang : le monastère de Tashilhunpo et la porte de l'Everest.
+249|Monastère de Tashilhunpo
+250|Nouilles tibétaines
+251|Camp de base de l'Everest
+252|Thé au beurre
+253|Tengchong
+254|Tengchong · Volcans et sources chaudes
+255|Volcans, sources chaudes, vieille ville de Heshun et automne doré des ginkgos.

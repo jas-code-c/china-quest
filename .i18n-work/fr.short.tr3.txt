@@ -1,0 +1,55 @@
+146|Galerie des dix milles
+147|Escargots farcis
+148|Zhuhai
+149|Zhuhai · Îles
+150|Une côte romantique : route des Amoureux, îles et parc océanique.
+151|Route des Amoureux
+152|Fruits de mer de Zhuhai
+153|Île de Wailingding
+154|Huîtres de Hengqin
+155|Foshan
+156|Foshan · Kung-fu et céramique
+157|Patrie des maîtres de kung-fu, temple ancestral, fours anciens et cuisine de Shunde.
+158|Temple ancestral de Foshan
+159|Flan au lait de Shunde
+160|Four Nanfeng
+161|Galette Mangong de Foshan
+162|Shantou
+163|Shantou · Vieille ville et bœuf
+164|Une ville gourmande de Chaoshan : vieille ville à arcades et fondue au bœuf.
+165|Petit Parc
+166|Fondue au bœuf de Shantou
+167|Île de Nan'ao
+168|Omelette aux huîtres
+169|Zhaoqing
+170|Zhaoqing · Sept rochers étoilés
+171|Le lac Étoilé et les Sept rochers, le mont Dinghu et la patrie des pierres à encre Duan.
+172|Sept rochers étoilés
+173|Zongzi de Zhaoqing
+174|Mont Dinghu
+175|Carpe Wenqing
+176|Shaoguan
+177|Shaoguan · Danxia
+178|Le site éponyme du relief Danxia : falaises rouges et temple de Nanhua.
+179|Mont Danxia
+180|Tofu farci de Shaoguan
+181|Temple de Nanhua
+182|Tripes froides de Longgui
+183|Chenzhou
+184|Chenzhou · Lac Dongjiang
+185|Le Dongjiang dans la brume, le Danxia de Gaoyiling et la forêt de Mangshan.
+186|Lac Dongjiang
+187|Nouilles de poisson de Qifengdu
+188|Gaoyiling
+189|Canard de Linwu
+190|Hengyang
+191|Hengyang · Mont Heng (Nan Yue)
+192|Le mont Heng, le pic Zhurong et le grand temple du Nan Yue.
+193|Grand temple du Nan Yue
+194|Nouilles de poisson de Hengyang
+195|Pic Zhurong
+196|Cuisine paysanne de Hengdong
+197|Yueyang
+198|Yueyang · Dongting et la tour
+199|La tour de Yueyang sur le lac Dongting, l'île de Junshan et le poisson du lac.
+200|Tour de Yueyang

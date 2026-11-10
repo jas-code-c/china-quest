@@ -1,0 +1,90 @@
+1|Leshan
+2|Leshan · Bouddha et Emei
+3|Le Grand Bouddha et le mont Emei, entre rivières, temples et spécialités du Sichuan.
+4|Grand Bouddha de Leshan
+5|Bœuf de Qiaojiao
+6|Sommet doré de l'Emei
+7|Canard à la peau sucrée
+8|Mont Emei
+9|Mont Emei · Sommet doré
+10|Une montagne bouddhique sacrée : mer de nuages et lever de soleil au sommet, vieux temples et singes sur les sentiers.
+11|Temple de Baoguo
+12|Cuisine végétarienne de l'Emei
+13|Sommet doré
+14|Konjac des neiges
+15|Tai'an
+16|Tai'an · Lever de soleil sur le Taishan
+17|Gravir le Taishan de nuit pour le lever du soleil, puis le temple de Dai et le sentier de la Porte rouge.
+18|Sentier de la Porte rouge
+19|Festin de tofu du Taishan
+20|Pic de l'Empereur de jade
+21|Crêpe du Taishan
+22|Qufu
+23|Qufu · Pèlerinage chez Confucius
+24|Le pays de Confucius : temple, résidence et cimetière, les « trois Kong ».
+25|Temple de Confucius
+26|Cuisine de la famille Kong
+27|Cimetière de Confucius
+28|Tofu fumé de Qufu
+29|Datong
+30|Datong · Grottes de Yungang
+31|Les grottes de Yungang et le temple suspendu : art bouddhique des Wei du Nord et cité de frontière.
+32|Grottes de Yungang
+33|Nouilles coupées au couteau de Datong
+34|Temple suspendu
+35|Soupe d'abats d'agneau
+36|Pingyao
+37|Pingyao · Cité fortifiée et banques
+38|Une cité Ming-Qing intacte : banques de change, haltes de convoyeurs et remparts à la nuit tombée.
+39|Remparts de la vieille ville
+40|Bœuf de Pingyao
+41|Banque Rishengchang
+42|Nouilles kaolaolao
+43|Mont Wutai
+44|Mont Wutai · Sanctuaire de fraîcheur
+45|La montagne de Manjushri : cinq sommets et de vieux monastères, un air frais tout l'été.
+46|Temple de Xiantong
+47|Cuisine végétarienne aux champignons
+48|Dailuoding
+49|Gâteaux de temple du Wutai
+50|Yantai
+51|Yantai · Côte et Penglai
+52|Une ville côtière : pavillon de Penglai, îles et domaines viticoles.
+53|Pavillon de Penglai
+54|Menzi de Yantai
+55|Île de Changdao
+56|Plateau de fruits de mer
+57|Weihai
+58|Weihai · Route du littoral
+59|Une petite ville balnéaire bien tenue : route côtière, île de Liugong et fruits de mer.
+60|Île de Liugong
+61|Fruits de mer de Weihai
+62|Route côtière
+63|Raviolis au maquereau
+64|Zhoushan
+65|Zhoushan · Putuo
+66|Un archipel : l'île bouddhique de Putuo et les pêcheries de la mer de Chine orientale.
+67|Mont Putuo
+68|Nouilles aux fruits de mer de Zhoushan
+69|Zhujiajian
+70|Crabe de mer
+71|Jiaxing
+72|Jiaxing · Wuzhen, ville d'eau
+73|Villes d'eau du Jiangnan : Wuzhen, Xitang et le bateau rouge du lac Nanhu.
+74|Wuzhen
+75|Zongzi de Jiaxing
+76|Xitang
+77|Châtaignes d'eau du lac Nanhu
+78|Huzhou
+79|Huzhou · Moganshan
+80|Forêts de bambous et maisons d'hôtes du Moganshan au bord du Taihu, plus la vieille ville de Nanxun.
+81|Moganshan
+82|Gros wontons de Huzhou
+83|Nanxun
+84|Poisson de glace du Taihu
+85|Wenzhou
+86|Wenzhou · Yandang
+87|Pics et cascades du Yandang, villages anciens le long de la rivière Nanxi.
+88|Mont Yandang
+89|Boulettes de poisson de Wenzhou
+90|Rivière Nanxi

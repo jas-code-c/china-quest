@@ -1,0 +1,10 @@
+{
+  "name": "getLeaderboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "行迹记录 Web 版：全球排行榜聚合（管理员权限读全量 web_checkins，按 _openid 分组统计四维与综合分，返回前 50）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.9.0"
+  }
+}

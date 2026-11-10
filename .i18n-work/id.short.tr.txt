@@ -1,0 +1,598 @@
+1|Pasar Kreatif Jalan Lama Qilou
+2|Kawasan Belanja Causeway Bay
+6|Gang Kuanzhai
+20|Liangpi (mi dingin)
+25|The Bund
+29|Bakpao goreng
+46|Gunung Salju Naga Giok
+49|Kue bunga
+62|Zhajiangmian (mi saus kedelai)
+63|Hot pot kambing
+64|Kue kacang polong
+66|Pertunjukan opera Peking
+67|Kelas kerajinan cloisonné
+75|Dek observasi Shanghai Tower
+76|Shanghai Disneyland
+78|Babi kecap Shanghai
+80|Pertunjukan opera Shanghai
+81|Kelas seni gunting kertas Shanghai
+82|Kelas budaya qipao
+83|Jalan pejalan kaki Nanjing Road
+88|Kuil Wuhou
+89|Sistem irigasi Dujiangyan
+91|Sate kuah pedas chuanchuan
+93|Wonton Longchaoshou
+95|Kelas sulaman Shu
+98|Kawasan belanja Jalan Chunxi
+104|Museum Sejarah Shaanxi
+106|Roujiamo (roti isi daging)
+108|Sup kambing Shuipen
+109|Pertunjukan wayang kulit
+110|Kaligrafi Hutan Prasasti
+111|Jalan budaya Shuyuanmen
+112|Kota malam Dinasti Tang
+116|Bianglala Tianjin Eye
+117|Jalan Budaya Kuno
+119|Lima Avenue
+120|Kawasan bergaya Italia
+121|Bakpao Goubuli
+122|Jianbing (dadar gandum isi)
+123|Ikan mas goreng renyah
+124|Kue goreng Erduoyan
+125|Kelas cetak Tahun Baru Yangliuqing
+126|Pertunjukan xiangsheng (dialog komedi)
+127|Kelas patung tanah liat
+128|Jalan belanja Binjiangdao
+132|Mountain Resort Chengde
+137|Sup kambing Pingquan
+140|Gulungan beras ketan
+141|Adat rakyat Manchu
+142|Seni gunting kertas Chengde
+143|Pameran budaya penjaga perbatasan
+144|Pasar budaya Mountain Resort
+150|Situs peringatan Xibaipo
+151|Kawasan wisata Zhangshiyan
+153|Ayam kecap Jinfeng
+154|Roti panggang tungku tanah
+155|Mi halus Gaocheng
+156|Hati berbumbu Zhengding
+157|Genderang perang Changshan
+158|Tari lahua Jingxing
+159|Adat rakyat Taihang
+160|Kawasan belanja Jalan Zhongshan
+166|Padang rumput Xilamuren
+167|Makam Zhaojun
+168|Kuil Lima Pagoda
+169|Daging kambing genggam
+170|Teh susu Mongolia
+171|Iga kambing panggang
+173|Lagu rakyat Mongolia
+174|Pengalaman festival Naadam
+175|Pertunjukan morin khuur
+176|Pasar budaya Dazhao
+181|Pantai Beidaihe
+182|Situs pencarian keabadian Qin
+184|Laolongtou (Kepala Naga)
+185|Kue daun boluo
+186|Udang mantis
+187|Kue kacang hijau Huiji
+188|Bakpao Sitiao
+189|Legenda Meng Jiangnu
+190|Pameran budaya Tembok Besar
+191|Adat desa nelayan
+196|Istana Kekaisaran Shenyang
+197|Kediaman Marsekal Zhang
+199|Museum Industri Shenyang
+200|Taman Budaya Hongmei
+203|Mi dingin Korea
+206|Seni gunting kertas Manchu
+207|Nyanyian genderang timur laut
+212|Museum Istana Manchukuo
+213|Museum Studio Film Changchun
+215|Museum Provinsi Jilin
+216|Taman Patung Changchun
+217|Kue Dingfengzhen
+219|Iga kecap
+220|Irisan babi Changchun
+221|Errenzhuan timur laut
+222|Pengalaman budaya Guandong
+223|Budaya es dan salju
+224|Kawasan belanja Jalan Chongqing
+228|Desa Rakyat Korea
+229|Museum Dinosaurus Yanji
+230|Taman Hutan Maoershan
+231|Museum Kota Yanji
+233|Bibimbap panci batu
+234|Barbekyu Korea
+236|Pengalaman busana Korea
+237|Tari genderang panjang
+238|Budaya arak beras Korea
+239|Pasar Barat Yanji
+243|Katedral Saint Sophia
+246|Dunia Es dan Salju
+247|Teater Besar Harbin
+249|Es krim batang Modern
+250|Roti Rusia
+251|Nyanyi dan tari gaya Rusia
+252|Tari yangge timur laut
+253|Kelas patung es
+254|Toko Serba Ada Qiulin
+259|Taman Laut Tiger Beach
+260|Pelabuhan Lüshun
+262|Museum Sejarah Alam Dalian
+263|Pangsit bulu babi
+264|Seafood dengan jeli pati
+265|Ikan asin dengan kue jagung
+266|Cumi bakar
+267|Ukiran kerang Dalian
+268|Sejarah Pelabuhan Angkatan Laut Lüshun
+274|Kuil Konfusius dan Sungai Qinhuai
+276|Makam Xiaoling Dinasti Ming
+278|Bebek asin Nanjing
+279|Sup mi darah bebek
+280|Bakpao kuah kaldu ayam
+281|Mi dengan kulit babi
+282|Bercerita baiju Nanjing
+283|Pasar lampion Qinhuai
+284|Kelas tenun brokat Yunjin
+290|Kawasan bersejarah Jalan Pingjiang
+293|Taman Hutan Singa
+294|Mi gaya Suzhou
+295|Ikan mandarin bentuk tupai
+296|Bakpao kuah telur kepiting
+297|Akar teratai ketan osmanthus
+298|Pingtan Suzhou
+299|Kelas sulaman Suzhou
+307|Taman Lahan Basah Xixi
+310|Mi pian er chuan
+312|Gulungan pancake daun bawang
+313|Ikan cuka Danau Barat
+314|Pengalaman teh Longjing
+315|Kelas keramik tungku Guan
+321|Danau Barat Ramping
+326|Nasi goreng Yangzhou
+327|Bola daging kepala singa telur kepiting
+328|Bakpao tiga bahan
+329|Kue kukus berlapis
+330|Nyanyian qingqu Yangzhou
+331|Barang lak Yangzhou
+332|Bercerita Yangzhou
+337|Kampung halaman Lu Xun
+342|Tahu bau Shaoxing
+343|Babi kecap dengan sawi asin
+344|Kacang adas
+346|Lianhualuo Shaoxing
+347|Kelas kaligrafi Lanting
+348|Pasar budaya Lu Xun
+352|Yuantouzhu (Tanjung Kepala Kura-kura)
+355|Buddha Raksasa Lingshan
+356|Teluk Nianhua
+358|Iga kecap Wuxi
+359|Tiga Putih Danau Taihu
+360|Bola gluten goreng
+361|Figur tanah liat Huishan
+363|Kelas teko zisha
+368|Perpustakaan Paviliun Tianyi
+369|Bund Lama Ningbo
+372|Menara Genderang Ningbo
+376|Mi tiga bahan
+377|Bercerita Ningbo
+378|Kelas seladon tungku Yue
+379|Adat rakyat Zhejiang timur
+384|Kawasan wisata Huangshan
+388|Museum Budaya Huizhou
+389|Ikan mandarin berbau
+391|Kue wijen Huangshan
+392|Hot pot berlapis Huizhou
+393|Seni ukir Huizhou
+395|Adat rakyat Huizhou
+396|Pasar budaya Huangshan
+400|Mata air Baotu
+405|Babi kecap bazi
+406|Bubur milet tianmo
+408|Usus babi kecap
+409|Kuaishu Shandong (cerita berirama)
+410|Wayang kulit Jinan
+411|Opera Lü
+412|Mal Parc 66
+419|Jalan Arkade Zhongshan
+420|Menara Lonceng Quanzhou
+421|Sup mi kental mianxianhu
+423|Jeli cacing laut
+424|Bakcang Quanzhou
+425|Musik nanyin
+426|Pertunjukan wayang tali
+427|Adat rakyat Quanzhou
+431|Museum Rakyat Tungku Kuno
+433|Situs Tungku Kekaisaran
+434|Desa Seni Keramik Sanbao
+435|Museum Keramik Jingdezhen
+436|Mi beras dingin Jingdezhen
+437|Kue beras jiaoziba
+439|Cakwe isi ketan
+440|Kelas membuat tembikar
+441|Pameran budaya tungku rakyat
+442|Melukis porselen biru-putih
+443|Kawasan kreatif Taoxichuan
+449|Jalan lingkar pulau
+450|Kawasan sekolah Jimei
+453|Telur dadar tiram
+454|Bakcang isi daging
+456|Adat rakyat Minnan
+457|Ukir benang lak
+458|Permainan dadu bobing
+462|Dermaga Zhanqiao
+463|Vila Badaguan
+465|Pulau Qingdao Kecil
+466|Museum Bir Qingdao
+468|Kerang tumis pedas
+469|Nasi iga babi
+470|Mi kuah kecap seafood
+471|Pengalaman budaya bir
+472|Adat rakyat Qingdao
+473|Budaya Tao Laoshan
+480|Kuil Kuda Putih
+482|Situs Kota Luoyang Sui-Tang
+483|Jamuan air Luoyang
+486|Hidangan lobak peony
+487|Kelas keramik sancai Tang
+488|Nyanyian genderang Heluo
+490|Jalan Perempatan Laocheng
+494|Taman Kota Milenium
+496|Taman Paviliun Naga
+497|Kantor Prefektur Kaifeng
+498|Taman Pagoda Besi
+499|Ikan mas dengan mi goreng
+502|Kelas sulaman Kaifeng
+503|Pertunjukan genderang Kaifeng
+504|Cetakan Tahun Baru balok kayu
+505|Pasar malam Menara Genderang
+512|Jalur hijau Danau Timur
+513|Museum Provinsi Hubei
+515|Tahu tiga bahan
+517|Cincin cakwe goreng
+519|Kelas sulaman Han
+520|Nyanyian genderang Hubei
+521|Jalan Chuhe Han
+527|Kawasan wisata Sungai Kuning
+529|Reruntuhan Kota Shang
+530|Mi rebus Zhengzhou
+531|Sup pedas hulatang
+532|Roti pipih berlapis
+533|Roti rebus beriris Geji
+534|Kelas kung fu Shaolin
+536|Nyanyian kerja Sungai Kuning
+542|Kediaman Li Hongzhang
+546|Bebek panggang Luzhou
+548|Angsa Wushan
+551|Kelas kerajinan Hefei
+552|Adat nelayan Danau Chaohu
+553|Jalan pejalan kaki Huaihe Road
+560|Pulau Jeruk
+561|Paviliun tepi sungai Du Fu
+562|Museum Seni Li Zijian
+563|Tahu bau Changsha
+564|Udang karang pedas
+566|Kue ketan manis
+568|Kelas sulaman Xiang
+569|Bercerita Changsha
+574|Taman Hutan Zhangjiajie
+576|Gua Naga Kuning
+578|Sungai Cambuk Emas
+580|Ayam rebus jamur batu
+581|Ikan asam Tujia
+582|Kudapan tepung kudzu
+583|Adat rakyat Tujia
+584|Tenun ikat Tujia
+585|Lagu rakyat Sangzhi
+591|Terasering Jiangling Wuyuan
+593|Akademi Xinjiang
+595|Kaki ayam Shangrao
+596|Bakcang hijau
+599|Budaya Tao Sanqingshan
+600|Adat rakyat Wuyuan
+601|Lagu yiyang
+602|Pasar budaya Shangrao
+608|Laut Barat Lushan
+611|Katak batu Lushan
+612|Kue teh Jiujiang
+613|Kepala ikan Danau Poyang
+614|Mi beras goreng
+615|Pengalaman teh kabut awan
+616|Seni rakyat Jiujiang
+621|Perahu di Sungai Tuo
+622|Rumah Shen Congwen
+623|Desa Miaorengu
+626|Bebek dengan kue darah
+627|Sup ikan asam Miao
+630|Kelas tempa perak Miao
+632|Tari genderang Miao
+633|Jalan kerajinan kota tua
+638|Aula Leluhur Marga Chen
+641|Lapangan Kota Bunga
+642|Dim sum teh pagi
+644|Bubur perahu
+647|Kelas lukis porselen Kanton
+648|Adat rakyat Lingnan
+649|Jalan pejalan kaki Beijing Road
+654|Jendela Dunia
+655|Benteng Dapeng
+657|Pusat Pemerintahan
+658|Pantai Jiaochangwei
+661|Seafood Dapeng
+662|Tiram Shajing
+663|Adat rakyat Hakka
+664|Pameran seni kontemporer
+665|Adat nelayan Dapeng
+666|Desa Cukil Guanlan
+672|Kuil Han Wengong
+673|Gunung Feniks
+676|Bakso sapi Chaozhou
+677|Mi kuah beras (kway teow)
+678|Sup bola ketan manis
+680|Ukiran kayu Chaozhou
+682|Pasar budaya kota tua
+683|Hong Kong
+689|Museum Sejarah Hong Kong
+691|Kudapan rumah teh
+692|Seafood pelabuhan perlindungan topan
+694|Pengalaman budaya film
+695|Budaya teh herbal
+701|Pantai Holiday
+702|Taman Gugusan Vulkanik Leiqiong
+703|Kuil Lima Bangsawan
+706|Kudapan penyejuk qingbuliang
+710|Adat rakyat Li
+711|Kelas ukir tempurung kelapa
+712|Pusat Bebas Bea Haikou
+716|Teluk Yalong
+717|Tianya Haijiao (Ujung Langit dan Laut)
+720|Teluk Haitang
+721|Seafood Sanya
+724|Tenun ikat Li
+725|Adat penghuni perahu Tanka
+726|Nyanyi dan tari Li serta Miao
+727|Pusat Bebas Bea Internasional Sanya
+730|Jalan Barat Yangshuo
+732|Terasering Punggung Naga
+735|Babi dengan talas Lipu
+736|Teh minyak Gongcheng
+738|Festival lagu Zhuang
+739|Budaya lanskap karst
+740|Pasar budaya Yangshuo
+744|Monumen Pembebasan
+746|Tiga Jembatan Alami Wulong
+747|Kompleks rumah panggung Hongyadong
+748|Kereta gantung Sungai Yangtze
+751|Tumis jeroan ayam Qianjiang
+752|Mi asam pedas
+753|Adat rakyat Bayu
+754|Seni gunting kertas Chongqing
+765|Bungkusan sayur siwawa
+766|Ikan kuah asam
+768|Nyanyi dan tari Miao
+769|Adat rakyat Buyi
+770|Paduan suara besar Dong
+771|Pasar malam Jalan Qingyun
+775|Hutan Batu
+777|Taman Danau Hijau
+778|Desa Etnis Yunnan
+780|Mi seberang jembatan
+781|Mi panci kecil
+782|Adat rakyat Yi
+784|Mencicipi teh Pu'er
+793|Ikan panci tanah
+794|Gulungan kue beras erkuai
+795|Mi ayam dingin
+796|Kue berlapis posu
+797|Teh tiga racikan Bai
+798|Ikat celup Bai
+799|Nyanyi dan tari Bai
+805|Kolam Naga Hitam
+807|Hot pot iga asap
+808|Jeli kacang arab
+809|Baba Lijiang
+811|Musik kuno Naxi
+812|Kelas aksara Dongba
+813|Adat rakyat Naxi
+814|Pasar kerajinan kota tua
+819|Taman Nasional Pudacuo
+821|Ngarai Lompatan Harimau
+822|Kelokan pertama Sungai Yangtze
+824|Teh mentega dan tsampa
+825|Kue barley dataran tinggi
+826|Potongan mi Tibet
+827|Kelas melukis thangka
+828|Tari melingkar Tibet
+829|Kelas menenun karpet Tibet
+830|Jalan perak Dukezong
+834|Danau Lima Bunga
+836|Danau Shuzheng
+837|Kawasan wisata Huanglong
+840|Kue kentang
+842|Tumisan khas Sichuan barat laut
+843|Pertunjukan malam Tibet dan Qiang
+844|Kelas sulaman Qiang
+845|Tumpukan mani dan bendera doa
+846|Jalan pos Teh dan Kuda
+850|Kebun Raya Tropis
+851|Lembah Gajah Liar
+853|Pagoda Emas Gaozhuang
+854|Kuil Buddha Agung
+855|Ikan bakar serai
+856|Nasi ungu nanas
+857|Bakar bungkus daun ala Dai
+858|Salad kaki ayam tumbuk
+859|Budaya naskah daun lontar
+860|Adat rakyat Dai
+861|Tari gendang kaki gajah
+862|Pasar malam Cahaya Bintang Gaozhuang
+871|Teh manis Tibet
+873|Ayam panci batu Tibet
+874|Yogurt Tibet
+875|Kelas kaligrafi Tibet
+876|Ritual mengelilingi stupa
+883|Hutan Lulang
+884|Ngarai Besar Yarlung Tsangpo
+885|Gletser Midui
+886|Hutan Cemara Gang
+887|Ayam panci batu Lulang
+888|Babi panggang Tibet
+889|Ayam rebus jamur matsutake
+890|Mi jamur Bomi
+891|Kelas panah bersiul Gongbu
+892|Adat penggembala Lulang
+893|Mengelilingi Gunung Bonri
+894|Jalan produk lokal Kota Bayi
+899|Gumuk Pasir Bernyanyi dan Danau Bulan Sabit
+901|Bentang alam yardang
+903|Mi kuning daging keledai
+904|Mi dingin Dunhuang
+905|Sup mi kambing
+906|Kue daging sapi bawang gurun
+907|Kelas menyalin mural
+908|Musik dan tari Jalur Sutra
+909|Kelas patung berwarna
+916|Taman Bukit Pagoda Putih
+918|Lembah Guantangou
+919|Mi sapi Lanzhou
+920|Kambing genggam
+921|Barley fermentasi manis
+922|Bubur kacang abu-abu
+923|Pertunjukan genderang Taiping
+924|Lagu genderang Lanzhou
+925|Budaya kincir air Sungai Kuning
+926|Pasar malam Jalan Zhengning
+934|Danau Garam Chaka
+935|Yogurt Qinghai
+937|Mi dingin Qinghai
+938|Roti goreng Qinghai
+939|Hot pot panci tanah Qinghai
+940|Seni patung mentega
+941|Lagu rakyat hua'er
+942|Tari melingkar Anzhao orang Tu
+947|Makam Kekaisaran Xixia
+948|Seni cadas Gunung Helan
+950|Studio Film Zhenbeipu
+952|Sup jeroan kambing
+953|Semur campur huixiaochi
+954|Kepala ikan Danau Shahu
+955|Teh manis delapan bahan dan sanzi
+956|Kelas kaligrafi aksara Xixia
+957|Lagu rakyat Hui
+958|Adat rakyat Hui
+959|Kawasan belanja Jalan Xinhua
+963|Kota Tua Kashgar
+964|Masjid Id Kah
+965|Makam Xiangfei
+967|Anjungan pandang Muztagh Ata
+970|Sate kambing
+971|Kambing kukus dalam cangkir
+972|Pertunjukan Muqam Dua Belas
+973|Tembikar Uighur
+974|Tenun sutra Atlas
+975|Bazar Gerbang Timur
+979|Padang rumput Nalati
+980|Padang rumput Kalajun
+983|Pos Perbatasan Khorgas
+984|Teh susu dan naan
+985|Sosis kuda asap
+987|Mi campur Yili
+989|Adat yurt Kazakh
+990|Sulaman Kazakh
+996|Daging sapi qiaojiao
+997|Puncak Emas Emei
+1003|Masakan vegetarian Emei
+1004|Puncak Emas
+1005|Konjac salju
+1009|Jalur Gerbang Merah
+1010|Jamuan tahu Taishan
+1011|Puncak Kaisar Giok
+1012|Pancake Taishan
+1017|Masakan keluarga Kong
+1019|Tahu asap Qufu
+1024|Mi iris Datong
+1026|Sup jeroan kambing
+1030|Tembok kota kuno
+1031|Daging sapi Pingyao
+1032|Bank Rishengchang
+1038|Masakan vegetarian jamur
+1040|Kue kuil Wutai
+1045|Menzi Yantai (jeli pati)
+1047|Aneka seafood
+1052|Seafood Weihai
+1056|Zhoushan · Putuo
+1058|Gunung Putuo
+1059|Mi seafood
+1061|Kepiting renang
+1066|Bakcang Jiaxing
+1068|Berangan air Danau Selatan
+1070|Huzhou · Moganshan
+1073|Wonton Huzhou
+1075|Ikan es Danau Taihu
+1077|Wenzhou · Yandang
+1080|Bakso ikan Wenzhou
+1089|Angsa asap
+1093|Tiga Gang Tujuh Lorong
+1094|Bakso ikan Fuzhou
+1096|Sup Buddha Melompati Dinding
+1101|Liangxia Yichang (udang jeli)
+1102|Ngarai Xiling
+1105|Shiyan · Wudang
+1107|Puncak Emas Wudang
+1108|Masakan vegetarian Tao
+1114|Ngarai Besar Enshi
+1115|Daging asap Tujia
+1116|Gua Tenglong
+1122|Masakan desa setempat
+1123|Lahan basah Dajiuhu
+1128|Pantai Perak
+1129|Seafood Beihai
+1136|Ikan bir
+1137|Galeri Sepuluh Mil
+1138|Siput isi
+1143|Seafood Zhuhai
+1145|Tiram Hengqin
+1149|Kuil Leluhur Foshan
+1150|Puding susu Shunde
+1151|Tungku Nanfeng
+1156|Taman Kecil
+1159|Telur dadar tiram
+1163|Tujuh Bintang Batu
+1164|Bakcang Zhaoqing
+1166|Ikan mas Wenqing
+1168|Shaoguan · Danxia
+1170|Gunung Danxia
+1173|Babat dingin Longgui
+1184|Kuil Agung Nanyue
+1185|Mi ikan Hengyang
+1187|Masakan Hengdong
+1192|Ikan es Danau Dongting
+1194|Bakar-bakar Yueyang
+1198|Danxia pelangi
+1201|Kurma Linze
+1206|Kambing bakar Jiayuguan
+1208|Semur huguo
+1210|Tianshui · Maijishan
+1213|Guagua Tianshui
+1219|Gunung Api
+1220|Buah Lembah Anggur
+1221|Reruntuhan Jiaohe
+1224|Altay · Kanas
+1227|Kambing genggam
+1229|Keju kering
+1233|Bukit Pagoda
+1234|Bubur milet Yan'an
+1236|Paomo kambing
+1238|Shigatse · Tashilhunpo
+1247|Laut Panas
+1254|Air terjun Huangguoshu
+1255|Gulungan Anshun
+1261|Desa Miao Xijiang
+1262|Ikan kuah asam
+1264|Jamuan meja panjang
+1266|Tongren · Fanjingshan
+1269|Mi kacang hijau Tongren
+1270|Batu Jamur
+1376|Taman Laut Chimelong
+1456|Desa Tianlong Tunpu

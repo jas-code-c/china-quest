@@ -1,0 +1,3835 @@
+[
+ {
+  "i": 1,
+  "en": "Leshan",
+  "zh": "乐山",
+  "keys": [
+   "route_leshan_city"
+  ]
+ },
+ {
+  "i": 2,
+  "en": "Leshan · Buddha & Emei",
+  "zh": "乐山 · 大佛与峨眉",
+  "keys": [
+   "route_leshan_name"
+  ]
+ },
+ {
+  "i": 3,
+  "en": "The Giant Buddha and Mount Emei, with rivers, temples and Sichuan snacks.",
+  "zh": "乐山大佛与峨眉山一线，山、佛、江与川味小吃。",
+  "keys": [
+   "route_leshan_desc"
+  ]
+ },
+ {
+  "i": 4,
+  "en": "Leshan Giant Buddha",
+  "zh": "乐山大佛",
+  "keys": [
+   "route_leshan_attr_1"
+  ]
+ },
+ {
+  "i": 5,
+  "en": "Qiaojiao beef",
+  "zh": "跷脚牛肉",
+  "keys": [
+   "route_leshan_food_1"
+  ]
+ },
+ {
+  "i": 6,
+  "en": "Emei Golden Summit",
+  "zh": "峨眉山金顶",
+  "keys": [
+   "route_leshan_attr_2"
+  ]
+ },
+ {
+  "i": 7,
+  "en": "Sweet-skin duck",
+  "zh": "甜皮鸭",
+  "keys": [
+   "route_leshan_food_2"
+  ]
+ },
+ {
+  "i": 8,
+  "en": "Mount Emei",
+  "zh": "峨眉山",
+  "keys": [
+   "route_emeishan_city"
+  ]
+ },
+ {
+  "i": 9,
+  "en": "Mount Emei · Golden Summit",
+  "zh": "峨眉山 · 金顶云海",
+  "keys": [
+   "route_emeishan_name"
+  ]
+ },
+ {
+  "i": 10,
+  "en": "A sacred Buddhist mountain with sea of clouds, sunrise and old temples.",
+  "zh": "佛教名山，金顶看云海日出，山中猴群与古寺。",
+  "keys": [
+   "route_emeishan_desc"
+  ]
+ },
+ {
+  "i": 11,
+  "en": "Baoguo Temple",
+  "zh": "报国寺",
+  "keys": [
+   "route_emeishan_attr_1"
+  ]
+ },
+ {
+  "i": 12,
+  "en": "Emei vegetarian",
+  "zh": "峨眉素斋",
+  "keys": [
+   "route_emeishan_food_1"
+  ]
+ },
+ {
+  "i": 13,
+  "en": "Golden Summit",
+  "zh": "金顶",
+  "keys": [
+   "route_emeishan_attr_2"
+  ]
+ },
+ {
+  "i": 14,
+  "en": "Snow konjac",
+  "zh": "雪魔芋",
+  "keys": [
+   "route_emeishan_food_2"
+  ]
+ },
+ {
+  "i": 15,
+  "en": "Tai'an",
+  "zh": "泰安",
+  "keys": [
+   "route_taian_city"
+  ]
+ },
+ {
+  "i": 16,
+  "en": "Tai'an · Mount Tai Sunrise",
+  "zh": "泰安 · 泰山日出",
+  "keys": [
+   "route_taian_name"
+  ]
+ },
+ {
+  "i": 17,
+  "en": "Climb Mount Tai by night for sunrise, plus Dai Temple and the Red Gate trail.",
+  "zh": "五岳之首泰山，夜爬看日出，岱庙与红门古道。",
+  "keys": [
+   "route_taian_desc"
+  ]
+ },
+ {
+  "i": 18,
+  "en": "Red Gate Trail",
+  "zh": "红门古道",
+  "keys": [
+   "route_taian_attr_1"
+  ]
+ },
+ {
+  "i": 19,
+  "en": "Taishan tofu feast",
+  "zh": "泰山豆腐宴",
+  "keys": [
+   "route_taian_food_1"
+  ]
+ },
+ {
+  "i": 20,
+  "en": "Jade Emperor Peak",
+  "zh": "玉皇顶",
+  "keys": [
+   "route_taian_attr_2"
+  ]
+ },
+ {
+  "i": 21,
+  "en": "Taishan pancake",
+  "zh": "泰山煎饼",
+  "keys": [
+   "route_taian_food_2"
+  ]
+ },
+ {
+  "i": 22,
+  "en": "Qufu",
+  "zh": "曲阜",
+  "keys": [
+   "route_qufu_city"
+  ]
+ },
+ {
+  "i": 23,
+  "en": "Qufu · Confucius Pilgrimage",
+  "zh": "曲阜 · 三孔朝圣",
+  "keys": [
+   "route_qufu_name"
+  ]
+ },
+ {
+  "i": 24,
+  "en": "The hometown of Confucius: Temple, Mansion and Cemetery.",
+  "zh": "孔子故里，孔庙、孔府、孔林三孔，儒家文化源头。",
+  "keys": [
+   "route_qufu_desc"
+  ]
+ },
+ {
+  "i": 25,
+  "en": "Temple of Confucius",
+  "zh": "孔庙",
+  "keys": [
+   "route_qufu_attr_1"
+  ]
+ },
+ {
+  "i": 26,
+  "en": "Confucian family cuisine",
+  "zh": "孔府菜",
+  "keys": [
+   "route_qufu_food_1"
+  ]
+ },
+ {
+  "i": 27,
+  "en": "Confucius Cemetery",
+  "zh": "孔林",
+  "keys": [
+   "route_qufu_attr_2"
+  ]
+ },
+ {
+  "i": 28,
+  "en": "Smoked tofu",
+  "zh": "曲阜熏豆腐",
+  "keys": [
+   "route_qufu_food_2"
+  ]
+ },
+ {
+  "i": 29,
+  "en": "Datong",
+  "zh": "大同",
+  "keys": [
+   "route_datong_city"
+  ]
+ },
+ {
+  "i": 30,
+  "en": "Datong · Yungang Grottoes",
+  "zh": "大同 · 云冈石窟",
+  "keys": [
+   "route_datong_name"
+  ]
+ },
+ {
+  "i": 31,
+  "en": "Yungang Grottoes and the Hanging Temple, Northern Wei cave art and a frontier town.",
+  "zh": "云冈石窟与悬空寺，北魏石窟艺术与边塞古城。",
+  "keys": [
+   "route_datong_desc"
+  ]
+ },
+ {
+  "i": 32,
+  "en": "Yungang Grottoes",
+  "zh": "云冈石窟",
+  "keys": [
+   "route_datong_attr_1"
+  ]
+ },
+ {
+  "i": 33,
+  "en": "Datong knife-cut noodles",
+  "zh": "大同刀削面",
+  "keys": [
+   "route_datong_food_1"
+  ]
+ },
+ {
+  "i": 34,
+  "en": "Hanging Temple",
+  "zh": "悬空寺",
+  "keys": [
+   "route_datong_attr_2"
+  ]
+ },
+ {
+  "i": 35,
+  "en": "Lamb offal soup",
+  "zh": "羊杂汤",
+  "keys": [
+   "route_datong_food_2"
+  ]
+ },
+ {
+  "i": 36,
+  "en": "Pingyao",
+  "zh": "平遥",
+  "keys": [
+   "route_pingyao_city"
+  ]
+ },
+ {
+  "i": 37,
+  "en": "Pingyao · Ancient Walled City",
+  "zh": "平遥 · 古城票号",
+  "keys": [
+   "route_pingyao_name"
+  ]
+ },
+ {
+  "i": 38,
+  "en": "A preserved Ming-Qing walled city of banks, escort houses and night walls.",
+  "zh": "保存完好的明清古城，票号、镖局与城墙夜色。",
+  "keys": [
+   "route_pingyao_desc"
+  ]
+ },
+ {
+  "i": 39,
+  "en": "Ancient city wall",
+  "zh": "古城墙",
+  "keys": [
+   "route_pingyao_attr_1"
+  ]
+ },
+ {
+  "i": 40,
+  "en": "Pingyao beef",
+  "zh": "平遥牛肉",
+  "keys": [
+   "route_pingyao_food_1"
+  ]
+ },
+ {
+  "i": 41,
+  "en": "Rishengchang bank",
+  "zh": "日昇昌票号",
+  "keys": [
+   "route_pingyao_attr_2"
+  ]
+ },
+ {
+  "i": 42,
+  "en": "Kaolaolao noodles",
+  "zh": "栲栳栳",
+  "keys": [
+   "route_pingyao_food_2"
+  ]
+ },
+ {
+  "i": 43,
+  "en": "Mount Wutai",
+  "zh": "五台山",
+  "keys": [
+   "route_wutaishan_city"
+  ]
+ },
+ {
+  "i": 44,
+  "en": "Mount Wutai · Cool Sanctuary",
+  "zh": "五台山 · 清凉圣境",
+  "keys": [
+   "route_wutaishan_name"
+  ]
+ },
+ {
+  "i": 45,
+  "en": "A Manjushri Buddhist mountain with five peaks and old monasteries.",
+  "zh": "文殊道场，五座台顶与众多古寺，夏日清凉。",
+  "keys": [
+   "route_wutaishan_desc"
+  ]
+ },
+ {
+  "i": 46,
+  "en": "Xiantong Temple",
+  "zh": "显通寺",
+  "keys": [
+   "route_wutaishan_attr_1"
+  ]
+ },
+ {
+  "i": 47,
+  "en": "Mushroom vegetarian",
+  "zh": "台蘑素斋",
+  "keys": [
+   "route_wutaishan_food_1"
+  ]
+ },
+ {
+  "i": 48,
+  "en": "Dailuoding",
+  "zh": "黛螺顶",
+  "keys": [
+   "route_wutaishan_attr_2"
+  ]
+ },
+ {
+  "i": 49,
+  "en": "Temple cakes",
+  "zh": "五台山素饼",
+  "keys": [
+   "route_wutaishan_food_2"
+  ]
+ },
+ {
+  "i": 50,
+  "en": "Yantai",
+  "zh": "烟台",
+  "keys": [
+   "route_yantai_city"
+  ]
+ },
+ {
+  "i": 51,
+  "en": "Yantai · Coast & Penglai",
+  "zh": "烟台 · 海岸与蓬莱",
+  "keys": [
+   "route_yantai_name"
+  ]
+ },
+ {
+  "i": 52,
+  "en": "A coastal city with Penglai Pavilion, islands and wineries.",
+  "zh": "海滨城市，蓬莱阁、长岛与葡萄酒庄。",
+  "keys": [
+   "route_yantai_desc"
+  ]
+ },
+ {
+  "i": 53,
+  "en": "Penglai Pavilion",
+  "zh": "蓬莱阁",
+  "keys": [
+   "route_yantai_attr_1"
+  ]
+ },
+ {
+  "i": 54,
+  "en": "Yantai menzi",
+  "zh": "烟台焖子",
+  "keys": [
+   "route_yantai_food_1"
+  ]
+ },
+ {
+  "i": 55,
+  "en": "Changdao island",
+  "zh": "长岛",
+  "keys": [
+   "route_yantai_attr_2"
+  ]
+ },
+ {
+  "i": 56,
+  "en": "Seafood platter",
+  "zh": "海鲜大咖",
+  "keys": [
+   "route_yantai_food_2"
+  ]
+ },
+ {
+  "i": 57,
+  "en": "Weihai",
+  "zh": "威海",
+  "keys": [
+   "route_weihai_city"
+  ]
+ },
+ {
+  "i": 58,
+  "en": "Weihai · Coastal Road",
+  "zh": "威海 · 环海路",
+  "keys": [
+   "route_weihai_name"
+  ]
+ },
+ {
+  "i": 59,
+  "en": "A tidy seaside town with coastal road, Liugong Island and seafood.",
+  "zh": "干净的海滨小城，环海路、刘公岛与海鲜。",
+  "keys": [
+   "route_weihai_desc"
+  ]
+ },
+ {
+  "i": 60,
+  "en": "Liugong Island",
+  "zh": "刘公岛",
+  "keys": [
+   "route_weihai_attr_1"
+  ]
+ },
+ {
+  "i": 61,
+  "en": "Weihai seafood",
+  "zh": "威海海鲜",
+  "keys": [
+   "route_weihai_food_1"
+  ]
+ },
+ {
+  "i": 62,
+  "en": "Coastal road",
+  "zh": "环海路",
+  "keys": [
+   "route_weihai_attr_2"
+  ]
+ },
+ {
+  "i": 63,
+  "en": "Mackerel dumplings",
+  "zh": "鲅鱼饺子",
+  "keys": [
+   "route_weihai_food_2"
+  ]
+ },
+ {
+  "i": 64,
+  "en": "Zhoushan",
+  "zh": "舟山",
+  "keys": [
+   "route_zhoushan_city"
+  ]
+ },
+ {
+  "i": 65,
+  "en": "Zhoushan · Putuo",
+  "zh": "舟山 · 普陀海天",
+  "keys": [
+   "route_zhoushan_name"
+  ]
+ },
+ {
+  "i": 66,
+  "en": "An archipelago with Putuo Buddhist island and East Sea fisheries.",
+  "zh": "群岛之城，普陀山观音道场与东海渔场。",
+  "keys": [
+   "route_zhoushan_desc"
+  ]
+ },
+ {
+  "i": 67,
+  "en": "Mount Putuo",
+  "zh": "普陀山",
+  "keys": [
+   "route_zhoushan_attr_1"
+  ]
+ },
+ {
+  "i": 68,
+  "en": "Seafood noodles",
+  "zh": "舟山海鲜面",
+  "keys": [
+   "route_zhoushan_food_1"
+  ]
+ },
+ {
+  "i": 69,
+  "en": "Zhujiajian",
+  "zh": "朱家尖",
+  "keys": [
+   "route_zhoushan_attr_2"
+  ]
+ },
+ {
+  "i": 70,
+  "en": "Swimming crab",
+  "zh": "梭子蟹",
+  "keys": [
+   "route_zhoushan_food_2"
+  ]
+ },
+ {
+  "i": 71,
+  "en": "Jiaxing",
+  "zh": "嘉兴",
+  "keys": [
+   "route_jiaxing_city"
+  ]
+ },
+ {
+  "i": 72,
+  "en": "Jiaxing · Wuzhen Water Town",
+  "zh": "嘉兴 · 乌镇水乡",
+  "keys": [
+   "route_jiaxing_name"
+  ]
+ },
+ {
+  "i": 73,
+  "en": "Jiangnan water towns: Wuzhen, Xitang and South Lake.",
+  "zh": "江南水乡，乌镇、西塘与南湖红船。",
+  "keys": [
+   "route_jiaxing_desc"
+  ]
+ },
+ {
+  "i": 74,
+  "en": "Wuzhen",
+  "zh": "乌镇",
+  "keys": [
+   "route_jiaxing_attr_1"
+  ]
+ },
+ {
+  "i": 75,
+  "en": "Jiaxing zongzi",
+  "zh": "嘉兴粽子",
+  "keys": [
+   "route_jiaxing_food_1"
+  ]
+ },
+ {
+  "i": 76,
+  "en": "Xitang",
+  "zh": "西塘",
+  "keys": [
+   "route_jiaxing_attr_2"
+  ]
+ },
+ {
+  "i": 77,
+  "en": "South Lake water chestnut",
+  "zh": "南湖菱",
+  "keys": [
+   "route_jiaxing_food_2"
+  ]
+ },
+ {
+  "i": 78,
+  "en": "Huzhou",
+  "zh": "湖州",
+  "keys": [
+   "route_huzhou_city"
+  ]
+ },
+ {
+  "i": 79,
+  "en": "Huzhou · Moganshan",
+  "zh": "湖州 · 莫干山",
+  "keys": [
+   "route_huzhou_name"
+  ]
+ },
+ {
+  "i": 80,
+  "en": "Bamboo hills and Moganshan guesthouses by Taihu, plus Nanxun old town.",
+  "zh": "太湖边的竹海与莫干山民宿，南浔古镇。",
+  "keys": [
+   "route_huzhou_desc"
+  ]
+ },
+ {
+  "i": 81,
+  "en": "Moganshan",
+  "zh": "莫干山",
+  "keys": [
+   "route_huzhou_attr_1"
+  ]
+ },
+ {
+  "i": 82,
+  "en": "Huzhou wonton",
+  "zh": "湖州大馄饨",
+  "keys": [
+   "route_huzhou_food_1"
+  ]
+ },
+ {
+  "i": 83,
+  "en": "Nanxun",
+  "zh": "南浔古镇",
+  "keys": [
+   "route_huzhou_attr_2"
+  ]
+ },
+ {
+  "i": 84,
+  "en": "Taihu icefish",
+  "zh": "太湖银鱼",
+  "keys": [
+   "route_huzhou_food_2"
+  ]
+ },
+ {
+  "i": 85,
+  "en": "Wenzhou",
+  "zh": "温州",
+  "keys": [
+   "route_wenzhou_city"
+  ]
+ },
+ {
+  "i": 86,
+  "en": "Wenzhou · Yandang",
+  "zh": "温州 · 雁荡山水",
+  "keys": [
+   "route_wenzhou_name"
+  ]
+ },
+ {
+  "i": 87,
+  "en": "Yandang's peaks and waterfalls, ancient villages along Nanxi River.",
+  "zh": "雁荡山奇峰飞瀑，楠溪江古村落。",
+  "keys": [
+   "route_wenzhou_desc"
+  ]
+ },
+ {
+  "i": 88,
+  "en": "Yandang Mountain",
+  "zh": "雁荡山",
+  "keys": [
+   "route_wenzhou_attr_1"
+  ]
+ },
+ {
+  "i": 89,
+  "en": "Wenzhou fish balls",
+  "zh": "温州鱼丸",
+  "keys": [
+   "route_wenzhou_food_1"
+  ]
+ },
+ {
+  "i": 90,
+  "en": "Nanxi River",
+  "zh": "楠溪江",
+  "keys": [
+   "route_wenzhou_attr_2"
+  ]
+ },
+ {
+  "i": 91,
+  "en": "Dengzhan cake",
+  "zh": "灯盏糕",
+  "keys": [
+   "route_wenzhou_food_2"
+  ]
+ },
+ {
+  "i": 92,
+  "en": "Wuyishan",
+  "zh": "武夷山",
+  "keys": [
+   "route_wuyishan_city"
+  ]
+ },
+ {
+  "i": 93,
+  "en": "Wuyishan · Nine-Bend River",
+  "zh": "武夷山 · 九曲溪",
+  "keys": [
+   "route_wuyishan_name"
+  ]
+ },
+ {
+  "i": 94,
+  "en": "Danxia scenery and rock tea, drifting the Nine-Bend River by raft.",
+  "zh": "丹霞山水与岩茶，竹筏漂九曲溪。",
+  "keys": [
+   "route_wuyishan_desc"
+  ]
+ },
+ {
+  "i": 95,
+  "en": "Nine-Bend River",
+  "zh": "九曲溪",
+  "keys": [
+   "route_wuyishan_attr_1"
+  ]
+ },
+ {
+  "i": 96,
+  "en": "Wuyi rock tea",
+  "zh": "武夷岩茶",
+  "keys": [
+   "route_wuyishan_food_1",
+   "route_wuyishan_shop_1"
+  ]
+ },
+ {
+  "i": 97,
+  "en": "Tianyou Peak",
+  "zh": "天游峰",
+  "keys": [
+   "route_wuyishan_attr_2"
+  ]
+ },
+ {
+  "i": 98,
+  "en": "Smoked goose",
+  "zh": "熏鹅",
+  "keys": [
+   "route_wuyishan_food_2"
+  ]
+ },
+ {
+  "i": 99,
+  "en": "Fuzhou",
+  "zh": "福州",
+  "keys": [
+   "route_fuzhou_city"
+  ]
+ },
+ {
+  "i": 100,
+  "en": "Fuzhou · Three Lanes",
+  "zh": "福州 · 三坊七巷",
+  "keys": [
+   "route_fuzhou_name"
+  ]
+ },
+ {
+  "i": 101,
+  "en": "Banyan city lanes, Three Lanes and Seven Alleys, Gushan temple.",
+  "zh": "榕城古巷，三坊七巷与鼓山涌泉寺。",
+  "keys": [
+   "route_fuzhou_desc"
+  ]
+ },
+ {
+  "i": 102,
+  "en": "Three Lanes and Seven Alleys",
+  "zh": "三坊七巷",
+  "keys": [
+   "route_fuzhou_attr_1"
+  ]
+ },
+ {
+  "i": 103,
+  "en": "Fuzhou fish balls",
+  "zh": "福州鱼丸",
+  "keys": [
+   "route_fuzhou_food_1"
+  ]
+ },
+ {
+  "i": 104,
+  "en": "Gushan",
+  "zh": "鼓山",
+  "keys": [
+   "route_fuzhou_attr_2"
+  ]
+ },
+ {
+  "i": 105,
+  "en": "Buddha Jumps Over the Wall",
+  "zh": "佛跳墙",
+  "keys": [
+   "route_fuzhou_food_2"
+  ]
+ },
+ {
+  "i": 106,
+  "en": "Yichang",
+  "zh": "宜昌",
+  "keys": [
+   "route_yichang_city"
+  ]
+ },
+ {
+  "i": 107,
+  "en": "Yichang · Three Gorges",
+  "zh": "宜昌 · 三峡大坝",
+  "keys": [
+   "route_yichang_name"
+  ]
+ },
+ {
+  "i": 108,
+  "en": "Gateway to the Three Gorges: the dam, Xiling Gorge and Qingjiang.",
+  "zh": "三峡门户，大坝、西陵峡与清江画廊。",
+  "keys": [
+   "route_yichang_desc"
+  ]
+ },
+ {
+  "i": 109,
+  "en": "Three Gorges Dam",
+  "zh": "三峡大坝",
+  "keys": [
+   "route_yichang_attr_1"
+  ]
+ },
+ {
+  "i": 110,
+  "en": "Yichang liangxia",
+  "zh": "宜昌凉虾",
+  "keys": [
+   "route_yichang_food_1"
+  ]
+ },
+ {
+  "i": 111,
+  "en": "Xiling Gorge",
+  "zh": "西陵峡",
+  "keys": [
+   "route_yichang_attr_2"
+  ]
+ },
+ {
+  "i": 112,
+  "en": "Yangtze fish",
+  "zh": "长江肥鱼",
+  "keys": [
+   "route_yichang_food_2"
+  ]
+ },
+ {
+  "i": 113,
+  "en": "Shiyan",
+  "zh": "十堰",
+  "keys": [
+   "route_shiyan_city"
+  ]
+ },
+ {
+  "i": 114,
+  "en": "Shiyan · Wudang",
+  "zh": "十堰 · 武当山",
+  "keys": [
+   "route_shiyan_name"
+  ]
+ },
+ {
+  "i": 115,
+  "en": "The Taoist mountain of Wudang, taiji and ancient halls.",
+  "zh": "道教名山武当，太极与古建筑群。",
+  "keys": [
+   "route_shiyan_desc"
+  ]
+ },
+ {
+  "i": 116,
+  "en": "Wudang Golden Summit",
+  "zh": "武当山金顶",
+  "keys": [
+   "route_shiyan_attr_1"
+  ]
+ },
+ {
+  "i": 117,
+  "en": "Taoist vegetarian",
+  "zh": "武当道家斋",
+  "keys": [
+   "route_shiyan_food_1"
+  ]
+ },
+ {
+  "i": 118,
+  "en": "Zixiao Palace",
+  "zh": "紫霄宫",
+  "keys": [
+   "route_shiyan_attr_2"
+  ]
+ },
+ {
+  "i": 119,
+  "en": "Yunyang soup",
+  "zh": "郧阳三合汤",
+  "keys": [
+   "route_shiyan_food_2"
+  ]
+ },
+ {
+  "i": 120,
+  "en": "Enshi",
+  "zh": "恩施",
+  "keys": [
+   "route_enshi_city"
+  ]
+ },
+ {
+  "i": 121,
+  "en": "Enshi · Grand Canyon",
+  "zh": "恩施 · 大峡谷",
+  "keys": [
+   "route_enshi_name"
+  ]
+ },
+ {
+  "i": 122,
+  "en": "Karst canyons, Tujia villages and the Qingjiang river.",
+  "zh": "喀斯特峡谷与土家村寨，清江山水。",
+  "keys": [
+   "route_enshi_desc"
+  ]
+ },
+ {
+  "i": 123,
+  "en": "Enshi Grand Canyon",
+  "zh": "恩施大峡谷",
+  "keys": [
+   "route_enshi_attr_1"
+  ]
+ },
+ {
+  "i": 124,
+  "en": "Tujia cured pork",
+  "zh": "土家腊肉",
+  "keys": [
+   "route_enshi_food_1"
+  ]
+ },
+ {
+  "i": 125,
+  "en": "Tenglong Cave",
+  "zh": "腾龙洞",
+  "keys": [
+   "route_enshi_attr_2"
+  ]
+ },
+ {
+  "i": 126,
+  "en": "Hezha",
+  "zh": "合渣",
+  "keys": [
+   "route_enshi_food_2"
+  ]
+ },
+ {
+  "i": 127,
+  "en": "Shennongjia",
+  "zh": "神农架",
+  "keys": [
+   "route_shennongjia_city"
+  ]
+ },
+ {
+  "i": 128,
+  "en": "Shennongjia · Primeval Forest",
+  "zh": "神农架 · 原始森林",
+  "keys": [
+   "route_shennongjia_name"
+  ]
+ },
+ {
+  "i": 129,
+  "en": "The roof of central China: forests, meadows and golden monkeys.",
+  "zh": "华中屋脊，原始森林、高山草甸与金丝猴。",
+  "keys": [
+   "route_shennongjia_desc"
+  ]
+ },
+ {
+  "i": 130,
+  "en": "Shennong Peak",
+  "zh": "神农顶",
+  "keys": [
+   "route_shennongjia_attr_1"
+  ]
+ },
+ {
+  "i": 131,
+  "en": "Local farm dishes",
+  "zh": "神农架土菜",
+  "keys": [
+   "route_shennongjia_food_1"
+  ]
+ },
+ {
+  "i": 132,
+  "en": "Dajiuhu wetland",
+  "zh": "大九湖",
+  "keys": [
+   "route_shennongjia_attr_2"
+  ]
+ },
+ {
+  "i": 133,
+  "en": "Lazy tofu",
+  "zh": "懒豆腐",
+  "keys": [
+   "route_shennongjia_food_2"
+  ]
+ },
+ {
+  "i": 134,
+  "en": "Beihai",
+  "zh": "北海",
+  "keys": [
+   "route_beihai_city"
+  ]
+ },
+ {
+  "i": 135,
+  "en": "Beihai · Weizhou Island",
+  "zh": "北海 · 涠洲岛",
+  "keys": [
+   "route_beihai_name"
+  ]
+ },
+ {
+  "i": 136,
+  "en": "Silver Beach, Weizhou volcanic coast, seafood and old arcade streets.",
+  "zh": "银滩与涠洲岛火山海岸，海鲜与骑楼老街。",
+  "keys": [
+   "route_beihai_desc"
+  ]
+ },
+ {
+  "i": 137,
+  "en": "Silver Beach",
+  "zh": "银滩",
+  "keys": [
+   "route_beihai_attr_1"
+  ]
+ },
+ {
+  "i": 138,
+  "en": "Beihai seafood",
+  "zh": "北海海鲜",
+  "keys": [
+   "route_beihai_food_1"
+  ]
+ },
+ {
+  "i": 139,
+  "en": "Weizhou Island",
+  "zh": "涠洲岛",
+  "keys": [
+   "route_beihai_attr_2"
+  ]
+ },
+ {
+  "i": 140,
+  "en": "Sandworm",
+  "zh": "沙虫",
+  "keys": [
+   "route_beihai_food_2"
+  ]
+ },
+ {
+  "i": 141,
+  "en": "Yangshuo",
+  "zh": "阳朔",
+  "keys": [
+   "route_yangshuo_city"
+  ]
+ },
+ {
+  "i": 142,
+  "en": "Yangshuo · Li River Countryside",
+  "zh": "阳朔 · 漓江田园",
+  "keys": [
+   "route_yangshuo_name"
+  ]
+ },
+ {
+  "i": 143,
+  "en": "Karst countryside, cycling lanes and West Street nights.",
+  "zh": "漓江山水与田园骑行，西街夜色。",
+  "keys": [
+   "route_yangshuo_desc"
+  ]
+ },
+ {
+  "i": 144,
+  "en": "Yulong River",
+  "zh": "遇龙河",
+  "keys": [
+   "route_yangshuo_attr_1"
+  ]
+ },
+ {
+  "i": 145,
+  "en": "Beer fish",
+  "zh": "啤酒鱼",
+  "keys": [
+   "route_yangshuo_food_1"
+  ]
+ },
+ {
+  "i": 146,
+  "en": "Ten-Mile Gallery",
+  "zh": "十里画廊",
+  "keys": [
+   "route_yangshuo_attr_2"
+  ]
+ },
+ {
+  "i": 147,
+  "en": "Stuffed snails",
+  "zh": "田螺酿",
+  "keys": [
+   "route_yangshuo_food_2"
+  ]
+ },
+ {
+  "i": 148,
+  "en": "Zhuhai",
+  "zh": "珠海",
+  "keys": [
+   "route_zhuhai_city"
+  ]
+ },
+ {
+  "i": 149,
+  "en": "Zhuhai · Islands",
+  "zh": "珠海 · 海岛与长隆",
+  "keys": [
+   "route_zhuhai_name"
+  ]
+ },
+ {
+  "i": 150,
+  "en": "A romantic coast: Lovers' Road, islands and the ocean park.",
+  "zh": "浪漫海滨城市，情侣路、外伶仃岛与海洋王国。",
+  "keys": [
+   "route_zhuhai_desc"
+  ]
+ },
+ {
+  "i": 151,
+  "en": "Lovers' Road",
+  "zh": "情侣路",
+  "keys": [
+   "route_zhuhai_attr_1"
+  ]
+ },
+ {
+  "i": 152,
+  "en": "Zhuhai seafood",
+  "zh": "珠海海鲜",
+  "keys": [
+   "route_zhuhai_food_1"
+  ]
+ },
+ {
+  "i": 153,
+  "en": "Wailingding Island",
+  "zh": "外伶仃岛",
+  "keys": [
+   "route_zhuhai_attr_2"
+  ]
+ },
+ {
+  "i": 154,
+  "en": "Hengqin oysters",
+  "zh": "横琴蚝",
+  "keys": [
+   "route_zhuhai_food_2"
+  ]
+ },
+ {
+  "i": 155,
+  "en": "Foshan",
+  "zh": "佛山",
+  "keys": [
+   "route_foshan_city"
+  ]
+ },
+ {
+  "i": 156,
+  "en": "Foshan · Kung Fu & Ceramics",
+  "zh": "佛山 · 功夫与陶艺",
+  "keys": [
+   "route_foshan_name"
+  ]
+ },
+ {
+  "i": 157,
+  "en": "Home of kung fu masters, ancestral temple, kilns and Shunde food.",
+  "zh": "黄飞鸿与叶问故里，祖庙、南风古灶与顺德美食。",
+  "keys": [
+   "route_foshan_desc"
+  ]
+ },
+ {
+  "i": 158,
+  "en": "Foshan Ancestral Temple",
+  "zh": "佛山祖庙",
+  "keys": [
+   "route_foshan_attr_1"
+  ]
+ },
+ {
+  "i": 159,
+  "en": "Shunde milk pudding",
+  "zh": "顺德双皮奶",
+  "keys": [
+   "route_foshan_food_1"
+  ]
+ },
+ {
+  "i": 160,
+  "en": "Nanfeng Kiln",
+  "zh": "南风古灶",
+  "keys": [
+   "route_foshan_attr_2"
+  ]
+ },
+ {
+  "i": 161,
+  "en": "Mangong cake",
+  "zh": "佛山盲公饼",
+  "keys": [
+   "route_foshan_food_2"
+  ]
+ },
+ {
+  "i": 162,
+  "en": "Shantou",
+  "zh": "汕头",
+  "keys": [
+   "route_shantou_city"
+  ]
+ },
+ {
+  "i": 163,
+  "en": "Shantou · Old Town & Beef",
+  "zh": "汕头 · 老城与牛肉",
+  "keys": [
+   "route_shantou_name"
+  ]
+ },
+ {
+  "i": 164,
+  "en": "A Chaoshan food city: arcade old town and beef hotpot.",
+  "zh": "潮汕美食之城，小公园骑楼与牛肉火锅。",
+  "keys": [
+   "route_shantou_desc"
+  ]
+ },
+ {
+  "i": 165,
+  "en": "Little Park",
+  "zh": "小公园",
+  "keys": [
+   "route_shantou_attr_1"
+  ]
+ },
+ {
+  "i": 166,
+  "en": "Beef hotpot",
+  "zh": "汕头牛肉火锅",
+  "keys": [
+   "route_shantou_food_1"
+  ]
+ },
+ {
+  "i": 167,
+  "en": "Nan'ao Island",
+  "zh": "南澳岛",
+  "keys": [
+   "route_shantou_attr_2"
+  ]
+ },
+ {
+  "i": 168,
+  "en": "Oyster omelette",
+  "zh": "蚝烙",
+  "keys": [
+   "route_shantou_food_2"
+  ]
+ },
+ {
+  "i": 169,
+  "en": "Zhaoqing",
+  "zh": "肇庆",
+  "keys": [
+   "route_zhaoqing_city"
+  ]
+ },
+ {
+  "i": 170,
+  "en": "Zhaoqing · Seven Star Crags",
+  "zh": "肇庆 · 七星岩",
+  "keys": [
+   "route_zhaoqing_name"
+  ]
+ },
+ {
+  "i": 171,
+  "en": "Star Lake, Dinghu Mountain and the home of Duan inkstones.",
+  "zh": "星湖七星岩与鼎湖山，端砚故里。",
+  "keys": [
+   "route_zhaoqing_desc"
+  ]
+ },
+ {
+  "i": 172,
+  "en": "Seven Star Crags",
+  "zh": "七星岩",
+  "keys": [
+   "route_zhaoqing_attr_1"
+  ]
+ },
+ {
+  "i": 173,
+  "en": "Zhaoqing zongzi",
+  "zh": "肇庆裹蒸粽",
+  "keys": [
+   "route_zhaoqing_food_1"
+  ]
+ },
+ {
+  "i": 174,
+  "en": "Dinghu Mountain",
+  "zh": "鼎湖山",
+  "keys": [
+   "route_zhaoqing_attr_2"
+  ]
+ },
+ {
+  "i": 175,
+  "en": "Wenqing carp",
+  "zh": "文㞧鲤",
+  "keys": [
+   "route_zhaoqing_food_2"
+  ]
+ },
+ {
+  "i": 176,
+  "en": "Shaoguan",
+  "zh": "韶关",
+  "keys": [
+   "route_shaoguan_city"
+  ]
+ },
+ {
+  "i": 177,
+  "en": "Shaoguan · Danxia",
+  "zh": "韶关 · 丹霞山",
+  "keys": [
+   "route_shaoguan_name"
+  ]
+ },
+ {
+  "i": 178,
+  "en": "The type locality of Danxia landform, red cliffs and Nanhua Temple.",
+  "zh": "丹霞地貌命名地，赤壁丹崖与南华寺。",
+  "keys": [
+   "route_shaoguan_desc"
+  ]
+ },
+ {
+  "i": 179,
+  "en": "Mount Danxia",
+  "zh": "丹霞山",
+  "keys": [
+   "route_shaoguan_attr_1"
+  ]
+ },
+ {
+  "i": 180,
+  "en": "Stuffed tofu",
+  "zh": "韶关酿豆腐",
+  "keys": [
+   "route_shaoguan_food_1"
+  ]
+ },
+ {
+  "i": 181,
+  "en": "Nanhua Temple",
+  "zh": "南华寺",
+  "keys": [
+   "route_shaoguan_attr_2"
+  ]
+ },
+ {
+  "i": 182,
+  "en": "Cold tripe",
+  "zh": "龙归冷水肚",
+  "keys": [
+   "route_shaoguan_food_2"
+  ]
+ },
+ {
+  "i": 183,
+  "en": "Chenzhou",
+  "zh": "郴州",
+  "keys": [
+   "route_chenzhou_city"
+  ]
+ },
+ {
+  "i": 184,
+  "en": "Chenzhou · Dongjiang Lake",
+  "zh": "郴州 · 东江湖",
+  "keys": [
+   "route_chenzhou_name"
+  ]
+ },
+ {
+  "i": 185,
+  "en": "Misty Dongjiang, Gaoyiling Danxia and Mangshan forest.",
+  "zh": "雾漫小东江与高椅岭丹霞，莽山森林。",
+  "keys": [
+   "route_chenzhou_desc"
+  ]
+ },
+ {
+  "i": 186,
+  "en": "Dongjiang Lake",
+  "zh": "东江湖",
+  "keys": [
+   "route_chenzhou_attr_1"
+  ]
+ },
+ {
+  "i": 187,
+  "en": "Fish noodles",
+  "zh": "栖凤渡鱼粉",
+  "keys": [
+   "route_chenzhou_food_1"
+  ]
+ },
+ {
+  "i": 188,
+  "en": "Gaoyiling",
+  "zh": "高椅岭",
+  "keys": [
+   "route_chenzhou_attr_2"
+  ]
+ },
+ {
+  "i": 189,
+  "en": "Linwu duck",
+  "zh": "临武鸭",
+  "keys": [
+   "route_chenzhou_food_2"
+  ]
+ },
+ {
+  "i": 190,
+  "en": "Hengyang",
+  "zh": "衡阳",
+  "keys": [
+   "route_hengyang_city"
+  ]
+ },
+ {
+  "i": 191,
+  "en": "Hengyang · Mount Heng",
+  "zh": "衡阳 · 南岳衡山",
+  "keys": [
+   "route_hengyang_name"
+  ]
+ },
+ {
+  "i": 192,
+  "en": "Mount Heng, Zhurong Peak and the Grand Temple.",
+  "zh": "南岳衡山，祝融峰与南岳大庙。",
+  "keys": [
+   "route_hengyang_desc"
+  ]
+ },
+ {
+  "i": 193,
+  "en": "Grand Temple",
+  "zh": "南岳大庙",
+  "keys": [
+   "route_hengyang_attr_1"
+  ]
+ },
+ {
+  "i": 194,
+  "en": "Hengyang fish noodles",
+  "zh": "衡阳鱼粉",
+  "keys": [
+   "route_hengyang_food_1"
+  ]
+ },
+ {
+  "i": 195,
+  "en": "Zhurong Peak",
+  "zh": "祝融峰",
+  "keys": [
+   "route_hengyang_attr_2"
+  ]
+ },
+ {
+  "i": 196,
+  "en": "Hengdong dishes",
+  "zh": "衡东土菜",
+  "keys": [
+   "route_hengyang_food_2"
+  ]
+ },
+ {
+  "i": 197,
+  "en": "Yueyang",
+  "zh": "岳阳",
+  "keys": [
+   "route_yueyang_city"
+  ]
+ },
+ {
+  "i": 198,
+  "en": "Yueyang · Dongting & Tower",
+  "zh": "岳阳 · 洞庭岳阳楼",
+  "keys": [
+   "route_yueyang_name"
+  ]
+ },
+ {
+  "i": 199,
+  "en": "Yueyang Tower on Dongting Lake, Junshan island and lake fish.",
+  "zh": "岳阳楼与洞庭湖，君山岛与湖鲜。",
+  "keys": [
+   "route_yueyang_desc"
+  ]
+ },
+ {
+  "i": 200,
+  "en": "Yueyang Tower",
+  "zh": "岳阳楼",
+  "keys": [
+   "route_yueyang_attr_1"
+  ]
+ },
+ {
+  "i": 201,
+  "en": "Dongting icefish",
+  "zh": "洞庭银鱼",
+  "keys": [
+   "route_yueyang_food_1"
+  ]
+ },
+ {
+  "i": 202,
+  "en": "Junshan Island",
+  "zh": "君山岛",
+  "keys": [
+   "route_yueyang_attr_2"
+  ]
+ },
+ {
+  "i": 203,
+  "en": "Yueyang barbecue",
+  "zh": "岳阳烧烤",
+  "keys": [
+   "route_yueyang_food_2"
+  ]
+ },
+ {
+  "i": 204,
+  "en": "Zhangye",
+  "zh": "张掖",
+  "keys": [
+   "route_zhangye_city"
+  ]
+ },
+ {
+  "i": 205,
+  "en": "Zhangye · Rainbow Danxia",
+  "zh": "张掖 · 七彩丹霞",
+  "keys": [
+   "route_zhangye_name"
+  ]
+ },
+ {
+  "i": 206,
+  "en": "Rainbow Danxia, Mati Temple and a Hexi Corridor oasis.",
+  "zh": "七彩丹霞与马蹄寺，河西走廊绿洲。",
+  "keys": [
+   "route_zhangye_desc"
+  ]
+ },
+ {
+  "i": 207,
+  "en": "Rainbow Danxia",
+  "zh": "七彩丹霞",
+  "keys": [
+   "route_zhangye_attr_1"
+  ]
+ },
+ {
+  "i": 208,
+  "en": "Cuoyu noodles",
+  "zh": "张掖搓鱼面",
+  "keys": [
+   "route_zhangye_food_1"
+  ]
+ },
+ {
+  "i": 209,
+  "en": "Mati Temple",
+  "zh": "马蹄寺",
+  "keys": [
+   "route_zhangye_attr_2"
+  ]
+ },
+ {
+  "i": 210,
+  "en": "Linze dates",
+  "zh": "临泽小枣",
+  "keys": [
+   "route_zhangye_food_2"
+  ]
+ },
+ {
+  "i": 211,
+  "en": "Jiayuguan",
+  "zh": "嘉峪关",
+  "keys": [
+   "route_jiayuguan_city"
+  ]
+ },
+ {
+  "i": 212,
+  "en": "Jiayuguan · Great Wall Pass",
+  "zh": "嘉峪关 · 天下第一关",
+  "keys": [
+   "route_jiayuguan_name"
+  ]
+ },
+ {
+  "i": 213,
+  "en": "The western pass of the Ming Great Wall amid the Gobi.",
+  "zh": "明长城西端雄关，城楼与戈壁长城。",
+  "keys": [
+   "route_jiayuguan_desc"
+  ]
+ },
+ {
+  "i": 214,
+  "en": "Jiayuguan Pass",
+  "zh": "嘉峪关关城",
+  "keys": [
+   "route_jiayuguan_attr_1"
+  ]
+ },
+ {
+  "i": 215,
+  "en": "Grilled lamb",
+  "zh": "嘉峪关烤肉",
+  "keys": [
+   "route_jiayuguan_food_1"
+  ]
+ },
+ {
+  "i": 216,
+  "en": "Overhanging Great Wall",
+  "zh": "悬壁长城",
+  "keys": [
+   "route_jiayuguan_attr_2"
+  ]
+ },
+ {
+  "i": 217,
+  "en": "Huguo stew",
+  "zh": "糊锅",
+  "keys": [
+   "route_jiayuguan_food_2"
+  ]
+ },
+ {
+  "i": 218,
+  "en": "Tianshui",
+  "zh": "天水",
+  "keys": [
+   "route_tianshui_city"
+  ]
+ },
+ {
+  "i": 219,
+  "en": "Tianshui · Maijishan",
+  "zh": "天水 · 麦积山石窟",
+  "keys": [
+   "route_tianshui_name"
+  ]
+ },
+ {
+  "i": 220,
+  "en": "Maijishan clay grottoes, Fuxi Temple and green Gansu.",
+  "zh": "麦积山泥塑石窟与伏羲庙，陇上江南。",
+  "keys": [
+   "route_tianshui_desc"
+  ]
+ },
+ {
+  "i": 221,
+  "en": "Maijishan Grottoes",
+  "zh": "麦积山石窟",
+  "keys": [
+   "route_tianshui_attr_1"
+  ]
+ },
+ {
+  "i": 222,
+  "en": "Tianshui guagua",
+  "zh": "天水呱呱",
+  "keys": [
+   "route_tianshui_food_1"
+  ]
+ },
+ {
+  "i": 223,
+  "en": "Fuxi Temple",
+  "zh": "伏羲庙",
+  "keys": [
+   "route_tianshui_attr_2"
+  ]
+ },
+ {
+  "i": 224,
+  "en": "Jiangshui noodles",
+  "zh": "浆水面",
+  "keys": [
+   "route_tianshui_food_2"
+  ]
+ },
+ {
+  "i": 225,
+  "en": "Turpan",
+  "zh": "吐鲁番",
+  "keys": [
+   "route_turpan_city"
+  ]
+ },
+ {
+  "i": 226,
+  "en": "Turpan · Flaming Mountains",
+  "zh": "吐鲁番 · 火焰山",
+  "keys": [
+   "route_turpan_name"
+  ]
+ },
+ {
+  "i": 227,
+  "en": "Flaming Mountains, Grape Valley and Jiaohe ruins on the Silk Road.",
+  "zh": "火焰山、葡萄沟与交河故城，丝路绿洲。",
+  "keys": [
+   "route_turpan_desc"
+  ]
+ },
+ {
+  "i": 228,
+  "en": "Flaming Mountains",
+  "zh": "火焰山",
+  "keys": [
+   "route_turpan_attr_1"
+  ]
+ },
+ {
+  "i": 229,
+  "en": "Grape Valley fruit",
+  "zh": "葡萄沟水果",
+  "keys": [
+   "route_turpan_food_1"
+  ]
+ },
+ {
+  "i": 230,
+  "en": "Jiaohe ruins",
+  "zh": "交河故城",
+  "keys": [
+   "route_turpan_attr_2"
+  ]
+ },
+ {
+  "i": 231,
+  "en": "Big-plate chicken",
+  "zh": "大盘鸡",
+  "keys": [
+   "route_turpan_food_2"
+  ]
+ },
+ {
+  "i": 232,
+  "en": "Altay",
+  "zh": "阿勒泰",
+  "keys": [
+   "route_altay_city"
+  ]
+ },
+ {
+  "i": 233,
+  "en": "Altay · Kanas",
+  "zh": "阿勒泰 · 喀纳斯",
+  "keys": [
+   "route_altay_name"
+  ]
+ },
+ {
+  "i": 234,
+  "en": "Kanas Lake, Hemu village and Tuva culture in autumn.",
+  "zh": "喀纳斯湖与禾木村，北疆秋色与图瓦人。",
+  "keys": [
+   "route_altay_desc"
+  ]
+ },
+ {
+  "i": 235,
+  "en": "Kanas Lake",
+  "zh": "喀纳斯湖",
+  "keys": [
+   "route_altay_attr_1"
+  ]
+ },
+ {
+  "i": 236,
+  "en": "Hand-grabbed lamb",
+  "zh": "手抓肉",
+  "keys": [
+   "route_altay_food_1"
+  ]
+ },
+ {
+  "i": 237,
+  "en": "Hemu Village",
+  "zh": "禾木村",
+  "keys": [
+   "route_altay_attr_2"
+  ]
+ },
+ {
+  "i": 238,
+  "en": "Dried cheese",
+  "zh": "奶疙瘩",
+  "keys": [
+   "route_altay_food_2"
+  ]
+ },
+ {
+  "i": 239,
+  "en": "Yan'an",
+  "zh": "延安",
+  "keys": [
+   "route_yanan_city"
+  ]
+ },
+ {
+  "i": 240,
+  "en": "Yan'an · Pagoda Hill",
+  "zh": "延安 · 宝塔山",
+  "keys": [
+   "route_yanan_name"
+  ]
+ },
+ {
+  "i": 241,
+  "en": "A revolutionary shrine: Pagoda Hill, Zaoyuan and the loess plateau.",
+  "zh": "革命圣地，宝塔山、枣园与黄土高原。",
+  "keys": [
+   "route_yanan_desc"
+  ]
+ },
+ {
+  "i": 242,
+  "en": "Pagoda Hill",
+  "zh": "宝塔山",
+  "keys": [
+   "route_yanan_attr_1"
+  ]
+ },
+ {
+  "i": 243,
+  "en": "Millet porridge",
+  "zh": "延安小米粥",
+  "keys": [
+   "route_yanan_food_1"
+  ]
+ },
+ {
+  "i": 244,
+  "en": "Zaoyuan",
+  "zh": "枣园",
+  "keys": [
+   "route_yanan_attr_2"
+  ]
+ },
+ {
+  "i": 245,
+  "en": "Lamb paomo",
+  "zh": "羊肉泡馍",
+  "keys": [
+   "route_yanan_food_2"
+  ]
+ },
+ {
+  "i": 246,
+  "en": "Shigatse",
+  "zh": "日喀则",
+  "keys": [
+   "route_shigatse_city"
+  ]
+ },
+ {
+  "i": 247,
+  "en": "Shigatse · Tashilhunpo",
+  "zh": "日喀则 · 扎什伦布寺",
+  "keys": [
+   "route_shigatse_name"
+  ]
+ },
+ {
+  "i": 248,
+  "en": "Center of Tsang: Tashilhunpo Monastery and the gateway to Everest.",
+  "zh": "后藏中心，扎什伦布寺与珠峰门户。",
+  "keys": [
+   "route_shigatse_desc"
+  ]
+ },
+ {
+  "i": 249,
+  "en": "Tashilhunpo Monastery",
+  "zh": "扎什伦布寺",
+  "keys": [
+   "route_shigatse_attr_1"
+  ]
+ },
+ {
+  "i": 250,
+  "en": "Tibetan noodles",
+  "zh": "藏面",
+  "keys": [
+   "route_shigatse_food_1"
+  ]
+ },
+ {
+  "i": 251,
+  "en": "Everest Base Camp",
+  "zh": "珠峰大本营",
+  "keys": [
+   "route_shigatse_attr_2"
+  ]
+ },
+ {
+  "i": 252,
+  "en": "Butter tea",
+  "zh": "酥油茶",
+  "keys": [
+   "route_shigatse_food_2"
+  ]
+ },
+ {
+  "i": 253,
+  "en": "Tengchong",
+  "zh": "腾冲",
+  "keys": [
+   "route_tengchong_city"
+  ]
+ },
+ {
+  "i": 254,
+  "en": "Tengchong · Volcanoes & Hot Springs",
+  "zh": "腾冲 · 火山热海",
+  "keys": [
+   "route_tengchong_name"
+  ]
+ },
+ {
+  "i": 255,
+  "en": "Volcanoes, hot springs, Heshun old town and ginkgo autumn.",
+  "zh": "火山地热与和顺古镇，银杏村秋色。",
+  "keys": [
+   "route_tengchong_desc"
+  ]
+ },
+ {
+  "i": 256,
+  "en": "Hot Sea",
+  "zh": "热海",
+  "keys": [
+   "route_tengchong_attr_1"
+  ]
+ },
+ {
+  "i": 257,
+  "en": "Dajiujia",
+  "zh": "大救驾",
+  "keys": [
+   "route_tengchong_food_1"
+  ]
+ },
+ {
+  "i": 258,
+  "en": "Heshun",
+  "zh": "和顺古镇",
+  "keys": [
+   "route_tengchong_attr_2"
+  ]
+ },
+ {
+  "i": 259,
+  "en": "Ersi noodles",
+  "zh": "腾冲饵丝",
+  "keys": [
+   "route_tengchong_food_2"
+  ]
+ },
+ {
+  "i": 260,
+  "en": "Anshun",
+  "zh": "安顺",
+  "keys": [
+   "route_anshun_city"
+  ]
+ },
+ {
+  "i": 261,
+  "en": "Anshun · Huangguoshu Falls",
+  "zh": "安顺 · 黄果树瀑布",
+  "keys": [
+   "route_anshun_name"
+  ]
+ },
+ {
+  "i": 262,
+  "en": "Huangguoshu Falls, Longgong cave and Tunpu culture.",
+  "zh": "黄果树大瀑布与龙宫溶洞，屯堡文化。",
+  "keys": [
+   "route_anshun_desc"
+  ]
+ },
+ {
+  "i": 263,
+  "en": "Huangguoshu Falls",
+  "zh": "黄果树瀑布",
+  "keys": [
+   "route_anshun_attr_1"
+  ]
+ },
+ {
+  "i": 264,
+  "en": "Anshun rolls",
+  "zh": "安顺裹卷",
+  "keys": [
+   "route_anshun_food_1"
+  ]
+ },
+ {
+  "i": 265,
+  "en": "Longgong",
+  "zh": "龙宫",
+  "keys": [
+   "route_anshun_attr_2"
+  ]
+ },
+ {
+  "i": 266,
+  "en": "Duoduo noodles",
+  "zh": "夺夺粉",
+  "keys": [
+   "route_anshun_food_2"
+  ]
+ },
+ {
+  "i": 267,
+  "en": "Kaili",
+  "zh": "凯里",
+  "keys": [
+   "route_kaili_city"
+  ]
+ },
+ {
+  "i": 268,
+  "en": "Kaili · Miao Villages",
+  "zh": "凯里 · 千户苗寨",
+  "keys": [
+   "route_kaili_name"
+  ]
+ },
+ {
+  "i": 269,
+  "en": "Xijiang Miao village, silverwork and long-table feasts.",
+  "zh": "西江千户苗寨与下司古镇，苗族银饰与长桌宴。",
+  "keys": [
+   "route_kaili_desc"
+  ]
+ },
+ {
+  "i": 270,
+  "en": "Xijiang Miao Village",
+  "zh": "西江千户苗寨",
+  "keys": [
+   "route_kaili_attr_1"
+  ]
+ },
+ {
+  "i": 271,
+  "en": "Sour soup fish",
+  "zh": "酸汤鱼",
+  "keys": [
+   "route_kaili_food_1"
+  ]
+ },
+ {
+  "i": 272,
+  "en": "Xiasi old town",
+  "zh": "下司古镇",
+  "keys": [
+   "route_kaili_attr_2"
+  ]
+ },
+ {
+  "i": 273,
+  "en": "Long-table feast",
+  "zh": "苗族长桌宴",
+  "keys": [
+   "route_kaili_food_2"
+  ]
+ },
+ {
+  "i": 274,
+  "en": "Tongren",
+  "zh": "铜仁",
+  "keys": [
+   "route_tongren_city"
+  ]
+ },
+ {
+  "i": 275,
+  "en": "Tongren · Fanjingshan",
+  "zh": "铜仁 · 梵净山",
+  "keys": [
+   "route_tongren_name"
+  ]
+ },
+ {
+  "i": 276,
+  "en": "Fanjingshan's mushroom rock and cloud sea, a Buddhist sanctuary.",
+  "zh": "梵净山蘑菇石与云海，梵天净土。",
+  "keys": [
+   "route_tongren_desc"
+  ]
+ },
+ {
+  "i": 277,
+  "en": "Fanjingshan",
+  "zh": "梵净山",
+  "keys": [
+   "route_tongren_attr_1"
+  ]
+ },
+ {
+  "i": 278,
+  "en": "Mung bean noodles",
+  "zh": "铜仁绿豆粉",
+  "keys": [
+   "route_tongren_food_1"
+  ]
+ },
+ {
+  "i": 279,
+  "en": "Mushroom Rock",
+  "zh": "蘑菇石",
+  "keys": [
+   "route_tongren_attr_2"
+  ]
+ },
+ {
+  "i": 280,
+  "en": "She rice",
+  "zh": "社饭",
+  "keys": [
+   "route_tongren_food_2"
+  ]
+ },
+ {
+  "i": 281,
+  "en": "Boat ride beneath the Giant Buddha",
+  "zh": "乐山大佛游船",
+  "keys": [
+   "route_leshan_attr_3"
+  ]
+ },
+ {
+  "i": 282,
+  "en": "Luocheng ancient town",
+  "zh": "罗城古镇",
+  "keys": [
+   "route_leshan_attr_4"
+  ]
+ },
+ {
+  "i": 283,
+  "en": "Sichuan opera face-changing",
+  "zh": "川剧变脸",
+  "keys": [
+   "route_leshan_cul_1"
+  ]
+ },
+ {
+  "i": 284,
+  "en": "Bobo chicken skewers",
+  "zh": "钵钵鸡",
+  "keys": [
+   "route_leshan_food_3"
+  ]
+ },
+ {
+  "i": 285,
+  "en": "Zhanggongqiao food street",
+  "zh": "张公桥好吃街",
+  "keys": [
+   "route_leshan_shop_1"
+  ]
+ },
+ {
+  "i": 286,
+  "en": "Wannian Temple",
+  "zh": "万年寺",
+  "keys": [
+   "route_emeishan_attr_3"
+  ]
+ },
+ {
+  "i": 287,
+  "en": "Qingyin Pavilion",
+  "zh": "清音阁",
+  "keys": [
+   "route_emeishan_attr_4"
+  ]
+ },
+ {
+  "i": 288,
+  "en": "Emei martial arts",
+  "zh": "峨眉武术",
+  "keys": [
+   "route_emeishan_cul_1"
+  ]
+ },
+ {
+  "i": 289,
+  "en": "Emei tofu pudding",
+  "zh": "峨眉豆腐脑",
+  "keys": [
+   "route_emeishan_food_3"
+  ]
+ },
+ {
+  "i": 290,
+  "en": "Emei mountain tea",
+  "zh": "峨眉山茶",
+  "keys": [
+   "route_emeishan_shop_1"
+  ]
+ },
+ {
+  "i": 291,
+  "en": "Dai Temple",
+  "zh": "岱庙",
+  "keys": [
+   "route_taian_attr_3"
+  ]
+ },
+ {
+  "i": 292,
+  "en": "Eighteen Bends",
+  "zh": "十八盘",
+  "keys": [
+   "route_taian_attr_4"
+  ]
+ },
+ {
+  "i": 293,
+  "en": "Fengshan ceremony show",
+  "zh": "封禅大典演出",
+  "keys": [
+   "route_taian_cul_1"
+  ]
+ },
+ {
+  "i": 294,
+  "en": "Taishan red-scale fish",
+  "zh": "泰山赤鳞鱼",
+  "keys": [
+   "route_taian_food_3"
+  ]
+ },
+ {
+  "i": 295,
+  "en": "Taishan jade",
+  "zh": "泰山玉",
+  "keys": [
+   "route_taian_shop_1"
+  ]
+ },
+ {
+  "i": 296,
+  "en": "Nishan Sacred Land",
+  "zh": "尼山圣境",
+  "keys": [
+   "route_qufu_attr_3"
+  ]
+ },
+ {
+  "i": 297,
+  "en": "Temple of the Duke of Zhou",
+  "zh": "周公庙",
+  "keys": [
+   "route_qufu_attr_4"
+  ]
+ },
+ {
+  "i": 298,
+  "en": "Confucius memorial music and dance",
+  "zh": "祭孔乐舞",
+  "keys": [
+   "route_qufu_cul_1"
+  ]
+ },
+ {
+  "i": 299,
+  "en": "Confucian mansion pastries",
+  "zh": "孔府糕点",
+  "keys": [
+   "route_qufu_food_3"
+  ]
+ },
+ {
+  "i": 300,
+  "en": "Kaimu wood carvings",
+  "zh": "楷雕工艺品",
+  "keys": [
+   "route_qufu_shop_1"
+  ]
+ },
+ {
+  "i": 301,
+  "en": "Huayan Temple",
+  "zh": "华严寺",
+  "keys": [
+   "route_datong_attr_3"
+  ]
+ },
+ {
+  "i": 302,
+  "en": "Datong city wall",
+  "zh": "大同古城墙",
+  "keys": [
+   "route_datong_attr_4"
+  ]
+ },
+ {
+  "i": 303,
+  "en": "Datong copperware craft",
+  "zh": "大同铜器制作",
+  "keys": [
+   "route_datong_cul_1"
+  ]
+ },
+ {
+  "i": 304,
+  "en": "Datong yellow millet cake",
+  "zh": "大同黄糕",
+  "keys": [
+   "route_datong_food_3"
+  ]
+ },
+ {
+  "i": 305,
+  "en": "Datong coal carving",
+  "zh": "大同煤雕",
+  "keys": [
+   "route_datong_shop_1"
+  ]
+ },
+ {
+  "i": 306,
+  "en": "Shuanglin Temple",
+  "zh": "双林寺",
+  "keys": [
+   "route_pingyao_attr_3"
+  ]
+ },
+ {
+  "i": 307,
+  "en": "Zhenguo Temple",
+  "zh": "镇国寺",
+  "keys": [
+   "route_pingyao_attr_4"
+  ]
+ },
+ {
+  "i": 308,
+  "en": "\"See Pingyao Again\" immersive theatre",
+  "zh": "又见平遥情境体验剧",
+  "keys": [
+   "route_pingyao_cul_1"
+  ]
+ },
+ {
+  "i": 309,
+  "en": "Pingyao wantuo noodles",
+  "zh": "平遥碗托",
+  "keys": [
+   "route_pingyao_food_3"
+  ]
+ },
+ {
+  "i": 310,
+  "en": "Pingyao polished lacquerware",
+  "zh": "平遥推光漆器",
+  "keys": [
+   "route_pingyao_shop_1"
+  ]
+ },
+ {
+  "i": 311,
+  "en": "Tayuan Temple",
+  "zh": "塔院寺",
+  "keys": [
+   "route_wutaishan_attr_3"
+  ]
+ },
+ {
+  "i": 312,
+  "en": "Pusa Ding",
+  "zh": "菩萨顶",
+  "keys": [
+   "route_wutaishan_attr_4"
+  ]
+ },
+ {
+  "i": 313,
+  "en": "Wutai Buddhist music",
+  "zh": "五台山佛乐",
+  "keys": [
+   "route_wutaishan_cul_1"
+  ]
+ },
+ {
+  "i": 314,
+  "en": "Wutai vegetarian noodles",
+  "zh": "五台山素面",
+  "keys": [
+   "route_wutaishan_food_3"
+  ]
+ },
+ {
+  "i": 315,
+  "en": "Dried Tai mushrooms",
+  "zh": "台蘑干货",
+  "keys": [
+   "route_wutaishan_shop_1"
+  ]
+ },
+ {
+  "i": 316,
+  "en": "Yantai Hill",
+  "zh": "烟台山",
+  "keys": [
+   "route_yantai_attr_3"
+  ]
+ },
+ {
+  "i": 317,
+  "en": "Changyu Wine Culture Museum",
+  "zh": "张裕酒文化博物馆",
+  "keys": [
+   "route_yantai_attr_4"
+  ]
+ },
+ {
+  "i": 318,
+  "en": "Legend of the Eight Immortals",
+  "zh": "八仙过海传说",
+  "keys": [
+   "route_yantai_cul_1"
+  ]
+ },
+ {
+  "i": 319,
+  "en": "Yantai mackerel dumplings",
+  "zh": "烟台鲅鱼水饺",
+  "keys": [
+   "route_yantai_food_3"
+  ]
+ },
+ {
+  "i": 320,
+  "en": "Changyu wine",
+  "zh": "张裕葡萄酒",
+  "keys": [
+   "route_yantai_shop_1"
+  ]
+ },
+ {
+  "i": 321,
+  "en": "Chengshan Cape",
+  "zh": "成山头",
+  "keys": [
+   "route_weihai_attr_3"
+  ]
+ },
+ {
+  "i": 322,
+  "en": "Huaxia City",
+  "zh": "华夏城",
+  "keys": [
+   "route_weihai_attr_4"
+  ]
+ },
+ {
+  "i": 323,
+  "en": "Naval Battle of 1894 memorial",
+  "zh": "甲午海战纪念",
+  "keys": [
+   "route_weihai_cul_1"
+  ]
+ },
+ {
+  "i": 324,
+  "en": "Weihai sea cucumber soup",
+  "zh": "威海清汤海参",
+  "keys": [
+   "route_weihai_food_3"
+  ]
+ },
+ {
+  "i": 325,
+  "en": "Weihai fishing tackle",
+  "zh": "威海渔具",
+  "keys": [
+   "route_weihai_shop_1"
+  ]
+ },
+ {
+  "i": 326,
+  "en": "Dongji Island",
+  "zh": "东极岛",
+  "keys": [
+   "route_zhoushan_attr_3"
+  ]
+ },
+ {
+  "i": 327,
+  "en": "Taohua Island",
+  "zh": "桃花岛",
+  "keys": [
+   "route_zhoushan_attr_4"
+  ]
+ },
+ {
+  "i": 328,
+  "en": "Putuo Guanyin culture",
+  "zh": "普陀观音文化",
+  "keys": [
+   "route_zhoushan_cul_1"
+  ]
+ },
+ {
+  "i": 329,
+  "en": "Zhoushan hairtail",
+  "zh": "舟山带鱼",
+  "keys": [
+   "route_zhoushan_food_3"
+  ]
+ },
+ {
+  "i": 330,
+  "en": "Zhoushan dried seafood",
+  "zh": "舟山海鲜干货",
+  "keys": [
+   "route_zhoushan_shop_1"
+  ]
+ },
+ {
+  "i": 331,
+  "en": "South Lake red boat",
+  "zh": "南湖红船",
+  "keys": [
+   "route_jiaxing_attr_3"
+  ]
+ },
+ {
+  "i": 332,
+  "en": "Yuehe historic district",
+  "zh": "月河历史街区",
+  "keys": [
+   "route_jiaxing_attr_4"
+  ]
+ },
+ {
+  "i": 333,
+  "en": "Wuzhen Theatre Festival",
+  "zh": "乌镇戏剧节",
+  "keys": [
+   "route_jiaxing_cul_1"
+  ]
+ },
+ {
+  "i": 334,
+  "en": "Jiaxing braised duck",
+  "zh": "嘉兴酱鸭",
+  "keys": [
+   "route_jiaxing_food_3"
+  ]
+ },
+ {
+  "i": 335,
+  "en": "Wufangzhai zongzi",
+  "zh": "五芳斋粽子",
+  "keys": [
+   "route_jiaxing_shop_1"
+  ]
+ },
+ {
+  "i": 336,
+  "en": "Anji Bamboo Expo Park",
+  "zh": "安吉竹博园",
+  "keys": [
+   "route_huzhou_attr_3"
+  ]
+ },
+ {
+  "i": 337,
+  "en": "Xiazhu Lake wetland",
+  "zh": "下渚湖湿地",
+  "keys": [
+   "route_huzhou_attr_4"
+  ]
+ },
+ {
+  "i": 338,
+  "en": "Hu writing brush making",
+  "zh": "湖笔制作",
+  "keys": [
+   "route_huzhou_cul_1"
+  ]
+ },
+ {
+  "i": 339,
+  "en": "Huzhou tofu-sheet parcel",
+  "zh": "湖州千张包",
+  "keys": [
+   "route_huzhou_food_3"
+  ]
+ },
+ {
+  "i": 340,
+  "en": "Hu writing brushes",
+  "zh": "湖笔",
+  "keys": [
+   "route_huzhou_shop_1"
+  ]
+ },
+ {
+  "i": 341,
+  "en": "Jiangxin Island",
+  "zh": "江心屿",
+  "keys": [
+   "route_wenzhou_attr_3"
+  ]
+ },
+ {
+  "i": 342,
+  "en": "Taishun covered bridges",
+  "zh": "泰顺廊桥",
+  "keys": [
+   "route_wenzhou_attr_4"
+  ]
+ },
+ {
+  "i": 343,
+  "en": "Wenzhou guci storytelling",
+  "zh": "温州鼓词",
+  "keys": [
+   "route_wenzhou_cul_1"
+  ]
+ },
+ {
+  "i": 344,
+  "en": "Wenzhou lean-meat balls",
+  "zh": "温州瘦肉丸",
+  "keys": [
+   "route_wenzhou_food_3"
+  ]
+ },
+ {
+  "i": 345,
+  "en": "Ou kiln porcelain",
+  "zh": "瓯窑瓷器",
+  "keys": [
+   "route_wenzhou_shop_1"
+  ]
+ },
+ {
+  "i": 346,
+  "en": "Da Hong Pao scenic area",
+  "zh": "大红袍景区",
+  "keys": [
+   "route_wuyishan_attr_3"
+  ]
+ },
+ {
+  "i": 347,
+  "en": "Yixiantian crevice",
+  "zh": "一线天",
+  "keys": [
+   "route_wuyishan_attr_4"
+  ]
+ },
+ {
+  "i": 348,
+  "en": "Wuyi tea ceremony",
+  "zh": "武夷茶艺",
+  "keys": [
+   "route_wuyishan_cul_1"
+  ]
+ },
+ {
+  "i": 349,
+  "en": "Wuyi dried bamboo shoots",
+  "zh": "武夷笋干",
+  "keys": [
+   "route_wuyishan_food_3"
+  ]
+ },
+ {
+  "i": 350,
+  "en": "Shangxiahang historic quarter",
+  "zh": "上下杭",
+  "keys": [
+   "route_fuzhou_attr_3"
+  ]
+ },
+ {
+  "i": 351,
+  "en": "Pingtan Island",
+  "zh": "平潭岛",
+  "keys": [
+   "route_fuzhou_attr_4"
+  ]
+ },
+ {
+  "i": 352,
+  "en": "Min opera",
+  "zh": "闽剧",
+  "keys": [
+   "route_fuzhou_cul_1"
+  ]
+ },
+ {
+  "i": 353,
+  "en": "Fuzhou rouyan dumplings",
+  "zh": "福州肉燕",
+  "keys": [
+   "route_fuzhou_food_3"
+  ]
+ },
+ {
+  "i": 354,
+  "en": "Shoushan stone carvings",
+  "zh": "寿山石雕",
+  "keys": [
+   "route_fuzhou_shop_1"
+  ]
+ },
+ {
+  "i": 355,
+  "en": "Sanxia Renjia scenic area",
+  "zh": "三峡人家",
+  "keys": [
+   "route_yichang_attr_3"
+  ]
+ },
+ {
+  "i": 356,
+  "en": "Qingjiang Gallery",
+  "zh": "清江画廊",
+  "keys": [
+   "route_yichang_attr_4"
+  ]
+ },
+ {
+  "i": 357,
+  "en": "Three Gorges boatmen chants",
+  "zh": "三峡船工号子",
+  "keys": [
+   "route_yichang_cul_1"
+  ]
+ },
+ {
+  "i": 358,
+  "en": "Yichang radish dumplings",
+  "zh": "宜昌萝卜饺子",
+  "keys": [
+   "route_yichang_food_3"
+  ]
+ },
+ {
+  "i": 359,
+  "en": "Three Gorges viewing stones",
+  "zh": "三峡奇石",
+  "keys": [
+   "route_yichang_shop_1"
+  ]
+ },
+ {
+  "i": 360,
+  "en": "Nanyan Palace",
+  "zh": "南岩宫",
+  "keys": [
+   "route_shiyan_attr_3"
+  ]
+ },
+ {
+  "i": 361,
+  "en": "Taiji Lake",
+  "zh": "太极湖",
+  "keys": [
+   "route_shiyan_attr_4"
+  ]
+ },
+ {
+  "i": 362,
+  "en": "Wudang taiji martial arts",
+  "zh": "武当太极武术",
+  "keys": [
+   "route_shiyan_cul_1"
+  ]
+ },
+ {
+  "i": 363,
+  "en": "Shiyan sour broth noodles",
+  "zh": "十堰酸浆面",
+  "keys": [
+   "route_shiyan_food_3"
+  ]
+ },
+ {
+  "i": 364,
+  "en": "Wudang Taoist tea",
+  "zh": "武当道茶",
+  "keys": [
+   "route_shiyan_shop_1"
+  ]
+ },
+ {
+  "i": 365,
+  "en": "Luyuanping valley",
+  "zh": "鹿院坪",
+  "keys": [
+   "route_enshi_attr_3"
+  ]
+ },
+ {
+  "i": 366,
+  "en": "Pingshan Gorge",
+  "zh": "屏山峡谷",
+  "keys": [
+   "route_enshi_attr_4"
+  ]
+ },
+ {
+  "i": 367,
+  "en": "Tujia hand-waving dance",
+  "zh": "土家摆手舞",
+  "keys": [
+   "route_enshi_cul_1"
+  ]
+ },
+ {
+  "i": 368,
+  "en": "Enshi oil-tea soup",
+  "zh": "恩施油茶汤",
+  "keys": [
+   "route_enshi_food_3"
+  ]
+ },
+ {
+  "i": 369,
+  "en": "Enshi Yulu tea",
+  "zh": "恩施玉露茶",
+  "keys": [
+   "route_enshi_shop_1"
+  ]
+ },
+ {
+  "i": 370,
+  "en": "Shennong Altar",
+  "zh": "神农祭坛",
+  "keys": [
+   "route_shennongjia_attr_3"
+  ]
+ },
+ {
+  "i": 371,
+  "en": "Tiansheng Bridge",
+  "zh": "天生桥",
+  "keys": [
+   "route_shennongjia_attr_4"
+  ]
+ },
+ {
+  "i": 372,
+  "en": "Shennongjia wild-man legend",
+  "zh": "神农架野人传说",
+  "keys": [
+   "route_shennongjia_cul_1"
+  ]
+ },
+ {
+  "i": 373,
+  "en": "Shennongjia cured pork",
+  "zh": "神农架腊肉",
+  "keys": [
+   "route_shennongjia_food_3"
+  ]
+ },
+ {
+  "i": 374,
+  "en": "Shennongjia herbal medicine",
+  "zh": "神农架中药材",
+  "keys": [
+   "route_shennongjia_shop_1"
+  ]
+ },
+ {
+  "i": 375,
+  "en": "Beihai old street",
+  "zh": "北海老街",
+  "keys": [
+   "route_beihai_attr_3"
+  ]
+ },
+ {
+  "i": 376,
+  "en": "Guantouling headland",
+  "zh": "冠头岭",
+  "keys": [
+   "route_beihai_attr_4"
+  ]
+ },
+ {
+  "i": 377,
+  "en": "Tanka boat-dweller culture",
+  "zh": "疍家水上人家文化",
+  "keys": [
+   "route_beihai_cul_1"
+  ]
+ },
+ {
+  "i": 378,
+  "en": "Beihai shrimp cakes",
+  "zh": "北海虾饼",
+  "keys": [
+   "route_beihai_food_3"
+  ]
+ },
+ {
+  "i": 379,
+  "en": "South Sea pearls",
+  "zh": "南珠",
+  "keys": [
+   "route_beihai_shop_1"
+  ]
+ },
+ {
+  "i": 380,
+  "en": "West Street",
+  "zh": "西街",
+  "keys": [
+   "route_yangshuo_attr_3"
+  ]
+ },
+ {
+  "i": 381,
+  "en": "Moon Hill",
+  "zh": "月亮山",
+  "keys": [
+   "route_yangshuo_attr_4"
+  ]
+ },
+ {
+  "i": 382,
+  "en": "Impression Liu Sanjie open-air show",
+  "zh": "印象刘三姐实景演出",
+  "keys": [
+   "route_yangshuo_cul_1"
+  ]
+ },
+ {
+  "i": 383,
+  "en": "Yangshuo rice noodles",
+  "zh": "阳朔米粉",
+  "keys": [
+   "route_yangshuo_food_3"
+  ]
+ },
+ {
+  "i": 384,
+  "en": "Yangshuo painted fans",
+  "zh": "阳朔画扇",
+  "keys": [
+   "route_yangshuo_shop_1"
+  ]
+ },
+ {
+  "i": 385,
+  "en": "Chimelong Ocean Kingdom",
+  "zh": "长隆海洋王国",
+  "keys": [
+   "route_zhuhai_attr_3"
+  ]
+ },
+ {
+  "i": 386,
+  "en": "New Yuanming Palace",
+  "zh": "圆明新园",
+  "keys": [
+   "route_zhuhai_attr_4"
+  ]
+ },
+ {
+  "i": 387,
+  "en": "Zhuhai Grand Theatre",
+  "zh": "珠海大剧院",
+  "keys": [
+   "route_zhuhai_cul_1"
+  ]
+ },
+ {
+  "i": 388,
+  "en": "Zhuhai mud crab",
+  "zh": "珠海膏蟹",
+  "keys": [
+   "route_zhuhai_food_3"
+  ]
+ },
+ {
+  "i": 389,
+  "en": "Hengqin duty-free shopping",
+  "zh": "横琴免税购物",
+  "keys": [
+   "route_zhuhai_shop_1"
+  ]
+ },
+ {
+  "i": 390,
+  "en": "Qinghui Garden",
+  "zh": "清晖园",
+  "keys": [
+   "route_foshan_attr_3"
+  ]
+ },
+ {
+  "i": 391,
+  "en": "Xiqiao Mountain",
+  "zh": "西樵山",
+  "keys": [
+   "route_foshan_attr_4"
+  ]
+ },
+ {
+  "i": 392,
+  "en": "Foshan kung fu and lion dance",
+  "zh": "佛山武术与醒狮",
+  "keys": [
+   "route_foshan_cul_1"
+  ]
+ },
+ {
+  "i": 393,
+  "en": "Shunde fish sashimi",
+  "zh": "顺德鱼生",
+  "keys": [
+   "route_foshan_food_3"
+  ]
+ },
+ {
+  "i": 394,
+  "en": "Shiwan ceramics",
+  "zh": "石湾陶瓷",
+  "keys": [
+   "route_foshan_shop_1"
+  ]
+ },
+ {
+  "i": 395,
+  "en": "Queshi scenic area",
+  "zh": "礐石风景区",
+  "keys": [
+   "route_shantou_attr_3"
+  ]
+ },
+ {
+  "i": 396,
+  "en": "Chen Cihong Residence",
+  "zh": "陈慈黉故居",
+  "keys": [
+   "route_shantou_attr_4"
+  ]
+ },
+ {
+  "i": 397,
+  "en": "Teochew opera",
+  "zh": "潮剧",
+  "keys": [
+   "route_shantou_cul_1"
+  ]
+ },
+ {
+  "i": 398,
+  "en": "Chaoshan rice-noodle soup",
+  "zh": "潮汕粿条",
+  "keys": [
+   "route_shantou_food_3"
+  ]
+ },
+ {
+  "i": 399,
+  "en": "Chaoshan gongfu tea set",
+  "zh": "潮汕工夫茶具",
+  "keys": [
+   "route_shantou_shop_1"
+  ]
+ },
+ {
+  "i": 400,
+  "en": "Song dynasty city wall",
+  "zh": "宋城墙",
+  "keys": [
+   "route_zhaoqing_attr_3"
+  ]
+ },
+ {
+  "i": 401,
+  "en": "Yuejiang Tower",
+  "zh": "阅江楼",
+  "keys": [
+   "route_zhaoqing_attr_4"
+  ]
+ },
+ {
+  "i": 402,
+  "en": "Duan inkstone making",
+  "zh": "端砚制作",
+  "keys": [
+   "route_zhaoqing_cul_1"
+  ]
+ },
+ {
+  "i": 403,
+  "en": "Zhaoqing beef offal",
+  "zh": "肇庆牛杂",
+  "keys": [
+   "route_zhaoqing_food_3"
+  ]
+ },
+ {
+  "i": 404,
+  "en": "Duan inkstones",
+  "zh": "端砚",
+  "keys": [
+   "route_zhaoqing_shop_1"
+  ]
+ },
+ {
+  "i": 405,
+  "en": "Zhuji ancient lane",
+  "zh": "珠玑古巷",
+  "keys": [
+   "route_shaoguan_attr_3"
+  ]
+ },
+ {
+  "i": 406,
+  "en": "Ruyuan Grand Canyon",
+  "zh": "乳源大峡谷",
+  "keys": [
+   "route_shaoguan_attr_4"
+  ]
+ },
+ {
+  "i": 407,
+  "en": "Sixth Patriarch Zen culture",
+  "zh": "禅宗六祖文化",
+  "keys": [
+   "route_shaoguan_cul_1"
+  ]
+ },
+ {
+  "i": 408,
+  "en": "Nanxiong pressed duck",
+  "zh": "南雄板鸭",
+  "keys": [
+   "route_shaoguan_food_3"
+  ]
+ },
+ {
+  "i": 409,
+  "en": "Shaoguan lingzhi mushroom",
+  "zh": "韶关灵芝",
+  "keys": [
+   "route_shaoguan_shop_1"
+  ]
+ },
+ {
+  "i": 410,
+  "en": "Mangshan Mountain",
+  "zh": "莽山",
+  "keys": [
+   "route_chenzhou_attr_3"
+  ]
+ },
+ {
+  "i": 411,
+  "en": "Yangtian Lake grassland",
+  "zh": "仰天湖草原",
+  "keys": [
+   "route_chenzhou_attr_4"
+  ]
+ },
+ {
+  "i": 412,
+  "en": "Xiang Kunqu opera",
+  "zh": "湘昆",
+  "keys": [
+   "route_chenzhou_cul_1"
+  ]
+ },
+ {
+  "i": 413,
+  "en": "Chenzhou blood duck",
+  "zh": "郴州血鸭",
+  "keys": [
+   "route_chenzhou_food_3"
+  ]
+ },
+ {
+  "i": 414,
+  "en": "Dongjiang dried fish",
+  "zh": "东江鱼干",
+  "keys": [
+   "route_chenzhou_shop_1"
+  ]
+ },
+ {
+  "i": 415,
+  "en": "Nanyue cableway",
+  "zh": "南岳索道",
+  "keys": [
+   "route_hengyang_attr_3"
+  ]
+ },
+ {
+  "i": 416,
+  "en": "Shigu Academy",
+  "zh": "石鼓书院",
+  "keys": [
+   "route_hengyang_attr_4"
+  ]
+ },
+ {
+  "i": 417,
+  "en": "Nanyue temple fair",
+  "zh": "南岳庙会",
+  "keys": [
+   "route_hengyang_cul_1"
+  ]
+ },
+ {
+  "i": 418,
+  "en": "Hengyang river snails",
+  "zh": "衡阳唆螺",
+  "keys": [
+   "route_hengyang_food_3"
+  ]
+ },
+ {
+  "i": 419,
+  "en": "Nanyue cloud-mist tea",
+  "zh": "南岳云雾茶",
+  "keys": [
+   "route_hengyang_shop_1"
+  ]
+ },
+ {
+  "i": 420,
+  "en": "Qu Yuan Temple",
+  "zh": "屈子祠",
+  "keys": [
+   "route_yueyang_attr_3"
+  ]
+ },
+ {
+  "i": 421,
+  "en": "Zhangguying village",
+  "zh": "张谷英村",
+  "keys": [
+   "route_yueyang_attr_4"
+  ]
+ },
+ {
+  "i": 422,
+  "en": "Dragon boat racing",
+  "zh": "端午龙舟",
+  "keys": [
+   "route_yueyang_cul_1"
+  ]
+ },
+ {
+  "i": 423,
+  "en": "Yueyang shrimp cakes",
+  "zh": "岳阳虾饼",
+  "keys": [
+   "route_yueyang_food_3"
+  ]
+ },
+ {
+  "i": 424,
+  "en": "Junshan silver-needle tea",
+  "zh": "君山银针茶",
+  "keys": [
+   "route_yueyang_shop_1"
+  ]
+ },
+ {
+  "i": 425,
+  "en": "Giant Buddha Temple",
+  "zh": "大佛寺",
+  "keys": [
+   "route_zhangye_attr_3"
+  ]
+ },
+ {
+  "i": 426,
+  "en": "Pingshan Lake Grand Canyon",
+  "zh": "平山湖大峡谷",
+  "keys": [
+   "route_zhangye_attr_4"
+  ]
+ },
+ {
+  "i": 427,
+  "en": "Yugur ethnic culture",
+  "zh": "裕固族风情",
+  "keys": [
+   "route_zhangye_cul_1"
+  ]
+ },
+ {
+  "i": 428,
+  "en": "Zhangye beef rice bowl",
+  "zh": "张掖牛肉小饭",
+  "keys": [
+   "route_zhangye_food_3"
+  ]
+ },
+ {
+  "i": 429,
+  "en": "Zhangye wine",
+  "zh": "张掖葡萄酒",
+  "keys": [
+   "route_zhangye_shop_1"
+  ]
+ },
+ {
+  "i": 430,
+  "en": "First Pier of the Great Wall",
+  "zh": "长城第一墩",
+  "keys": [
+   "route_jiayuguan_attr_3"
+  ]
+ },
+ {
+  "i": 431,
+  "en": "Zixuan Wine Chateau",
+  "zh": "紫轩葡萄酒庄园",
+  "keys": [
+   "route_jiayuguan_attr_4"
+  ]
+ },
+ {
+  "i": 432,
+  "en": "Great Wall frontier culture",
+  "zh": "长城边塞文化",
+  "keys": [
+   "route_jiayuguan_cul_1"
+  ]
+ },
+ {
+  "i": 433,
+  "en": "Jiayuguan fried noodle rolls",
+  "zh": "嘉峪关炒炮",
+  "keys": [
+   "route_jiayuguan_food_3"
+  ]
+ },
+ {
+  "i": 434,
+  "en": "Luminous jade cups",
+  "zh": "夜光杯",
+  "keys": [
+   "route_jiayuguan_shop_1"
+  ]
+ },
+ {
+  "i": 435,
+  "en": "Xianren Cliff",
+  "zh": "仙人崖",
+  "keys": [
+   "route_tianshui_attr_3"
+  ]
+ },
+ {
+  "i": 436,
+  "en": "Nanguo Temple",
+  "zh": "南郭寺",
+  "keys": [
+   "route_tianshui_attr_4"
+  ]
+ },
+ {
+  "i": 437,
+  "en": "Fuxi memorial ceremony",
+  "zh": "伏羲祭典",
+  "keys": [
+   "route_tianshui_cul_1"
+  ]
+ },
+ {
+  "i": 438,
+  "en": "Tianshui malatang",
+  "zh": "天水麻辣烫",
+  "keys": [
+   "route_tianshui_food_3"
+  ]
+ },
+ {
+  "i": 439,
+  "en": "Tianshui carved lacquerware",
+  "zh": "天水雕漆",
+  "keys": [
+   "route_tianshui_shop_1"
+  ]
+ },
+ {
+  "i": 440,
+  "en": "Karez underground canals",
+  "zh": "坎儿井",
+  "keys": [
+   "route_turpan_attr_3"
+  ]
+ },
+ {
+  "i": 441,
+  "en": "Gaochang ancient city",
+  "zh": "高昌故城",
+  "keys": [
+   "route_turpan_attr_4"
+  ]
+ },
+ {
+  "i": 442,
+  "en": "Twelve Muqam music",
+  "zh": "十二木卡姆",
+  "keys": [
+   "route_turpan_cul_1"
+  ]
+ },
+ {
+  "i": 443,
+  "en": "Turpan samsa",
+  "zh": "吐鲁番烤包子",
+  "keys": [
+   "route_turpan_food_3"
+  ]
+ },
+ {
+  "i": 444,
+  "en": "Turpan raisins",
+  "zh": "吐鲁番葡萄干",
+  "keys": [
+   "route_turpan_shop_1"
+  ]
+ },
+ {
+  "i": 445,
+  "en": "Baihaba village",
+  "zh": "白哈巴村",
+  "keys": [
+   "route_altay_attr_3"
+  ]
+ },
+ {
+  "i": 446,
+  "en": "Colorful Beach",
+  "zh": "五彩滩",
+  "keys": [
+   "route_altay_attr_4"
+  ]
+ },
+ {
+  "i": 447,
+  "en": "Tuva culture",
+  "zh": "图瓦人文化",
+  "keys": [
+   "route_altay_cul_1"
+  ]
+ },
+ {
+  "i": 448,
+  "en": "Altay cold-water fish",
+  "zh": "阿勒泰冷水鱼",
+  "keys": [
+   "route_altay_food_3"
+  ]
+ },
+ {
+  "i": 449,
+  "en": "Altay gemstones",
+  "zh": "阿勒泰宝石",
+  "keys": [
+   "route_altay_shop_1"
+  ]
+ },
+ {
+  "i": 450,
+  "en": "Yangjialing",
+  "zh": "杨家岭",
+  "keys": [
+   "route_yanan_attr_3"
+  ]
+ },
+ {
+  "i": 451,
+  "en": "Hukou Waterfall",
+  "zh": "黄河壶口瀑布",
+  "keys": [
+   "route_yanan_attr_4"
+  ]
+ },
+ {
+  "i": 452,
+  "en": "Ansai waist-drum dance",
+  "zh": "安塞腰鼓",
+  "keys": [
+   "route_yanan_cul_1"
+  ]
+ },
+ {
+  "i": 453,
+  "en": "Yanan grated potato",
+  "zh": "延安洋芋擦擦",
+  "keys": [
+   "route_yanan_food_3"
+  ]
+ },
+ {
+  "i": 454,
+  "en": "Yanan red dates",
+  "zh": "延安红枣",
+  "keys": [
+   "route_yanan_shop_1"
+  ]
+ },
+ {
+  "i": 455,
+  "en": "Gyantse Dzong",
+  "zh": "江孜宗山",
+  "keys": [
+   "route_shigatse_attr_3"
+  ]
+ },
+ {
+  "i": 456,
+  "en": "Pelkor Chode Monastery",
+  "zh": "白居寺",
+  "keys": [
+   "route_shigatse_attr_4"
+  ]
+ },
+ {
+  "i": 457,
+  "en": "Tibetan opera",
+  "zh": "藏戏",
+  "keys": [
+   "route_shigatse_cul_1"
+  ]
+ },
+ {
+  "i": 458,
+  "en": "Shigatse barley cakes",
+  "zh": "日喀则青稞饼",
+  "keys": [
+   "route_shigatse_food_3"
+  ]
+ },
+ {
+  "i": 459,
+  "en": "Tibetan carpets",
+  "zh": "藏毯",
+  "keys": [
+   "route_shigatse_shop_1"
+  ]
+ },
+ {
+  "i": 460,
+  "en": "Tengchong Volcano Geopark",
+  "zh": "火山地质公园",
+  "keys": [
+   "route_tengchong_attr_3"
+  ]
+ },
+ {
+  "i": 461,
+  "en": "Ginkgo Village",
+  "zh": "银杏村",
+  "keys": [
+   "route_tengchong_attr_4"
+  ]
+ },
+ {
+  "i": 462,
+  "en": "Tengchong shadow puppetry",
+  "zh": "腾冲皮影戏",
+  "keys": [
+   "route_tengchong_cul_1"
+  ]
+ },
+ {
+  "i": 463,
+  "en": "Tengchong clay-pot stew",
+  "zh": "腾冲土锅子",
+  "keys": [
+   "route_tengchong_food_3"
+  ]
+ },
+ {
+  "i": 464,
+  "en": "Tengchong jade",
+  "zh": "腾冲翡翠",
+  "keys": [
+   "route_tengchong_shop_1"
+  ]
+ },
+ {
+  "i": 465,
+  "en": "Tianlong Tunpu",
+  "zh": "天龙屯堡",
+  "keys": [
+   "route_anshun_attr_3"
+  ]
+ },
+ {
+  "i": 466,
+  "en": "Getu River",
+  "zh": "格凸河",
+  "keys": [
+   "route_anshun_attr_4"
+  ]
+ },
+ {
+  "i": 467,
+  "en": "Tunpu ground opera",
+  "zh": "屯堡地戏",
+  "keys": [
+   "route_anshun_cul_1"
+  ]
+ },
+ {
+  "i": 468,
+  "en": "Anshun flaky buns",
+  "zh": "安顺破酥包",
+  "keys": [
+   "route_anshun_food_3"
+  ]
+ },
+ {
+  "i": 469,
+  "en": "Anshun batik",
+  "zh": "安顺蜡染",
+  "keys": [
+   "route_anshun_shop_1"
+  ]
+ },
+ {
+  "i": 470,
+  "en": "Zhenyuan ancient town",
+  "zh": "镇远古镇",
+  "keys": [
+   "route_kaili_attr_3"
+  ]
+ },
+ {
+  "i": 471,
+  "en": "Yuntai Mountain",
+  "zh": "云台山",
+  "keys": [
+   "route_kaili_attr_4"
+  ]
+ },
+ {
+  "i": 472,
+  "en": "Miao silver forging",
+  "zh": "苗族银饰锻造",
+  "keys": [
+   "route_kaili_cul_1"
+  ]
+ },
+ {
+  "i": 473,
+  "en": "Kaili sour-soup noodles",
+  "zh": "凯里酸汤粉",
+  "keys": [
+   "route_kaili_food_3"
+  ]
+ },
+ {
+  "i": 474,
+  "en": "Miao embroidery",
+  "zh": "苗族刺绣",
+  "keys": [
+   "route_kaili_shop_1"
+  ]
+ },
+ {
+  "i": 475,
+  "en": "Jiulong Cave",
+  "zh": "九龙洞",
+  "keys": [
+   "route_tongren_attr_3"
+  ]
+ },
+ {
+  "i": 476,
+  "en": "Miao King City",
+  "zh": "苗王城",
+  "keys": [
+   "route_tongren_attr_4"
+  ]
+ },
+ {
+  "i": 477,
+  "en": "Nuo opera",
+  "zh": "傩戏",
+  "keys": [
+   "route_tongren_cul_1"
+  ]
+ },
+ {
+  "i": 478,
+  "en": "Tongren crispy rice noodles",
+  "zh": "铜仁锅巴粉",
+  "keys": [
+   "route_tongren_food_3"
+  ]
+ },
+ {
+  "i": 479,
+  "en": "Fanjingshan green tea",
+  "zh": "梵净山翠峰茶",
+  "keys": [
+   "route_tongren_shop_1"
+  ]
+ }
+]

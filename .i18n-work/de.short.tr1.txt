@@ -1,0 +1,90 @@
+1|Leshan
+2|Leshan · Buddha und Emei
+3|Der Große Buddha und der Emei-Shan: Flüsse, Tempel und Sichuaner Häppchen.
+4|Großer Buddha von Leshan
+5|Qiaojiao-Rindfleisch
+6|Goldgipfel des Emei
+7|Süßhaut-Ente
+8|Emei-Shan
+9|Emei-Shan · Goldgipfel
+10|Ein heiliger Berg des Buddhismus: Wolkensee und Sonnenaufgang am Gipfel, alte Tempel und Affen am Weg.
+11|Baoguo-Tempel
+12|Vegetarische Küche des Emei
+13|Goldgipfel
+14|Schnee-Konjak
+15|Tai'an
+16|Tai'an · Sonnenaufgang auf dem Tai Shan
+17|Nachts den Tai Shan besteigen, um die Sonne aufgehen zu sehen – dazu Dai-Tempel und Roter-Tor-Weg.
+18|Roter-Tor-Weg
+19|Tofu-Festmahl des Tai Shan
+20|Jadekaiser-Gipfel
+21|Tai-Shan-Fladen
+22|Qufu
+23|Qufu · Pilgerweg zu Konfuzius
+24|Die Heimat des Konfuzius: Tempel, Residenz und Friedhof – die „drei Kong“.
+25|Konfuzius-Tempel
+26|Küche der Familie Kong
+27|Konfuzius-Friedhof
+28|Geräucherter Tofu aus Qufu
+29|Datong
+30|Datong · Yungang-Grotten
+31|Die Yungang-Grotten und der Hängende Tempel: buddhistische Höhlenkunst der Nördlichen Wei und eine Grenzstadt.
+32|Yungang-Grotten
+33|Messernudeln aus Datong
+34|Hängender Tempel
+35|Lamm-Innereien-Suppe
+36|Pingyao
+37|Pingyao · Ummauerte Altstadt und Wechselbanken
+38|Eine erhaltene Ming-Qing-Stadt: Wechselbanken, Geleithäuser und Stadtmauern bei Nacht.
+39|Alte Stadtmauer
+40|Rindfleisch aus Pingyao
+41|Rishengchang-Wechselbank
+42|Kaolaolao-Nudeln
+43|Wutai-Shan
+44|Wutai-Shan · Kühles Heiligtum
+45|Der Berg des Manjushri: fünf Gipfel und alte Klöster, im Sommer angenehm kühl.
+46|Xiantong-Tempel
+47|Vegetarisch mit Bergpilzen
+48|Dailuoding
+49|Tempelkuchen vom Wutai
+50|Yantai
+51|Yantai · Küste und Penglai
+52|Eine Küstenstadt: Penglai-Pavillon, Inseln und Weingüter.
+53|Penglai-Pavillon
+54|Yantai Menzi
+55|Changdao-Insel
+56|Meeresfrüchteplatte
+57|Weihai
+58|Weihai · Küstenstraße
+59|Ein gepflegtes Seestädtchen: Küstenstraße, Liugong-Insel und Meeresfrüchte.
+60|Liugong-Insel
+61|Meeresfrüchte aus Weihai
+62|Küstenstraße
+63|Makrelen-Teigtaschen
+64|Zhoushan
+65|Zhoushan · Putuo
+66|Ein Archipel: die buddhistische Insel Putuo und die Fischgründe des Ostchinesischen Meeres.
+67|Putuo-Shan
+68|Meeresfrüchte-Nudeln aus Zhoushan
+69|Zhujiajian
+70|Schwimmkrabbe
+71|Jiaxing
+72|Jiaxing · Wuzhen, Wasserdorf
+73|Wasserstädte des Jiangnan: Wuzhen, Xitang und das rote Boot auf dem Nanhu.
+74|Wuzhen
+75|Zongzi aus Jiaxing
+76|Xitang
+77|Wasserkastanien vom Nanhu
+78|Huzhou
+79|Huzhou · Moganshan
+80|Bambushügel und Moganshan-Pensionen am Taihu, dazu die Altstadt von Nanxun.
+81|Moganshan
+82|Große Wantan aus Huzhou
+83|Nanxun
+84|Stint aus dem Taihu
+85|Wenzhou
+86|Wenzhou · Yandang
+87|Felsgipfel und Wasserfälle des Yandang, alte Dörfer am Nanxi-Fluss.
+88|Yandang-Shan
+89|Fischbällchen aus Wenzhou
+90|Nanxi-Fluss

@@ -1,0 +1,90 @@
+1|Leshan
+2|Leshan · Buda y Emei
+3|El Gran Buda y el monte Emei, entre ríos, templos y tapas de Sichuan.
+4|Gran Buda de Leshan
+5|Ternera de Qiaojiao
+6|Cumbre Dorada del Emei
+7|Pato de piel dulce
+8|Monte Emei
+9|Monte Emei · Cumbre Dorada
+10|Una montaña sagrada budista: mar de nubes y amanecer en la cima, templos antiguos y monos en el camino.
+11|Templo Baoguo
+12|Cocina vegetariana del Emei
+13|Cumbre Dorada
+14|Konjac de nieve
+15|Tai'an
+16|Tai'an · Amanecer en el Taishan
+17|Subir el Taishan de noche para ver el amanecer, con el templo Dai y el sendero de la Puerta Roja.
+18|Sendero de la Puerta Roja
+19|Banquete de tofu del Taishan
+20|Pico del Emperador de Jade
+21|Tortita del Taishan
+22|Qufu
+23|Qufu · Peregrinación a Confucio
+24|La tierra de Confucio: templo, mansión y cementerio, los «tres Kong».
+25|Templo de Confucio
+26|Cocina de la familia Kong
+27|Cementerio de Confucio
+28|Tofu ahumado de Qufu
+29|Datong
+30|Datong · Grutas de Yungang
+31|Las grutas de Yungang y el Templo Colgante: arte budista de los Wei del Norte y una ciudad fronteriza.
+32|Grutas de Yungang
+33|Fideos cortados a cuchillo de Datong
+34|Templo Colgante
+35|Sopa de casquería de cordero
+36|Pingyao
+37|Pingyao · Ciudad amurallada y casas de cambio
+38|Una ciudad Ming-Qing intacta: casas de cambio, posadas de escoltas y murallas al anochecer.
+39|Murallas de la ciudad vieja
+40|Ternera de Pingyao
+41|Casa de cambio Rishengchang
+42|Fideos kaolaolao
+43|Monte Wutai
+44|Monte Wutai · Santuario de frescor
+45|La montaña de Manjushri: cinco cumbres y monasterios antiguos, fresco todo el verano.
+46|Templo Xiantong
+47|Cocina vegetariana con setas
+48|Dailuoding
+49|Pasteles de templo del Wutai
+50|Yantai
+51|Yantai · Costa y Penglai
+52|Una ciudad costera: pabellón de Penglai, islas y bodegas.
+53|Pabellón de Penglai
+54|Menzi de Yantai
+55|Isla de Changdao
+56|Fuente de mariscos
+57|Weihai
+58|Weihai · Ruta del litoral
+59|Una pequeña ciudad balnearia muy cuidada: ruta costera, isla de Liugong y marisco.
+60|Isla de Liugong
+61|Marisco de Weihai
+62|Ruta costera
+63|Empanadillas de caballa
+64|Zhoushan
+65|Zhoushan · Putuo
+66|Un archipiélago: la isla budista de Putuo y los caladeros del mar de China Oriental.
+67|Monte Putuo
+68|Fideos con marisco de Zhoushan
+69|Zhujiajian
+70|Cangrejo de mar
+71|Jiaxing
+72|Jiaxing · Wuzhen, pueblo de agua
+73|Pueblos de agua del Jiangnan: Wuzhen, Xitang y el barco rojo del lago Nanhu.
+74|Wuzhen
+75|Zongzi de Jiaxing
+76|Xitang
+77|Castañas de agua del lago Nanhu
+78|Huzhou
+79|Huzhou · Moganshan
+80|Bosques de bambú y casas de huéspedes de Moganshan junto al Taihu, más el casco antiguo de Nanxun.
+81|Moganshan
+82|Wantán grande de Huzhou
+83|Nanxun
+84|Pescado de hielo del Taihu
+85|Wenzhou
+86|Wenzhou · Yandang
+87|Picos y cascadas del Yandang, pueblos antiguos junto al río Nanxi.
+88|Monte Yandang
+89|Albóndigas de pescado de Wenzhou
+90|Río Nanxi

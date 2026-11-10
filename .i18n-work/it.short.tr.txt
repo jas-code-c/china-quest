@@ -1,0 +1,200 @@
+1087|Gita in barca sotto il Grande Buddha
+1272|Antico borgo di Luocheng
+1273|Opera del Sichuan: cambio di maschere
+1274|Spiedini di pollo bobo
+1275|Via gastronomica di Zhanggongqiao
+1276|Tempio di Wannian
+1277|Padiglione Qingyin
+1278|Arti marziali di Emei
+1279|Tofu morbido di Emei
+1280|Tè del monte Emei
+1281|Tempio di Dai
+1282|Le Diciotto Curve
+1283|Spettacolo del rito Fengshan
+1284|Pesce dalle scaglie rosse del Taishan
+1285|Giada del Taishan
+1286|Terra sacra di Nishan
+1287|Tempio del Duca di Zhou
+1288|Musica e danza in onore di Confucio
+1289|Dolci della casa Kong
+1290|Intagli in legno kaimu
+1291|Tempio di Huayan
+1292|Mura di Datong
+1293|Rame lavorato di Datong
+1294|Dolce di miglio di Datong
+1295|Scultura nel carbone di Datong
+1296|Tempio di Shuanglin
+1297|Tempio di Zhenguo
+1298|Spettacolo immersivo «Pingyao di nuovo»
+1299|Wantuo di Pingyao
+1300|Lacca lucidata di Pingyao
+1301|Tempio di Tayuan
+1302|Pusa Ding
+1303|Musica buddista di Wutai
+1304|Noodles vegetariani di Wutai
+1305|Funghi tai essiccati
+1306|Colle di Yantai
+1307|Museo della cultura del vino Changyu
+1308|Leggenda degli Otto Immortali
+1309|Ravioli di sgombro di Yantai
+1310|Vino Changyu
+1311|Capo Chengshan
+1312|Città di Huaxia
+1313|Memoriale della battaglia navale del 1894
+1314|Zuppa chiara di cetriolo di mare di Weihai
+1315|Attrezzatura da pesca di Weihai
+1316|Isola di Dongji
+1317|Isola di Taohua
+1318|Cultura di Guanyin a Putuo
+1319|Pesce sciabola di Zhoushan
+1320|Frutti di mare essiccati di Zhoushan
+1321|Barca rossa del lago Nanhu
+1322|Quartiere storico di Yuehe
+1323|Festival teatrale di Wuzhen
+1324|Anatra brasata di Jiaxing
+1325|Zongzi di Wufangzhai
+1326|Parco del bambù di Anji
+1327|Zona umida del lago Xiazhu
+1328|Lavorazione dei pennelli Hu
+1329|Involtino di sfoglia di tofu di Huzhou
+1330|Pennelli Hu
+1331|Isola di Jiangxin
+1332|Ponti coperti di Taishun
+1333|Canto narrativo guci di Wenzhou
+1334|Polpette di carne magra di Wenzhou
+1335|Porcellana delle fornaci Ou
+1336|Parco del Da Hong Pao
+1337|Fenditura Yixiantian
+1338|Cerimonia del tè di Wuyi
+1339|Germogli di bambù essiccati di Wuyi
+1340|Tè di roccia di Wuyi
+1341|Quartiere storico di Shangxiahang
+1342|Isola di Pingtan
+1343|Opera min
+1344|Ravioli rouyan di Fuzhou
+1345|Sculture in pietra di Shoushan
+1346|Parco di Sanxia Renjia
+1347|Galleria del Qingjiang
+1348|Canti dei barcaioli delle Tre Gole
+1349|Ravioli di ravanello di Yichang
+1350|Pietre curiose delle Tre Gole
+1351|Palazzo di Nanyan
+1352|Lago Taiji
+1353|Arti marziali taiji di Wudang
+1354|Noodles in brodo acido di Shiyan
+1355|Tè taoista di Wudang
+1356|Valle di Luyuanping
+1357|Gola di Pingshan
+1358|Danza delle mani dei tujia
+1359|Zuppa di tè all'olio di Enshi
+1360|Tè Yulu di Enshi
+1361|Altare di Shennong
+1362|Ponte Tiansheng
+1363|Leggenda dell'uomo selvatico di Shennongjia
+1364|Carne di maiale affumicata di Shennongjia
+1365|Erbe medicinali di Shennongjia
+1366|Via vecchia di Beihai
+1367|Promontorio di Guantouling
+1368|Cultura dei tanka, gente dell'acqua
+1369|Focaccine ai gamberetti di Beihai
+1370|Perle del Mar del Sud
+1371|Via Ovest
+1372|Colle della Luna
+1373|Spettacolo all'aperto «Impressioni di Liu Sanjie»
+1374|Noodles di riso di Yangshuo
+1375|Ventagli dipinti di Yangshuo
+1376|Regno oceanico di Chimelong
+1377|Nuovo Palazzo Yuanming
+1378|Grande Teatro di Zhuhai
+1379|Granchio di fango di Zhuhai
+1380|Shopping duty-free a Hengqin
+1381|Giardino Qinghui
+1382|Monte Xiqiao
+1383|Kung fu e danza del leone di Foshan
+1384|Pesce crudo di Shunde
+1385|Ceramica di Shiwan
+1386|Parco di Queshi
+1387|Casa di Chen Cihong
+1388|Opera teochew
+1389|Zuppa di noodles di riso di Chaoshan
+1390|Servizio da tè gongfu di Chaoshan
+1391|Mura della dinastia Song
+1392|Torre di Yuejiang
+1393|Lavorazione delle pietre da inchiostro Duan
+1394|Frattaglie di manzo di Zhaoqing
+1395|Pietre da inchiostro Duan
+1396|Vicolo antico di Zhuji
+1397|Grande Canyon di Ruyuan
+1398|Cultura chan del sesto patriarca
+1399|Anatra pressata di Nanxiong
+1400|Lingzhi di Shaoguan
+1401|Monte Mangshan
+1402|Prateria del lago Yangtian
+1403|Kunqu dello Hunan
+1404|Anatra al sangue di Chenzhou
+1405|Pesce essiccato del Dongjiang
+1406|Funivia di Nanyue
+1407|Accademia di Shigu
+1408|Fiera del tempio di Nanyue
+1409|Chiocciole di fiume di Hengyang
+1410|Tè delle nebbie di Nanyue
+1411|Tempio di Qu Yuan
+1412|Borgo di Zhangguying
+1413|Regata delle barche-drago
+1414|Focaccine ai gamberetti di Yueyang
+1415|Tè ad aghi d'argento di Junshan
+1416|Tempio del Grande Buddha
+1417|Grande Canyon del lago Pingshan
+1418|Cultura yugur
+1419|Ciotola di riso con manzo di Zhangye
+1420|Vino di Zhangye
+1421|Prima torre della Grande Muraglia
+1422|Tenuta Zixuan
+1423|Cultura di frontiera della Grande Muraglia
+1424|Noodles fritti di Jiayuguan
+1425|Coppe di giada luminosa
+1426|Rupe degli Immortali
+1427|Tempio di Nanguo
+1428|Cerimonia in onore di Fuxi
+1429|Malatang di Tianshui
+1430|Lacca intagliata di Tianshui
+1431|Karez, canali sotterranei
+1432|Città antica di Gaochang
+1433|I dodici Muqam
+1434|Samsa di Turpan
+1435|Uvetta di Turpan
+1436|Villaggio di Baihaba
+1437|Spiaggia Colorata
+1438|Cultura tuva
+1439|Pesce d'acqua fredda di Altay
+1440|Pietre preziose di Altay
+1441|Yangjialing
+1442|Cascata di Hukou sul Fiume Giallo
+1443|Danza del tamburo alla vita di Ansai
+1444|Patate grattugiate di Yan'an
+1445|Datteri rossi di Yan'an
+1446|Dzong di Gyantse
+1447|Monastero di Pelkor Chode
+1448|Opera tibetana
+1449|Focacce d'orzo di Shigatse
+1450|Tappeti tibetani
+1451|Parco geologico vulcanico di Tengchong
+1452|Villaggio dei ginkgo
+1453|Teatro delle ombre di Tengchong
+1454|Pentola di terracotta di Tengchong
+1455|Giada di Tengchong
+1456|Tunpu di Tianlong
+1457|Fiume Getu
+1458|Opera all'aperto tunpu
+1459|Panini sfogliati di Anshun
+1460|Batik di Anshun
+1461|Borgo antico di Zhenyuan
+1462|Monte Yuntai
+1463|Forgiatura dell'argento miao
+1464|Noodles in brodo acido di Kaili
+1465|Ricamo miao
+1466|Grotta di Jiulong
+1467|Città del re miao
+1468|Opera nuo
+1469|Noodles di riso croccanti di Tongren
+1470|Tè verde Cuifeng del Fanjingshan

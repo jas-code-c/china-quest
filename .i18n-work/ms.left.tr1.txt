@@ -1,0 +1,85 @@
+1|Pasar Kreatif Jalan Lama Qilou
+2|Kawasan Beli-belah Causeway Bay
+6|Lorong Kuanzhai
+20|Liangpi (mi sejuk)
+25|The Bund
+29|Pau goreng
+46|Gunung Salju Naga Jed
+49|Kuih bunga
+62|Zhajiangmian (mi sos kacang soya)
+63|Steamboat kambing
+64|Kuih kacang pea
+66|Persembahan opera Peking
+67|Kelas kraf cloisonné
+75|Dek tinjauan Shanghai Tower
+76|Shanghai Disneyland
+78|Daging babi masak kicap Shanghai
+80|Persembahan opera Shanghai
+81|Kelas seni gunting kertas Shanghai
+82|Kelas budaya qipao
+83|Jalan pejalan kaki Nanjing Road
+88|Tokong Wuhou
+89|Sistem pengairan Dujiangyan
+91|Satay kuah pedas chuanchuan
+93|Wantan Longchaoshou
+95|Kelas sulaman Shu
+98|Kawasan beli-belah Jalan Chunxi
+104|Muzium Sejarah Shaanxi
+106|Roujiamo (roti berinti daging)
+108|Sup kambing Shuipen
+109|Persembahan wayang kulit
+110|Kaligrafi Hutan Prasasti
+111|Jalan budaya Shuyuanmen
+112|Bandar malam Dinasti Tang
+116|Roda Ferris Tianjin Eye
+117|Jalan Budaya Lama
+119|Lima Avenue
+120|Kawasan gaya Itali
+121|Pau Goubuli
+122|Jianbing guozi (krep gandum)
+123|Ikan kap goreng rangup
+124|Kuih goreng Erduoyan
+125|Kelas cetakan Tahun Baru Yangliuqing
+126|Persembahan xiangsheng (dialog komedi)
+127|Kelas patung tanah liat
+128|Jalan beli-belah Binjiangdao
+132|Mountain Resort Chengde
+137|Sup kambing Pingquan
+140|Gulungan pulut
+141|Adat rakyat Manchu
+142|Seni gunting kertas Chengde
+143|Pameran budaya pengawal sempadan
+144|Pasar budaya Mountain Resort
+150|Tapak peringatan Xibaipo
+151|Kawasan peranginan Zhangshiyan
+153|Ayam masak kicap Jinfeng
+154|Roti bakar dapur tanah
+155|Mi halus Gaocheng
+156|Hati berempah Zhengding
+157|Gendang perang Changshan
+158|Tarian lahua Jingxing
+159|Adat rakyat Taihang
+160|Kawasan beli-belah Jalan Zhongshan
+166|Padang rumput Xilamuren
+167|Makam Zhaojun
+168|Tokong Lima Pagoda
+169|Kambing panggang genggam
+170|Teh susu Mongolia
+171|Rusuk kambing panggang
+174|Pengalaman festival Naadam
+175|Persembahan morin khuur
+176|Pasar budaya Dazhao
+181|Pantai Beidaihe
+182|Tapak pencarian keabadian Qin
+184|Laolongtou (Kepala Naga)
+185|Kuih daun boluo
+186|Udang mantis
+187|Kuih kacang hijau Huiji
+188|Pau Sitiao
+189|Legenda Meng Jiangnu
+190|Pameran budaya Tembok Besar
+191|Adat kampung nelayan
+196|Istana Diraja Shenyang
+197|Kediaman Marsyal Zhang
+199|Muzium Industri Shenyang
+200|Taman Budaya Hongmei

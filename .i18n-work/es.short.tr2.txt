@@ -1,0 +1,110 @@
+91|Pastel Dengzhan
+92|Wuyishan
+93|Wuyishan · Río de los Nueve Meandros
+94|Paisajes de Danxia y té de roca, bajando los Nueve Meandros en balsa de bambú.
+95|Río de los Nueve Meandros
+96|Té de roca del Wuyi
+97|Pico Tianyou
+98|Oca ahumada
+99|Fuzhou
+100|Fuzhou · Tres Callejones
+101|Callejones antiguos de la ciudad de los banianos: Tres Callejones y Siete Alleys, y el templo de Gushan.
+102|Tres Callejones y Siete Callejones
+103|Albóndigas de pescado de Fuzhou
+104|Gushan
+105|Buda que salta el muro
+106|Yichang
+107|Yichang · Tres Gargantas
+108|Puerta de las Tres Gargantas: la presa, la garganta de Xiling y la galería del Qingjiang.
+109|Presa de las Tres Gargantas
+110|Liangxia de Yichang
+111|Garganta de Xiling
+112|Pescado graso del Yangtsé
+113|Shiyan
+114|Shiyan · Wudang
+115|La montaña taoísta de Wudang: taichí y salones antiguos.
+116|Cumbre Dorada del Wudang
+117|Cocina vegetariana taoísta
+118|Palacio Zixiao
+119|Sopa Yunyang
+120|Enshi
+121|Enshi · Gran Cañón
+122|Cañones kársticos y aldeas tujia, paisajes del Qingjiang.
+123|Gran Cañón de Enshi
+124|Cerdo ahumado de los tujia
+125|Cueva de Tenglong
+126|Hezha
+127|Shennongjia
+128|Shennongjia · Bosque primario
+129|El techo de China central: bosques, praderas de altura y monos dorados.
+130|Pico Shennong
+131|Cocina campesina de Shennongjia
+132|Humedal de Dajiuhu
+133|Tofu perezoso
+134|Beihai
+135|Beihai · Isla de Weizhou
+136|Playa de Plata, costa volcánica de Weizhou, marisco y viejas calles con soportales.
+137|Playa de Plata
+138|Marisco de Beihai
+139|Isla de Weizhou
+140|Gusano de arena
+141|Yangshuo
+142|Yangshuo · Campiña del río Li
+143|Paisaje kárstico y campiña en bicicleta, noches de la calle Oeste.
+144|Río Yulong
+145|Pescado a la cerveza
+146|Galería de los Diez Mil
+147|Caracoles rellenos
+148|Zhuhai
+149|Zhuhai · Islas
+150|Una costa romántica: calle de los Enamorados, islas y parque marino.
+151|Calle de los Enamorados
+152|Marisco de Zhuhai
+153|Isla de Wailingding
+154|Ostras de Hengqin
+155|Foshan
+156|Foshan · Kung-fu y cerámica
+157|Cuna de maestros de kung-fu: templo ancestral, hornos antiguos y cocina de Shunde.
+158|Templo ancestral de Foshan
+159|Flan de leche de Shunde
+160|Horno Nanfeng
+161|Tortas Mangong de Foshan
+162|Shantou
+163|Shantou · Casco antiguo y ternera
+164|Una ciudad gourmet de Chaoshan: casco antiguo con soportales y olla de ternera.
+165|Parque Pequeño
+166|Olla de ternera de Shantou
+167|Isla de Nan'ao
+168|Tortilla de ostras
+169|Zhaoqing
+170|Zhaoqing · Siete Rocas Estrelladas
+171|El lago de las Estrellas y las Siete Rocas, el monte Dinghu y la cuna de las piedras de tinta Duan.
+172|Siete Rocas Estrelladas
+173|Zongzi de Zhaoqing
+174|Monte Dinghu
+175|Carpa Wenqing
+176|Shaoguan
+177|Shaoguan · Danxia
+178|La localidad que da nombre al relieve Danxia: acantilados rojos y templo de Nanhua.
+179|Monte Danxia
+180|Tofu relleno de Shaoguan
+181|Templo de Nanhua
+182|Callos fríos de Longgui
+183|Chenzhou
+184|Chenzhou · Lago Dongjiang
+185|El Dongjiang entre niebla, el Danxia de Gaoyiling y el bosque de Mangshan.
+186|Lago Dongjiang
+187|Fideos con pescado de Qifengdu
+188|Gaoyiling
+189|Pato de Linwu
+190|Hengyang
+191|Hengyang · Monte Heng (Nan Yue)
+192|El monte Heng, el pico Zhurong y el Gran Templo del Nan Yue.
+193|Gran Templo del Nan Yue
+194|Fideos con pescado de Hengyang
+195|Pico Zhurong
+196|Cocina campesina de Hengdong
+197|Yueyang
+198|Yueyang · Dongting y la torre
+199|La torre de Yueyang sobre el lago Dongting, la isla de Junshan y el pescado del lago.
+200|Torre de Yueyang

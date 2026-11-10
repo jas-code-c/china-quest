@@ -1,0 +1,55 @@
+146|Zehn-Meilen-Galerie
+147|Gefüllte Schnecken
+148|Zhuhai
+149|Zhuhai · Inseln
+150|Eine romantische Küste: Liebesstraße, Inseln und der Ozeanpark.
+151|Liebesstraße
+152|Meeresfrüchte aus Zhuhai
+153|Wailingding-Insel
+154|Hengqin-Austern
+155|Foshan
+156|Foshan · Kung-Fu und Keramik
+157|Heimat der Kung-Fu-Meister: Ahnentempel, alte Brennöfen und die Küche von Shunde.
+158|Ahnentempel von Foshan
+159|Shunde-Milchpudding
+160|Nanfeng-Brennofen
+161|Mangong-Kuchen aus Foshan
+162|Shantou
+163|Shantou · Altstadt und Rindfleisch
+164|Eine Genussstadt von Chaoshan: Altstadt mit Arkaden und Rindfleisch-Hotpot.
+165|Kleiner Park
+166|Rindfleisch-Hotpot aus Shantou
+167|Nan'ao-Insel
+168|Austernomelett
+169|Zhaoqing
+170|Zhaoqing · Sieben-Sterne-Felsen
+171|Der Sternensee mit den Sieben-Sterne-Felsen, der Dinghu-Berg und die Heimat der Duan-Tuschsteine.
+172|Sieben-Sterne-Felsen
+173|Zongzi aus Zhaoqing
+174|Dinghu-Berg
+175|Wenqing-Karpfen
+176|Shaoguan
+177|Shaoguan · Danxia
+178|Die Namensgeberin der Danxia-Landform: rote Felswände und der Nanhua-Tempel.
+179|Danxia-Berg
+180|Gefüllter Tofu aus Shaoguan
+181|Nanhua-Tempel
+182|Kalte Kutteln aus Longgui
+183|Chenzhou
+184|Chenzhou · Dongjiang-See
+185|Der nebelverhangene Dongjiang, der Danxia von Gaoyiling und der Mangshan-Wald.
+186|Dongjiang-See
+187|Fischnudeln aus Qifengdu
+188|Gaoyiling
+189|Linwu-Ente
+190|Hengyang
+191|Hengyang · Heng-Berg (Nan Yue)
+192|Der Heng-Berg, der Zhurong-Gipfel und der Große Tempel des Nan Yue.
+193|Großer Tempel des Nan Yue
+194|Fischnudeln aus Hengyang
+195|Zhurong-Gipfel
+196|Ländliche Küche aus Hengdong
+197|Yueyang
+198|Yueyang · Dongting-See und Turm
+199|Der Yueyang-Turm am Dongting-See, die Junshan-Insel und Fisch aus dem See.
+200|Yueyang-Turm

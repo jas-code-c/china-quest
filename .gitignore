@@ -1,0 +1,35 @@
+# ── 依赖与构建产物 ──
+/node_modules
+/.next
+/out
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# ── 环境变量（真实密钥只放本地 / 部署平台，绝不入库）──
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.production.local
+
+# 示例文件要保留（模板，无真实值）
+!.env.example
+
+# ── 系统 / 编辑器 ──
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# ── 日志与临时文件 ──
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+.eslintcache
+
+# ── Vercel ──
+.vercel

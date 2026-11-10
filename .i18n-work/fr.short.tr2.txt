@@ -1,0 +1,55 @@
+91|Gâteau Dengzhan
+92|Wuyishan
+93|Wuyishan · Rivière aux neuf méandres
+94|Paysages de Danxia et thé de roche, descente des Neuf Méandres en radeau de bambou.
+95|Rivière aux neuf méandres
+96|Thé de roche du Wuyi
+97|Pic Tianyou
+98|Oie fumée
+99|Fuzhou
+100|Fuzhou · Trois ruelles
+101|Ruelles anciennes de la ville des banians : les Trois ruelles et sept allées, et le temple de Gushan.
+102|Trois ruelles et sept allées
+103|Boulettes de poisson de Fuzhou
+104|Gushan
+105|Bouddha qui saute par-dessus le mur
+106|Yichang
+107|Yichang · Trois Gorges
+108|Porte des Trois Gorges : le barrage, les gorges de Xiling et la galerie du Qingjiang.
+109|Barrage des Trois Gorges
+110|Liangxia de Yichang
+111|Gorges de Xiling
+112|Poisson gras du Yangtsé
+113|Shiyan
+114|Shiyan · Wudang
+115|La montagne taoïste du Wudang : tai-chi et halls anciens.
+116|Sommet doré du Wudang
+117|Cuisine végétarienne taoïste
+118|Palais de Zixiao
+119|Soupe Yunyang
+120|Enshi
+121|Enshi · Grand Canyon
+122|Canyons karstiques et villages tujia, paysages du Qingjiang.
+123|Grand Canyon d'Enshi
+124|Porc fumé des Tujia
+125|Grotte de Tenglong
+126|Hezha
+127|Shennongjia
+128|Shennongjia · Forêt primaire
+129|Le toit de la Chine centrale : forêts, alpages et singes dorés.
+130|Pic Shennong
+131|Cuisine paysanne de Shennongjia
+132|Zone humide de Dajiuhu
+133|Tofu paresseux
+134|Beihai
+135|Beihai · Île de Weizhou
+136|Plage d'Argent, côte volcanique de Weizhou, fruits de mer et vieilles rues à arcades.
+137|Plage d'Argent
+138|Fruits de mer de Beihai
+139|Île de Weizhou
+140|Ver de sable
+141|Yangshuo
+142|Yangshuo · Campagne de la rivière Li
+143|Paysages karstiques et campagne à vélo, nuits de la rue de l'Ouest.
+144|Rivière Yulong
+145|Poisson à la bière

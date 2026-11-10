@@ -1,0 +1,100 @@
+1|Mercato creativo di Qilou Old Street
+2|Zona commerciale di Causeway Bay
+3|Chengdu
+4|Chengdu · Panda e gastronomia
+5|Base di ricerca e allevamento del panda gigante
+6|Vicolo Kuanzhai
+7|Monte Qingcheng
+8|Hotpot di Chengdu
+9|Spiedini in brodo piccante
+10|Noodles dan dan
+11|Opera del Sichuan: spettacolo del cambio di maschere
+12|Esperienza del tè in ciotola coperta
+13|Xi'an
+14|Xi'an · Itinerario dell'antica capitale
+15|Esercito di terracotta
+16|Antica cinta muraria
+17|Grande Pagoda dell'Oca Selvatica
+18|Hamburger cinese
+19|Stufato di montone con pane
+20|Noodles di gelatina fredda
+21|Spettacolo di musica e danza della dinastia Tang
+22|Esperienza di trucco e costume tradizionale
+23|Shanghai
+24|Shanghai · Itinerario della metropoli moderna
+25|Il Bund
+26|Giardino Yuyuan
+27|Zona di Wukang Road
+28|Xiaolongbao
+29|Panini di maiale alla piastra
+30|Pancia di maiale brasata
+31|Alla scoperta delle case shikumen
+32|Visita a una mostra d'arte
+33|Guilin
+34|Guilin · Itinerario del paesaggio carsico
+35|Fiume Li
+36|Galleria dei Dieci Miglia di Yangshuo
+37|Terrazze di riso di Longji
+38|Noodles di riso di Guilin
+39|Pesce alla birra di Yangshuo
+40|Maiale al vapore con taro
+41|Esperienza di canti e danze popolari
+42|Discesa in zattera di bambù
+43|Dali · Lijiang
+44|Yunnan · Itinerario del patrimonio etnico
+45|Lago Erhai
+46|Montagna innevata del Drago di Giada
+47|Antico borgo di Shuhe
+48|Noodles di riso «attraversa il ponte»
+49|Pasticcini ai fiori
+50|Pollo al vapore in pentola
+51|Laboratorio di tie-dye
+52|Ascolto della musica antica naxi
+53|Pechino · Itinerario della cultura imperiale
+54|Pechino
+55|Cinque giorni tra seicento anni di eredità imperiale, dalla Città Proibita alla vita degli hutong. Anatra laccata, opera di Pechino e artigianato immateriale.
+56|Museo del Palazzo (Città Proibita)
+57|Piazza Tienanmen
+58|Tempio del Cielo
+59|Palazzo d'Estate
+60|Parco Beihai
+61|Anatra laccata alla pechinese
+62|Zhajiangmian (noodles al sugo fritto)
+63|Montone scottato all'istante
+64|Torta di farina di piselli
+65|Passeggiata negli hutong
+66|Ascolto dell'opera di Pechino
+67|Laboratorio di smalto cloisonné
+68|Via Qianmen
+69|Wangfujing
+70|Grande Muraglia (Badaling)
+71|Shanghai · Lungofiume e città vecchia
+72|Cinque giorni dal Bund alla città vecchia: giardini, musei e opera locale.
+73|Giardino Yu
+74|Wukang Road
+75|Terrazza panoramica della Shanghai Tower
+76|Shanghai Disneyland
+77|Xiaolongbao di Nanxiang
+78|Maiale brasato alla shanghainese
+79|Noodles all'olio di cipollotto
+80|Spettacolo di opera di Shanghai
+81|Laboratorio di ritaglio della carta di Shanghai
+82|Esperienza della cultura del qipao
+83|Via pedonale Nanjing Road
+84|Tianzifang
+85|Chengdu · Sapori del Sichuan
+86|Cinque giorni dalla base dei panda al monte Qingcheng, tra hotpot, spiedini, opera e ricamo.
+87|Base di allevamento del panda gigante
+88|Tempio di Wuhou
+89|Sistema di irrigazione di Dujiangyan
+90|Monte Qingcheng
+91|Spiedini chuan chuan xiang
+92|Maiale due volte cotto
+93|Wonton Long Chao Shou
+94|Opera del Sichuan: cambio di maschere
+95|Laboratorio di ricamo shu
+96|Cultura delle case da tè
+97|Antica via Jinli
+98|Zona commerciale di Chunxi Road
+99|Xi'an · Antica capitale
+100|Cinque giorni tra mura e torre campanaria, una giornata a Lintong, più teatro delle ombre e calligrafia.

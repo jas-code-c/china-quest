@@ -1,0 +1,479 @@
+1|Leshan
+2|Leshan · Bouddha et Emei
+3|Le Grand Bouddha et le mont Emei, entre rivières, temples et spécialités du Sichuan.
+4|Grand Bouddha de Leshan
+5|Bœuf de Qiaojiao
+6|Sommet doré de l'Emei
+7|Canard à la peau sucrée
+8|Mont Emei
+9|Mont Emei · Sommet doré
+10|Une montagne bouddhique sacrée : mer de nuages et lever de soleil au sommet, vieux temples et singes sur les sentiers.
+11|Temple de Baoguo
+12|Cuisine végétarienne de l'Emei
+13|Sommet doré
+14|Konjac des neiges
+15|Tai'an
+16|Tai'an · Lever de soleil sur le Taishan
+17|Gravir le Taishan de nuit pour le lever du soleil, puis le temple de Dai et le sentier de la Porte rouge.
+18|Sentier de la Porte rouge
+19|Festin de tofu du Taishan
+20|Pic de l'Empereur de jade
+21|Crêpe du Taishan
+22|Qufu
+23|Qufu · Pèlerinage chez Confucius
+24|Le pays de Confucius : temple, résidence et cimetière, les « trois Kong ».
+25|Temple de Confucius
+26|Cuisine de la famille Kong
+27|Cimetière de Confucius
+28|Tofu fumé de Qufu
+29|Datong
+30|Datong · Grottes de Yungang
+31|Les grottes de Yungang et le temple suspendu : art bouddhique des Wei du Nord et cité de frontière.
+32|Grottes de Yungang
+33|Nouilles coupées au couteau de Datong
+34|Temple suspendu
+35|Soupe d'abats d'agneau
+36|Pingyao
+37|Pingyao · Cité fortifiée et banques
+38|Une cité Ming-Qing intacte : banques de change, haltes de convoyeurs et remparts à la nuit tombée.
+39|Remparts de la vieille ville
+40|Bœuf de Pingyao
+41|Banque Rishengchang
+42|Nouilles kaolaolao
+43|Mont Wutai
+44|Mont Wutai · Sanctuaire de fraîcheur
+45|La montagne de Manjushri : cinq sommets et de vieux monastères, un air frais tout l'été.
+46|Temple de Xiantong
+47|Cuisine végétarienne aux champignons
+48|Dailuoding
+49|Gâteaux de temple du Wutai
+50|Yantai
+51|Yantai · Côte et Penglai
+52|Une ville côtière : pavillon de Penglai, îles et domaines viticoles.
+53|Pavillon de Penglai
+54|Menzi de Yantai
+55|Île de Changdao
+56|Plateau de fruits de mer
+57|Weihai
+58|Weihai · Route du littoral
+59|Une petite ville balnéaire bien tenue : route côtière, île de Liugong et fruits de mer.
+60|Île de Liugong
+61|Fruits de mer de Weihai
+62|Route côtière
+63|Raviolis au maquereau
+64|Zhoushan
+65|Zhoushan · Putuo
+66|Un archipel : l'île bouddhique de Putuo et les pêcheries de la mer de Chine orientale.
+67|Mont Putuo
+68|Nouilles aux fruits de mer de Zhoushan
+69|Zhujiajian
+70|Crabe de mer
+71|Jiaxing
+72|Jiaxing · Wuzhen, ville d'eau
+73|Villes d'eau du Jiangnan : Wuzhen, Xitang et le bateau rouge du lac Nanhu.
+74|Wuzhen
+75|Zongzi de Jiaxing
+76|Xitang
+77|Châtaignes d'eau du lac Nanhu
+78|Huzhou
+79|Huzhou · Moganshan
+80|Forêts de bambous et maisons d'hôtes du Moganshan au bord du Taihu, plus la vieille ville de Nanxun.
+81|Moganshan
+82|Gros wontons de Huzhou
+83|Nanxun
+84|Poisson de glace du Taihu
+85|Wenzhou
+86|Wenzhou · Yandang
+87|Pics et cascades du Yandang, villages anciens le long de la rivière Nanxi.
+88|Mont Yandang
+89|Boulettes de poisson de Wenzhou
+90|Rivière Nanxi
+91|Gâteau Dengzhan
+92|Wuyishan
+93|Wuyishan · Rivière aux neuf méandres
+94|Paysages de Danxia et thé de roche, descente des Neuf Méandres en radeau de bambou.
+95|Rivière aux neuf méandres
+96|Thé de roche du Wuyi
+97|Pic Tianyou
+98|Oie fumée
+99|Fuzhou
+100|Fuzhou · Trois ruelles
+101|Ruelles anciennes de la ville des banians : les Trois ruelles et sept allées, et le temple de Gushan.
+102|Trois ruelles et sept allées
+103|Boulettes de poisson de Fuzhou
+104|Gushan
+105|Bouddha qui saute par-dessus le mur
+106|Yichang
+107|Yichang · Trois Gorges
+108|Porte des Trois Gorges : le barrage, les gorges de Xiling et la galerie du Qingjiang.
+109|Barrage des Trois Gorges
+110|Liangxia de Yichang
+111|Gorges de Xiling
+112|Poisson gras du Yangtsé
+113|Shiyan
+114|Shiyan · Wudang
+115|La montagne taoïste du Wudang : tai-chi et halls anciens.
+116|Sommet doré du Wudang
+117|Cuisine végétarienne taoïste
+118|Palais de Zixiao
+119|Soupe Yunyang
+120|Enshi
+121|Enshi · Grand Canyon
+122|Canyons karstiques et villages tujia, paysages du Qingjiang.
+123|Grand Canyon d'Enshi
+124|Porc fumé des Tujia
+125|Grotte de Tenglong
+126|Hezha
+127|Shennongjia
+128|Shennongjia · Forêt primaire
+129|Le toit de la Chine centrale : forêts, alpages et singes dorés.
+130|Pic Shennong
+131|Cuisine paysanne de Shennongjia
+132|Zone humide de Dajiuhu
+133|Tofu paresseux
+134|Beihai
+135|Beihai · Île de Weizhou
+136|Plage d'Argent, côte volcanique de Weizhou, fruits de mer et vieilles rues à arcades.
+137|Plage d'Argent
+138|Fruits de mer de Beihai
+139|Île de Weizhou
+140|Ver de sable
+141|Yangshuo
+142|Yangshuo · Campagne de la rivière Li
+143|Paysages karstiques et campagne à vélo, nuits de la rue de l'Ouest.
+144|Rivière Yulong
+145|Poisson à la bière
+146|Galerie des dix milles
+147|Escargots farcis
+148|Zhuhai
+149|Zhuhai · Îles
+150|Une côte romantique : route des Amoureux, îles et parc océanique.
+151|Route des Amoureux
+152|Fruits de mer de Zhuhai
+153|Île de Wailingding
+154|Huîtres de Hengqin
+155|Foshan
+156|Foshan · Kung-fu et céramique
+157|Patrie des maîtres de kung-fu, temple ancestral, fours anciens et cuisine de Shunde.
+158|Temple ancestral de Foshan
+159|Flan au lait de Shunde
+160|Four Nanfeng
+161|Galette Mangong de Foshan
+162|Shantou
+163|Shantou · Vieille ville et bœuf
+164|Une ville gourmande de Chaoshan : vieille ville à arcades et fondue au bœuf.
+165|Petit Parc
+166|Fondue au bœuf de Shantou
+167|Île de Nan'ao
+168|Omelette aux huîtres
+169|Zhaoqing
+170|Zhaoqing · Sept rochers étoilés
+171|Le lac Étoilé et les Sept rochers, le mont Dinghu et la patrie des pierres à encre Duan.
+172|Sept rochers étoilés
+173|Zongzi de Zhaoqing
+174|Mont Dinghu
+175|Carpe Wenqing
+176|Shaoguan
+177|Shaoguan · Danxia
+178|Le site éponyme du relief Danxia : falaises rouges et temple de Nanhua.
+179|Mont Danxia
+180|Tofu farci de Shaoguan
+181|Temple de Nanhua
+182|Tripes froides de Longgui
+183|Chenzhou
+184|Chenzhou · Lac Dongjiang
+185|Le Dongjiang dans la brume, le Danxia de Gaoyiling et la forêt de Mangshan.
+186|Lac Dongjiang
+187|Nouilles de poisson de Qifengdu
+188|Gaoyiling
+189|Canard de Linwu
+190|Hengyang
+191|Hengyang · Mont Heng (Nan Yue)
+192|Le mont Heng, le pic Zhurong et le grand temple du Nan Yue.
+193|Grand temple du Nan Yue
+194|Nouilles de poisson de Hengyang
+195|Pic Zhurong
+196|Cuisine paysanne de Hengdong
+197|Yueyang
+198|Yueyang · Dongting et la tour
+199|La tour de Yueyang sur le lac Dongting, l'île de Junshan et le poisson du lac.
+200|Tour de Yueyang
+201|Poisson de glace du Dongting
+202|Île de Junshan
+203|Grillades de Yueyang
+204|Zhangye
+205|Zhangye · Danxia arc-en-ciel
+206|Le Danxia arc-en-ciel et le temple de Mati, oasis du corridor du Hexi.
+207|Danxia arc-en-ciel
+208|Nouilles cuoyu de Zhangye
+209|Temple de Mati
+210|Jujubes de Linze
+211|Jiayuguan
+212|Jiayuguan · Le premier col sous le ciel
+213|Le col occidental de la Grande Muraille des Ming, ses tours et le mur dans le Gobi.
+214|Forteresse de Jiayuguan
+215|Grillades de Jiayuguan
+216|Grande Muraille suspendue
+217|Ragoût huguo
+218|Tianshui
+219|Tianshui · Maijishan
+220|Les grottes de terre cuite de Maijishan, le temple de Fuxi et le Gansu verdoyant.
+221|Grottes de Maijishan
+222|Guagua de Tianshui
+223|Temple de Fuxi
+224|Nouilles jiangshui
+225|Tourfan
+226|Tourfan · Montagnes en flammes
+227|Les Montagnes en flammes, la vallée des raisins et les ruines de Jiaohe, oasis de la Route de la soie.
+228|Montagnes en flammes
+229|Fruits de la vallée des raisins
+230|Ruines de Jiaohe
+231|Poulet à la grande assiette
+232|Altay
+233|Altay · Kanas
+234|Lac Kanas et village de Hemu : couleurs d'automne du nord du Xinjiang et culture touva.
+235|Lac Kanas
+236|Agneau mangé à la main
+237|Village de Hemu
+238|Fromage séché
+239|Yan'an
+240|Yan'an · Colline de la Pagode
+241|Un haut lieu de la révolution : la colline de la Pagode, Zaoyuan et le plateau de lœss.
+242|Colline de la Pagode
+243|Bouillie de millet de Yan'an
+244|Zaoyuan
+245|Pain trempé à l'agneau
+246|Shigatse
+247|Shigatse · Tashilhunpo
+248|Le cœur du Tsang : le monastère de Tashilhunpo et la porte de l'Everest.
+249|Monastère de Tashilhunpo
+250|Nouilles tibétaines
+251|Camp de base de l'Everest
+252|Thé au beurre
+253|Tengchong
+254|Tengchong · Volcans et sources chaudes
+255|Volcans, sources chaudes, vieille ville de Heshun et automne doré des ginkgos.
+256|Mer Chaude
+257|Dajiujia
+258|Heshun
+259|Nouilles ersi de Tengchong
+260|Anshun
+261|Anshun · Chutes de Huangguoshu
+262|Les grandes chutes de Huangguoshu, la grotte de Longgong et la culture tunpu.
+263|Chutes de Huangguoshu
+264|Rouleaux d'Anshun
+265|Longgong
+266|Nouilles duoduo
+267|Kaili
+268|Kaili · Villages miao
+269|Le village miao de Xijiang, l'orfèvrerie d'argent et les festins de la longue table.
+270|Village miao de Xijiang
+271|Poisson à la soupe aigre
+272|Vieille ville de Xiasi
+273|Festin de la longue table miao
+274|Tongren
+275|Tongren · Fanjingshan
+276|Le rocher du champignon et la mer de nuages du Fanjingshan, sanctuaire bouddhique.
+277|Fanjingshan
+278|Nouilles de haricot mungo de Tongren
+279|Rocher du champignon
+280|Riz she
+281|Promenade en bateau sous le Grand Bouddha
+282|Vieille ville de Luocheng
+283|Opéra du Sichuan : changement de visages
+284|Brochettes de poulet bobo
+285|Rue gourmande de Zhanggongqiao
+286|Temple de Wannian
+287|Pavillon de Qingyin
+288|Arts martiaux de l'Emei
+289|Tofu soyeux de l'Emei
+290|Thé du mont Emei
+291|Temple de Dai
+292|Les Dix-Huit Virages
+293|Spectacle du rite Fengshan
+294|Poisson à écailles rouges du Taishan
+295|Jade du Taishan
+296|Terre sainte de Nishan
+297|Temple du duc de Zhou
+298|Musique et danse en hommage à Confucius
+299|Pâtisseries de la résidence Kong
+300|Sculptures sur bois kaimu
+301|Temple de Huayan
+302|Remparts de Datong
+303|Dinanderie de Datong
+304|Gâteau de millet de Datong
+305|Sculpture sur charbon de Datong
+306|Temple de Shuanglin
+307|Temple de Zhenguo
+308|Spectacle immersif « Revoir Pingyao »
+309|Wantuo de Pingyao
+310|Laque polie de Pingyao
+311|Temple de Tayuan
+312|Pusa Ding
+313|Musique bouddhique du Wutai
+314|Nouilles végétariennes du Wutai
+315|Champignons tai séchés
+316|Colline de Yantai
+317|Musée de la culture du vin Changyu
+318|Légende des Huit Immortels
+319|Raviolis au maquereau de Yantai
+320|Vin Changyu
+321|Cap de Chengshan
+322|Cité Huaxia
+323|Mémorial de la bataille navale de 1894
+324|Soupe claire au concombre de mer de Weihai
+325|Matériel de pêche de Weihai
+326|Île de Dongji
+327|Île de Taohua
+328|Culture de Guanyin à Putuo
+329|Sabre de Zhoushan
+330|Fruits de mer séchés de Zhoushan
+331|Bateau rouge du lac Nanhu
+332|Quartier historique de Yuehe
+333|Festival de théâtre de Wuzhen
+334|Canard braisé de Jiaxing
+335|Zongzi de Wufangzhai
+336|Parc du bambou d'Anji
+337|Zone humide du lac Xiazhu
+338|Fabrication des pinceaux Hu
+339|Paquet de feuilles de tofu de Huzhou
+340|Pinceaux Hu
+341|Île de Jiangxin
+342|Ponts couverts de Taishun
+343|Récit chanté guci de Wenzhou
+344|Boulettes de viande maigre de Wenzhou
+345|Porcelaine des fours Ou
+346|Site du Da Hong Pao
+347|Faille Yixiantian
+348|Cérémonie du thé du Wuyi
+349|Pousses de bambou séchées du Wuyi
+350|Quartier historique de Shangxiahang
+351|Île de Pingtan
+352|Opéra min
+353|Raviolis rouyan de Fuzhou
+354|Sculptures sur pierre de Shoushan
+355|Site de Sanxia Renjia
+356|Galerie du Qingjiang
+357|Chants des bateliers des Trois Gorges
+358|Raviolis aux radis de Yichang
+359|Pierres curieuses des Trois Gorges
+360|Palais de Nanyan
+361|Lac Taiji
+362|Arts martiaux taiji du Wudang
+363|Nouilles au bouillon aigre de Shiyan
+364|Thé taoïste du Wudang
+365|Vallée de Luyuanping
+366|Gorges de Pingshan
+367|Danse des mains des Tujia
+368|Soupe au thé à l'huile d'Enshi
+369|Thé Yulu d'Enshi
+370|Autel de Shennong
+371|Pont Tiansheng
+372|Légende de l'homme sauvage de Shennongjia
+373|Porc fumé de Shennongjia
+374|Plantes médicinales de Shennongjia
+375|Vieille rue de Beihai
+376|Cap de Guantouling
+377|Culture des Tanka, gens de l'eau
+378|Galettes aux crevettes de Beihai
+379|Perles de la mer du Sud
+380|Rue de l'Ouest
+381|Colline de la Lune
+382|Spectacle en plein air « Impression Liu Sanjie »
+383|Nouilles de riz de Yangshuo
+384|Éventails peints de Yangshuo
+385|Royaume océanique de Chimelong
+386|Nouveau palais Yuanming
+387|Grand théâtre de Zhuhai
+388|Crabe de vase de Zhuhai
+389|Shopping hors taxes de Hengqin
+390|Jardin Qinghui
+391|Mont Xiqiao
+392|Kung-fu et danse du lion de Foshan
+393|Poisson cru de Shunde
+394|Céramique de Shiwan
+395|Site de Queshi
+396|Résidence de Chen Cihong
+397|Opéra teochew
+398|Soupe de nouilles de riz chaozhou
+399|Service à thé gongfu de Chaoshan
+400|Remparts de la dynastie Song
+401|Tour de Yuejiang
+402|Fabrication des pierres à encre Duan
+403|Abats de bœuf de Zhaoqing
+404|Pierres à encre Duan
+405|Ancienne ruelle de Zhuji
+406|Grand Canyon de Ruyuan
+407|Culture chan du sixième patriarche
+408|Canard pressé de Nanxiong
+409|Lingzhi de Shaoguan
+410|Mont Mangshan
+411|Prairie du lac Yangtian
+412|Opéra kunqu du Hunan
+413|Canard au sang de Chenzhou
+414|Poisson séché du Dongjiang
+415|Téléphérique du Nan Yue
+416|Académie de Shigu
+417|Foire du temple du Nan Yue
+418|Escargots de rivière de Hengyang
+419|Thé aux brumes du Nan Yue
+420|Temple de Qu Yuan
+421|Village de Zhangguying
+422|Course de bateaux-dragons
+423|Galettes aux crevettes de Yueyang
+424|Thé aux aiguilles d'argent de Junshan
+425|Temple du Grand Bouddha
+426|Grand Canyon du lac Pingshan
+427|Culture yugur
+428|Bol de riz au bœuf de Zhangye
+429|Vin de Zhangye
+430|Première tour de la Grande Muraille
+431|Château viticole Zixuan
+432|Culture frontalière de la Grande Muraille
+433|Nouilles frites de Jiayuguan
+434|Coupes de jade lumineux
+435|Falaise des Immortels
+436|Temple de Nanguo
+437|Cérémonie en hommage à Fuxi
+438|Malatang de Tianshui
+439|Laque sculptée de Tianshui
+440|Karez, canaux souterrains
+441|Ancienne cité de Gaochang
+442|Les douze Muqam
+443|Samsa de Tourfan
+444|Raisins secs de Tourfan
+445|Village de Baihaba
+446|Plage multicolore
+447|Culture touva
+448|Poisson d'eau froide d'Altay
+449|Pierres précieuses d'Altay
+450|Yangjialing
+451|Chutes de Hukou sur le fleuve Jaune
+452|Danse du tambour de taille d'Ansai
+453|Pommes de terre râpées de Yan'an
+454|Jujubes rouges de Yan'an
+455|Dzong de Gyantse
+456|Monastère de Pelkor Chode
+457|Opéra tibétain
+458|Galettes d'orge de Shigatse
+459|Tapis tibétains
+460|Parc géologique volcanique de Tengchong
+461|Village des ginkgos
+462|Théâtre d'ombres de Tengchong
+463|Marmite en terre cuite de Tengchong
+464|Jade de Tengchong
+465|Tunpu de Tianlong
+466|Rivière Getu
+467|Opéra de plein air tunpu
+468|Brioches feuilletées d'Anshun
+469|Batik d'Anshun
+470|Vieille ville de Zhenyuan
+471|Mont Yuntai
+472|Forge de l'argent miao
+473|Nouilles à la soupe aigre de Kaili
+474|Broderie miao
+475|Grotte de Jiulong
+476|Cité du roi miao
+477|Opéra nuo
+478|Nouilles croustillantes de Tongren
+479|Thé vert Cuifeng du Fanjingshan

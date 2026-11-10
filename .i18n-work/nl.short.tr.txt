@@ -1,0 +1,200 @@
+1087|Wuyi-rotsthee
+1272|Boottocht onder het Grote Boeddhabeeld
+1273|Oude stad Luocheng
+1274|Gezichtwisselen in de Sichuan-opera
+1275|Kipspiesen Bobo
+1276|Eetstraat Zhanggongqiao
+1277|Wannian-tempel
+1278|Qingyin-paviljoen
+1279|Vechtkunst van Emei
+1280|Tofupudding van Emei
+1281|Bergthee van Emei
+1282|Dai-tempel
+1283|Achttien haarspeldbochten
+1284|Fengshan-ceremonieshow
+1285|Roodschubbige karper van Taishan
+1286|Jade van Taishan
+1287|Heiligdom Nishan
+1288|Tempel van hertog Zhou
+1289|Muziek en dans ter ere van Confucius
+1290|Gebak van het Confucius-landgoed
+1291|Houtsnijwerk van Kaimu
+1292|Huayan-tempel
+1293|Stadsmuur van Datong
+1294|Koperwerk van Datong
+1295|Gele gierstcake van Datong
+1296|Kolenbeeldhouwwerk van Datong
+1297|Shuanglin-tempel
+1298|Zhenguo-tempel
+1299|Immersief theater “Pingyao opnieuw gezien”
+1300|Wantuo-noedels van Pingyao
+1301|Gepolijst lakwerk van Pingyao
+1302|Tayuan-tempel
+1303|Pusa-ding
+1304|Boeddhistische muziek van Wutai
+1305|Vegetarische noedels van Wutai
+1306|Gedroogde paddenstoelen van Taishan
+1307|Yantai-heuvel
+1308|Changyu Wijncultuurmuseum
+1309|Legende van de Acht Onsterfelijken
+1310|Makreeldumplings van Yantai
+1311|Changyu-wijn
+1312|Kaap Chengshan
+1313|Huaxia-stad
+1314|Monument voor de zeeslag van 1894
+1315|Zeekomkommersoep van Weihai
+1316|Vistuig van Weihai
+1317|Dongji-eiland
+1318|Taohua-eiland
+1319|Guanyin-cultuur van Putuo
+1320|Haarstaartvis van Zhoushan
+1321|Gedroogde zeevruchten van Zhoushan
+1322|Rode boot van het Zuidermeer
+1323|Historische wijk Yuehe
+1324|Theaterfestival Wuzhen
+1325|Gestoofde eend van Jiaxing
+1326|Zongzi van Wufangzhai
+1327|Bamboetuin Anji
+1328|Moerasgebied van het Xiazhu-meer
+1329|Vervaardiging van Hu-penseels
+1330|Tofuvellenpakketje van Huzhou
+1331|Hu-penseels
+1332|Jiangxin-eiland
+1333|Overdekte bruggen van Taishun
+1334|Verhalend gezang van Wenzhou
+1335|Gehaktballetjes van Wenzhou
+1336|Porselein uit de Ou-oven
+1337|Natuurgebied Da Hong Pao
+1338|Spleet Yixiantian
+1339|Theeceremonie van Wuyi
+1340|Gedroogde bamboescheuten van Wuyi
+1341|Historische wijk Shangxiahang
+1342|Pingtan-eiland
+1343|Min-opera
+1344|Vleesdumplings van Fuzhou
+1345|Steensnijwerk van Shoushan
+1346|Natuurgebied Sanxia Renjia
+1347|Galerij van de Qingjiang
+1348|Schippersliederen van de Drie Kloven
+1349|Radijsdumplings van Yichang
+1350|Uitzichtrotsen van de Drie Kloven
+1351|Paleis Nanyan
+1352|Taiji-meer
+1353|Taiji-vechtkunst van Wudang
+1354|Noedels in zure bouillon van Shiyan
+1355|Taoïstische thee van Wudang
+1356|Vallei Luyuanping
+1357|Kloof Pingshan
+1358|Zwaaihanddans van de Tujia
+1359|Olietheesoep van Enshi
+1360|Yulu-thee van Enshi
+1361|Shennong-altaar
+1362|Tiansheng-brug
+1363|Legende van de wilde man van Shennongjia
+1364|Gerookt varkensvlees van Shennongjia
+1365|Kruidengeneeskunde van Shennongjia
+1366|Oude straat van Beihai
+1367|Landtong Guantouling
+1368|Cultuur van de Tanka-bootbewoners
+1369|Garnalenkoekjes van Beihai
+1370|Parels van de Zuidzee
+1371|Weststraat van Yangshuo
+1372|Maanheuvel
+1373|Openluchtshow “Impressie Liu Sanjie”
+1374|Rijstnoedels van Yangshuo
+1375|Beschilderde waaiers van Yangshuo
+1376|Chimelong Ocean Kingdom
+1377|Nieuw Yuanming-paleis
+1378|Groot theater van Zhuhai
+1379|Modderkrab van Zhuhai
+1380|Belastingvrij winkelen in Hengqin
+1381|Tuin Qinghui
+1382|Xiqiao-berg
+1383|Kungfu en leeuwendans van Foshan
+1384|Rauwe vis van Shunde
+1385|Aardewerk van Shiwan
+1386|Natuurgebied Queshi
+1387|Landhuis Chen Cihong
+1388|Teochew-opera
+1389|Noedelsoep van Chaoshan
+1390|Gongfu-theeservies van Chaoshan
+1391|Stadsmuur uit de Song-dynastie
+1392|Yuejiang-toren
+1393|Vervaardiging van Duan-inktstenen
+1394|Orgaanvlees van rund van Zhaoqing
+1395|Duanxi-inktstenen
+1396|Oude steeg van Zhuji
+1397|Grote kloof van Ruyuan
+1398|Zencultuur van de Zesde Patriarch
+1399|Geperste eend van Nanxiong
+1400|Lingzhi-paddenstoel van Shaoguan
+1401|Mangshan-berg
+1402|Grasland van het Yangtian-meer
+1403|Hunan-Kunqu-opera
+1404|Bloedeend van Chenzhou
+1405|Gedroogde vis van de Dongjiang
+1406|Kabelbaan van Nanyue
+1407|Academie Shigu
+1408|Tempelmarkt van Nanyue
+1409|Rivierslakken van Hengyang
+1410|Nevelthee van Nanyue
+1411|Qu Yuan-tempel
+1412|Dorp Zhangguying
+1413|Drakenbootrace
+1414|Garnalenkoekjes van Yueyang
+1415|Zilvernaaldthee van Junshan
+1416|Tempel van het Grote Boeddhabeeld
+1417|Grote kloof van het Pingshan-meer
+1418|Cultuur van de Yugur
+1419|Rijstkom met rundvlees van Zhangye
+1420|Wijn van Zhangye
+1421|Eerste kade van de Grote Muur
+1422|Wijndomein Zixuan
+1423|Grenscultuur van de Grote Muur
+1424|Gefrituurde noedelrollen van Jiayuguan
+1425|Lichtgevende jadebekers
+1426|Rots Xianren
+1427|Nanguo-tempel
+1428|Herdenkingsceremonie voor Fuxi
+1429|Malatang van Tianshui
+1430|Gesneden lakwerk van Tianshui
+1431|Ondergrondse kanalen karez
+1432|Oude stad Gaochang
+1433|Muqam-muziek in twaalf delen
+1434|Samsa van Turpan
+1435|Rozijnen van Turpan
+1436|Dorp Baihaba
+1437|Kleurrijk strand
+1438|Cultuur van de Tuva
+1439|Koudwatervis van Altay
+1440|Edelstenen van Altay
+1441|Yangjialing
+1442|Hukou-waterval
+1443|Heupdrumdans van Ansai
+1444|Geraapte aardappel van Yan'an
+1445|Rode dadel van Yan'an
+1446|Burcht Gyantse
+1447|Klooster Pelkor Chode
+1448|Tibetaanse opera
+1449|Gerstekoek van Shigatse
+1450|Tibetaans tapijt
+1451|Vulkaangeopark Tengchong
+1452|Ginkgodorp
+1453|Schaduwpoppenspel van Tengchong
+1454|Stoofpot in aarden pot van Tengchong
+1455|Jade van Tengchong
+1456|Tianlong Tunpu
+1457|Getu-rivier
+1458|Grondopera van Tunpu
+1459|Bladerdeegbroodjes van Anshun
+1460|Batik van Anshun
+1461|Oude stad Zhenyuan
+1462|Yuntai-berg
+1463|Zilversmeedwerk van de Miao
+1464|Noedels in zure bouillon van Kaili
+1465|Borduurwerk van de Miao
+1466|Jiulong-grot
+1467|Koningsstad van de Miao
+1468|Nuo-opera
+1469|Krokante rijstnoedels van Tongren
+1470|Groene thee van Fanjingshan

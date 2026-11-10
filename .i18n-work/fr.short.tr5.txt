@@ -1,0 +1,55 @@
+256|Mer Chaude
+257|Dajiujia
+258|Heshun
+259|Nouilles ersi de Tengchong
+260|Anshun
+261|Anshun · Chutes de Huangguoshu
+262|Les grandes chutes de Huangguoshu, la grotte de Longgong et la culture tunpu.
+263|Chutes de Huangguoshu
+264|Rouleaux d'Anshun
+265|Longgong
+266|Nouilles duoduo
+267|Kaili
+268|Kaili · Villages miao
+269|Le village miao de Xijiang, l'orfèvrerie d'argent et les festins de la longue table.
+270|Village miao de Xijiang
+271|Poisson à la soupe aigre
+272|Vieille ville de Xiasi
+273|Festin de la longue table miao
+274|Tongren
+275|Tongren · Fanjingshan
+276|Le rocher du champignon et la mer de nuages du Fanjingshan, sanctuaire bouddhique.
+277|Fanjingshan
+278|Nouilles de haricot mungo de Tongren
+279|Rocher du champignon
+280|Riz she
+281|Promenade en bateau sous le Grand Bouddha
+282|Vieille ville de Luocheng
+283|Opéra du Sichuan : changement de visages
+284|Brochettes de poulet bobo
+285|Rue gourmande de Zhanggongqiao
+286|Temple de Wannian
+287|Pavillon de Qingyin
+288|Arts martiaux de l'Emei
+289|Tofu soyeux de l'Emei
+290|Thé du mont Emei
+291|Temple de Dai
+292|Les Dix-Huit Virages
+293|Spectacle du rite Fengshan
+294|Poisson à écailles rouges du Taishan
+295|Jade du Taishan
+296|Terre sainte de Nishan
+297|Temple du duc de Zhou
+298|Musique et danse en hommage à Confucius
+299|Pâtisseries de la résidence Kong
+300|Sculptures sur bois kaimu
+301|Temple de Huayan
+302|Remparts de Datong
+303|Dinanderie de Datong
+304|Gâteau de millet de Datong
+305|Sculpture sur charbon de Datong
+306|Temple de Shuanglin
+307|Temple de Zhenguo
+308|Spectacle immersif « Revoir Pingyao »
+309|Wantuo de Pingyao
+310|Laque polie de Pingyao
