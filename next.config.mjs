@@ -5,6 +5,9 @@ const withNextIntl = createNextIntlPlugin('./i18n.ts');
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Railway / Docker 部署：产出最小 standalone server（自带所需 node_modules），
+  // 配合 package.json 的 start 脚本直接 node .next/standalone/server.js
+  output: 'standalone',
   // 允许 next/image 加载外链封面（加载失败时组件会退回 CSS 渐变，不会红屏）
   images: {
     // 🔴 2026-12 紧急：关闭 Vercel 图片优化。首页 Tab B 常驻 110 张城市缩略图，
