@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
+import Script from 'next/script';
 import '../globals.css';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
@@ -14,6 +15,9 @@ import BrandLogo from '@/components/BrandLogo';
 import AuthButton from '@/components/AuthButton';
 import SiteFooter from '@/components/SiteFooter';
 import AIChatWidget from '@/components/AIChatWidget';
+
+/** GA4：Railway 可用 NEXT_PUBLIC_GA_MEASUREMENT_ID 覆盖；默认值保证不配环境变量也能统计 */
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-VGQ5L20Y78';
 import CloudSync from '@/components/CloudSync';
 import LevelUpWatcher from '@/components/LevelUpWatcher';
 import BadgeLockHost from '@/components/BadgeLockHost';
@@ -119,6 +123,17 @@ export default async function LocaleLayout({
     <html lang={locale} dir={dir}>
       {/* pt 补偿 fixed 导航条占位；移动端用更小的留白（导航条更矮） */}
       <body className="flex min-h-screen flex-col pt-14 sm:pt-16">
+        {/* GA4：afterInteractive 不阻塞首屏；anonymize_ip 保护欧盟访客隐私 */}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}', { anonymize_ip: true });`}
+        </Script>
         <NextIntlClientProvider messages={messages}>
           {/* 毛玻璃浮动导航条：半透明背景 + 极细底边框，固定顶部 */}
           <header className="fixed inset-x-0 top-0 z-40 border-b border-gray-200/80 bg-white/80 backdrop-blur-md">
