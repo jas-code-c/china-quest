@@ -85,9 +85,10 @@ export async function getWeather(
   const d7Url = `${BASE}/7d?location=${encodeURIComponent(locationId)}&key=${KEY}&lang=${qlang}`;
 
   try {
-    // cache:'force-cache' + revalidate:21600 —— 同一城市 6 小时内复用 Next 数据缓存，
-    // 配合响应头 s-maxage 一起省额度（请求数也从 2 降到 1）
-    const d7Res = await fetch(d7Url, { cache: 'force-cache', next: { revalidate: 21600 } });
+    // next.revalidate:21600 —— 同一城市 6 小时内复用 Next 数据缓存。
+    // ⚠️ 不要再加 cache:'force-cache'：Next 报 "only one should be specified"（2026-12 实测），
+    // revalidate 本身就代表 force-cache + 6h 过期。
+    const d7Res = await fetch(d7Url, { next: { revalidate: 21600 } });
     const d7Json: any = await d7Res.json();
     if (d7Json.code !== '200') {
       console.error('[qweather] ❌ 和风 7d 返回非 200，报文如下：', {
