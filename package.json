@@ -6,7 +6,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/build-search-index.mjs",
     "build": "next build",
-    "start": "node .next/standalone/server.js",
+    "start": "PORT=3000 node .next/standalone/server.js",
     "standalone:copy": "mkdir -p .next/standalone/public .next/standalone/.next/static && cp -R public/. .next/standalone/public/ && cp -R .next/static/. .next/standalone/.next/static/",
     "postbuild": "npm run standalone:copy",
     "lint": "next lint",
