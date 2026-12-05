@@ -1023,7 +1023,7 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
                         <a
                           href={row.href}
                           target="_blank"
-                          rel="noopener noreferrer"
+                          rel="nofollow sponsored noopener noreferrer"
                           title={t('aff_no_extra_cost')}
                           className="shrink-0 rounded-md bg-glaze/10 px-1.5 py-0.5 text-[10.5px] font-medium text-glaze transition hover:bg-glaze hover:text-white"
                         >
@@ -1119,7 +1119,7 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
         <a
           href={getWelcomePickupsUrl(cityNameOf(trip?.cities?.[0]))}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="nofollow sponsored noopener noreferrer"
           className="flex items-center justify-center gap-1.5 rounded-xl border border-glaze/25 bg-glaze/[0.05] px-3 py-2.5 text-[12.5px] font-medium text-glaze transition hover:border-glaze/50 hover:bg-glaze/10"
         >
           {t('trip_book_pickup')}

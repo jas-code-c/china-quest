@@ -109,7 +109,7 @@ export default function ItemModal({
               <span aria-hidden="true">↗</span>
             </a>
             {/* 门票/体验入口：Klook 作为唯一入口，独占整行 */}
-            <a href={klookHref} target="_blank" rel="noopener noreferrer" title={t('aff_no_extra_cost')} className={WIDE_LINK}>
+            <a href={klookHref} target="_blank" rel="nofollow sponsored noopener noreferrer" title={t('aff_no_extra_cost')} className={WIDE_LINK}>
               {t('custom_search_klook')}
               <span aria-hidden="true">↗</span>
             </a>
@@ -147,7 +147,7 @@ export default function ItemModal({
             {/* 联盟：按条目类型投放。shopping 整块隐藏（购物不需要门票）；
                 Klook 作为唯一门票入口，独占整行 */}
             {klookKey ? (
-              <a href={klookHref} target="_blank" rel="noopener noreferrer" title={t('aff_no_extra_cost')} className={`${WIDE_LINK} mt-3`}>
+              <a href={klookHref} target="_blank" rel="nofollow sponsored noopener noreferrer" title={t('aff_no_extra_cost')} className={`${WIDE_LINK} mt-3`}>
                 {t(klookKey)}
                 <span aria-hidden="true">↗</span>
               </a>

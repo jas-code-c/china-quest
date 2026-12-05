@@ -163,7 +163,7 @@ export default function FaqAccordion({ items, defaultOpen = 0 }: { items: FaqIte
                             key={`${link.label}-${li}`}
                             href={link.href}
                             target="_blank"
-                            rel="noopener noreferrer sponsored"
+                            rel="nofollow sponsored noopener noreferrer"
                             className="inline-flex items-center gap-1.5 rounded-full border border-glaze/40 bg-white px-4 py-2 text-[12.5px] font-semibold text-glaze transition hover:bg-glaze hover:text-white"
                           >
                             {link.label}
