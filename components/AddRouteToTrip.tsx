@@ -9,6 +9,7 @@
 import { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
+import ModalCloseButton from './ModalCloseButton';
 import { hasRouteCopy, readTrips, tripFromRoute, writeTrips, type RouteSeed } from '@/lib/my-trips';
 import { tripsCloudEnabled, upsertCloudTrip } from '@/lib/trips-cloud';
 
@@ -77,8 +78,9 @@ export default function AddRouteToTrip({ seed }: { seed: RouteSeed }) {
             role="dialog"
             aria-modal="true"
             aria-label={t('route_add_to_trip')}
-            className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-2xl"
+            className="tt-modal-panel relative rounded-2xl bg-white p-5 pt-8 shadow-2xl"
           >
+            <ModalCloseButton onClose={() => setDupOpen(false)} className="absolute end-3 top-3" />
             <p className="text-sm leading-relaxed text-gray-700">{t('route_duplicate_warning')}</p>
             <p className="mt-1 truncate text-[11px] text-gray-400">{seed.title}</p>
             <div className="mt-5 flex justify-end gap-2">

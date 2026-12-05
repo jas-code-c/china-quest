@@ -25,12 +25,37 @@
   （本地 `.env.local` 现在用的是这种）
 - 优先级：`QWEATHER_API_HOST` > `QWEATHER_BASE` > 默认开发域名
 
+### 天气缓存策略（2026-11-12 调整）
+
+网页版 `/api/weather` 是**纯 API 转发**，不读数据库，靠两层缓存省额度：
+
+| 层 | 位置 | 时长 |
+| --- | --- | --- |
+| Next 数据缓存 | `lib/qweather.ts` 的 `fetch(..., { next: { revalidate: 21600 } })` | 6 小时 |
+| 边缘缓存 | 响应头 `Cache-Control: public, s-maxage=21600, stale-while-revalidate=86400` | 6 小时，后台再刷 24 小时 |
+
+- 同一城市同一语种，正常一天最多回源和风 4 次；请求失败时返回 `no-store`，不会把抖动钉在边缘节点上。
+- 只依赖 `QWEATHER_API_KEY` / `QWEATHER_API_HOST`，**不需要腾讯云密钥**。
+
 ## 二、可选 / 兼容
 
 | 变量名 | 说明 |
 | --- | --- |
 | `WEATHER_API_KEY` | 旧变量名的兜底别名（`QWEATHER_API_KEY` 为空时才会用），新部署不必配 |
 | `PORT` | 本地 `npm run start` 用；Vercel 自动注入，无需配置 |
+| `NEXT_PUBLIC_TRIP_AID` | **Trip.com 联盟 AID**（后台已验证后获取）。必须和 SID 一起填，才会在酒店 `/hotels/list` 与列车 `/trains/` 链接拼 `allianceid` |
+| `NEXT_PUBLIC_TRIP_SID` | **Trip.com 联盟 SID**。与 AID 一起填入 Vercel Production + Preview，改完 **Redeploy** |
+
+### Trip.com 联盟接入检查
+
+- 两个变量都是 `NEXT_PUBLIC_*`，build 时内联进产物，**改完必须重新部署**才生效。
+- 只填一个不算配置成功：代码要求 AID、SID 同时非空且不还是 `YOUR_` 占位符。
+- 配置成功后，路线页「Find hotels」、行程待办酒店链接会走
+  `https://www.trip.com/hotels/list?city=…&allianceid=…&sid=…`；
+  「Book trains & flights」与交通待办走 `/trains/`，同样带联盟参数。
+  未配置时仍是普通 Trip 搜索链接，不会变成死链。
+- Klook / Welcome Pickups 走 Travelpayouts 的 `tp.media` 套壳，与这两个变量无关。
+- 酒店默认走 Trip.com；Booking 旧逻辑保留在 `USE_BOOKING_AFFILIATE=false` 开关后，默认关闭。
 
 ## 三、部署后还要做的两件“非环境变量”配置
 
@@ -47,6 +72,12 @@
 
 2. **CloudBase 集合**：`checkins` / `web_profiles` / `web_trips` / `web_comments`（字段与权限见 `cloudbase-setup.md`），
    游客读留言需要开启**匿名登录**。
+
+## 三·五、分享图的运行时依赖
+
+路线页的分享图（`/api/og/<cityId>`）用 **sharp** 现场裁成 1200×630：上游取城市实景（约 520KB）→ 压到 60~260KB。
+sharp 是原生模块，`npm install` 时会按平台装对应二进制，Vercel 的 Node runtime 直接可用；
+若将来把该路由挪到 edge runtime 会直接报错（libvips 跑不了），所以文件里写了 `export const runtime = 'nodejs'`。
 
 ## 四、安全检查
 

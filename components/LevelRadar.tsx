@@ -1,13 +1,18 @@
 'use client';
 
-// components/LevelRadar.tsx —— 四维能力雷达图（纯 SVG，无第三方库）
+// components/LevelRadar.tsx —— 四维能力雷达图（ECharts，替代旧纯 SVG 折线）
 //
-// 自适应策略：
-//   · 外层固定 aspect-square + max-width，容器等比缩放；
-//   · SVG 用 viewBox="0 0 200 200" + w-full h-full，矢量放大不糊；
-//   · 轴标签用 HTML 绝对定位贴在四边（而不是画在 SVG 里），
-//     这样德语/俄语等长单词会自动换行，不会撑破或重叠。
-import { Dim } from '@/lib/level';
+// 视觉：半透明渐变填充 + 网格微光 + 圆点描边；轴标签继续用 HTML 绝对定位，
+// 这样德语/俄语等长词能自动换行，不会被 ECharts 画在画布里裁掉。
+// 性能：echarts 与模块在 effect 里按需 import，不进首屏 bundle。
+
+import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
+import type { Dim } from '@/lib/level';
+import { DIM_STYLE } from '@/lib/dimension-style';
+import { DimIcon } from './DimIcon';
+
+const ReactEChartsCore = dynamic(() => import('echarts-for-react/lib/core'), { ssr: false });
 
 interface RadarPoint {
   dim: Dim;
@@ -16,27 +21,7 @@ interface RadarPoint {
   ratio: number;
 }
 
-const CX = 100;
-const CY = 100;
-const R = 76; // 数据半径（预留外边距给网格刻度）
-
-/** 四轴方向：上 / 右 / 下 / 左 */
-const ANGLES = [-90, 0, 90, 180];
-
-function pointAt(index: number, ratio: number) {
-  const angle = (ANGLES[index] * Math.PI) / 180;
-  return {
-    x: CX + Math.cos(angle) * R * ratio,
-    y: CY + Math.sin(angle) * R * ratio
-  };
-}
-
-function polygon(ratio: number) {
-  return ANGLES.map((_, i) => {
-    const p = pointAt(i, ratio);
-    return `${p.x.toFixed(2)},${p.y.toFixed(2)}`;
-  }).join(' ');
-}
+const AXES = ['top', 'right', 'bottom', 'left'];
 
 export default function LevelRadar({
   data,
@@ -47,63 +32,149 @@ export default function LevelRadar({
   labels: Record<Dim, string>;
   color?: string;
 }) {
+  const [ec, setEc] = useState<any>(null);
   const safe = data.length === 4 ? data : [];
-  const dataPoints = safe
-    .map((d, i) => {
-      const p = pointAt(i, d.ratio);
-      return `${p.x.toFixed(2)},${p.y.toFixed(2)}`;
-    })
-    .join(' ');
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const [core, charts, comps, renderers] = await Promise.all([
+          import('echarts/core'),
+          import('echarts/charts'),
+          import('echarts/components'),
+          import('echarts/renderers')
+        ]);
+        if (!alive) return;
+        core.use([charts.RadarChart, comps.RadarComponent, comps.TooltipComponent, renderers.CanvasRenderer]);
+        setEc(core);
+      } catch (e) {
+        console.warn('[LevelRadar] ECharts 加载失败：', e);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const option = ec
+    ? {
+        backgroundColor: 'transparent',
+        animationDuration: 900,
+        tooltip: {
+          trigger: 'item',
+          backgroundColor: 'rgba(255,255,255,0.96)',
+          borderColor: 'rgba(43,91,132,0.18)',
+          padding: [7, 10],
+          textStyle: { color: '#1f2d3d', fontSize: 11 },
+          formatter: () =>
+            safe
+              .map((d) => `${labels[d.dim]} <b>${d.value}/${d.max}</b>`)
+              .join('<br/>')
+        },
+        radar: {
+          center: ['50%', '52%'],
+          radius: '66%',
+          shape: 'polygon',
+          splitNumber: 4,
+          indicator: safe.map((d) => ({ name: labels[d.dim], max: Math.max(1, d.max) })),
+          axisName: { show: false },
+          axisLine: { lineStyle: { color: 'rgba(43,91,132,0.20)' } },
+          splitLine: {
+            // 四档网格分别带一点维度色，远看有微光层次而不是一片灰
+            lineStyle: {
+              color: [
+                'rgba(43,91,132,0.10)',
+                'rgba(212,168,67,0.12)',
+                'rgba(217,119,54,0.14)',
+                'rgba(123,94,155,0.16)'
+              ]
+            }
+          },
+          splitArea: {
+            areaStyle: { color: ['rgba(249,247,242,0.75)', 'rgba(255,255,255,0.55)'] }
+          }
+        },
+        series: [
+          {
+            type: 'radar',
+            symbol: 'circle',
+            symbolSize: 5,
+            lineStyle: { color: DIM_STYLE.cities.color, width: 2 },
+            itemStyle: { color: '#FFFFFF', borderColor: DIM_STYLE.cities.color, borderWidth: 2 },
+            // 品牌渐变：轴顶釉蓝 → 轴底古铜金，四色顶点由 graphic 再单独点亮
+            areaStyle: {
+              color: new ec.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: 'rgba(43,91,132,0.40)' },
+                { offset: 1, color: 'rgba(212,168,67,0.14)' }
+              ])
+            },
+            emphasis: { lineStyle: { width: 3 }, areaStyle: { opacity: 0.42 } },
+            data: [{ value: safe.map((d) => Math.round(d.ratio * d.max * 100) / 100), name: 'progress' }]
+          }
+        ],
+        // 四个顶点用各维度专属色点亮（ECharts graphic，跟随容器百分比缩放）
+        graphic: safe.map((d, i) => {
+          const rad = ([-90, 0, 90, 180][i] * Math.PI) / 180;
+          const x = 50 + Math.cos(rad) * 33 * d.ratio;
+          const y = 52 + Math.sin(rad) * 33 * d.ratio;
+          const c = DIM_STYLE[d.dim].color;
+          return {
+            type: 'circle',
+            id: 'dim-' + d.dim,
+            left: `${x}%`,
+            top: `${y}%`,
+            shape: { cx: 0, cy: 0, r: 6 },
+            style: { fill: c, stroke: '#FFFFFF', lineWidth: 2, shadowBlur: 8, shadowColor: c },
+            silent: true,
+            z: 10
+          };
+        })
+      }
+    : null;
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[270px] sm:max-w-[320px]">
-      <svg viewBox="0 0 200 200" className="h-full w-full" role="img" aria-label="radar">
-        {/* 背景网格：4 圈 */}
-        {[0.25, 0.5, 0.75, 1].map((r) => (
-          <polygon
-            key={r}
-            points={polygon(r)}
-            fill="none"
-            stroke="#D8CDB8"
-            strokeWidth={r === 1 ? 1.2 : 0.9}
-          />
-        ))}
+    <div className="relative mx-auto aspect-square w-full max-w-[300px] sm:max-w-[360px]">
+      {ec && option ? (
+        <ReactEChartsCore
+          echarts={ec}
+          option={option}
+          notMerge={false}
+          lazyUpdate
+          style={{ height: '100%', width: '100%' }}
+          opts={{ renderer: 'canvas' }}
+        />
+      ) : (
+        <div className="flex h-full w-full animate-pulse items-center justify-center rounded-full bg-glaze/[0.04] text-xs text-gray-400" />
+      )}
 
-        {/* 四轴 */}
-        {ANGLES.map((a, i) => {
-          const p = pointAt(i, 1);
-          return (
-            <line key={a} x1={CX} y1={CY} x2={p.x} y2={p.y} stroke="#D8CDB8" strokeWidth={0.9} />
-          );
-        })}
-
-        {/* 数据面 */}
-        {dataPoints ? (
-          <>
-            <polygon points={dataPoints} fill={color} fillOpacity={0.16} stroke={color} strokeWidth={1.8} strokeLinejoin="round" />
-            {safe.map((d, i) => {
-              const p = pointAt(i, d.ratio);
-              return <circle key={d.dim} cx={p.x} cy={p.y} r={2.6} fill={color} />;
-            })}
-          </>
-        ) : null}
-      </svg>
-
-      {/* 轴标签：HTML 定位，长词可换行 */}
+      {/* 轴标签：HTML 定位，长词可换行（ECharts 画布里的文字不行） */}
       {safe.map((d, i) => {
-        const pos = ['top', 'right', 'bottom', 'left'][i];
+        const pos = AXES[i];
         const cls =
           pos === 'top'
-            ? 'left-1/2 top-0 -translate-x-1/2 -translate-y-[2px] text-center'
+            ? 'left-1/2 top-0 -translate-x-1/2 -translate-y-1 text-center'
             : pos === 'bottom'
-              ? 'left-1/2 bottom-0 -translate-x-1/2 translate-y-[2px] text-center'
+              ? 'left-1/2 bottom-0 -translate-x-1/2 translate-y-1 text-center'
               : pos === 'right'
-                ? 'right-0 top-1/2 -translate-y-1/2 translate-x-[2px] text-right'
-                : 'left-0 top-1/2 -translate-y-1/2 -translate-x-[2px] text-left';
+                ? 'right-0 top-1/2 -translate-y-1/2 translate-x-1 text-right'
+                : 'left-0 top-1/2 -translate-y-1/2 -translate-x-1 text-left';
         return (
-          <div key={d.dim} className={`absolute max-w-[38%] leading-tight ${cls}`}>
-            <span className="block text-[11px] font-semibold text-ink">{labels[d.dim]}</span>
-            <span className="block text-[11px] tabular-nums text-gray-400">{d.value}</span>
+          <div key={d.dim} className={`pointer-events-none absolute max-w-[34%] leading-tight ${cls}`}>
+            <span
+              className={
+                'flex items-center gap-1 text-[11px] font-semibold text-ink ' +
+                (pos === 'right' ? 'justify-end' : pos === 'left' ? 'justify-start' : 'justify-center')
+              }
+            >
+              <span className="inline-flex shrink-0" style={{ color: DIM_STYLE[d.dim].color }}>
+                <DimIcon dim={d.dim} size={12} />
+              </span>
+              <span className="truncate">{labels[d.dim]}</span>
+            </span>
+            <span className="block text-[11px] tabular-nums text-gray-400" dir="ltr">
+              {d.value}/{d.max}
+            </span>
           </div>
         );
       })}

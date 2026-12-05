@@ -1,11 +1,17 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
+import { parseFaqRich, splitBold } from '@/lib/faq-rich';
 
 export interface FaqItem {
   id: string;
   q: string;
   a: string;
+  /** 可选：答案末尾的跳转按钮（如酒店指南的 Read Full Hotel Guide） */
+  cta?: { label: string; href: string };
+  /** 可选：答案末尾的一组联盟导流链接（如景点预约的 Trip.com / Klook） */
+  links?: Array<{ label: string; href: string }>;
 }
 
 /**
@@ -85,7 +91,88 @@ export default function FaqAccordion({ items, defaultOpen = 0 }: { items: FaqIte
                   >
                     A
                   </span>
-                  <p className="flex-1 text-[14px] leading-[1.85] text-[#3C4A57] sm:text-[15px]">{item.a}</p>
+                  <div className="flex-1">
+                    {(() => {
+                      const rich = parseFaqRich(item.a);
+                      if (!rich) {
+                        return (
+                          <p className="text-[14px] leading-[1.85] text-[#3C4A57] sm:text-[15px]">{item.a}</p>
+                        );
+                      }
+                      // 结构化答案：引导句 + <ul> 点阵（景点名加粗）+ 注释，行高/间距按 prose 风格。
+                      // 语义用 <ul>/<li>，抓取器可读；emoji 仅作视觉锚点，aria-hidden。
+                      return (
+                        <div className="space-y-2.5 text-[14px] leading-[1.8] text-[#3C4A57] sm:text-[15px]">
+                          <p className="font-semibold text-ink">{rich.lead}</p>
+                          <ul className="list-none space-y-2.5 ps-0">
+                            {rich.items.map((it, ii) => (
+                              <li key={`${it.title}-${ii}`} className="flex gap-2.5">
+                                <span aria-hidden="true" className="mt-[1px] shrink-0 text-[16px] leading-none">
+                                  {it.emoji}
+                                </span>
+                                <span className="flex-1">
+                                  <strong className="font-semibold text-ink">{it.title}</strong>
+                                  <span className="text-[#3C4A57]"> — </span>
+                                  {splitBold(it.body).map((seg, si) =>
+                                    seg.bold ? (
+                                      <strong key={si} className="font-semibold text-ink">
+                                        {seg.text}
+                                      </strong>
+                                    ) : (
+                                      <span key={si}>{seg.text}</span>
+                                    )
+                                  )}
+                                  {it.tip ? (
+                                    <span className="mt-0.5 block text-[13px] italic leading-relaxed text-[#6B7A88]">
+                                      {splitBold(it.tip).map((seg, si) =>
+                                        seg.bold ? (
+                                          <strong key={si} className="font-semibold not-italic">
+                                            {seg.text}
+                                          </strong>
+                                        ) : (
+                                          <span key={si}>{seg.text}</span>
+                                        )
+                                      )}
+                                    </span>
+                                  ) : null}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                          {rich.note ? (
+                            <p className="border-t border-[#EAE3D4] pt-2.5 text-[12.5px] italic leading-relaxed text-[#6B7A88]">
+                              {rich.note}
+                            </p>
+                          ) : null}
+                        </div>
+                      );
+                    })()}
+                    {item.cta ? (
+                      <Link
+                        href={item.cta.href}
+                        className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-glaze px-4 py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-glaze-dark"
+                      >
+                        {item.cta.label}
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    ) : null}
+                    {item.links && item.links.length ? (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {item.links.map((link, li) => (
+                          <a
+                            key={`${link.label}-${li}`}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer sponsored"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-glaze/40 bg-white px-4 py-2 text-[12.5px] font-semibold text-glaze transition hover:bg-glaze hover:text-white"
+                          >
+                            {link.label}
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
                 </div>
               </div>
             </dd>

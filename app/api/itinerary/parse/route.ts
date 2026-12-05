@@ -42,8 +42,36 @@ const TRANSPORT_PHRASES: Array<{ re: RegExp; icon: string }> = [
 /** 明确的交通列表项：Transport: / 交通： / **Transport**: */
 const TRANSPORT_LINE = /^(?:\*\*)?\s*(?:Transport|交通)\s*(?:\*\*)?\s*[:：]\s*(.+)$/i;
 
+/**
+ * 市内交通列表项：Transit: / 市内交通： / 市内通勤：
+ * 同样生成交通节点（时间线要显示），但下游按 transportScopeOf 判定为 local，
+ * 不会出现 Trip.com 预订按钮。
+ */
+const TRANSIT_LINE = /^(?:\*\*)?\s*(?:Transit|Local transport|市内交通|市内通勤)\s*(?:\*\*)?\s*[:：]\s*(.+)$/i;
+
 /** 以交通动作开头的短句也算交通节点 */
 const TRANSPORT_ACTION = /^(?:打车|乘地铁|坐地铁|搭乘地铁|地铁|步行前往|步行约|步行|乘坐|乘车|搭|转乘|包车|骑行|乘高铁|坐高铁|乘飞机)/;
+
+/**
+ * ⚠️ 「新疆国际大巴扎」里的「大巴」不是交通工具。
+ * TRANSPORT_PHRASES 的中文正则前缀 (?:乘|搭|坐)? 是可选的，导致「大巴扎」直接命中「大巴」，
+ * 整行被误判成 transport 节点。这里做反向保护：交通词后面跟着地点名词、且没有明确乘车动作
+ * 或跨城结构时，整行按普通 POI 处理（走后面的地点行逻辑，库外地点落为 custom）。
+ */
+const POI_TAIL_WORDS =
+  /(?:巴扎|夜市|广场|博物馆|公园|寺|庙|塔|古城|景区|步行街|商业街|市场|集市|纪念馆|美术馆|动物园|植物园|古镇|园区|bazaar|market|square|museum|park|temple|mosque)/i;
+/** 有这些明确的乘车/移动动作，仍算真交通节点 */
+const TRUE_TRANSPORT_ACTION =
+  /(?:乘坐|乘搭|搭乘|搭|乘|坐|转乘|打车|前往|去往|飞往|开往|抵达|到达|换乘|\btake\b|\bboard\b|\bby\s+(?:a|an|the)?\s*(?:bus|train|flight|plane|taxi|metro))/i;
+/** 跨城结构 A→B / 从 A 到 B，也是真交通 */
+const CITY_PAIR = /(?:→|->)|(?:从|由)[^\n，。；]{1,14}(?:到|去|前往|至)/;
+
+function isPlaceNameNotTransport(body: string): boolean {
+  if (!POI_TAIL_WORDS.test(body)) return false;
+  if (TRUE_TRANSPORT_ACTION.test(body)) return false;
+  if (CITY_PAIR.test(body)) return false;
+  return true;
+}
 
 /** 大段废话 / 概括性提示：整行丢弃，不能变成 custom 星星节点 */
 const POLLUTION = [
@@ -59,10 +87,11 @@ const PURE_LABEL = /^(?:交通|transport|traffic|上午|中午|午餐|午饭|下
 
 /** 时段词：noon 必须先判（「中午/午餐」），否则会被「上午/下午」的「午」干扰 */
 const SLOT_PATTERNS: Array<[RegExp, Slot]> = [
-  [/中午|午餐|正午|\bnoon\b|\blunch\b/i, 'noon'],
-  [/上午|早上|清晨|\bmorning\b/i, 'morning'],
-  [/下午|\bafternoon\b/i, 'afternoon'],
-  [/晚上|傍晚|夜晚|夜间|\bevening\b|\bnight\b/i, 'evening']
+  // noon 必须先判（「中午/午餐」），否则会被「上午/下午」的「午」干扰
+  [/中午|午餐|午饭|正午|午间|晌午|\bnoon\b|\blunch\b|\bmidday\b/i, 'noon'],
+  [/上午|早上|清晨|早晨|一早|早间|\bmorning\b|\ba\.?m\.?\b/i, 'morning'],
+  [/下午|午后|\bafternoon\b|\bp\.?m\.?\b/i, 'afternoon'],
+  [/晚上|傍晚|夜晚|夜间|入夜|\bevening\b|\bnight\b/i, 'evening']
 ];
 
 /** 粗体里出现这些词时，它不是地点名 */
@@ -107,6 +136,22 @@ function splitSections(md: string): Section[] {
 function slotOfLine(text: string): Slot | undefined {
   for (const [re, slot] of SLOT_PATTERNS) if (re.test(text)) return slot;
   return undefined;
+}
+
+/** 任意写法 → 四个 slot 枚举之一；识别不了返回 undefined，绝不把非法值写进行程 */
+const SLOT_ALIASES: Record<string, Slot> = {
+  morning: 'morning', 上午: 'morning', 早上: 'morning', 清晨: 'morning', 早晨: 'morning', am: 'morning', 'a.m.': 'morning',
+  noon: 'noon', 中午: 'noon', 午餐: 'noon', 午饭: 'noon', 正午: 'noon', midday: 'noon', lunch: 'noon',
+  afternoon: 'afternoon', 下午: 'afternoon', 午后: 'afternoon', pm: 'afternoon', 'p.m.': 'afternoon',
+  evening: 'evening', 晚上: 'evening', 傍晚: 'evening', 夜晚: 'evening', 夜间: 'evening', night: 'evening'
+};
+
+function normalizeSlot(raw: unknown): Slot | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const s = raw.trim().toLowerCase();
+  if (SLOT_ALIASES[s]) return SLOT_ALIASES[s];
+  // 「上午 9:00」「Morning:」这类带上下文的文本，再走一次词表
+  return slotOfLine(raw);
 }
 
 /** 按文本里最先出现的交通方式选图标（避免「步行…或打车…」被判成打车） */
@@ -266,8 +311,8 @@ function parseSection(
 
     const parsed = splitPrefix(body);
 
-    // ② 交通节点：Transport: / 交通： → 取冒号后的内容作为名称（绝不叫「交通」）
-    const tLine = body.match(TRANSPORT_LINE);
+    // ② 交通节点：Transport: / 交通： / Transit: / 市内交通： → 取冒号后的内容作为名称（绝不叫「交通」）
+    const tLine = body.match(TRANSPORT_LINE) || body.match(TRANSIT_LINE);
     const afterPrefix = parsed.prefix && /^(?:交通|transport|traffic)$/i.test(parsed.prefix) ? parsed.content : '';
     const shortAction =
       !tLine && !afterPrefix && body.length <= 60 && TRANSPORT_ACTION.test(body);
@@ -278,11 +323,13 @@ function parseSection(
         })
       : undefined;
 
-    if (tLine || afterPrefix || shortAction || phrase) {
+    // 显式「交通：」前缀优先；靠交通短语/动作命中的行先排除「大巴扎」这类地点名
+    const placeNotTransport = isPlaceNameNotTransport(body);
+    if (tLine || afterPrefix || (!placeNotTransport && (shortAction || phrase))) {
       let raw = tLine ? tLine[1] : afterPrefix || body;
-      // 兜底再剥一次前缀，防止「交通：交通：…」或 **交通**： 之类的变体
+      // 兜底再剥一次前缀，防止「交通：交通：…」/「市内交通：…」或 **交通**： 之类的变体
       raw = raw
-        .replace(/^(?:\*\*)?\s*(?:transport|traffic|交通)\s*(?:\*\*)?\s*[:：]\s*/gi, '')
+        .replace(/^(?:\*\*)?\s*(?:transport|traffic|transit|local transport|交通|市内交通|市内通勤)\s*(?:\*\*)?\s*[:：]\s*/gi, '')
         .replace(/^[*#\-\s>]+/, '')
         .trim();
 
@@ -294,9 +341,9 @@ function parseSection(
       if (seenTransport.has(dedup)) continue;
       seenTransport.add(dedup);
 
+      // ⚠️ 交通节点的 fromCity/toCity 仅用于「节点自身」展示（如「上海 → 西安」），
+      // 绝不写进 usedCities —— 否则 "Nanjing Road" 这类路名里的城市子串会污染口袋城市。
       const cities = detectCities(clean, metas);
-      if (cities.fromCity) usedCities.add(cities.fromCity);
-      if (cities.toCity) usedCities.add(cities.toCity);
 
       out.push({
         key: makeItemKey('transport'),
@@ -415,7 +462,7 @@ export async function POST(req: NextRequest) {
   const usedPoi = new Set<string>();
   const usedCustom = new Set<string>();
   const seenTransport = new Set<string>();
-  /** 真正被内容引用到的城市：命中的 POI 城市 + 交通起终点。不再回传 routeId 之类的「上下文城市」 */
+  /** 真正被内容引用到的城市：仅「命中的官方 POI」所在城市。交通/自定义文本绝不提取城市（避免 "Nanjing Road" 误判成南京） */
   const usedCities = new Set<string>();
   const customRemaining = { n: 30 };
   const byDay = new Map<number, TripEntry[]>();
@@ -457,15 +504,30 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // 输出城市 = 正文提到的城市 ∪ 实际命中的 POI / 交通城市，并裁剪到本次加载的池内。
-  // 这样即便调用方把当前页城市（如 bj）当 routeId 传进来，也不会污染口袋 Tab。
-  const poolIds = new Set(metas.map((m) => m.id));
-  const outCities = [...new Set<string>([...mentioned, ...usedCities])].filter((id) => poolIds.has(id));
+  /** 防御性收敛：AI 格式抖动（MORNING / 「上午 」/ midday …）都不会写进非法 slot */
+  for (const d of days) {
+    d.items = d.items.map((it) => {
+      if (typeof it === 'string' || !it.slot) return it;
+      const slot = normalizeSlot(it.slot);
+      if (slot === it.slot) return it;
+      return { ...it, slot } as TripItem;
+    });
+  }
 
-  return Response.json({
-    routeId,
-    cities: outCities,
-    days,
-    total: days.reduce((n, d) => n + d.items.length, 0)
-  });
+  // 输出城市 = 仅「命中的官方 POI」所在城市（usedCities）。
+  // 不再把整段文本扫描出的「mentioned」城市（matchCityIds 命中，含 "Nanjing Road" 里的 Nanjing）
+  // 直接塞进口袋城市 —— mentioned 只用于加载对应 POI 池，不参与最终 cities。
+  const poolIds = new Set(metas.map((m) => m.id));
+  const outCities = [...new Set<string>([...usedCities])].filter((id) => poolIds.has(id));
+
+  // 用户输入 + AI 解析结果属于私有内容，显式 no-store，避免任何 CDN/代理意外缓存
+  return Response.json(
+    {
+      routeId,
+      cities: outCities,
+      days,
+      total: days.reduce((n, d) => n + d.items.length, 0)
+    },
+    { headers: { 'Cache-Control': 'no-store' } }
+  );
 }

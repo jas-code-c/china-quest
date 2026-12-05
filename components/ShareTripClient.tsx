@@ -3,7 +3,7 @@
 // 分享落地页：只读渲染别人的行程 + 复制到我的行程 + 留言区
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useMessages, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import {
   cityOfKey,
@@ -41,6 +41,9 @@ const ICON_TO_VEHICLE: Record<string, string> = {
 
 export default function ShareTripClient({ shareId }: { shareId: string }) {
   const t = useTranslations();
+  // 词库已在 Provider 里，直接按 key 取 POI 名称，避免再去打接口
+  const messages = useMessages() as unknown as Record<string, unknown>;
+  const textOf = (key: string) => (typeof messages[key] === 'string' ? (messages[key] as string) : '');
   const locale = useLocale();
   const router = useRouter();
   const user = useAuthUser();
@@ -153,11 +156,14 @@ export default function ShareTripClient({ shareId }: { shareId: string }) {
       <header className="mb-5">
         <div className="mb-1 flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-glaze/10 px-2 py-0.5 text-[10px] font-medium text-glaze">{t('share_readonly')}</span>
-          <span className="text-[11px] text-gray-400">{t('share_by', { name: owner || t('comments_guest') })}</span>
+          <span className="text-[11px] text-gray-400">{t('share_by', { name: owner || t('share_anonymous') })}</span>
         </div>
         <h1 className="font-serif-cn text-2xl font-semibold text-ink sm:text-3xl">{trip.title || t('trip_untitled')}</h1>
         <p className="mt-1 text-[12px] text-gray-500">
-          {tripCities(trip).map((c) => cityNames[c] || c).join(' · ')} · {t('web_day', { n: trip.days.length })}
+          {tripCities(trip)
+            .map((c) => cityNames[c] || textOf(`route_${c}_city`) || c)
+            .join(' · ')}{' '}
+          · {t('share_total_days', { n: trip.days.length })}
         </p>
       </header>
 
@@ -173,36 +179,46 @@ export default function ShareTripClient({ shareId }: { shareId: string }) {
                 <ul className="flex flex-col gap-1.5">
                   {display.map((entry) => {
                     const key = entryKey(entry);
-                    const special = typeof entry !== 'string';
+                    const item = typeof entry === 'string' ? null : entry;
 
-                    if (special && entry.type === 'transport') {
-                      const from = entry.fromCity ? cityNames[entry.fromCity] || entry.fromCity : '';
-                      const to = entry.toCity ? cityNames[entry.toCity] || entry.toCity : '';
-                      const vehicle = ICON_TO_VEHICLE[entry.icon || ''] ? t(`mytrip_vehicle_${ICON_TO_VEHICLE[entry.icon!]}`) : '';
+                    // ① 跨城交通：只有 type === 'transport' 才走这条
+                    if (item?.type === 'transport') {
+                      // 城市名优先用接口回来的名字，其次词库里的 route_<id>_city，最后才退回 id
+                      const cityLabel = (cid?: string) =>
+                        cid ? cityNames[cid] || textOf(`route_${cid}_city`) || cid : '';
+                      const from = cityLabel(item.fromCity);
+                      const to = cityLabel(item.toCity);
+                      const vehicle = ICON_TO_VEHICLE[item.icon || '']
+                        ? t(`mytrip_vehicle_${ICON_TO_VEHICLE[item.icon!]}`)
+                        : '';
                       const text =
                         from && to
-                          ? `${vehicle || entry.customName}：${from} → ${to}`
+                          ? `${vehicle || item.customName}：${from} → ${to}`
                           : from
-                            ? `${vehicle || entry.customName}：${from} →`
+                            ? `${vehicle || item.customName}：${from} →`
                             : to
-                              ? `${vehicle || entry.customName}：→ ${to}`
-                              : entry.customName;
+                              ? `${vehicle || item.customName}：→ ${to}`
+                              : item.customName || key;
                       return (
                         <li key={key} className="flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-100/80 px-2 py-2" data-no-checkin="transport">
-                          <span aria-hidden="true" className="text-[14px] leading-none">{entry.icon || '🚄'}</span>
+                          <span aria-hidden="true" className="text-[14px] leading-none">{item.icon || '🚄'}</span>
                           <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-gray-600">{text}</span>
                         </li>
                       );
                     }
 
-                    const info = poi[key];
-                    const label = special ? entry.customName : info?.name || key;
-                    const icon = special ? entry.icon || '✨' : TYPE_ICON[info?.type || ''] || '📍';
-                    const cid = special ? null : cityOfKey(key);
-                    const cityName = cid ? cityNames[cid] || cid : '';
+                    // ② 库内 POI：旧数据是纯字符串；带时段的新数据是 { type:'poi', customName:'', slot } 对象。
+                    //    之前用「是不是对象」判断 POI/自定义，导致这类对象 customName 为空 → 整行文字全空（白板）。
+                    const isPoi = key.startsWith('route_');
+                    const label = isPoi
+                      ? poi[key]?.name || textOf(key) || item?.customName || key
+                      : item?.customName || textOf(key) || key;
+                    const icon = isPoi ? TYPE_ICON[poi[key]?.type || ''] || '📍' : item?.icon || '✨';
+                    const cid = isPoi ? cityOfKey(key) : null;
+                    const cityName = cid ? cityNames[cid] || textOf(`route_${cid}_city`) || '' : '';
 
                     return (
-                      <li key={key} className="flex items-center gap-2 rounded-lg border border-gray-100 bg-white px-2 py-2" data-no-checkin={special ? 'custom' : undefined}>
+                      <li key={key} className="flex items-center gap-2 rounded-lg border border-gray-100 bg-white px-2 py-2" data-no-checkin={isPoi ? undefined : 'custom'}>
                         <span aria-hidden="true" className="text-[13px] leading-none">{icon}</span>
                         {cityName ? (
                           <span className="shrink-0 rounded bg-glaze/8 px-1.5 py-0.5 text-[10px] font-medium text-glaze">{cityName}</span>

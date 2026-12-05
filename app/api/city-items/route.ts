@@ -3,11 +3,13 @@ import routes from '@/data/routes';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+/** 与天气接口统一：CDN 缓存 6h，过期后 24h 内先回旧内容再后台刷新 */
+const CACHE_CONTROL = 'public, s-maxage=21600, stale-while-revalidate=86400';
 
 /**
  * GET /api/city-items?routeId=chengdu&locale=zh
  * 返回某城市的策展 POI（口袋区数据源）。
- * 只回必要字段，避免把 100 城的数据一次性推给浏览器。
+ * 只回必要字段，避免把 全量城市的数据一次性推给浏览器。
  */
 export async function GET(req: NextRequest) {
   const url = new URL(req.url);
@@ -45,12 +47,10 @@ export async function GET(req: NextRequest) {
     }))
   );
 
-  // 按类型分组，前端直接渲染，不用再算
-  const byType: Record<string, Item[]> = {};
-  for (const it of items) (byType[it.type] ||= []).push(it);
-
+  // 只回调用方真正读的 city + items：原来重复的 byType / days / routeId 已无消费者，
+  // 单城响应体积直接减半（北京 2.9KB → 1.4KB）。
   return Response.json(
-    { routeId: r.id, city: r.city, days: r.days, items, byType },
-    { headers: { 'Cache-Control': 'public, max-age=300' } }
+    { city: r.city, items },
+    { headers: { 'Cache-Control': CACHE_CONTROL } }
   );
 }

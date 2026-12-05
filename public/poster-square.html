@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>China Quest · 600×600 海报</title>
+<style>
+  /* ─────────────────────────────────────────────
+     600 × 600 正方形海报
+     由 1080 版按 5/9 等比缩放：字号 / 间距 / 装饰尺寸全部同步缩小
+     只为截图存在：固定画幅、无响应式、无外部依赖
+     ───────────────────────────────────────────── */
+  :root {
+    --glaze: #2B5B84;
+    --glaze-deep: #1F4467;
+    --gold: #E3C27E;
+    --gold-deep: #C9A45F;
+    --paper: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #101820;          /* 画布外的底色，截图时会裁掉 */
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+  }
+
+  .poster {
+    position: relative;
+    width: 600px;
+    height: 600px;
+    overflow: hidden;
+    /* 主背景：釉蓝 + 左上光源 + 右下压暗，避免大面积纯色发闷 */
+    background:
+      radial-gradient(120% 90% at 18% 6%, #3A6E99 0%, rgba(58,110,153,0) 58%),
+      radial-gradient(110% 90% at 88% 96%, #1B3E5F 0%, rgba(27,62,95,0) 62%),
+      linear-gradient(158deg, var(--glaze) 0%, var(--glaze-deep) 100%);
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── 极淡祥云 / 线框山水：全部用内联 SVG，透明度压到最低 ──
+     SVG 的 viewBox 保持原值，外层宽高缩小后描边会自动等比变细 */
+  .deco {
+    position: absolute;
+    inset: 0;
+    color: #fff;
+    pointer-events: none;
+  }
+  .deco svg { position: absolute; display: block; }
+
+  /* 顶部卷云：一圈圈同心弧，像老器皿上的云纹 */
+  .cloud-a { top: -43px;  right: -53px; width: 289px; height: 289px; opacity: .085; }
+  .cloud-b { top: 67px;   left: -94px;  width: 239px; height: 239px; opacity: .06;  }
+  /* 底部远山：三条极细的折线，只留轮廓 */
+  .ridge   { left: 0; bottom: 0; width: 600px; height: 167px; opacity: .07; }
+  /* 中心极淡的罗盘刻线，给标题一点“磁场” */
+  .rose {
+    left: 50%; top: 261px; width: 422px; height: 422px;
+    transform: translate(-50%, -50%);
+    opacity: .05;
+  }
+
+  /* ── 内容：三段式垂直分布 ── */
+  .content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 66px 53px 62px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ① 司南 Logo */
+  .logo {
+    width: 76px;
+    height: 76px;
+    flex: 0 0 auto;
+  }
+  .logo svg { width: 100%; height: 100%; display: block; }
+
+  /* ② 主标题 */
+  .title-wrap {
+    margin-top: 91px;           /* 与 Logo 之间留足呼吸 */
+    text-align: center;
+  }
+  .title {
+    font-size: 69px;
+    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: .045em;
+    color: var(--paper);
+    text-shadow: 0 1px 13px rgba(10, 26, 42, .28);
+    white-space: nowrap;
+  }
+  .rule {
+    width: 53px;
+    height: 1px;                /* 太小会消失，保留 1px 物理线 */
+    margin: 22px auto 0;
+    background: linear-gradient(90deg, rgba(227,194,126,0), var(--gold), rgba(227,194,126,0));
+    opacity: .85;
+  }
+
+  /* ③ 网址卡片：白底大字号，远看也清晰 */
+  .url-wrap {
+    margin-top: auto;           /* 顶到底部 */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .url {
+    display: inline-block;
+    padding: 20px 34px;
+    border-radius: 17px;
+    background: var(--paper);
+    color: var(--glaze);
+    font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: .005em;
+    line-height: 1;
+    box-shadow: 0 10px 27px rgba(10, 26, 42, .30);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- 装饰层 -->
+  <div class="deco" aria-hidden="true">
+    <!-- 右上卷云 -->
+    <svg class="cloud-a" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.1">
+      <path d="M100 18a82 82 0 1 1-58 24" stroke-linecap="round"/>
+      <path d="M100 40a60 60 0 1 1-42 18" stroke-linecap="round"/>
+      <path d="M100 62a38 38 0 1 1-26 11" stroke-linecap="round"/>
+      <path d="M100 84a16 16 0 1 1-11 5"  stroke-linecap="round"/>
+    </svg>
+    <!-- 左侧卷云（镜像，错位摆放） -->
+    <svg class="cloud-b" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.1">
+      <path d="M96 24a76 76 0 1 0 54 22" stroke-linecap="round"/>
+      <path d="M96 52a48 48 0 1 0 34 14" stroke-linecap="round"/>
+      <path d="M96 80a20 20 0 1 0 14 6"  stroke-linecap="round"/>
+    </svg>
+    <!-- 中心罗盘刻线（8 等分 + 外圈），压在标题后面 -->
+    <svg class="rose" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.7">
+      <circle cx="100" cy="100" r="92" />
+      <circle cx="100" cy="100" r="62" stroke-dasharray="1.5 7" />
+      <g stroke-linecap="round">
+        <path d="M100 4v22M100 174v22M4 100h22M174 100h22" />
+        <path d="M32 32l15 15M168 32l-15 15M32 168l15-15M168 168l-15-15" />
+      </g>
+    </svg>
+    <!-- 底部远山 -->
+    <svg class="ridge" viewBox="0 0 1080 300" fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M-20 236 L146 150 L268 214 L392 118 L520 210 L648 142 L790 232 L930 160 L1100 246" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-20 274 L170 206 L318 262 L470 196 L620 268 L760 214 L900 268 L1100 220" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+    </svg>
+  </div>
+
+  <!-- 内容层 -->
+  <div class="content">
+
+    <!-- 司南（Lucide Compass 几何：外圈 + 菱形指针），描边金色 -->
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="1.15"
+           stroke-linecap="round" stroke-linejoin="round" aria-label="China Quest">
+        <defs>
+          <linearGradient id="gold" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#F1DCA9" />
+            <stop offset="0.55" stop-color="#E3C27E" />
+            <stop offset="1" stop-color="#C9A45F" />
+          </linearGradient>
+        </defs>
+        <circle cx="12" cy="12" r="10" />
+        <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+      </svg>
+    </div>
+
+    <!-- 主标题 -->
+    <div class="title-wrap">
+      <h1 class="title">China Quest</h1>
+      <div class="rule"></div>
+    </div>
+
+    <!-- 网址 -->
+    <div class="url-wrap">
+      <div class="url">https://joinchinaquest.com</div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

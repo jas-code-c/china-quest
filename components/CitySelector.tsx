@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import ModalCloseButton from './ModalCloseButton';
 
 export interface CityOption {
   id: string;
@@ -89,7 +90,7 @@ export default function CitySelector({
         role="dialog"
         aria-modal="true"
         aria-label={t('mytrip_select_city')}
-        className="flex h-full w-full flex-col overflow-hidden bg-[#FBF9F5] shadow-2xl sm:h-auto sm:max-h-[82vh] sm:max-w-2xl sm:rounded-2xl"
+        className="flex max-h-[90dvh] w-full max-w-[90vw] flex-col overflow-hidden bg-[#FBF9F5] shadow-2xl sm:h-auto sm:max-w-2xl sm:rounded-2xl"
       >
         {/* 头部 */}
         <header className="flex shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4 py-3">
@@ -97,16 +98,7 @@ export default function CitySelector({
             <h2 className="text-base font-semibold text-ink">{t('mytrip_select_city')}</h2>
             <p className="mt-0.5 text-[11px] text-gray-400">{t('mytrip_add_city')} · {cities.length}</p>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t('mytrip_cancel')}
-            className="rounded-lg p-1.5 text-gray-400 transition hover:bg-gray-100 hover:text-ink"
-          >
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
-          </button>
+          <ModalCloseButton onClose={onClose} className="-me-1 -my-1" />
         </header>
 
         {/* 搜索 */}

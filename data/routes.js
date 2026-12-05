@@ -21,6 +21,9 @@
 const i18n = require('../utils/i18n.js')
 // 省份映射：城市 id → 省份 code（首屏「探索地域」二级筛选用）
 const provinceData = require('./provinces.js')
+const curatedSubTags = require('./curated-subtags.js')
+// 特色咖啡馆（独立维度，不进入打卡 items）：data/coffee-shops.js 为唯一真源
+const coffeeShops = require('./coffee-shops.js')
 
 // 偏好细分标签定义：主偏好 → 细分 code 列表。code 与语言包 sub_<code> 一一对应。
 const MAIN_PREFS = [
@@ -114,7 +117,7 @@ const BASE_ROUTES = [
       // —— Day 4 · 西北线（颐和园 + 王府井购物）——
       { key: 'route_bj_attr_4', type: 'attractions', group: '西北线', day: 4, slot: 'morning' },
       { key: 'route_bj_food_3', type: 'food', group: '市中心', day: 4, slot: 'noon' },
-      { key: 'route_bj_shop_2', type: 'shopping', group: '北线', day: 4, slot: 'afternoon' },
+      { key: 'route_bj_shop_2', type: 'shopping', group: '市中心', day: 4, slot: 'afternoon' },
       // —— Day 5 · 北线远郊（长城单独一天，路程远不再叠加市内项目）——
       { key: 'route_bj_attr_6', type: 'attractions', group: '北线', day: 5, slot: 'morning' },
       { key: 'route_bj_food_4', type: 'food', group: '北线', day: 5, slot: 'noon' }
@@ -175,7 +178,7 @@ const BASE_ROUTES = [
       { key: 'route_chengdu_attr_2', type: 'attractions', group: '城南', day: 2, slot: 'morning' },
       { key: 'route_chengdu_food_2', type: 'food', group: '城南', day: 2, slot: 'noon' },
       { key: 'route_chengdu_shop_1', type: 'shopping', group: '城南', day: 2, slot: 'afternoon' },
-      { key: 'route_chengdu_shop_2', type: 'shopping', group: '城中', day: 2, slot: 'evening' },
+      { key: 'route_chengdu_shop_2', type: 'shopping', group: '城中', day: 3, slot: 'evening' },
       // —— Day 3 · 城中 ——
       { key: 'route_chengdu_attr_3', type: 'attractions', group: '城中', day: 3, slot: 'morning' },
       { key: 'route_chengdu_food_3', type: 'food', group: '城中', day: 3, slot: 'noon' },
@@ -296,9 +299,9 @@ const BASE_ROUTES = [
       { key: 'route_shijiazhuang_attr_3', type: 'attractions', group: '平山西部', day: 3, slot: 'morning' },
       { key: 'route_shijiazhuang_food_3', type: 'food', group: '平山西部', day: 3, slot: 'noon' },
       { key: 'route_shijiazhuang_cul_3', type: 'culture', group: '平山西部', day: 3, slot: 'evening' },
-      { key: 'route_shijiazhuang_attr_4', type: 'attractions', group: '市区西部', day: 4, slot: 'morning' },
-      { key: 'route_shijiazhuang_food_4', type: 'food', group: '市区西部', day: 4, slot: 'noon' },
-      { key: 'route_shijiazhuang_attr_5', type: 'attractions', group: '市区西部', day: 1, slot: 'afternoon' },
+      { key: 'route_shijiazhuang_attr_4', type: 'attractions', group: '赞皇远郊', day: 4, slot: 'morning' },
+      { key: 'route_shijiazhuang_food_4', type: 'food', group: '正定古城', day: 1, slot: 'noon' },
+      { key: 'route_shijiazhuang_attr_5', type: 'attractions', group: '市区西部', day: 4, slot: 'afternoon' },
       { key: 'route_shijiazhuang_shop_1', type: 'shopping', group: '市区西部', day: 4, slot: 'evening' }
     ]
   },
@@ -335,23 +338,23 @@ const BASE_ROUTES = [
     region: 'huabei',
     nameKey: 'route_qinhuangdao_name',
     descKey: 'route_qinhuangdao_desc',
-    days: 4,
+    days: 3,
     difficulty: 'level_easy',
     tags: { main: ['nature', 'history'], sub: ['coast', 'relic', 'market', 'snack', 'folk', 'mall'] },
     items: [
       { key: 'route_qinhuangdao_attr_1', type: 'attractions', group: '山海关', day: 1, slot: 'morning' },
       { key: 'route_qinhuangdao_food_1', type: 'food', group: '山海关', day: 1, slot: 'noon' },
       { key: 'route_qinhuangdao_cul_1', type: 'culture', group: '山海关', day: 1, slot: 'evening' },
-      { key: 'route_qinhuangdao_attr_2', type: 'attractions', group: '北戴河', day: 2, slot: 'morning' },
-      { key: 'route_qinhuangdao_food_2', type: 'food', group: '北戴河', day: 2, slot: 'noon' },
-      { key: 'route_qinhuangdao_cul_2', type: 'culture', group: '北戴河', day: 2, slot: 'evening' },
-      { key: 'route_qinhuangdao_attr_3', type: 'attractions', group: '海港区', day: 3, slot: 'morning' },
-      { key: 'route_qinhuangdao_food_3', type: 'food', group: '海港区', day: 3, slot: 'noon' },
-      { key: 'route_qinhuangdao_cul_3', type: 'culture', group: '海港区', day: 3, slot: 'evening' },
-      { key: 'route_qinhuangdao_attr_4', type: 'attractions', group: '北戴河', day: 4, slot: 'morning' },
-      { key: 'route_qinhuangdao_food_4', type: 'food', group: '北戴河', day: 4, slot: 'noon' },
-      { key: 'route_qinhuangdao_attr_5', type: 'attractions', group: '北戴河', day: 4, slot: 'afternoon' },
-      { key: 'route_qinhuangdao_shop_1', type: 'shopping', group: '海港区', day: 4, slot: 'evening' }
+      { key: 'route_qinhuangdao_attr_2', type: 'attractions', group: '北戴河', day: 3, slot: 'morning' },
+      { key: 'route_qinhuangdao_food_2', type: 'food', group: '北戴河', day: 3, slot: 'noon' },
+      { key: 'route_qinhuangdao_cul_2', type: 'culture', group: '山海关', day: 1, slot: 'afternoon' },
+      { key: 'route_qinhuangdao_attr_3', type: 'attractions', group: '海港区', day: 2, slot: 'morning' },
+      { key: 'route_qinhuangdao_food_3', type: 'food', group: '海港区', day: 2, slot: 'noon' },
+      { key: 'route_qinhuangdao_cul_3', type: 'culture', group: '海港区', day: 2, slot: 'evening' },
+      { key: 'route_qinhuangdao_attr_4', type: 'attractions', group: '北戴河', day: 3, slot: 'morning' },
+      { key: 'route_qinhuangdao_food_4', type: 'food', group: '北戴河', day: 3, slot: 'noon' },
+      { key: 'route_qinhuangdao_attr_5', type: 'attractions', group: '山海关', day: 1, slot: 'morning' },
+      { key: 'route_qinhuangdao_shop_1', type: 'shopping', group: '北戴河', day: 3, slot: 'afternoon' }
     ]
   },
   // ===== 第三步批量：东北 5 城 =====
@@ -414,7 +417,7 @@ const BASE_ROUTES = [
     region: 'dongbei',
     nameKey: 'route_yanji_name',
     descKey: 'route_yanji_desc',
-    days: 4,
+    days: 5,
     difficulty: 'level_easy',
     tags: { main: ['food', 'culture'], sub: ['folk', 'snack', 'mountain', 'market', 'ich', 'noodle', 'museum'] },
     items: [
@@ -430,7 +433,11 @@ const BASE_ROUTES = [
       { key: 'route_yanji_attr_4', type: 'attractions', group: '延吉市区', day: 4, slot: 'morning' },
       { key: 'route_yanji_food_4', type: 'food', group: '延吉市区', day: 4, slot: 'noon' },
       { key: 'route_yanji_attr_5', type: 'attractions', group: '延吉市区', day: 4, slot: 'afternoon' },
-      { key: 'route_yanji_shop_1', type: 'shopping', group: '延吉市区', day: 4, slot: 'evening' }
+      { key: 'route_yanji_shop_1', type: 'shopping', group: '延吉市区', day: 4, slot: 'evening' },
+      // Day 5 · 长白山·天池（延边州安图县，距延吉约 200km 的远郊，连住山下二道白河，不与市区混排）
+      { key: 'route_yanji_attr_6', type: 'attractions', group: '长白山天池', day: 5, slot: 'morning' },
+      { key: 'route_yanji_food_5', type: 'food', group: '长白山天池', day: 5, slot: 'noon' },
+      { key: 'route_yanji_attr_7', type: 'attractions', group: '长白山天池', day: 5, slot: 'afternoon' }
     ]
   },
   {
@@ -500,16 +507,16 @@ const BASE_ROUTES = [
       { key: 'route_nanjing_attr_1', type: 'attractions', group: '钟山风景区', day: 1, slot: 'morning' },
       { key: 'route_nanjing_food_1', type: 'food', group: '钟山风景区', day: 1, slot: 'noon' },
       { key: 'route_nanjing_cul_1', type: 'culture', group: '钟山风景区', day: 1, slot: 'evening' },
-      { key: 'route_nanjing_attr_2', type: 'attractions', group: '夫子庙秦淮', day: 2, slot: 'morning' },
-      { key: 'route_nanjing_food_2', type: 'food', group: '夫子庙秦淮', day: 2, slot: 'noon' },
-      { key: 'route_nanjing_cul_2', type: 'culture', group: '夫子庙秦淮', day: 2, slot: 'evening' },
-      { key: 'route_nanjing_attr_3', type: 'attractions', group: '城东', day: 3, slot: 'morning' },
-      { key: 'route_nanjing_food_3', type: 'food', group: '城东', day: 3, slot: 'noon' },
-      { key: 'route_nanjing_cul_3', type: 'culture', group: '城东', day: 3, slot: 'evening' },
-      { key: 'route_nanjing_attr_4', type: 'attractions', group: '钟山风景区', day: 4, slot: 'morning' },
-      { key: 'route_nanjing_food_4', type: 'food', group: '钟山风景区', day: 4, slot: 'noon' },
-      { key: 'route_nanjing_attr_5', type: 'attractions', group: '钟山风景区', day: 4, slot: 'afternoon' },
-      { key: 'route_nanjing_shop_1', type: 'shopping', group: '钟山风景区', day: 4, slot: 'evening' }
+      { key: 'route_nanjing_attr_2', type: 'attractions', group: '夫子庙秦淮', day: 3, slot: 'morning' },
+      { key: 'route_nanjing_food_2', type: 'food', group: '夫子庙秦淮', day: 3, slot: 'noon' },
+      { key: 'route_nanjing_cul_2', type: 'culture', group: '夫子庙秦淮', day: 3, slot: 'evening' },
+      { key: 'route_nanjing_attr_3', type: 'attractions', group: '城东', day: 4, slot: 'morning' },
+      { key: 'route_nanjing_food_3', type: 'food', group: '城东', day: 4, slot: 'noon' },
+      { key: 'route_nanjing_cul_3', type: 'culture', group: '城东', day: 4, slot: 'evening' },
+      { key: 'route_nanjing_attr_4', type: 'attractions', group: '钟山风景区', day: 2, slot: 'morning' },
+      { key: 'route_nanjing_food_4', type: 'food', group: '钟山风景区', day: 2, slot: 'noon' },
+      { key: 'route_nanjing_attr_5', type: 'attractions', group: '钟山风景区', day: 2, slot: 'afternoon' },
+      { key: 'route_nanjing_shop_1', type: 'shopping', group: '城东', day: 4, slot: 'evening' }
     ]
   },
   {
@@ -578,12 +585,12 @@ const BASE_ROUTES = [
       { key: 'route_yangzhou_attr_1', type: 'attractions', group: '瘦西湖', day: 1, slot: 'morning' },
       { key: 'route_yangzhou_food_1', type: 'food', group: '瘦西湖', day: 1, slot: 'noon' },
       { key: 'route_yangzhou_cul_1', type: 'culture', group: '瘦西湖', day: 1, slot: 'evening' },
-      { key: 'route_yangzhou_attr_2', type: 'attractions', group: '古城东关', day: 2, slot: 'morning' },
-      { key: 'route_yangzhou_food_2', type: 'food', group: '古城东关', day: 2, slot: 'noon' },
-      { key: 'route_yangzhou_cul_2', type: 'culture', group: '古城东关', day: 2, slot: 'evening' },
-      { key: 'route_yangzhou_attr_3', type: 'attractions', group: '城北', day: 3, slot: 'morning' },
-      { key: 'route_yangzhou_food_3', type: 'food', group: '城北', day: 3, slot: 'noon' },
-      { key: 'route_yangzhou_cul_3', type: 'culture', group: '城北', day: 3, slot: 'evening' },
+      { key: 'route_yangzhou_attr_2', type: 'attractions', group: '古城东关', day: 3, slot: 'morning' },
+      { key: 'route_yangzhou_food_2', type: 'food', group: '古城东关', day: 3, slot: 'noon' },
+      { key: 'route_yangzhou_cul_2', type: 'culture', group: '古城东关', day: 3, slot: 'evening' },
+      { key: 'route_yangzhou_attr_3', type: 'attractions', group: '城北', day: 2, slot: 'morning' },
+      { key: 'route_yangzhou_food_3', type: 'food', group: '城北', day: 2, slot: 'noon' },
+      { key: 'route_yangzhou_cul_3', type: 'culture', group: '城北', day: 2, slot: 'evening' },
       { key: 'route_yangzhou_attr_4', type: 'attractions', group: '古城东关', day: 4, slot: 'morning' },
       { key: 'route_yangzhou_food_4', type: 'food', group: '古城东关', day: 4, slot: 'noon' },
       { key: 'route_yangzhou_attr_5', type: 'attractions', group: '古城东关', day: 4, slot: 'afternoon' },
@@ -818,8 +825,8 @@ const BASE_ROUTES = [
       { key: 'route_qingdao_food_2', type: 'food', group: '八大关', day: 2, slot: 'noon' },
       { key: 'route_qingdao_cul_2', type: 'culture', group: '八大关', day: 2, slot: 'evening' },
       { key: 'route_qingdao_attr_3', type: 'attractions', group: '崂山远郊', day: 3, slot: 'morning' },
-      { key: 'route_qingdao_food_3', type: 'food', group: '崂山远郊', day: 3, slot: 'noon' },
-      { key: 'route_qingdao_cul_3', type: 'culture', group: '崂山远郊', day: 3, slot: 'evening' },
+      { key: 'route_qingdao_food_3', type: 'food', group: '崂山远郊', day: 3, slot: 'evening' },
+      { key: 'route_qingdao_cul_3', type: 'culture', group: '崂山远郊', day: 3, slot: 'afternoon' },
       { key: 'route_qingdao_attr_4', type: 'attractions', group: '市南', day: 4, slot: 'morning' },
       { key: 'route_qingdao_food_4', type: 'food', group: '市南', day: 4, slot: 'noon' },
       { key: 'route_qingdao_attr_5', type: 'attractions', group: '市南', day: 4, slot: 'afternoon' },
@@ -849,7 +856,7 @@ const BASE_ROUTES = [
       { key: 'route_luoyang_attr_4', type: 'attractions', group: '洛龙', day: 4, slot: 'morning' },
       { key: 'route_luoyang_food_4', type: 'food', group: '洛龙', day: 4, slot: 'noon' },
       { key: 'route_luoyang_attr_5', type: 'attractions', group: '洛龙', day: 4, slot: 'afternoon' },
-      { key: 'route_luoyang_shop_1', type: 'shopping', group: '洛龙', day: 2, slot: 'afternoon' }
+      { key: 'route_luoyang_shop_1', type: 'shopping', group: '老城', day: 2, slot: 'afternoon' }
     ]
   },
   {
@@ -866,12 +873,12 @@ const BASE_ROUTES = [
       { key: 'route_kaifeng_attr_1', type: 'attractions', group: '龙亭', day: 1, slot: 'morning' },
       { key: 'route_kaifeng_food_1', type: 'food', group: '龙亭', day: 1, slot: 'noon' },
       { key: 'route_kaifeng_cul_1', type: 'culture', group: '龙亭', day: 1, slot: 'evening' },
-      { key: 'route_kaifeng_attr_2', type: 'attractions', group: '鼓楼', day: 2, slot: 'morning' },
-      { key: 'route_kaifeng_food_2', type: 'food', group: '鼓楼', day: 2, slot: 'noon' },
-      { key: 'route_kaifeng_cul_2', type: 'culture', group: '鼓楼', day: 2, slot: 'evening' },
-      { key: 'route_kaifeng_attr_3', type: 'attractions', group: '龙亭', day: 3, slot: 'morning' },
-      { key: 'route_kaifeng_food_3', type: 'food', group: '龙亭', day: 3, slot: 'noon' },
-      { key: 'route_kaifeng_cul_3', type: 'culture', group: '龙亭', day: 3, slot: 'evening' },
+      { key: 'route_kaifeng_attr_2', type: 'attractions', group: '鼓楼', day: 3, slot: 'morning' },
+      { key: 'route_kaifeng_food_2', type: 'food', group: '鼓楼', day: 3, slot: 'noon' },
+      { key: 'route_kaifeng_cul_2', type: 'culture', group: '鼓楼', day: 3, slot: 'evening' },
+      { key: 'route_kaifeng_attr_3', type: 'attractions', group: '龙亭', day: 2, slot: 'morning' },
+      { key: 'route_kaifeng_food_3', type: 'food', group: '龙亭', day: 2, slot: 'noon' },
+      { key: 'route_kaifeng_cul_3', type: 'culture', group: '龙亭', day: 2, slot: 'evening' },
       { key: 'route_kaifeng_attr_4', type: 'attractions', group: '宋都', day: 4, slot: 'morning' },
       { key: 'route_kaifeng_food_4', type: 'food', group: '宋都', day: 4, slot: 'noon' },
       { key: 'route_kaifeng_attr_5', type: 'attractions', group: '宋都', day: 4, slot: 'afternoon' },
@@ -998,16 +1005,16 @@ const BASE_ROUTES = [
       { key: 'route_zhangjiajie_attr_1', type: 'attractions', group: '武陵源', day: 1, slot: 'morning' },
       { key: 'route_zhangjiajie_food_1', type: 'food', group: '武陵源', day: 1, slot: 'noon' },
       { key: 'route_zhangjiajie_cul_1', type: 'culture', group: '武陵源', day: 1, slot: 'evening' },
-      { key: 'route_zhangjiajie_attr_2', type: 'attractions', group: '天门山', day: 2, slot: 'morning' },
-      { key: 'route_zhangjiajie_food_2', type: 'food', group: '天门山', day: 2, slot: 'noon' },
-      { key: 'route_zhangjiajie_cul_2', type: 'culture', group: '天门山', day: 2, slot: 'evening' },
+      { key: 'route_zhangjiajie_attr_2', type: 'attractions', group: '天门山', day: 4, slot: 'morning' },
+      { key: 'route_zhangjiajie_food_2', type: 'food', group: '天门山', day: 4, slot: 'noon' },
+      { key: 'route_zhangjiajie_cul_2', type: 'culture', group: '天门山', day: 4, slot: 'evening' },
       { key: 'route_zhangjiajie_attr_3', type: 'attractions', group: '武陵源', day: 3, slot: 'morning' },
       { key: 'route_zhangjiajie_food_3', type: 'food', group: '武陵源', day: 3, slot: 'noon' },
       { key: 'route_zhangjiajie_cul_3', type: 'culture', group: '武陵源', day: 3, slot: 'evening' },
-      { key: 'route_zhangjiajie_attr_4', type: 'attractions', group: '武陵源', day: 4, slot: 'morning' },
-      { key: 'route_zhangjiajie_food_4', type: 'food', group: '武陵源', day: 4, slot: 'noon' },
-      { key: 'route_zhangjiajie_attr_5', type: 'attractions', group: '武陵源', day: 4, slot: 'afternoon' },
-      { key: 'route_zhangjiajie_shop_1', type: 'shopping', group: '武陵源', day: 4, slot: 'evening' }
+      { key: 'route_zhangjiajie_attr_4', type: 'attractions', group: '武陵源', day: 2, slot: 'morning' },
+      { key: 'route_zhangjiajie_food_4', type: 'food', group: '武陵源', day: 2, slot: 'noon' },
+      { key: 'route_zhangjiajie_attr_5', type: 'attractions', group: '武陵源', day: 2, slot: 'afternoon' },
+      { key: 'route_zhangjiajie_shop_1', type: 'shopping', group: '武陵源', day: 2, slot: 'evening' }
     ]
   },
   // ===== 第三步批量：上饶/九江/凤凰古城/广州/深圳 =====
@@ -1122,9 +1129,12 @@ const BASE_ROUTES = [
     region: 'huanan',
     nameKey: 'route_shenzhen_name',
     descKey: 'route_shenzhen_desc',
-    days: 4,
+    days: 5,
     difficulty: 'level_easy',
-    tags: { main: ['modern', 'nature', 'tech'], sub: ['coast', 'modern', 'snack', 'mall', 'market', 'museum', 'cultural', 'folk', 'robot', 'drone', 'autodrive'] },
+    // 深圳以科技/现代都市为核心吸引力，自然只是配角。
+    // 注意 'modern' 是 history 的**二级**标签（pref code 里没有 modern 主类），
+    // 放在 main 首位会让卡片取不到主类译名、回落到下一个能取到译名的标签（原来显示成 Nature）。
+    tags: { main: ['tech', 'shopping', 'nature'], sub: ['coast', 'modern', 'snack', 'mall', 'market', 'museum', 'cultural', 'folk', 'robot', 'drone', 'autodrive'] },
     items: [
       { key: 'route_shenzhen_attr_1', type: 'attractions', group: '福田', day: 1, slot: 'morning' },
       { key: 'route_shenzhen_food_1', type: 'food', group: '福田', day: 1, slot: 'noon' },
@@ -1147,7 +1157,11 @@ const BASE_ROUTES = [
       //   Day4 晚上（福田，与当天购物同区）：机器人酒店
       { key: 'route_shenzhen_tech_1', type: 'tech', group: '南山', day: 2, slot: 'afternoon' },
       { key: 'route_shenzhen_tech_2', type: 'tech', group: '南山', day: 2, slot: 'evening' },
-      { key: 'route_shenzhen_tech_3', type: 'tech', group: '福田', day: 4, slot: 'evening' }
+      { key: 'route_shenzhen_tech_3', type: 'tech', group: '福田', day: 4, slot: 'evening' },
+      // Day 5 · 东部华侨城（盐田区，深圳东部；与大鹏同方向但独立成日，避免与市区混排折返）
+      { key: 'route_shenzhen_attr_7', type: 'attractions', group: '东部华侨城', day: 5, slot: 'morning' },
+      { key: 'route_shenzhen_food_5', type: 'food', group: '东部华侨城', day: 5, slot: 'noon' },
+      { key: 'route_shenzhen_attr_8', type: 'attractions', group: '东部华侨城', day: 5, slot: 'afternoon' }
     ]
   },
   // ===== 第三步批量：华南 5 城（潮州/香港/海口/三亚/桂林）=====
@@ -1168,13 +1182,13 @@ const BASE_ROUTES = [
       { key: 'route_chaozhou_attr_2', type: 'attractions', group: '古城', day: 2, slot: 'morning' },
       { key: 'route_chaozhou_food_2', type: 'food', group: '古城', day: 2, slot: 'noon' },
       { key: 'route_chaozhou_cul_2', type: 'culture', group: '古城', day: 2, slot: 'evening' },
-      { key: 'route_chaozhou_attr_3', type: 'attractions', group: '凤凰山', day: 3, slot: 'morning' },
-      { key: 'route_chaozhou_food_3', type: 'food', group: '凤凰山', day: 3, slot: 'noon' },
-      { key: 'route_chaozhou_cul_3', type: 'culture', group: '凤凰山', day: 3, slot: 'evening' },
-      { key: 'route_chaozhou_attr_4', type: 'attractions', group: '古城', day: 4, slot: 'morning' },
-      { key: 'route_chaozhou_food_4', type: 'food', group: '古城', day: 4, slot: 'noon' },
-      { key: 'route_chaozhou_attr_5', type: 'attractions', group: '古城', day: 4, slot: 'afternoon' },
-      { key: 'route_chaozhou_shop_1', type: 'shopping', group: '古城', day: 4, slot: 'evening' }
+      { key: 'route_chaozhou_attr_3', type: 'attractions', group: '凤凰山', day: 4, slot: 'morning' },
+      { key: 'route_chaozhou_food_3', type: 'food', group: '凤凰山', day: 4, slot: 'noon' },
+      { key: 'route_chaozhou_cul_3', type: 'culture', group: '凤凰山', day: 4, slot: 'evening' },
+      { key: 'route_chaozhou_attr_4', type: 'attractions', group: '古城', day: 3, slot: 'morning' },
+      { key: 'route_chaozhou_food_4', type: 'food', group: '古城', day: 3, slot: 'noon' },
+      { key: 'route_chaozhou_attr_5', type: 'attractions', group: '古城', day: 3, slot: 'afternoon' },
+      { key: 'route_chaozhou_shop_1', type: 'shopping', group: '古城', day: 3, slot: 'evening' }
     ]
   },
   {
@@ -1186,7 +1200,8 @@ const BASE_ROUTES = [
     descKey: 'route_hongkong_desc',
     days: 4,
     difficulty: 'level_easy',
-    tags: { main: ['modern', 'food', 'shopping'], sub: ['coast', 'modern', 'snack', 'mall', 'dutyfree', 'market', 'museum', 'folk', 'cantonese'] },
+    // 同类问题：'modern' 不是主类 code，会导致卡片标签错位（原来显示成 Food）。香港主打购物 + 美食。
+    tags: { main: ['shopping', 'food'], sub: ['coast', 'modern', 'snack', 'mall', 'dutyfree', 'market', 'museum', 'folk', 'cantonese'] },
     items: [
       { key: 'route_hongkong_attr_1', type: 'attractions', group: '维港', day: 1, slot: 'morning' },
       { key: 'route_hongkong_food_1', type: 'food', group: '维港', day: 1, slot: 'noon' },
@@ -1227,7 +1242,7 @@ const BASE_ROUTES = [
       { key: 'route_haikou_attr_4', type: 'attractions', group: '市区', day: 4, slot: 'morning' },
       { key: 'route_haikou_food_4', type: 'food', group: '市区', day: 4, slot: 'noon' },
       { key: 'route_haikou_attr_5', type: 'attractions', group: '市区', day: 4, slot: 'afternoon' },
-      { key: 'route_haikou_shop_2', type: 'shopping', group: '市区', day: 1, slot: 'evening' },
+      { key: 'route_haikou_shop_2', type: 'shopping', group: '骑楼老街', day: 1, slot: 'evening' },
       { key: 'route_haikou_shop_1', type: 'shopping', group: '市区', day: 4, slot: 'evening' }
     ]
   },
@@ -1267,20 +1282,29 @@ const BASE_ROUTES = [
     days: 4,
     difficulty: 'level_medium',
     tags: { main: ['nature', 'culture'], sub: ['karst', 'mountain', 'snack', 'noodle', 'folk', 'market', 'opera', 'tea'] },
+    // 2026-11 地理重排：市区+漓江 D1 → 阳朔 D2-D3（连片）→ 龙脊 D4，全程不折返。
+    // D1 严格按需求：上午象鼻山、下午漓江 + 桂林山水文化。
     items: [
-      { key: 'route_guilin_attr_1', type: 'attractions', group: '漓江', day: 1, slot: 'morning' },
-      { key: 'route_guilin_food_1', type: 'food', group: '漓江', day: 1, slot: 'noon' },
-      { key: 'route_guilin_cul_1', type: 'culture', group: '漓江', day: 1, slot: 'evening' },
-      { key: 'route_guilin_attr_2', type: 'attractions', group: '阳朔', day: 2, slot: 'morning' },
-      { key: 'route_guilin_food_2', type: 'food', group: '阳朔', day: 2, slot: 'noon' },
-      { key: 'route_guilin_cul_2', type: 'culture', group: '阳朔', day: 2, slot: 'evening' },
-      { key: 'route_guilin_attr_3', type: 'attractions', group: '市区', day: 3, slot: 'morning' },
-      { key: 'route_guilin_food_3', type: 'food', group: '市区', day: 3, slot: 'noon' },
-      { key: 'route_guilin_cul_3', type: 'culture', group: '市区', day: 3, slot: 'evening' },
-      { key: 'route_guilin_attr_4', type: 'attractions', group: '龙脊', day: 4, slot: 'morning' },
-      { key: 'route_guilin_food_4', type: 'food', group: '龙脊', day: 4, slot: 'noon' },
-      { key: 'route_guilin_attr_5', type: 'attractions', group: '龙脊', day: 4, slot: 'afternoon' },
-      { key: 'route_guilin_shop_1', type: 'shopping', group: '龙脊', day: 2, slot: 'afternoon' }
+      // —— Day 1 · 市区 + 漓江水系（象鼻山 / 桂林米粉 / 漓江 / 山水文化 / 桂剧）——
+      { key: 'route_guilin_attr_3', type: 'attractions', group: '市区', day: 1, slot: 'morning' },   // 象鼻山
+      { key: 'route_guilin_food_1', type: 'food', group: '市区', day: 1, slot: 'noon' },             // 桂林米粉
+      { key: 'route_guilin_attr_1', type: 'attractions', group: '漓江', day: 1, slot: 'afternoon' }, // 漓江
+      { key: 'route_guilin_cul_3', type: 'culture', group: '市区', day: 1, slot: 'afternoon' },      // 桂林山水文化
+      { key: 'route_guilin_cul_1', type: 'culture', group: '市区', day: 1, slot: 'evening' },        // 桂剧欣赏
+      // —— Day 2 · 阳朔核心（上午遇龙河看山水 / 中午啤酒鱼 / 下午西街逛街吃喝）——
+      { key: 'route_guilin_attr_6', type: 'attractions', group: '阳朔', day: 2, slot: 'morning' },   // 遇龙河（上午看山水）
+      { key: 'route_guilin_food_2', type: 'food', group: '阳朔', day: 2, slot: 'noon' },             // 阳朔啤酒鱼
+      { key: 'route_guilin_attr_2', type: 'attractions', group: '阳朔', day: 2, slot: 'afternoon' }, // 阳朔西街（下午逛街吃喝）
+      // —— Day 3 · 阳朔深度 + 荔浦（十里画廊 / 月亮山 / 文创市集 / 荔浦芋扣肉 / 壮族歌圩），与 D2 同片区连住不折返 ——
+      { key: 'route_guilin_attr_7', type: 'attractions', group: '阳朔', day: 3, slot: 'morning' }, // 十里画廊
+      { key: 'route_guilin_attr_8', type: 'attractions', group: '阳朔', day: 3, slot: 'morning' }, // 月亮山
+      { key: 'route_guilin_shop_1', type: 'shopping', group: '阳朔', day: 3, slot: 'afternoon' },  // 阳朔文创市集
+      { key: 'route_guilin_food_3', type: 'food', group: '荔浦', day: 3, slot: 'noon' },            // 荔浦芋扣肉
+      { key: 'route_guilin_cul_2', type: 'culture', group: '阳朔', day: 3, slot: 'evening' },        // 壮族歌圩
+      // —— Day 4 · 龙脊远郊（龙脊梯田 / 恭城油茶 / 龙脊壮族村寨）——
+      { key: 'route_guilin_attr_4', type: 'attractions', group: '龙脊', day: 4, slot: 'morning' },   // 龙脊梯田
+      { key: 'route_guilin_food_4', type: 'food', group: '龙脊', day: 4, slot: 'noon' },            // 恭城油茶
+      { key: 'route_guilin_attr_5', type: 'attractions', group: '龙脊', day: 4, slot: 'afternoon' }  // 龙脊壮族村寨
     ]
   },
   // ===== 第三步批量：西南 5 城（重庆/贵阳/昆明/大理/丽江）=====
@@ -1353,13 +1377,13 @@ const BASE_ROUTES = [
       { key: 'route_kunming_attr_2', type: 'attractions', group: '滇池', day: 2, slot: 'morning' },
       { key: 'route_kunming_food_2', type: 'food', group: '滇池', day: 2, slot: 'noon' },
       { key: 'route_kunming_cul_2', type: 'culture', group: '滇池', day: 2, slot: 'evening' },
-      { key: 'route_kunming_attr_3', type: 'attractions', group: '市区', day: 3, slot: 'morning' },
-      { key: 'route_kunming_food_3', type: 'food', group: '市区', day: 3, slot: 'noon' },
-      { key: 'route_kunming_cul_3', type: 'culture', group: '市区', day: 3, slot: 'evening' },
-      { key: 'route_kunming_attr_4', type: 'attractions', group: '滇池', day: 4, slot: 'morning' },
-      { key: 'route_kunming_food_4', type: 'food', group: '滇池', day: 4, slot: 'noon' },
-      { key: 'route_kunming_attr_5', type: 'attractions', group: '滇池', day: 4, slot: 'afternoon' },
-      { key: 'route_kunming_shop_1', type: 'shopping', group: '滇池', day: 3, slot: 'evening' }
+      { key: 'route_kunming_attr_3', type: 'attractions', group: '市区', day: 4, slot: 'morning' },
+      { key: 'route_kunming_food_3', type: 'food', group: '市区', day: 4, slot: 'noon' },
+      { key: 'route_kunming_cul_3', type: 'culture', group: '市区', day: 4, slot: 'evening' },
+      { key: 'route_kunming_attr_4', type: 'attractions', group: '滇池', day: 3, slot: 'morning' },
+      { key: 'route_kunming_food_4', type: 'food', group: '滇池', day: 3, slot: 'noon' },
+      { key: 'route_kunming_attr_5', type: 'attractions', group: '滇池', day: 3, slot: 'afternoon' },
+      { key: 'route_kunming_shop_1', type: 'shopping', group: '市区', day: 4, slot: 'evening' }
     ]
   },
   {
@@ -1385,7 +1409,7 @@ const BASE_ROUTES = [
       { key: 'route_dali_attr_4', type: 'attractions', group: '喜洲', day: 4, slot: 'morning' },
       { key: 'route_dali_food_4', type: 'food', group: '喜洲', day: 4, slot: 'noon' },
       { key: 'route_dali_attr_5', type: 'attractions', group: '喜洲', day: 4, slot: 'afternoon' },
-      { key: 'route_dali_shop_1', type: 'shopping', group: '喜洲', day: 2, slot: 'evening' }
+      { key: 'route_dali_shop_1', type: 'shopping', group: '古城', day: 2, slot: 'evening' }
     ]
   },
   {
@@ -1538,11 +1562,11 @@ const BASE_ROUTES = [
       { key: 'route_linzhi_cul_2', type: 'culture', group: '鲁朗', day: 2, slot: 'afternoon' },
       { key: 'route_linzhi_attr_3', type: 'attractions', group: '米林', day: 3, slot: 'morning' },
       { key: 'route_linzhi_food_3', type: 'food', group: '米林', day: 3, slot: 'noon' },
-      { key: 'route_linzhi_cul_3', type: 'culture', group: '米林', day: 3, slot: 'evening' },
+      { key: 'route_linzhi_cul_3', type: 'culture', group: '米林', day: 3, slot: 'afternoon' },
       { key: 'route_linzhi_attr_4', type: 'attractions', group: '波密', day: 4, slot: 'morning' },
       { key: 'route_linzhi_food_4', type: 'food', group: '波密', day: 4, slot: 'noon' },
       { key: 'route_linzhi_attr_5', type: 'attractions', group: '波密', day: 4, slot: 'afternoon' },
-      { key: 'route_linzhi_shop_1', type: 'shopping', group: '波密', day: 2, slot: 'evening' }
+      { key: 'route_linzhi_shop_1', type: 'shopping', group: '鲁朗', day: 2, slot: 'evening' }
     ]
   },
   // ===== 第三步批量：西北 6 城（敦煌/兰州/西宁/银川/喀什/伊犁）=====
@@ -1595,7 +1619,7 @@ const BASE_ROUTES = [
       { key: 'route_lanzhou_attr_4', type: 'attractions', group: '榆中', day: 4, slot: 'morning' },
       { key: 'route_lanzhou_food_4', type: 'food', group: '榆中', day: 4, slot: 'noon' },
       { key: 'route_lanzhou_attr_5', type: 'attractions', group: '榆中', day: 4, slot: 'afternoon' },
-      { key: 'route_lanzhou_shop_1', type: 'shopping', group: '榆中', day: 1, slot: 'evening' }
+      { key: 'route_lanzhou_shop_1', type: 'shopping', group: '黄河风情线', day: 1, slot: 'evening' }
     ]
   },
   {
@@ -1622,7 +1646,7 @@ const BASE_ROUTES = [
       { key: 'route_xining_food_4', type: 'food', group: '青海湖线', day: 4, slot: 'noon' },
       { key: 'route_xining_food_5', type: 'food', group: '青海湖线', day: 5, slot: 'noon' },
       { key: 'route_xining_attr_5', type: 'attractions', group: '青海湖线', day: 5, slot: 'morning' },
-      { key: 'route_xining_shop_1', type: 'shopping', group: '青海湖线', day: 2, slot: 'evening' }
+      { key: 'route_xining_shop_1', type: 'shopping', group: '市区', day: 2, slot: 'evening' }
     ]
   },
   {
@@ -1639,16 +1663,16 @@ const BASE_ROUTES = [
       { key: 'route_yinchuan_attr_1', type: 'attractions', group: '西夏区', day: 1, slot: 'morning' },
       { key: 'route_yinchuan_food_1', type: 'food', group: '西夏区', day: 1, slot: 'noon' },
       { key: 'route_yinchuan_cul_1', type: 'culture', group: '西夏区', day: 1, slot: 'evening' },
-      { key: 'route_yinchuan_attr_2', type: 'attractions', group: '贺兰山', day: 2, slot: 'morning' },
-      { key: 'route_yinchuan_food_2', type: 'food', group: '贺兰山', day: 2, slot: 'noon' },
-      { key: 'route_yinchuan_cul_2', type: 'culture', group: '贺兰山', day: 2, slot: 'evening' },
-      { key: 'route_yinchuan_attr_3', type: 'attractions', group: '平罗', day: 3, slot: 'morning' },
-      { key: 'route_yinchuan_food_3', type: 'food', group: '平罗', day: 3, slot: 'noon' },
-      { key: 'route_yinchuan_cul_3', type: 'culture', group: '平罗', day: 3, slot: 'evening' },
-      { key: 'route_yinchuan_attr_4', type: 'attractions', group: '西夏区', day: 4, slot: 'afternoon' },
-      { key: 'route_yinchuan_food_4', type: 'food', group: '西夏区', day: 4, slot: 'noon' },
-      { key: 'route_yinchuan_attr_5', type: 'attractions', group: '西夏区', day: 4, slot: 'morning' },
-      { key: 'route_yinchuan_shop_1', type: 'shopping', group: '西夏区', day: 4, slot: 'evening' }
+      { key: 'route_yinchuan_attr_2', type: 'attractions', group: '贺兰山', day: 3, slot: 'morning' },
+      { key: 'route_yinchuan_food_2', type: 'food', group: '贺兰山', day: 3, slot: 'noon' },
+      { key: 'route_yinchuan_cul_2', type: 'culture', group: '贺兰山', day: 3, slot: 'evening' },
+      { key: 'route_yinchuan_attr_3', type: 'attractions', group: '平罗', day: 4, slot: 'morning' },
+      { key: 'route_yinchuan_food_3', type: 'food', group: '平罗', day: 4, slot: 'noon' },
+      { key: 'route_yinchuan_cul_3', type: 'culture', group: '平罗', day: 4, slot: 'evening' },
+      { key: 'route_yinchuan_attr_4', type: 'attractions', group: '西夏区', day: 2, slot: 'afternoon' },
+      { key: 'route_yinchuan_food_4', type: 'food', group: '西夏区', day: 2, slot: 'noon' },
+      { key: 'route_yinchuan_attr_5', type: 'attractions', group: '西夏区', day: 2, slot: 'morning' },
+      { key: 'route_yinchuan_shop_1', type: 'shopping', group: '西夏区', day: 2, slot: 'evening' }
     ]
   },
   {
@@ -1674,7 +1698,7 @@ const BASE_ROUTES = [
       { key: 'route_kashi_attr_4', type: 'attractions', group: '帕米尔', day: 4, slot: 'morning' },
       { key: 'route_kashi_food_4', type: 'food', group: '帕米尔', day: 4, slot: 'noon' },
       { key: 'route_kashi_attr_5', type: 'attractions', group: '帕米尔', day: 4, slot: 'afternoon' },
-      { key: 'route_kashi_shop_1', type: 'shopping', group: '帕米尔', day: 1, slot: 'afternoon' }
+      { key: 'route_kashi_shop_1', type: 'shopping', group: '老城', day: 1, slot: 'afternoon' }
     ]
   },
   {
@@ -1771,11 +1795,14 @@ const BASE_ROUTES = [
   }
 ]
 
-// ===== 扩充的 40 个热门旅游城市（壳数据，2 天 4 条目）=====
-// 数据见 data/cities-extra.js（由 scripts/gen-extra-cities.mjs 生成），
-// 文案 route_<id>_* 已注入 messages/zh.json 与 messages/en.json，其余语种回退英文。
+// ===== 扩充的热门旅游城市（cities-extra 39 城 + cities-manual 手工城）=====
+// cities-extra.js 由 scripts/gen-extra-cities.mjs 生成（3 天 9 条目）；
+// cities-manual.js 手工维护（如太原 4 天 13 条目），重跑生成脚本不会覆盖。
+// 文案 route_<id>_* 见 messages/*.json。
 const EXTRA_ROUTES = require('./cities-extra.js')
-const RAW_ROUTES = BASE_ROUTES.concat(EXTRA_ROUTES)
+// 手工维护的单城路线（如 4 天 13 条目的太原）：不进 3 天模板，避免重跑生成脚本被覆盖
+const MANUAL_ROUTES = require('./cities-manual.js')
+const RAW_ROUTES = BASE_ROUTES.concat(EXTRA_ROUTES).concat(MANUAL_ROUTES)
 
 // 分组配置：顺序即卡片内展示顺序
 // type      —— 打卡记录里的类型标识，同时也是等级统计的维度 key（attractions/food/culture/shopping）
@@ -1786,7 +1813,9 @@ const GROUPS = [
   { type: 'food', titleKey: 'food', field: 'foods' },
   { type: 'culture', titleKey: 'culture', field: 'culture' },
   { type: 'tech', titleKey: 'type_tech', field: 'tech' },
-  { type: 'shopping', titleKey: 'shopping', field: 'shopping' }
+  { type: 'shopping', titleKey: 'shopping', field: 'shopping' },
+  // 特色咖啡馆走独立 coffeeSpots 字段，不产生打卡 item；此处登记仅为类型完整性
+  { type: 'coffee', titleKey: 'type_coffee', field: 'coffee' }
 ]
 
 // 时段顺序（详情页按天展示时使用）：上午 / 中午 / 下午 / 晚上
@@ -1923,6 +1952,8 @@ function buildRoute(raw, lang, checkedMap) {
     groups: groups,
     daysPlan: daysPlan,
     hasDayPlan: !!raw.items,
+    // 特色咖啡馆：独立维度，按城市 id 取并翻译；不进入打卡 items / total / groups
+    coffeeSpots: coffeeShops.coffeeShopsOf(raw.cityId || raw.id, lang),
     total: total,
     checked: checked,
     percent: total === 0 ? 0 : Math.round((checked / total) * 100),
@@ -1963,11 +1994,18 @@ function mainTagsOf(raw) {
 /**
  * 取路线的二级细分标签列表（兼容两种 schema）
  * 旧：subTags: ['gudu', ...]；新：tags: { main: [], sub: [] }
+ *
+ * 统一在出口做一次「泛标签收敛」（data/curated-subtags.js）：
+ * folk 这类几乎全城都有的标签，只在核心看点是民俗的城市保留，
+ * 否则筛选器上勾它会命中八成城市、看起来像父类没生效。
  */
 function subTagsOf(raw) {
-  if (Array.isArray(raw.subTags)) return raw.subTags
-  if (raw.tags && Array.isArray(raw.tags.sub)) return raw.tags.sub
-  return []
+  const list = Array.isArray(raw.subTags)
+    ? raw.subTags
+    : raw.tags && Array.isArray(raw.tags.sub)
+      ? raw.tags.sub
+      : []
+  return curatedSubTags.curateSubTags(raw.cityId || raw.id, list)
 }
 
 function getRoutes(lang, prefsObj, checkins) {

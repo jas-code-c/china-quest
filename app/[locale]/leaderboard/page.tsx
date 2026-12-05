@@ -7,7 +7,11 @@ import { OG_IMAGE, OG_LOCALE, SITE_NAME } from '@/lib/site';
 import LeaderboardClient from '@/components/LeaderboardClient';
 
 // 全球排行榜：等级阈值等静态统计在服务端按 routes 算好，
-// 打卡数据在客户端分页拉取 web_checkins 后聚合（见 lib/leaderboard.ts）。
+// 打卡数据由云函数 getLeaderboard 聚合（客户端读不到别人的打卡明细，见 lib/leaderboard.ts）。
+//
+// 登录态只存在于浏览器（CloudBase 会话在 localStorage），服务端组件取不到，
+// 因此「游客仍照常请求榜单、匿名被拒时降级成登录引导」的判断放在
+// components/LeaderboardClient.tsx + lib/leaderboard.ts，本页只负责静态统计与 SEO。
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const locale = locales.includes(params.locale as any) ? params.locale : 'en';

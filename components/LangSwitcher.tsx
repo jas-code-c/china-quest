@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter, usePathname } from '@/lib/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { Globe, Check, ChevronDown } from 'lucide-react';
-import i18n from '@/utils/i18n';
+import { LANG_LIST, LANG_GROUPS } from '@/data/lang-list';
 
 /**
  * 语言选择器：自绘下拉面板（不使用原生 <select>）。
@@ -52,15 +52,15 @@ export default function LangSwitcher() {
     }
   }, [open]);
 
-  const groups = (i18n.LANG_GROUPS as string[]).map((g) => ({
+  const groups = (LANG_GROUPS as string[]).map((g) => ({
     key: g,
     label: t(`lang_group_${g}` as any),
-    items: (i18n.LANG_LIST as any[])
+    items: (LANG_LIST as any[])
       .filter((m) => m.group === g)
       .sort((a, b) => String(a.native).localeCompare(String(b.native)))
   }));
 
-  const current = (i18n.LANG_LIST as any[]).find((m) => m.code === locale);
+  const current = (LANG_LIST as any[]).find((m) => m.code === locale);
 
   const pick = (code: string) => {
     setOpen(false);

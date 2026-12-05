@@ -7,7 +7,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        // /api/og/ 是分享图，部分校验工具会顺着 og:image 抓它，必须放行
+        allow: ['/', '/api/og/'],
         disallow: ['/api/', '/*/my-trip', '/*/profile', '/*/share/']
       }
     ],

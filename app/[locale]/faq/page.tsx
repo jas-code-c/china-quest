@@ -4,8 +4,11 @@ import { getMessages } from 'next-intl/server';
 import i18n from '@/utils/i18n';
 import { locales } from '@/lib/locales';
 import { OG_IMAGE, OG_LOCALE, SITE_NAME } from '@/lib/site';
+import { getKlookUrl, getTrainUrl, getTripToursUrl } from '@/lib/affiliates';
+import { faqRichToPlain } from '@/lib/faq-rich';
 import FaqAccordion, { type FaqItem } from '@/components/FaqAccordion';
 import FaqCta from '@/components/FaqCta';
+import VisaFreeList from '@/components/VisaFreeList';
 
 /** 五个痛点的固定顺序与锚点 id（GEO：稳定的 URL 片段便于被引用） */
 const FAQ_IDS = ['visa', 'payment', 'internet', 'transport', 'language'] as const;
@@ -30,7 +33,18 @@ export async function generateMetadata({ params }: { params: { locale: string } 
       'WeChat Pay tourist',
       'eSIM China',
       '12306 English',
-      'Didi English'
+      'Didi English',
+      'foreigners friendly hotels China',
+      'how to avoid smoking rooms in China',
+      'advance booking',
+      'Potala Palace tickets for foreigners',
+      'Forbidden City tickets',
+      'China attractions reservation',
+      'best places to buy clothes in China',
+      'cheap outdoor gear China',
+      'shopping in Guangzhou for foreigners',
+      'China high-speed train luggage size',
+      '28 inch suitcase on China train'
     ],
     alternates: {
       canonical: `/${locale}/faq`,
@@ -65,6 +79,44 @@ export default async function FaqPage({ params }: { params: { locale: string } }
     a: t(`faq_a${i + 1}`)
   }));
 
+  // 酒店选择指南：新增条目（Reddit 高频痛点），附跳转完整指南的按钮。
+  // 答案始终在 DOM 里（折叠用 grid-rows），CTA 也在 DOM 中，抓取器可见。
+  items.push({
+    id: 'faq-hotel',
+    q: t('faq_hotel_q'),
+    a: t('faq_hotel_a'),
+    cta: { label: t('faq_hotel_cta'), href: `/${locale}/hotel-guide` }
+  });
+
+  // 景点实名预约：Reddit 高频痛点。Potala 走 Trip.com 带导游套餐、故宫走 Klook 免排队，
+  // 两条联盟链接都随答案常驻 DOM（折叠用 grid-rows），抓取器可见。
+  items.push({
+    id: 'faq-booking',
+    q: t('faq_booking_q'),
+    a: t('faq_booking_a'),
+    links: [
+      { label: t('faq_booking_link_trip'), href: getTripToursUrl('Potala Palace') },
+      { label: t('faq_booking_link_klook'), href: getKlookUrl('Forbidden City') }
+    ]
+  });
+
+  // 购物指南：Reddit 高频痛点（来华买便宜衣服/鞋/户外装备），跳转独立落地页。
+  items.push({
+    id: 'faq-shopping',
+    q: t('faq_shop_q'),
+    a: t('faq_shop_a'),
+    cta: { label: t('faq_shop_cta'), href: `/${locale}/shopping-guide` }
+  });
+
+  // 行李限制：高铁/航班实名与安检痛点。答案走结构化列表（faqRich），
+  // 末尾挂 Trip.com 高铁票联盟链接，方便外国游客用护照直接进站。
+  items.push({
+    id: 'faq-luggage',
+    q: t('faq_luggage_q'),
+    a: t('faq_luggage_a'),
+    links: [{ label: t('faq_luggage_link_trip'), href: getTrainUrl('') }]
+  });
+
   // JSON-LD：Schema.org FAQPage —— 让生成式引擎直接拿到「问-答」对
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -77,7 +129,8 @@ export default async function FaqPage({ params }: { params: { locale: string } }
       name: it.q,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: it.a
+        // 结构化答案在 UI 走列表；JSON-LD 用纯文本连贯版，避免 L|/I| 标记进抓取结果
+        text: faqRichToPlain(it.a)
       }
     }))
   };
@@ -118,6 +171,19 @@ export default async function FaqPage({ params }: { params: { locale: string } }
         </h2>
         <FaqAccordion items={items} defaultOpen={0} />
       </section>
+
+      <VisaFreeList
+        locale={locale}
+        title={t('faq_visa_title')}
+        desc={t('faq_visa_desc')}
+        note={t('faq_visa_note')}
+        labels={{
+          europe: t('continent_europe'),
+          asia: t('continent_asia'),
+          americas: t('continent_americas'),
+          oceania: t('continent_oceania')
+        }}
+      />
 
       <p className="mt-8 border-t border-[#EAE3D4] pt-4 text-[11.5px] leading-relaxed text-gray-500">{t('faq_note')}</p>
 

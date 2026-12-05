@@ -56,6 +56,23 @@ export interface Trip {
   updatedAt: number;
   /** 用户新建、尚未排入某天的自定义/交通条目（旧数据没有这个字段，默认 []） */
   pocket?: TripItem[];
+  /**
+   * 待办清单的用户态：**只存覆盖项与自定义条目**，
+   * 自动任务（订酒店/订交通/买门票）每次由 days 现算，这里只记 checked / hidden。
+   */
+  todos?: TripTodo[];
+}
+
+/** 待办清单条目（持久化部分） */
+export interface TripTodo {
+  /** 自动任务用稳定 id（hotel:bj / transport:bj>sh:... / ticket:route_bj_attr_1）；自定义用 custom_xxx */
+  id: string;
+  kind: 'hotel' | 'transport' | 'ticket' | 'custom';
+  /** 仅自定义条目有：用户输入的原文 */
+  text?: string;
+  checked?: boolean;
+  /** 自动任务被删除时打标记，避免下次生成又冒出来 */
+  hidden?: boolean;
 }
 
 export const TRIPS_KEY = 'travel_trace_my_trips';
@@ -143,6 +160,23 @@ function normalizeEntry(v: any): TripEntry | null {
   return null;
 }
 
+
+/** 待办清单：只收结构合法的条目，脏数据直接丢 */
+function normalizeTodos(v: any): TripTodo[] {
+  if (!Array.isArray(v)) return [];
+  const KINDS = ['hotel', 'transport', 'ticket', 'custom'];
+  return v
+    .filter((x: any) => x && typeof x.id === 'string' && x.id)
+    .map((x: any) => {
+      const kind = KINDS.includes(x.kind) ? x.kind : 'custom';
+      const item: TripTodo = { id: String(x.id).slice(0, 120), kind };
+      if (typeof x.text === 'string' && x.text.trim()) item.text = x.text.trim().slice(0, 80);
+      if (x.checked === true) item.checked = true;
+      if (x.hidden === true) item.hidden = true;
+      return item;
+    })
+    .slice(0, 200);
+}
 function normalizePocket(v: any): TripItem[] {
   if (!Array.isArray(v)) return [];
   return v.map(normalizeEntry).filter((x): x is TripItem => isTripItem(x as TripEntry));
@@ -178,6 +212,7 @@ export function normalizeTrip(t: any): Trip | null {
     ...(typeof t.cityId === 'string' ? { cityId: t.cityId } : {}),
     updatedAt: Number(t.updatedAt) || Date.now(),
     pocket: normalizePocket(t.pocket),
+    todos: normalizeTodos(t.todos),
     days: (Array.isArray(t.days) ? t.days : [])
       .filter((d: any) => d && Number.isFinite(Number(d.day)))
       .map((d: any) => ({

@@ -34,7 +34,7 @@ export default function ProfilePage({ params }: { params: { locale: string } }) 
   const plannable = routes.getPlannableRoutes();
   const stats = computeLevelStats(plannable);
 
-  // 100 城 → { nameKey, total }，体积很小（100 条），随页面直达客户端
+  // 全量城市 → { nameKey, total }，体积很小（全量路线），随页面直达客户端
   const cityMeta: Record<string, CityMeta> = {};
   plannable.forEach((r: any) => {
     const id = r.cityId || r.id;

@@ -1,4 +1,4 @@
-// data/provinces.js —— 省级行政区定义 + 100 城归属（CJS，供 routes.js 直接 require）
+// data/provinces.js —— 省级行政区定义 + 110 城归属（CJS，供 routes.js 直接 require）
 //
 // 用途：
 //   1) buildRoute() 给每条路线注入 province（省份 code），供首页「探索地域」二级筛选；
@@ -58,7 +58,7 @@ const PROVINCES = [
   { code: 'xinjiang', region: 'xibei', zh: '新疆', en: 'Xinjiang' }
 ];
 
-/** 城市 id → 省份 code（覆盖行程库全部 100 城） */
+/** 城市 id → 省份 code（覆盖行程库全部 110 城） */
 const CITY_PROVINCE_CODE = {
   // 直辖市
   bj: 'beijing',
@@ -71,8 +71,9 @@ const CITY_PROVINCE_CODE = {
   chengde: 'hebei',
   qinhuangdao: 'hebei',
   datong: 'shanxi',
-  pingyao: 'shanxi',
-  wutaishan: 'shanxi',
+  jinzhong: 'shanxi',
+  xinzhou: 'shanxi',
+  taiyuan: 'shanxi',
   huhehaote: 'neimenggu',
 
   // 东北
@@ -99,14 +100,14 @@ const CITY_PROVINCE_CODE = {
   fuzhou: 'fujian',
   xiamen: 'fujian',
   quanzhou: 'fujian',
-  wuyishan: 'fujian',
+  nanping: 'fujian',
   jingdezhen: 'jiangxi',
   jiujiang: 'jiangxi',
   shangrao: 'jiangxi',
   jinan: 'shandong',
   qingdao: 'shandong',
   taian: 'shandong',
-  qufu: 'shandong',
+  jining: 'shandong',
   weihai: 'shandong',
   yantai: 'shandong',
 
@@ -118,7 +119,6 @@ const CITY_PROVINCE_CODE = {
   yichang: 'hubei',
   shiyan: 'hubei',
   enshi: 'hubei',
-  shennongjia: 'hubei',
   changsha: 'hunan',
   zhangjiajie: 'hunan',
   fenghuang: 'hunan',
@@ -136,7 +136,6 @@ const CITY_PROVINCE_CODE = {
   shaoguan: 'guangdong',
   zhaoqing: 'guangdong',
   guilin: 'guangxi',
-  yangshuo: 'guangxi',
   beihai: 'guangxi',
   haikou: 'hainan',
   sanya: 'hainan',
@@ -145,18 +144,17 @@ const CITY_PROVINCE_CODE = {
   // 西南
   chengdu: 'sichuan',
   leshan: 'sichuan',
-  emeishan: 'sichuan',
   jiuzhaigou: 'sichuan',
   guiyang: 'guizhou',
   anshun: 'guizhou',
-  kaili: 'guizhou',
+  qiandongnan: 'guizhou',
   tongren: 'guizhou',
   kunming: 'yunnan',
   dali: 'yunnan',
   lijiang: 'yunnan',
   xianggelila: 'yunnan',
   xishuangbanna: 'yunnan',
-  tengchong: 'yunnan',
+  baoshan: 'yunnan',
   lasa: 'xizang',
   linzhi: 'xizang',
   shigatse: 'xizang',
@@ -174,7 +172,19 @@ const CITY_PROVINCE_CODE = {
   turpan: 'xinjiang',
   kashi: 'xinjiang',
   yili: 'xinjiang',
-  altay: 'xinjiang'
+  altay: 'xinjiang',
+  weifang: 'shandong',
+  yibin: 'sichuan',
+  hulunbuir: 'neimenggu',
+  yichun: 'heilongjiang',
+  qiannan: 'guizhou',
+  qianxinan: 'guizhou',
+  macau: 'macao',
+  chongzuo: 'guangxi',
+  baise: 'guangxi',
+  qingyuan: 'guangdong',
+  liangshan: 'sichuan',
+  ordos: 'neimenggu'
 };
 
 /** 短名 → GeoJSON 全名（地图匹配用，须与 data/china-provinces.json 的 properties.name 完全一致） */

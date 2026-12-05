@@ -73,11 +73,12 @@ export default function MapView({
     return p ? { geo: String(p.geo), label: provinceLabelOf(locale, String(p.geo)) } : null;
   }, [provinceCode, locale]);
 
-  // 标记点：优先城市中心，其次省会，最后用服务端拿到的高德坐标
+  // 标记点：优先城市中心（coordOf 本地预置表），其次省会，最后用 route 页下发的静态坐标
   const point = useMemo<[number, number] | null>(() => {
     const local = coordOf(cityId, provinceCode || undefined);
     if (local) return local;
-    // 本地表没有时，退回服务端 geoLookup 的 [lat, lon]，注意与 ECharts 的 [lng, lat] 相反
+    // 本地表没有时，退回 route 页从 data/cities.js 预置坐标下发的 [lat, lng]，
+    // 注意与 ECharts 的 [lng, lat] 相反
     if (coord) return [coord[1], coord[0]];
     return null;
   }, [cityId, provinceCode, coord]);

@@ -3,8 +3,11 @@ import routes from '@/data/routes';
 import { locales } from '@/lib/locales';
 import { SITE_URL } from '@/lib/site';
 
+/** 每小时 ISR 一次：lastModified 跟着重新生成，而不是永不变死的构建时间 */
+export const revalidate = 3600;
+
 /**
- * sitemap.xml：首页 / FAQ / 排行榜 / 100 条路线 × 17 语种。
+ * sitemap.xml：首页 / FAQ / 排行榜 / 110 条路线 × 17 语种。
  * 每条都带 hreflang 互链（x-default 指向英文），Google 抓一份即可收录全语种。
  * 个人行程 / 分享页 / 个人中心是私有内容，不在此列。
  */
@@ -37,8 +40,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
 
   add('', 1, 'daily'); // 首页
+  // 打卡挑战落地页：SEO/GEO 的主力长尾，优先级仅次于首页
+  add('/check-in-challenge', 0.9, 'weekly');
+  add('/how-it-works', 0.7, 'monthly');
   add('/faq', 0.7, 'monthly');
+  // 酒店选择指南：SEO/GEO 长尾落地页（foreigners friendly hotels China 等）
+  add('/hotel-guide', 0.7, 'monthly');
+  // 购物指南：SEO/GEO 长尾落地页（best places to buy clothes in China 等）
+  add('/shopping-guide', 0.7, 'monthly');
   add('/leaderboard', 0.6, 'daily');
+  // 法务页：优先级低，但必须可被发现（联盟审核 + GDPR/CCPA 合规）
+  add('/privacy', 0.3, 'monthly');
+  add('/terms', 0.3, 'monthly');
   for (const id of ids) add(`/route/${id}`, 0.8, 'weekly');
 
   return entries;

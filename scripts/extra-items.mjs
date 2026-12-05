@@ -16,14 +16,6 @@ export const EXTRA = {
     ['food_3', 'food', '钵钵鸡', 'Bobo chicken skewers'],
     ['shop_1', 'shopping', '张公桥好吃街', 'Zhanggongqiao food street']
   ],
-  // 2 峨眉山
-  emeishan: [
-    ['attr_3', 'attractions', '万年寺', 'Wannian Temple'],
-    ['attr_4', 'attractions', '清音阁', 'Qingyin Pavilion'],
-    ['cul_1', 'culture', '峨眉武术', 'Emei martial arts'],
-    ['food_3', 'food', '峨眉豆腐脑', 'Emei tofu pudding'],
-    ['shop_1', 'shopping', '峨眉山茶', 'Emei mountain tea']
-  ],
   // 3 泰安
   taian: [
     ['attr_3', 'attractions', '岱庙', 'Dai Temple'],
@@ -32,13 +24,13 @@ export const EXTRA = {
     ['food_3', 'food', '泰山赤鳞鱼', 'Taishan red-scale fish'],
     ['shop_1', 'shopping', '泰山玉', 'Taishan jade']
   ],
-  // 4 曲阜
-  qufu: [
-    ['attr_3', 'attractions', '尼山圣境', 'Nishan Sacred Land'],
-    ['attr_4', 'attractions', '周公庙', 'Temple of the Duke of Zhou'],
+  jining: [
+    ['attr_3', 'attractions', '水泊梁山', 'Liangshan'],
+    ['attr_4', 'attractions', '尼山圣境', 'Nishan Sacred Land'],
     ['cul_1', 'culture', '祭孔乐舞', 'Confucius memorial music and dance'],
     ['food_3', 'food', '孔府糕点', 'Confucian mansion pastries'],
-    ['shop_1', 'shopping', '楷雕工艺品', 'Kaimu wood carvings']
+    ['shop_1', 'shopping', '楷雕工艺品', 'Kaimu wood carvings'],
+    ['attr_5', 'attractions', '南阳古镇', 'Nanyang Ancient Town']
   ],
   // 5 大同
   datong: [
@@ -46,22 +38,23 @@ export const EXTRA = {
     ['attr_4', 'attractions', '大同古城墙', 'Datong city wall'],
     ['cul_1', 'culture', '大同铜器制作', 'Datong copperware craft'],
     ['food_3', 'food', '大同黄糕', 'Datong yellow millet cake'],
-    ['shop_1', 'shopping', '大同煤雕', 'Datong coal carving']
+    ['shop_1', 'shopping', '大同煤雕', 'Datong coal carving'],
+    ['attr_5', 'attractions', '善化寺', 'Shanhua Temple']
   ],
-  // 6 平遥
-  pingyao: [
-    ['attr_3', 'attractions', '双林寺', 'Shuanglin Temple'],
-    ['attr_4', 'attractions', '镇国寺', 'Zhenguo Temple'],
-    ['cul_1', 'culture', '又见平遥情境体验剧', '"See Pingyao Again" immersive theatre'],
+  jinzhong: [
+    ['attr_3', 'attractions', '绵山', 'Mianshan Mountain'],
+    ['attr_4', 'attractions', '双林寺', 'Shuanglin Temple'],
+    ['cul_1', 'culture', '又见平遥情境剧', '"See Pingyao Again" theatre'],
     ['food_3', 'food', '平遥碗托', 'Pingyao wantuo noodles'],
-    ['shop_1', 'shopping', '平遥推光漆器', 'Pingyao polished lacquerware']
+    ['shop_1', 'shopping', '平遥推光漆器', 'Pingyao lacquerware'],
+    // 介休片区新增：子推馍（绵山/介休一带清明寒食习俗面塑，纪念介子推，与绵山同日）
+    ['food_4', 'food', '子推馍', 'Zitui steamed bun']
   ],
-  // 7 五台山
-  wutaishan: [
-    ['attr_3', 'attractions', '塔院寺', 'Tayuan Temple'],
+  xinzhou: [
+    ['attr_3', 'attractions', '芦芽山', 'Luya Mountain'],
     ['attr_4', 'attractions', '菩萨顶', 'Pusa Ding'],
     ['cul_1', 'culture', '五台山佛乐', 'Wutai Buddhist music'],
-    ['food_3', 'food', '五台山素面', 'Wutai vegetarian noodles'],
+    ['food_3', 'food', '代县熬鱼', 'Daixian braised fish'],
     ['shop_1', 'shopping', '台蘑干货', 'Dried Tai mushrooms']
   ],
   // 8 烟台
@@ -112,10 +105,9 @@ export const EXTRA = {
     ['food_3', 'food', '温州瘦肉丸', 'Wenzhou lean-meat balls'],
     ['shop_1', 'shopping', '瓯窑瓷器', 'Ou kiln porcelain']
   ],
-  // 14 武夷山
-  wuyishan: [
-    ['attr_3', 'attractions', '大红袍景区', 'Da Hong Pao scenic area'],
-    ['attr_4', 'attractions', '一线天', 'Yixiantian crevice'],
+  nanping: [
+    ['attr_3', 'attractions', '下梅古村', 'Xiamei ancient village'],
+    ['attr_4', 'attractions', '大红袍景区', 'Da Hong Pao scenic area'],
     ['cul_1', 'culture', '武夷茶艺', 'Wuyi tea ceremony'],
     ['food_3', 'food', '武夷笋干', 'Wuyi dried bamboo shoots'],
     ['shop_1', 'shopping', '武夷岩茶', 'Wuyi rock tea']
@@ -136,14 +128,6 @@ export const EXTRA = {
     ['food_3', 'food', '宜昌萝卜饺子', 'Yichang radish dumplings'],
     ['shop_1', 'shopping', '三峡奇石', 'Three Gorges viewing stones']
   ],
-  // 17 十堰
-  shiyan: [
-    ['attr_3', 'attractions', '南岩宫', 'Nanyan Palace'],
-    ['attr_4', 'attractions', '太极湖', 'Taiji Lake'],
-    ['cul_1', 'culture', '武当太极武术', 'Wudang taiji martial arts'],
-    ['food_3', 'food', '十堰酸浆面', 'Shiyan sour broth noodles'],
-    ['shop_1', 'shopping', '武当道茶', 'Wudang Taoist tea']
-  ],
   // 18 恩施
   enshi: [
     ['attr_3', 'attractions', '鹿院坪', 'Luyuanping valley'],
@@ -152,14 +136,6 @@ export const EXTRA = {
     ['food_3', 'food', '恩施油茶汤', 'Enshi oil-tea soup'],
     ['shop_1', 'shopping', '恩施玉露茶', 'Enshi Yulu tea']
   ],
-  // 19 神农架
-  shennongjia: [
-    ['attr_3', 'attractions', '神农祭坛', 'Shennong Altar'],
-    ['attr_4', 'attractions', '天生桥', 'Tiansheng Bridge'],
-    ['cul_1', 'culture', '神农架野人传说', 'Shennongjia wild-man legend'],
-    ['food_3', 'food', '神农架腊肉', 'Shennongjia cured pork'],
-    ['shop_1', 'shopping', '神农架中药材', 'Shennongjia herbal medicine']
-  ],
   // 20 北海
   beihai: [
     ['attr_3', 'attractions', '北海老街', 'Beihai old street'],
@@ -167,14 +143,6 @@ export const EXTRA = {
     ['cul_1', 'culture', '疍家水上人家文化', 'Tanka boat-dweller culture'],
     ['food_3', 'food', '北海虾饼', 'Beihai shrimp cakes'],
     ['shop_1', 'shopping', '南珠', 'South Sea pearls']
-  ],
-  // 21 阳朔
-  yangshuo: [
-    ['attr_3', 'attractions', '西街', 'West Street'],
-    ['attr_4', 'attractions', '月亮山', 'Moon Hill'],
-    ['cul_1', 'culture', '印象刘三姐实景演出', 'Impression Liu Sanjie open-air show'],
-    ['food_3', 'food', '阳朔米粉', 'Yangshuo rice noodles'],
-    ['shop_1', 'shopping', '阳朔画扇', 'Yangshuo painted fans']
   ],
   // 22 珠海
   zhuhai: [
@@ -296,9 +264,8 @@ export const EXTRA = {
     ['food_3', 'food', '日喀则青稞饼', 'Shigatse barley cakes'],
     ['shop_1', 'shopping', '藏毯', 'Tibetan carpets']
   ],
-  // 37 腾冲
-  tengchong: [
-    ['attr_3', 'attractions', '火山地质公园', 'Tengchong Volcano Geopark'],
+  baoshan: [
+    ['attr_3', 'attractions', '火山地质公园', 'Volcano Geopark'],
     ['attr_4', 'attractions', '银杏村', 'Ginkgo Village'],
     ['cul_1', 'culture', '腾冲皮影戏', 'Tengchong shadow puppetry'],
     ['food_3', 'food', '腾冲土锅子', 'Tengchong clay-pot stew'],
@@ -312,12 +279,11 @@ export const EXTRA = {
     ['food_3', 'food', '安顺破酥包', 'Anshun flaky buns'],
     ['shop_1', 'shopping', '安顺蜡染', 'Anshun batik']
   ],
-  // 39 凯里
-  kaili: [
-    ['attr_3', 'attractions', '镇远古镇', 'Zhenyuan ancient town'],
+  qiandongnan: [
+    ['attr_3', 'attractions', '肇兴侗寨', 'Zhaoxing Dong village'],
     ['attr_4', 'attractions', '云台山', 'Yuntai Mountain'],
     ['cul_1', 'culture', '苗族银饰锻造', 'Miao silver forging'],
-    ['food_3', 'food', '凯里酸汤粉', 'Kaili sour-soup noodles'],
+    ['food_3', 'food', '侗家腌鱼', 'Dong pickled fish'],
     ['shop_1', 'shopping', '苗族刺绣', 'Miao embroidery']
   ],
   // 40 铜仁
@@ -327,5 +293,106 @@ export const EXTRA = {
     ['cul_1', 'culture', '傩戏', 'Nuo opera'],
     ['food_3', 'food', '铜仁锅巴粉', 'Tongren crispy rice noodles'],
     ['shop_1', 'shopping', '梵净山翠峰茶', 'Fanjingshan green tea']
+  ],
+  weifang: [
+    ['attr_3', 'attractions', '十笏园', 'Shihu Garden'],
+    ['attr_4', 'attractions', '沂山', 'Yishan Mountain'],
+    ['cul_1', 'culture', '潍坊风筝制作', 'Weifang kite making'],
+    ['food_3', 'food', '潍坊杠子头火烧', 'Weifang gangzitou bread'],
+    ['shop_1', 'shopping', '杨家埠木版年画', 'Yangjiabu woodblock print']
+  ],
+  yibin: [
+    ['attr_3', 'attractions', '兴文石海', 'Xingwen Stone Sea'],
+    ['attr_4', 'attractions', '蜀南竹海观海楼', 'Bamboo Sea Viewing Tower'],
+    ['cul_1', 'culture', '五粮液酒文化', 'Wuliangye liquor culture'],
+    ['food_3', 'food', '宜宾芽菜', 'Yibin pickled greens'],
+    ['shop_1', 'shopping', '宜宾竹工艺品', 'Yibin bamboo crafts']
+  ],
+
+  hulunbuir: [
+    ['attr_3', 'attractions', '满洲里国门景区', 'Manzhouli Gate Scenic Area'],
+    ['attr_4', 'attractions', '满洲里套娃广场', 'Manzhouli Matryoshka Square'],
+    ['cul_1', 'culture', '草原篝火晚会', 'Grassland Bonfire Party'],
+    ['food_3', 'food', '扎赉诺尔白鱼', 'Zalainuoer white fish'],
+    ['shop_1', 'shopping', '满洲里中俄互市贸易区', 'Manzhouli Sino-Russian Trade Zone'],
+    ['attr_5', 'attractions', '扎赉诺尔猛犸旅游区', 'Zalainuoer Mammoth Park'],
+    ['cul_2', 'culture', '蒙古族那达慕', 'Mongolian Naadam Festival'],
+    ['cul_3', 'culture', '俄罗斯族民俗歌舞', 'Russian ethnic folk dance']
+  ],
+  yichun: [
+    ['attr_3', 'attractions', '嘉荫恐龙国家地质公园', 'Jiayin Dinosaur National Geopark'],
+    ['cul_1', 'culture', '鄂伦春族民俗', 'Oroqen ethnic culture'],
+    ['food_3', 'food', '伊春黑木耳', 'Yichun black fungus'],
+    ['shop_1', 'shopping', '林都山特产市场', 'Forest specialty market'],
+    ['attr_5', 'attractions', '金山鹿苑', 'Jinshan Deer Park'],
+    ['food_4', 'food', '铁锅炖江鱼', 'Iron-pot river fish stew']
+  ],
+  qiannan: [
+    ['attr_3', 'attractions', '荔波大七孔', 'Libo Great Seven Arches'],
+    ['attr_4', 'attractions', '平塘甲茶景区', 'Pingtang Jiacha Scenic Area'],
+    ['cul_1', 'culture', '布依族蜡染', 'Buyei batik craft'],
+    ['food_3', 'food', '瑶山土鸡', 'Yaoshan free-range chicken'],
+    ['shop_1', 'shopping', '荔波蜜柚', 'Libo honey pomelo'],
+    ['attr_5', 'attractions', '荔波水春河漂流', 'Libo Shuichun River Rafting'],
+    ['attr_6', 'attractions', '茂兰喀斯特森林', 'Maolan Karst Forest'],
+    ['cul_2', 'culture', '水族马尾绣', 'Shui ethnic horsehair embroidery']
+  ],
+  qianxinan: [
+    ['attr_3', 'attractions', '贞丰双乳峰', 'Zhenfeng Twin Peaks'],
+    ['attr_4', 'attractions', '万峰湖', 'Wanfeng Lake'],
+    ['cul_1', 'culture', '布依族八音坐唱', 'Buyei Bayin seated singing'],
+    ['food_3', 'food', '贞丰糯米饭', 'Zhenfeng glutinous rice'],
+    ['shop_1', 'shopping', '兴义薏仁米', 'Xingyi coix seed'],
+    ['attr_5', 'attractions', '北盘江大峡谷', 'Beipan River Grand Canyon']
+  ],
+  macau: [
+    ['attr_3', 'attractions', '妈阁庙', 'A-Ma Temple'],
+    ['attr_4', 'attractions', '澳门塔', 'Macau Tower'],
+    ['cul_1', 'culture', '澳门历史城区', 'Historic Centre of Macau'],
+    ['food_3', 'food', '马介休球', 'Bacalau croquette'],
+    ['shop_1', 'shopping', '澳门手信一条街', 'Macau souvenir street'],
+    ['cul_2', 'culture', '土生葡人文化探访', 'Macanese (Portuguese-descendant) culture walk']
+  ],
+  chongzuo: [
+    ['attr_3', 'attractions', '硕龙镇', 'Shuolong Town'],
+    ['attr_4', 'attractions', '花山岩画', 'Huashan Rock Art'],
+    ['cul_1', 'culture', '壮族歌圩', 'Zhuang folk song fair'],
+    ['food_3', 'food', '崇左烤乳猪', 'Chongzuo roast suckling pig'],
+    ['shop_1', 'shopping', '壮锦织造', 'Zhuang brocade weaving'],
+    ['attr_5', 'attractions', '凭祥友谊关', 'Friendship Pass'],
+    ['cul_2', 'culture', '壮族天琴表演', 'Zhuang Tianqin lute performance']
+  ],
+  baise: [
+    ['attr_3', 'attractions', '大石围天坑群', 'Dashiwei Tiankeng Sinkholes'],
+    ['attr_4', 'attractions', '旧州古镇', 'Jiuzhou Ancient Town'],
+    ['cul_1', 'culture', '壮族绣球', 'Zhuang embroidered ball'],
+    ['food_3', 'food', '乐业土鸡', 'Leye free-range chicken'],
+    ['shop_1', 'shopping', '百色芒果干', 'Dried Baise mango'],
+    ['attr_5', 'attractions', '乐业罗妹莲花洞', 'Leye Luomei Lotus Cave']
+  ],
+  qingyuan: [
+    ['attr_3', 'attractions', '千年瑶寨', 'Millennium Yao Village'],
+    ['attr_4', 'attractions', '连州慧光塔', 'Lianzhou Huiguang Pagoda'],
+    ['cul_1', 'culture', '瑶族长鼓舞', 'Yao long-drum dance'],
+    ['food_3', 'food', '瑶族长桌宴', 'Yao long-table feast'],
+    ['shop_1', 'shopping', '连南瑶绣', 'Liannan Yao embroidery'],
+    ['attr_5', 'attractions', '清远飞来湖湿地', 'Qingyuan Feilai Lake Wetland'],
+    ['attr_6', 'attractions', '广东瑶族博物馆', 'Guangdong Yao Museum']
+  ],
+  liangshan: [
+    ['attr_3', 'attractions', '泸沽湖', 'Lugu Lake'],
+    ['attr_4', 'attractions', '泸沽湖里格半岛', 'Lugu Lake Lige Peninsula'],
+    ['cul_1', 'culture', '彝族火把节', 'Yi Torch Festival'],
+    ['food_3', 'food', '泸沽湖蒸汽石锅鱼', 'Lugu Lake stone-pot fish'],
+    ['shop_1', 'shopping', '彝族漆器', 'Yi lacquerware'],
+    ['attr_5', 'attractions', '螺髻九十九里温泉', 'Luoji 99-Li Hot Springs']
+  ],
+  ordos: [
+    ['attr_3', 'attractions', '康巴什新区', 'Kangbashi New Town'],
+    ['attr_4', 'attractions', '鄂尔多斯博物馆', 'Ordos Museum'],
+    ['cul_1', 'culture', '蒙古族那达慕', 'Mongolian Naadam'],
+    ['food_3', 'food', '烤全羊', 'Roast whole lamb'],
+    ['shop_1', 'shopping', '鄂尔多斯羊绒', 'Ordos cashmere'],
+    ['attr_5', 'attractions', '库布齐沙漠', 'Kubuqi Desert']
   ]
 };

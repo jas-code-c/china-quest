@@ -10,6 +10,7 @@ import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import ModalCloseButton from './ModalCloseButton';
 import { useCheckins, countByType, cityIdOf } from '@/lib/checkins';
 import { useAuthUser } from '@/lib/cloudbase';
 import { fetchMyProfile, saveMyProfile } from '@/lib/profile-store';
@@ -35,45 +36,13 @@ import {
   type LevelStats
 } from '@/lib/level';
 import LevelRadar from './LevelRadar';
-
-/** 各维度专属色（低饱和，配宣纸底不刺眼） */
-const DIM_COLOR: Record<Dim, string> = {
-  cities: '#2B5B84', // 釉蓝
-  attractions: '#3E7C6B', // 松绿
-  food: '#B5653B', // 陶土橙
-  culture: '#6B5B95' // 黛紫
-};
-
-/** 等级徽章：五级用不同星数表达，统一釉蓝描边 */
-function LevelBadge({ tier, size = 44 }: { tier: number; size?: number }) {
-  const t = Math.max(1, Math.min(5, tier));
-  const stars = t;
-  return (
-    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" className="shrink-0">
-      <circle cx="24" cy="24" r="21" fill="#2B5B84" fillOpacity="0.09" stroke="#2B5B84" strokeWidth="1.4" />
-      <circle cx="24" cy="24" r="16" fill="none" stroke="#2B5B84" strokeWidth="0.8" strokeOpacity="0.45" />
-      {/* 中央星标 */}
-      <path
-        d="M24 13.6l2.55 5.42 5.95.8-4.35 4.13 1.1 5.9L24 27.1l-5.25 2.75 1.1-5.9-4.35-4.13 5.95-.8z"
-        fill="#2B5B84"
-        fillOpacity={0.25 + t * 0.13}
-      />
-      {/* 底部星级点 */}
-      {Array.from({ length: 5 }).map((_, i) => (
-        <circle
-          key={i}
-          cx={24 - 8 + i * 4}
-          cy="34.5"
-          r="1.2"
-          fill={i < stars ? '#2B5B84' : 'none'}
-          stroke="#2B5B84"
-          strokeWidth="0.8"
-          strokeOpacity={i < stars ? 1 : 0.35}
-        />
-      ))}
-    </svg>
-  );
-}
+import LevelBadge from './LevelBadge';
+import DimensionGlyph from './DimIcon';
+import TravelPoster from './TravelPoster';
+import CityBadgeShelf from './CityBadgeShelf';
+import CategoryHonors from './CategoryHonors';
+import { DIM_STYLE } from '@/lib/dimension-style';
+import { levelStyle } from '@/lib/level-style';
 
 export default function ProfileClient({
   stats,
@@ -205,6 +174,29 @@ export default function ProfileClient({
     return out;
   }, [checkins]);
 
+  // 城市勋章货架：每城打卡数 + 最近打卡时间（基础解锁 ≥1 条，大师解锁 100%）
+  const cityLastAt = useMemo(() => {
+    const out: Record<string, number> = {};
+    checkins.forEach((c) => {
+      const id = cityIdOf(c);
+      if (id && c.checkedAt > (out[id] || 0)) out[id] = c.checkedAt;
+    });
+    return out;
+  }, [checkins]);
+
+  const cityBadges = useMemo(
+    () =>
+      Object.keys(cityProgress)
+        .map((id) => ({
+          id,
+          checked: cityProgress[id],
+          total: cityMeta[id]?.total || 0,
+          lastAt: cityLastAt[id] || 0
+        }))
+        .filter((c) => c.total > 0),
+    [cityProgress, cityMeta, cityLastAt]
+  );
+
   const score = useMemo(() => calcScore(counts), [counts]);
   const overall = useMemo(() => getOverallLevel(score, stats), [score, stats]);
   const radar = useMemo(() => getRadarData(counts, stats), [counts, stats]);
@@ -220,18 +212,32 @@ export default function ProfileClient({
     culture: t('culture')
   };
 
+  // 海报用的雷达数据（与页面雷达同源，避免两套口径）
+  const posterRadar = useMemo(
+    () => radar.map((p) => ({ label: labels[p.dim], value: p.value, ratio: p.ratio })),
+    [radar, labels]
+  );
+  /** 点亮的**城市数**（不是省份数）—— 海报主视觉的「12 Cities Explored」 */
+  const citiesLit = Object.keys(cityProgress).length;
+
   // 总进度：已打卡 / 全部条目（含 tech 与 shopping）
+  // 分母是 全量城市的 1000+ 条目，只打几卡时不足 1%，视觉上像没渲染；
+  // 有打卡就至少给 2% 可见宽度，避免用户以为进度条坏了。
   const totalAll = Math.max(stats.grandTotal || 0, total);
-  const totalPct = totalAll > 0 ? Math.min(100, Math.round((total / totalAll) * 100)) : 0;
+  const rawTotalPct = totalAll > 0 ? Math.round((total / totalAll) * 100) : 0;
+  const totalPct = total > 0 ? Math.min(100, Math.max(2, rawTotalPct)) : 0;
 
   const overallTitle = t(overall.badgeKey as any);
+
+  const currentStyle = levelStyle(overall.index + 1);
+  const nearNext = overall.bandPercent >= 80;
 
   function openSignIn() {
     window.dispatchEvent(new CustomEvent('tt-open-signin'));
   }
 
   return (
-    <main className="mx-auto max-w-4xl px-4 pb-16">
+    <main className="mx-auto max-w-7xl px-4 pb-16">
       <Link
         href={`/${locale}`}
         className="mb-4 inline-flex items-center gap-1 text-sm text-glaze hover:underline"
@@ -332,99 +338,188 @@ export default function ProfileClient({
         ) : null}
       </section>
 
-      {/* ---------- 2. 打卡总进度 ---------- */}
-      <section className="mb-5 rounded-2xl bg-white p-5 shadow-sm">
-        <div className="mb-2 flex items-end justify-between gap-3">
-          <h2 className="text-sm font-semibold text-ink">{t('profile_progress')}</h2>
-          <p className="shrink-0 text-xs tabular-nums text-gray-500">
-            {t('profile_checked', { n: total })} / {totalAll}
-          </p>
-        </div>
-        <div className="h-2.5 w-full overflow-hidden rounded-full bg-gray-100">
-          <div
-            className="h-full rounded-full bg-glaze transition-all duration-500"
-            style={{ width: `${totalPct}%` }}
-          />
-        </div>
-        <p className="mt-2 text-[11px] text-gray-400">{t('level_page_subtitle')}</p>
-      </section>
+      {/* ---------- 2. 宽屏双栏：左主视觉 / 右成就列表 ---------- */}
+      <div className="mb-5 grid items-stretch gap-5 lg:grid-cols-2 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+        {/* 左：等级徽章 + 综合分 + 升级差距 + 进度条 + 雷达 */}
+        <div className="space-y-5">
+          <section className="relative overflow-hidden rounded-3xl bg-white p-6 shadow-sm">
+            <div className="flex items-center gap-5">
+              <div className="group">
+                <LevelBadge tier={overall.index + 1} size={96} halo />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-400">
+                  {t('level_badge_label')}
+                </p>
+                <p className="mt-0.5 truncate font-serif-cn text-2xl font-bold text-ink">{overallTitle}</p>
+                <p className="mt-1 text-xs text-gray-500">
+                  {t('level_score')}{' '}
+                  <span className="font-bold tabular-nums" dir="ltr" style={{ color: currentStyle.color }}>
+                    {score}
+                  </span>
+                  <span className="text-gray-400"> / {overall.maxScore}</span>
+                </p>
+                <p className="mt-1 text-[11px] leading-snug text-gray-400">
+                  {overall.isMax
+                    ? t('level_max_hint')
+                    : t('level_next_hint', { name: t(overall.nextBadgeKey as any), n: overall.need })}
+                </p>
+              </div>
+            </div>
 
-      {/* ---------- 3. 雷达图 + 分类进度条 ---------- */}
-      <section className="mb-5 grid gap-5 rounded-2xl bg-white p-5 shadow-sm sm:grid-cols-2 sm:items-center">
-        <div>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{t('level_radar_title')}</h2>
-          <LevelRadar data={radar} labels={labels} color="#2B5B84" />
-        </div>
-
-        <div className="space-y-3">
-          {dims.map((d) => (
-            <div key={d.dim}>
-              <div className="mb-1 flex items-baseline justify-between gap-2">
-                <span className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-ink">
-                  <span
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: DIM_COLOR[d.dim] }}
-                  />
-                  <span className="truncate">{labels[d.dim]}</span>
+            {/* 距下一档 <20% 时进度条转古铜金 + 流光 */}
+            <div className="mt-6">
+              <div className="mb-1.5 flex items-baseline justify-between gap-2 text-[11px]">
+                <span className="font-medium text-gray-500">
+                  Lv.{overall.index + 1}
+                  {overall.isMax ? '' : ` → ${t(overall.nextBadgeKey as any)}`}
                 </span>
-                <span className="shrink-0 text-[11px] tabular-nums text-gray-400">
-                  {d.value}
-                  {d.isMax ? '' : ` / ${d.next}`}
+                <span className="tabular-nums text-gray-400" dir="ltr">
+                  {overall.bandPercent}%
                 </span>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
+              <div className="relative h-3 w-full overflow-hidden rounded-full bg-gray-100">
                 <div
-                  className="h-full rounded-full transition-all duration-500"
-                  style={{ width: `${d.percent}%`, backgroundColor: DIM_COLOR[d.dim] }}
+                  className={
+                    'relative h-full overflow-hidden rounded-full transition-all duration-700 ' +
+                    (nearNext ? 'tt-shimmer' : '')
+                  }
+                  style={{
+                    width: `${overall.bandPercent}%`,
+                    background: nearNext ? 'linear-gradient(90deg,#B98A2E,#E7C572)' : currentStyle.color
+                  }}
                 />
               </div>
             </div>
-          ))}
-        </div>
-      </section>
 
-      {/* ---------- 4. 成就墙（分类维度）---------- */}
-      <section className="mb-4">
-        <h2 className="mb-3 text-sm font-semibold text-ink">{t('achievement_wall')}</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {dims.map((d) => (
-            <div
-              key={d.dim}
-              className="rounded-2xl bg-white p-4 shadow-sm"
-              /* 逻辑属性：RTL（阿拉伯语）下色条自动镜像到右侧 */
-              style={{ borderInlineStart: `3px solid ${DIM_COLOR[d.dim]}` }}
-            >
-              <div className="mb-1.5 flex items-center gap-2">
-                <span
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white"
-                  style={{ backgroundColor: DIM_COLOR[d.dim] }}
-                >
-                  {d.tier}
+            {/* 总打卡进度 */}
+            <div className="mt-5 border-t border-black/[0.05] pt-4">
+              <div className="mb-1.5 flex items-baseline justify-between gap-2">
+                <h2 className="text-xs font-semibold text-ink">{t('profile_progress')}</h2>
+                <span className="text-[11px] tabular-nums text-gray-500" dir="ltr">
+                  {t('profile_checked', { n: total })} / {totalAll}
                 </span>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs text-gray-500">{labels[d.dim]}</p>
-                  <p className="truncate text-sm font-semibold text-ink">{t(d.titleKey as any)}</p>
+              </div>
+              <div className="h-2 w-full overflow-hidden rounded-full bg-gray-100">
+                <div
+                  className="h-full rounded-full bg-glaze transition-all duration-500"
+                  style={{ width: `${totalPct}%` }}
+                />
+              </div>
+              <p className="mt-2 text-[10.5px] text-gray-400">{t('level_page_subtitle')}</p>
+            </div>
+
+            {/* 海报生成：把整页成就压成一张 1080×1920 手机壁纸 */}
+            <div className="mt-5 rounded-2xl border border-[#EADFC6] bg-[#FBF8F0] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[12.5px] font-semibold text-ink">{t('poster_title')}</p>
+                  <p className="mt-0.5 text-[10.5px] leading-relaxed text-gray-500">{t('poster_desc')}</p>
                 </div>
-                <span className="shrink-0 text-xs tabular-nums text-gray-400">
-                  {d.value}
-                  {d.isMax ? '' : `/${d.next}`}
-                </span>
-              </div>
-
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
-                <div
-                  className="h-full rounded-full transition-all duration-500"
-                  style={{ width: `${d.percent}%`, backgroundColor: DIM_COLOR[d.dim] }}
+                <TravelPoster
+                  cities={citiesLit}
+                  score={score}
+                  levelLabel={overallTitle}
+                  levelIndex={overall.index + 1}
+                  radar={posterRadar}
                 />
               </div>
-
-              <p className="mt-1.5 text-[11px] text-gray-400">
-                {d.isMax ? t('level_max_hint') : t('profile_next_tier', { n: d.next ?? 0 })}
-              </p>
             </div>
-          ))}
+          </section>
+
+          <section className="rounded-3xl bg-white p-5 shadow-sm">
+            <h2 className="mb-2 text-sm font-semibold text-ink">{t('level_radar_title')}</h2>
+            <div className="grid gap-4 sm:grid-cols-2 sm:items-center">
+              <LevelRadar data={radar} labels={labels} color={currentStyle.color} />
+              <div className="space-y-3">
+                {dims.map((d) => (
+                  <div key={d.dim}>
+                    <div className="mb-1 flex items-baseline justify-between gap-2">
+                      <span className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-ink">
+                        <span
+                          className="h-2 w-2 shrink-0 rounded-full"
+                          style={{ backgroundColor: DIM_STYLE[d.dim].color }}
+                        />
+                        <span className="truncate">{labels[d.dim]}</span>
+                      </span>
+                      <span className="shrink-0 text-[11px] tabular-nums text-gray-400" dir="ltr">
+                        {d.value}
+                        {d.isMax ? '' : ` / ${d.next}`}
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
+                      <div
+                        className="h-full rounded-full transition-all duration-500"
+                        style={{ width: `${d.percent}%`, backgroundColor: DIM_STYLE[d.dim].color }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
+
+        {/* 右：四维成就卡 + 类别荣誉册。桌面 lg:h-full 撑满 grid cell，
+            Achievements 用 flex-1 吸收剩余高度、卡片 h-full 拉伸填满；Honors 自然高度贴底。
+            移动端不设 h-full/flex-1，保持自然堆叠。 */}
+        <div className="flex flex-col gap-5 lg:h-full">
+        <section className="flex flex-col rounded-3xl bg-white p-5 shadow-sm lg:flex-[443]">
+          <h2 className="text-sm font-semibold text-ink">{t('achievement_wall')}</h2>
+          {/* 外框高度由 section 的 flex-[443] 固定；卡片用自然高度，grid 垂直居中 → 卡片上下留白、内容不拉散 */}
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:my-auto">
+            {dims.map((d) => (
+              <div
+                key={d.dim}
+                className="group rounded-2xl border border-black/[0.04] bg-[#FDFCF9] p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
+                /* 逻辑属性：RTL（阿拉伯语）下色条自动镜像到右侧 */
+                style={{ borderInlineStart: `3px solid ${DIM_STYLE[d.dim].color}` }}
+              >
+                <div className="flex items-center gap-3">
+                  <DimensionGlyph dim={d.dim} value={d.value} size={44} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[11px] text-gray-500">{labels[d.dim]}</p>
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <p className="truncate text-sm font-semibold text-ink">{t(d.titleKey as any)}</p>
+                      <span
+                        className="shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold"
+                        style={{
+                          color: DIM_STYLE[d.dim].color,
+                          backgroundColor: DIM_STYLE[d.dim].soft
+                        }}
+                      >
+                        {t('achievement_tier', { n: d.tier })}
+                      </span>
+                    </div>
+                  </div>
+                  <span className="shrink-0 text-xs tabular-nums text-gray-400" dir="ltr">
+                    {d.value}
+                    {d.isMax ? '' : `/${d.next}`}
+                  </span>
+                </div>
+
+                <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
+                  <div
+                    className="h-full rounded-full transition-all duration-500"
+                    style={{ width: `${d.percent}%`, backgroundColor: DIM_STYLE[d.dim].color }}
+                  />
+                </div>
+
+                <p className="mt-2 text-[11px] text-gray-400">
+                  {d.isMax ? t('level_max_hint') : t('profile_next_tier', { n: d.next ?? 0 })}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 类别荣誉册：按 flex-[362] 与左栏雷达图等高，分界线贴齐左栏第一块 */}
+        <CategoryHonors counts={counts} className="lg:flex-[362]" />
+        </div>
+      </div>
+
+      {/* ---------- 4.5 城市勋章货架（基础 / 大师两级）：全宽底栏 ---------- */}
+      <CityBadgeShelf cities={cityBadges} />
 
       {/* ---------- 5. 我的中国足迹（省级点亮地图）---------- */}
       <section className="mb-5 rounded-2xl bg-white p-5 shadow-sm">
@@ -506,11 +601,12 @@ export default function ProfileClient({
               role="presentation"
             >
               <div
-                className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl"
+                className="tt-modal-panel relative rounded-2xl bg-white p-6 pt-8 shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
                 role="dialog"
                 aria-modal="true"
               >
+                <ModalCloseButton onClose={() => setEditOpen(false)} className="absolute end-3 top-3" />
                 <h2 className="mb-1 text-lg font-semibold text-ink">{t('edit_profile')}</h2>
                 <p className="mb-4 text-xs text-gray-500">{t('nickname_hint')}</p>
 

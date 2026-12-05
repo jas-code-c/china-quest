@@ -5,8 +5,19 @@
 只用拉丁字母，避免 OG 图在缺少 CJK 字体的抓取端出现方框。
 运行：/Users/jasminehuang/.workbuddy/binaries/python/envs/default/bin/python scripts/make-brand-assets.py
 """
+import io
 from PIL import Image, ImageDraw, ImageFont
 import os
+import re
+
+# 规模数字从 data/cities.js 直接数，避免加城后忘改这张静态图
+_CITIES_JS = os.path.join(os.path.dirname(__file__), "..", "data", "cities.js")
+def city_count() -> int:
+    try:
+        with io.open(_CITIES_JS, encoding="utf-8") as f:
+            return len(re.findall(r"\{\s*cityId\s*:", f.read()))
+    except OSError:
+        return 110
 
 GLAZE = (43, 91, 132)        # #2B5B84
 GLAZE_DEEP = (26, 62, 94)    # 渐变深端
@@ -86,7 +97,7 @@ def make_og():
     # 底部：域名 + 规模
     f_small = ImageFont.truetype(SANS, 26)
     d.text((pad, H - 88), "joinchinaquest.com", font=f_small, fill=(255, 255, 255, 190))
-    stat = "100 routes  ·  17 languages"
+    stat = f"{city_count()} routes  ·  17 languages"
     d.text((W - pad - d.textlength(stat, font=f_small), H - 88), stat, font=f_small, fill=(255, 255, 255, 150))
 
     img.convert("RGB").save(os.path.join(OUT, "og.png"), optimize=True)
@@ -105,4 +116,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    # 只重建分享图：python scripts/make-brand-assets.py og
+    if len(sys.argv) > 1 and sys.argv[1] == "og":
+        os.makedirs(OUT, exist_ok=True)
+        make_og()
+        print("og.png", f"{os.path.getsize(os.path.join(OUT, 'og.png')) / 1024:.1f} KB")
+    else:
+        main()

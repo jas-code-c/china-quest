@@ -4,24 +4,31 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/build-search-index.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "audit:tags": "node scripts/audit-subtags.mjs"
+    "audit:tags": "node scripts/audit-subtags.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "validate:data": "node scripts/validate-data.mjs"
   },
   "dependencies": {
     "@cloudbase/js-sdk": "^3.11.0",
+    "@vercel/analytics": "^2.0.1",
     "echarts": "^6.1.0",
     "echarts-for-react": "^3.0.6",
+    "fuse.js": "^7.5.0",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.66.0",
     "next": "14.2.15",
     "next-intl": "3.26.5",
+    "pinyin-pro": "^3.29.5",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-leaflet": "^4.2.1",
     "react-markdown": "^10.1.0",
-    "remark-gfm": "^4.0.1"
+    "remark-gfm": "^4.0.1",
+    "sharp": "^0.35.5"
   },
   "devDependencies": {
     "@types/leaflet": "1.9.12",

@@ -1,11 +1,24 @@
 // lib/site.ts —— 站点级常量与 SEO 小工具
-// 正式域名固定为 joinchinaquest.com；预览部署（Vercel Preview）可用 NEXT_PUBLIC_SITE_URL 覆盖，
-// 否则分享卡片与 canonical 会指到预览域名。
+// 正式域名固定为 www.joinchinaquest.com（GSC 实测 www / 裸域同时被收录，会稀释权重 → 全站强制 www）。
+// 预览部署（Vercel Preview）可用 NEXT_PUBLIC_SITE_URL 覆盖，否则分享卡片与 canonical 会指到预览域名。
+// ⚠️ 无论默认域名还是环境变量覆盖，只要命中本域名就强制补 www，避免有人配了裸域又把重复内容放出来。
 
-export const SITE_DOMAIN = 'joinchinaquest.com';
+/** 正式域名（带 www，唯一权威）；canonical / sitemap / robots / OG / JSON-LD 全部从这里派生 */
+export const SITE_DOMAIN = 'www.joinchinaquest.com';
+
+/** 把裸域 joinchinaquest.com 归一成 www；其它 host（预览域名）原样保留 */
+function forceWww(url: string): string {
+  try {
+    const u = new URL(url);
+    if (u.hostname === 'joinchinaquest.com') u.hostname = 'www.joinchinaquest.com';
+    return u.toString().replace(/\/+$/, '');
+  } catch {
+    return url.replace(/\/+$/, '');
+  }
+}
 
 /** 绝对基础地址，不带结尾斜杠 */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || `https://${SITE_DOMAIN}`).replace(/\/+$/, '');
+export const SITE_URL = forceWww(process.env.NEXT_PUBLIC_SITE_URL || `https://${SITE_DOMAIN}`);
 
 export const SITE_NAME = 'China Quest';
 

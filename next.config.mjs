@@ -7,6 +7,10 @@ const nextConfig = {
   reactStrictMode: true,
   // 允许 next/image 加载外链封面（加载失败时组件会退回 CSS 渐变，不会红屏）
   images: {
+    // 🔴 2026-12 紧急：关闭 Vercel 图片优化。首页 Tab B 常驻 110 张城市缩略图，
+    // 每张 /_next/image 都会从 Vercel 回源抓 Wikimedia 原图（单日 ~3GB Outgoing）。
+    // 全局 unoptimized 让浏览器直连 Wikimedia / Unsplash，绕开图片优化出站流量。
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',

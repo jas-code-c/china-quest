@@ -214,19 +214,18 @@ export function getDimLevel(dim: Dim, value: number, stats: LevelStats): DimLeve
   const isMax = value >= th[th.length - 1];
 
   let next: number | null = null;
-  let prev = 0;
   for (let k = 0; k < th.length; k++) {
     if (value < th[k]) {
       next = th[k];
-      prev = k === 0 ? 0 : th[k - 1];
       break;
     }
   }
 
   let percent = 100;
   if (next !== null) {
-    const span = next - prev;
-    percent = span > 0 ? Math.round(((value - prev) / span) * 100) : 100;
+    // 按「当前值 / 下一档阈值」算，不能按档内区间算：
+    // 城市 5/12 时旧算法 prev=th[0]=5 → (5-5)/(12-5)=0%，进度条看起来是空的。
+    percent = next > 0 ? Math.round((value / next) * 100) : 100;
     percent = Math.max(0, Math.min(100, percent));
   }
 
@@ -263,4 +262,17 @@ export function getRadarData(counts: Counts, stats: LevelStats): RadarPoint[] {
       ratio: Math.round(ratio * 100) / 100
     };
   });
+}
+
+/**
+ * 只要「档位序号」时的轻量版：0..4。
+ * 评论区的等级徽章只需要 Lv.N，不必把整套 LevelStats 传到客户端，
+ * 阈值由 /api/level-stats 这个静态接口下发（服务端用 routes 现算）。
+ */
+export function levelIndexFromScore(score: number, overallThresholds: number[]): number {
+  const th = Array.isArray(overallThresholds) ? overallThresholds : [];
+  if (!th.length) return 0;
+  let hit = 0;
+  for (let i = 0; i < th.length; i++) if (score >= th[i]) hit = i;
+  return Math.min(hit, OVERALL_BADGE_KEYS.length - 1);
 }

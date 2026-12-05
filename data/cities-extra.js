@@ -1,4 +1,4 @@
-// data/cities-extra.js —— 扩充的 40 个热门旅游城市（3 天 9 条目）
+// data/cities-extra.js —— 扩充的 48 个热门旅游城市（3 天 9 条目）
 // ⚠️ 由 scripts/gen-extra-cities.mjs 自动生成，请勿手改；要改内容请改脚本后重跑。
 // 结构：与 data/routes.js 的 RAW_ROUTES 完全一致（新 schema：tags {main,sub} + items[]）
 // 文案：route_<id>_city / _name / _desc 与条目 key，中文/英文见 messages/zh.json、messages/en.json，
@@ -84,93 +84,6 @@ module.exports = [
       },
       {
         "key": "route_leshan_shop_1",
-        "type": "shopping",
-        "group": "外围",
-        "day": 3,
-        "slot": "afternoon"
-      }
-    ]
-  },
-  {
-    "id": "emeishan",
-    "cityId": "emeishan",
-    "cityKey": "route_emeishan_city",
-    "region": "xinan",
-    "nameKey": "route_emeishan_name",
-    "descKey": "route_emeishan_desc",
-    "days": 3,
-    "difficulty": "level_medium",
-    "tags": {
-      "main": [
-        "nature",
-        "culture"
-      ],
-      "sub": [
-        "mountain",
-        "folk",
-        "tea",
-        "snack"
-      ]
-    },
-    "items": [
-      {
-        "key": "route_emeishan_attr_1",
-        "type": "attractions",
-        "group": "核心区",
-        "day": 1,
-        "slot": "morning"
-      },
-      {
-        "key": "route_emeishan_food_1",
-        "type": "food",
-        "group": "核心区",
-        "day": 1,
-        "slot": "noon"
-      },
-      {
-        "key": "route_emeishan_attr_2",
-        "type": "attractions",
-        "group": "近郊",
-        "day": 2,
-        "slot": "morning"
-      },
-      {
-        "key": "route_emeishan_food_2",
-        "type": "food",
-        "group": "近郊",
-        "day": 2,
-        "slot": "noon"
-      },
-      {
-        "key": "route_emeishan_attr_3",
-        "type": "attractions",
-        "group": "近郊",
-        "day": 2,
-        "slot": "afternoon"
-      },
-      {
-        "key": "route_emeishan_attr_4",
-        "type": "attractions",
-        "group": "外围",
-        "day": 3,
-        "slot": "morning"
-      },
-      {
-        "key": "route_emeishan_cul_1",
-        "type": "culture",
-        "group": "核心区",
-        "day": 1,
-        "slot": "afternoon"
-      },
-      {
-        "key": "route_emeishan_food_3",
-        "type": "food",
-        "group": "外围",
-        "day": 3,
-        "slot": "noon"
-      },
-      {
-        "key": "route_emeishan_shop_1",
         "type": "shopping",
         "group": "外围",
         "day": 3,
@@ -266,14 +179,14 @@ module.exports = [
     ]
   },
   {
-    "id": "qufu",
-    "cityId": "qufu",
-    "cityKey": "route_qufu_city",
+    "id": "jining",
+    "cityId": "jining",
+    "cityKey": "route_jining_city",
     "region": "huadong",
-    "nameKey": "route_qufu_name",
-    "descKey": "route_qufu_desc",
+    "nameKey": "route_jining_name",
+    "descKey": "route_jining_desc",
     "days": 3,
-    "difficulty": "level_easy",
+    "difficulty": "level_medium",
     "tags": {
       "main": [
         "history",
@@ -288,65 +201,72 @@ module.exports = [
     },
     "items": [
       {
-        "key": "route_qufu_attr_1",
+        "key": "route_jining_attr_1",
         "type": "attractions",
-        "group": "核心区",
+        "group": "曲阜",
         "day": 1,
         "slot": "morning"
       },
       {
-        "key": "route_qufu_food_1",
+        "key": "route_jining_food_1",
         "type": "food",
-        "group": "核心区",
+        "group": "曲阜",
         "day": 1,
         "slot": "noon"
       },
       {
-        "key": "route_qufu_attr_2",
+        "key": "route_jining_attr_2",
         "type": "attractions",
-        "group": "近郊",
-        "day": 2,
-        "slot": "morning"
-      },
-      {
-        "key": "route_qufu_food_2",
-        "type": "food",
-        "group": "近郊",
-        "day": 2,
-        "slot": "noon"
-      },
-      {
-        "key": "route_qufu_attr_3",
-        "type": "attractions",
-        "group": "近郊",
-        "day": 2,
-        "slot": "afternoon"
-      },
-      {
-        "key": "route_qufu_attr_4",
-        "type": "attractions",
-        "group": "外围",
+        "group": "微山湖",
         "day": 3,
         "slot": "morning"
       },
       {
-        "key": "route_qufu_cul_1",
+        "key": "route_jining_food_2",
+        "type": "food",
+        "group": "济宁市区",
+        "day": 2,
+        "slot": "noon"
+      },
+      {
+        "key": "route_jining_attr_3",
+        "type": "attractions",
+        "group": "梁山",
+        "day": 2,
+        "slot": "morning"
+      },
+      {
+        "key": "route_jining_attr_4",
+        "type": "attractions",
+        "group": "曲阜",
+        "day": 1,
+        "slot": "morning"
+      },
+      {
+        "key": "route_jining_cul_1",
         "type": "culture",
-        "group": "核心区",
+        "group": "曲阜",
         "day": 1,
         "slot": "afternoon"
       },
       {
-        "key": "route_qufu_food_3",
+        "key": "route_jining_food_3",
         "type": "food",
-        "group": "外围",
-        "day": 3,
+        "group": "曲阜",
+        "day": 1,
         "slot": "noon"
       },
       {
-        "key": "route_qufu_shop_1",
+        "key": "route_jining_shop_1",
         "type": "shopping",
-        "group": "外围",
+        "group": "曲阜",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_jining_attr_5",
+        "type": "attractions",
+        "group": "微山湖",
         "day": 3,
         "slot": "afternoon"
       }
@@ -436,18 +356,25 @@ module.exports = [
         "group": "外围",
         "day": 3,
         "slot": "afternoon"
+      },
+      {
+        "key": "route_datong_attr_5",
+        "type": "attractions",
+        "group": "外围",
+        "day": 3,
+        "slot": "afternoon"
       }
     ]
   },
   {
-    "id": "pingyao",
-    "cityId": "pingyao",
-    "cityKey": "route_pingyao_city",
+    "id": "jinzhong",
+    "cityId": "jinzhong",
+    "cityKey": "route_jinzhong_city",
     "region": "huabei",
-    "nameKey": "route_pingyao_name",
-    "descKey": "route_pingyao_desc",
+    "nameKey": "route_jinzhong_name",
+    "descKey": "route_jinzhong_desc",
     "days": 3,
-    "difficulty": "level_easy",
+    "difficulty": "level_medium",
     "tags": {
       "main": [
         "history",
@@ -462,77 +389,84 @@ module.exports = [
     },
     "items": [
       {
-        "key": "route_pingyao_attr_1",
+        "key": "route_jinzhong_attr_1",
         "type": "attractions",
-        "group": "核心区",
+        "group": "平遥古城",
         "day": 1,
         "slot": "morning"
       },
       {
-        "key": "route_pingyao_food_1",
+        "key": "route_jinzhong_food_1",
         "type": "food",
-        "group": "核心区",
+        "group": "平遥古城",
         "day": 1,
         "slot": "noon"
       },
       {
-        "key": "route_pingyao_attr_2",
+        "key": "route_jinzhong_attr_2",
         "type": "attractions",
-        "group": "近郊",
+        "group": "祁县",
         "day": 2,
         "slot": "morning"
       },
       {
-        "key": "route_pingyao_food_2",
+        "key": "route_jinzhong_food_2",
         "type": "food",
-        "group": "近郊",
+        "group": "祁县",
         "day": 2,
         "slot": "noon"
       },
       {
-        "key": "route_pingyao_attr_3",
+        "key": "route_jinzhong_attr_3",
         "type": "attractions",
-        "group": "近郊",
-        "day": 2,
-        "slot": "afternoon"
-      },
-      {
-        "key": "route_pingyao_attr_4",
-        "type": "attractions",
-        "group": "外围",
+        "group": "介休绵山",
         "day": 3,
         "slot": "morning"
       },
       {
-        "key": "route_pingyao_cul_1",
+        "key": "route_jinzhong_attr_4",
+        "type": "attractions",
+        "group": "平遥古城",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_jinzhong_cul_1",
         "type": "culture",
-        "group": "核心区",
+        "group": "平遥古城",
+        "day": 1,
+        "slot": "evening"
+      },
+      {
+        "key": "route_jinzhong_food_3",
+        "type": "food",
+        "group": "平遥古城",
+        "day": 1,
+        "slot": "noon"
+      },
+      {
+        "key": "route_jinzhong_shop_1",
+        "type": "shopping",
+        "group": "平遥古城",
         "day": 1,
         "slot": "afternoon"
       },
       {
-        "key": "route_pingyao_food_3",
+        "key": "route_jinzhong_food_4",
         "type": "food",
-        "group": "外围",
+        "group": "介休绵山",
         "day": 3,
         "slot": "noon"
-      },
-      {
-        "key": "route_pingyao_shop_1",
-        "type": "shopping",
-        "group": "外围",
-        "day": 3,
-        "slot": "afternoon"
       }
     ]
   },
   {
-    "id": "wutaishan",
-    "cityId": "wutaishan",
-    "cityKey": "route_wutaishan_city",
+    "id": "xinzhou",
+    "cityId": "xinzhou",
+    "cityKey": "route_xinzhou_city",
     "region": "huabei",
-    "nameKey": "route_wutaishan_name",
-    "descKey": "route_wutaishan_desc",
+    "nameKey": "route_xinzhou_name",
+    "descKey": "route_xinzhou_desc",
     "days": 3,
     "difficulty": "level_medium",
     "tags": {
@@ -549,66 +483,66 @@ module.exports = [
     },
     "items": [
       {
-        "key": "route_wutaishan_attr_1",
+        "key": "route_xinzhou_attr_1",
         "type": "attractions",
-        "group": "核心区",
+        "group": "五台山核心",
         "day": 1,
         "slot": "morning"
       },
       {
-        "key": "route_wutaishan_food_1",
+        "key": "route_xinzhou_food_1",
         "type": "food",
-        "group": "核心区",
+        "group": "五台山核心",
         "day": 1,
         "slot": "noon"
       },
       {
-        "key": "route_wutaishan_attr_2",
+        "key": "route_xinzhou_attr_2",
         "type": "attractions",
-        "group": "近郊",
+        "group": "代县",
         "day": 2,
         "slot": "morning"
       },
       {
-        "key": "route_wutaishan_food_2",
+        "key": "route_xinzhou_food_2",
         "type": "food",
-        "group": "近郊",
-        "day": 2,
+        "group": "忻州市区",
+        "day": 3,
         "slot": "noon"
       },
       {
-        "key": "route_wutaishan_attr_3",
+        "key": "route_xinzhou_attr_3",
         "type": "attractions",
-        "group": "近郊",
-        "day": 2,
-        "slot": "afternoon"
-      },
-      {
-        "key": "route_wutaishan_attr_4",
-        "type": "attractions",
-        "group": "外围",
+        "group": "宁武芦芽山",
         "day": 3,
         "slot": "morning"
       },
       {
-        "key": "route_wutaishan_cul_1",
+        "key": "route_xinzhou_attr_4",
+        "type": "attractions",
+        "group": "五台山核心",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_xinzhou_cul_1",
         "type": "culture",
-        "group": "核心区",
+        "group": "五台山核心",
         "day": 1,
-        "slot": "afternoon"
+        "slot": "evening"
       },
       {
-        "key": "route_wutaishan_food_3",
+        "key": "route_xinzhou_food_3",
         "type": "food",
-        "group": "外围",
-        "day": 3,
+        "group": "代县",
+        "day": 2,
         "slot": "noon"
       },
       {
-        "key": "route_wutaishan_shop_1",
+        "key": "route_xinzhou_shop_1",
         "type": "shopping",
-        "group": "外围",
-        "day": 3,
+        "group": "五台山核心",
+        "day": 1,
         "slot": "afternoon"
       }
     ]
@@ -1135,12 +1069,12 @@ module.exports = [
     ]
   },
   {
-    "id": "wuyishan",
-    "cityId": "wuyishan",
-    "cityKey": "route_wuyishan_city",
+    "id": "nanping",
+    "cityId": "nanping",
+    "cityKey": "route_nanping_city",
     "region": "huadong",
-    "nameKey": "route_wuyishan_name",
-    "descKey": "route_wuyishan_desc",
+    "nameKey": "route_nanping_name",
+    "descKey": "route_nanping_desc",
     "days": 3,
     "difficulty": "level_medium",
     "tags": {
@@ -1156,65 +1090,65 @@ module.exports = [
     },
     "items": [
       {
-        "key": "route_wuyishan_attr_1",
+        "key": "route_nanping_attr_1",
         "type": "attractions",
-        "group": "核心区",
+        "group": "武夷山",
         "day": 1,
         "slot": "morning"
       },
       {
-        "key": "route_wuyishan_food_1",
+        "key": "route_nanping_food_1",
         "type": "food",
-        "group": "核心区",
+        "group": "武夷山",
         "day": 1,
         "slot": "noon"
       },
       {
-        "key": "route_wuyishan_attr_2",
+        "key": "route_nanping_attr_2",
         "type": "attractions",
-        "group": "近郊",
+        "group": "武夷山",
         "day": 2,
         "slot": "morning"
       },
       {
-        "key": "route_wuyishan_food_2",
+        "key": "route_nanping_food_2",
         "type": "food",
-        "group": "近郊",
-        "day": 2,
+        "group": "南平市区",
+        "day": 3,
         "slot": "noon"
       },
       {
-        "key": "route_wuyishan_attr_3",
+        "key": "route_nanping_attr_3",
         "type": "attractions",
-        "group": "近郊",
+        "group": "武夷山",
         "day": 2,
         "slot": "afternoon"
       },
       {
-        "key": "route_wuyishan_attr_4",
+        "key": "route_nanping_attr_4",
         "type": "attractions",
-        "group": "外围",
+        "group": "武夷山",
         "day": 3,
         "slot": "morning"
       },
       {
-        "key": "route_wuyishan_cul_1",
+        "key": "route_nanping_cul_1",
         "type": "culture",
-        "group": "核心区",
+        "group": "武夷山",
         "day": 1,
         "slot": "afternoon"
       },
       {
-        "key": "route_wuyishan_food_3",
+        "key": "route_nanping_food_3",
         "type": "food",
-        "group": "外围",
-        "day": 3,
+        "group": "武夷山",
+        "day": 2,
         "slot": "noon"
       },
       {
-        "key": "route_wuyishan_shop_1",
+        "key": "route_nanping_shop_1",
         "type": "shopping",
-        "group": "外围",
+        "group": "武夷山",
         "day": 3,
         "slot": "afternoon"
       }
@@ -1393,93 +1327,6 @@ module.exports = [
     ]
   },
   {
-    "id": "shiyan",
-    "cityId": "shiyan",
-    "cityKey": "route_shiyan_city",
-    "region": "huazhong",
-    "nameKey": "route_shiyan_name",
-    "descKey": "route_shiyan_desc",
-    "days": 3,
-    "difficulty": "level_medium",
-    "tags": {
-      "main": [
-        "nature",
-        "culture"
-      ],
-      "sub": [
-        "mountain",
-        "folk",
-        "tea",
-        "snack"
-      ]
-    },
-    "items": [
-      {
-        "key": "route_shiyan_attr_1",
-        "type": "attractions",
-        "group": "核心区",
-        "day": 1,
-        "slot": "morning"
-      },
-      {
-        "key": "route_shiyan_food_1",
-        "type": "food",
-        "group": "核心区",
-        "day": 1,
-        "slot": "noon"
-      },
-      {
-        "key": "route_shiyan_attr_2",
-        "type": "attractions",
-        "group": "近郊",
-        "day": 2,
-        "slot": "morning"
-      },
-      {
-        "key": "route_shiyan_food_2",
-        "type": "food",
-        "group": "近郊",
-        "day": 2,
-        "slot": "noon"
-      },
-      {
-        "key": "route_shiyan_attr_3",
-        "type": "attractions",
-        "group": "近郊",
-        "day": 2,
-        "slot": "afternoon"
-      },
-      {
-        "key": "route_shiyan_attr_4",
-        "type": "attractions",
-        "group": "外围",
-        "day": 3,
-        "slot": "morning"
-      },
-      {
-        "key": "route_shiyan_cul_1",
-        "type": "culture",
-        "group": "核心区",
-        "day": 1,
-        "slot": "afternoon"
-      },
-      {
-        "key": "route_shiyan_food_3",
-        "type": "food",
-        "group": "外围",
-        "day": 3,
-        "slot": "noon"
-      },
-      {
-        "key": "route_shiyan_shop_1",
-        "type": "shopping",
-        "group": "外围",
-        "day": 3,
-        "slot": "afternoon"
-      }
-    ]
-  },
-  {
     "id": "enshi",
     "cityId": "enshi",
     "cityKey": "route_enshi_city",
@@ -1558,90 +1405,6 @@ module.exports = [
       },
       {
         "key": "route_enshi_shop_1",
-        "type": "shopping",
-        "group": "外围",
-        "day": 3,
-        "slot": "afternoon"
-      }
-    ]
-  },
-  {
-    "id": "shennongjia",
-    "cityId": "shennongjia",
-    "cityKey": "route_shennongjia_city",
-    "region": "huazhong",
-    "nameKey": "route_shennongjia_name",
-    "descKey": "route_shennongjia_desc",
-    "days": 3,
-    "difficulty": "level_medium",
-    "tags": {
-      "main": [
-        "nature"
-      ],
-      "sub": [
-        "mountain",
-        "folk"
-      ]
-    },
-    "items": [
-      {
-        "key": "route_shennongjia_attr_1",
-        "type": "attractions",
-        "group": "核心区",
-        "day": 1,
-        "slot": "morning"
-      },
-      {
-        "key": "route_shennongjia_food_1",
-        "type": "food",
-        "group": "核心区",
-        "day": 1,
-        "slot": "noon"
-      },
-      {
-        "key": "route_shennongjia_attr_2",
-        "type": "attractions",
-        "group": "近郊",
-        "day": 2,
-        "slot": "morning"
-      },
-      {
-        "key": "route_shennongjia_food_2",
-        "type": "food",
-        "group": "近郊",
-        "day": 2,
-        "slot": "noon"
-      },
-      {
-        "key": "route_shennongjia_attr_3",
-        "type": "attractions",
-        "group": "近郊",
-        "day": 2,
-        "slot": "afternoon"
-      },
-      {
-        "key": "route_shennongjia_attr_4",
-        "type": "attractions",
-        "group": "外围",
-        "day": 3,
-        "slot": "morning"
-      },
-      {
-        "key": "route_shennongjia_cul_1",
-        "type": "culture",
-        "group": "核心区",
-        "day": 1,
-        "slot": "afternoon"
-      },
-      {
-        "key": "route_shennongjia_food_3",
-        "type": "food",
-        "group": "外围",
-        "day": 3,
-        "slot": "noon"
-      },
-      {
-        "key": "route_shennongjia_shop_1",
         "type": "shopping",
         "group": "外围",
         "day": 3,
@@ -1729,91 +1492,6 @@ module.exports = [
       },
       {
         "key": "route_beihai_shop_1",
-        "type": "shopping",
-        "group": "外围",
-        "day": 3,
-        "slot": "afternoon"
-      }
-    ]
-  },
-  {
-    "id": "yangshuo",
-    "cityId": "yangshuo",
-    "cityKey": "route_yangshuo_city",
-    "region": "huanan",
-    "nameKey": "route_yangshuo_name",
-    "descKey": "route_yangshuo_desc",
-    "days": 3,
-    "difficulty": "level_easy",
-    "tags": {
-      "main": [
-        "nature"
-      ],
-      "sub": [
-        "karst",
-        "snack",
-        "folk"
-      ]
-    },
-    "items": [
-      {
-        "key": "route_yangshuo_attr_1",
-        "type": "attractions",
-        "group": "核心区",
-        "day": 1,
-        "slot": "morning"
-      },
-      {
-        "key": "route_yangshuo_food_1",
-        "type": "food",
-        "group": "核心区",
-        "day": 1,
-        "slot": "noon"
-      },
-      {
-        "key": "route_yangshuo_attr_2",
-        "type": "attractions",
-        "group": "近郊",
-        "day": 2,
-        "slot": "morning"
-      },
-      {
-        "key": "route_yangshuo_food_2",
-        "type": "food",
-        "group": "近郊",
-        "day": 2,
-        "slot": "noon"
-      },
-      {
-        "key": "route_yangshuo_attr_3",
-        "type": "attractions",
-        "group": "近郊",
-        "day": 2,
-        "slot": "afternoon"
-      },
-      {
-        "key": "route_yangshuo_attr_4",
-        "type": "attractions",
-        "group": "外围",
-        "day": 3,
-        "slot": "morning"
-      },
-      {
-        "key": "route_yangshuo_cul_1",
-        "type": "culture",
-        "group": "核心区",
-        "day": 1,
-        "slot": "afternoon"
-      },
-      {
-        "key": "route_yangshuo_food_3",
-        "type": "food",
-        "group": "外围",
-        "day": 3,
-        "slot": "noon"
-      },
-      {
-        "key": "route_yangshuo_shop_1",
         "type": "shopping",
         "group": "外围",
         "day": 3,
@@ -3117,17 +2795,18 @@ module.exports = [
     ]
   },
   {
-    "id": "tengchong",
-    "cityId": "tengchong",
-    "cityKey": "route_tengchong_city",
+    "id": "baoshan",
+    "cityId": "baoshan",
+    "cityKey": "route_baoshan_city",
     "region": "xinan",
-    "nameKey": "route_tengchong_name",
-    "descKey": "route_tengchong_desc",
+    "nameKey": "route_baoshan_name",
+    "descKey": "route_baoshan_desc",
     "days": 3,
     "difficulty": "level_medium",
     "tags": {
       "main": [
-        "nature"
+        "nature",
+        "culture"
       ],
       "sub": [
         "mountain",
@@ -3137,65 +2816,65 @@ module.exports = [
     },
     "items": [
       {
-        "key": "route_tengchong_attr_1",
+        "key": "route_baoshan_attr_1",
         "type": "attractions",
-        "group": "核心区",
+        "group": "腾冲",
         "day": 1,
         "slot": "morning"
       },
       {
-        "key": "route_tengchong_food_1",
+        "key": "route_baoshan_food_1",
         "type": "food",
-        "group": "核心区",
+        "group": "腾冲",
         "day": 1,
         "slot": "noon"
       },
       {
-        "key": "route_tengchong_attr_2",
+        "key": "route_baoshan_attr_2",
         "type": "attractions",
-        "group": "近郊",
+        "group": "腾冲",
         "day": 2,
         "slot": "morning"
       },
       {
-        "key": "route_tengchong_food_2",
+        "key": "route_baoshan_food_2",
         "type": "food",
-        "group": "近郊",
+        "group": "腾冲",
         "day": 2,
         "slot": "noon"
       },
       {
-        "key": "route_tengchong_attr_3",
+        "key": "route_baoshan_attr_3",
         "type": "attractions",
-        "group": "近郊",
+        "group": "腾冲",
         "day": 2,
         "slot": "afternoon"
       },
       {
-        "key": "route_tengchong_attr_4",
+        "key": "route_baoshan_attr_4",
         "type": "attractions",
-        "group": "外围",
+        "group": "腾冲",
         "day": 3,
         "slot": "morning"
       },
       {
-        "key": "route_tengchong_cul_1",
+        "key": "route_baoshan_cul_1",
         "type": "culture",
-        "group": "核心区",
+        "group": "腾冲",
         "day": 1,
-        "slot": "afternoon"
+        "slot": "evening"
       },
       {
-        "key": "route_tengchong_food_3",
+        "key": "route_baoshan_food_3",
         "type": "food",
-        "group": "外围",
+        "group": "腾冲",
         "day": 3,
         "slot": "noon"
       },
       {
-        "key": "route_tengchong_shop_1",
+        "key": "route_baoshan_shop_1",
         "type": "shopping",
-        "group": "外围",
+        "group": "腾冲",
         "day": 3,
         "slot": "afternoon"
       }
@@ -3289,14 +2968,14 @@ module.exports = [
     ]
   },
   {
-    "id": "kaili",
-    "cityId": "kaili",
-    "cityKey": "route_kaili_city",
+    "id": "qiandongnan",
+    "cityId": "qiandongnan",
+    "cityKey": "route_qiandongnan_city",
     "region": "xinan",
-    "nameKey": "route_kaili_name",
-    "descKey": "route_kaili_desc",
+    "nameKey": "route_qiandongnan_name",
+    "descKey": "route_qiandongnan_desc",
     "days": 3,
-    "difficulty": "level_easy",
+    "difficulty": "level_medium",
     "tags": {
       "main": [
         "culture",
@@ -3311,66 +2990,66 @@ module.exports = [
     },
     "items": [
       {
-        "key": "route_kaili_attr_1",
+        "key": "route_qiandongnan_attr_1",
         "type": "attractions",
-        "group": "核心区",
+        "group": "西江苗寨",
         "day": 1,
         "slot": "morning"
       },
       {
-        "key": "route_kaili_food_1",
+        "key": "route_qiandongnan_food_1",
         "type": "food",
-        "group": "核心区",
+        "group": "西江苗寨",
         "day": 1,
         "slot": "noon"
       },
       {
-        "key": "route_kaili_attr_2",
+        "key": "route_qiandongnan_attr_2",
         "type": "attractions",
-        "group": "近郊",
-        "day": 2,
-        "slot": "morning"
-      },
-      {
-        "key": "route_kaili_food_2",
-        "type": "food",
-        "group": "近郊",
-        "day": 2,
-        "slot": "noon"
-      },
-      {
-        "key": "route_kaili_attr_3",
-        "type": "attractions",
-        "group": "近郊",
+        "group": "镇远",
         "day": 2,
         "slot": "afternoon"
       },
       {
-        "key": "route_kaili_attr_4",
+        "key": "route_qiandongnan_food_2",
+        "type": "food",
+        "group": "西江苗寨",
+        "day": 1,
+        "slot": "evening"
+      },
+      {
+        "key": "route_qiandongnan_attr_3",
         "type": "attractions",
-        "group": "外围",
+        "group": "肇兴侗寨",
         "day": 3,
         "slot": "morning"
       },
       {
-        "key": "route_kaili_cul_1",
+        "key": "route_qiandongnan_attr_4",
+        "type": "attractions",
+        "group": "镇远",
+        "day": 2,
+        "slot": "morning"
+      },
+      {
+        "key": "route_qiandongnan_cul_1",
         "type": "culture",
-        "group": "核心区",
+        "group": "西江苗寨",
         "day": 1,
         "slot": "afternoon"
       },
       {
-        "key": "route_kaili_food_3",
+        "key": "route_qiandongnan_food_3",
         "type": "food",
-        "group": "外围",
+        "group": "肇兴侗寨",
         "day": 3,
         "slot": "noon"
       },
       {
-        "key": "route_kaili_shop_1",
+        "key": "route_qiandongnan_shop_1",
         "type": "shopping",
-        "group": "外围",
-        "day": 3,
+        "group": "西江苗寨",
+        "day": 1,
         "slot": "afternoon"
       }
     ]
@@ -3458,6 +3137,1158 @@ module.exports = [
         "type": "shopping",
         "group": "外围",
         "day": 3,
+        "slot": "afternoon"
+      }
+    ]
+  },
+  {
+    "id": "weifang",
+    "cityId": "weifang",
+    "cityKey": "route_weifang_city",
+    "region": "huadong",
+    "nameKey": "route_weifang_name",
+    "descKey": "route_weifang_desc",
+    "days": 3,
+    "difficulty": "level_easy",
+    "tags": {
+      "main": [
+        "culture",
+        "folk"
+      ],
+      "sub": [
+        "kite",
+        "folk",
+        "gudu",
+        "snack"
+      ]
+    },
+    "items": [
+      {
+        "key": "route_weifang_attr_1",
+        "type": "attractions",
+        "group": "杨家埠",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_weifang_food_1",
+        "type": "food",
+        "group": "潍坊市区",
+        "day": 1,
+        "slot": "noon"
+      },
+      {
+        "key": "route_weifang_attr_2",
+        "type": "attractions",
+        "group": "青州",
+        "day": 2,
+        "slot": "morning"
+      },
+      {
+        "key": "route_weifang_food_2",
+        "type": "food",
+        "group": "青州",
+        "day": 2,
+        "slot": "noon"
+      },
+      {
+        "key": "route_weifang_attr_3",
+        "type": "attractions",
+        "group": "潍坊市区",
+        "day": 1,
+        "slot": "morning"
+      },
+      {
+        "key": "route_weifang_attr_4",
+        "type": "attractions",
+        "group": "临朐沂山",
+        "day": 3,
+        "slot": "morning"
+      },
+      {
+        "key": "route_weifang_cul_1",
+        "type": "culture",
+        "group": "杨家埠",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_weifang_food_3",
+        "type": "food",
+        "group": "临朐沂山",
+        "day": 3,
+        "slot": "noon"
+      },
+      {
+        "key": "route_weifang_shop_1",
+        "type": "shopping",
+        "group": "杨家埠",
+        "day": 1,
+        "slot": "afternoon"
+      }
+    ]
+  },
+  {
+    "id": "yibin",
+    "cityId": "yibin",
+    "cityKey": "route_yibin_city",
+    "region": "xinan",
+    "nameKey": "route_yibin_name",
+    "descKey": "route_yibin_desc",
+    "days": 3,
+    "difficulty": "level_medium",
+    "tags": {
+      "main": [
+        "nature",
+        "food"
+      ],
+      "sub": [
+        "bamboo",
+        "wine",
+        "snack",
+        "river"
+      ]
+    },
+    "items": [
+      {
+        "key": "route_yibin_attr_1",
+        "type": "attractions",
+        "group": "蜀南竹海",
+        "day": 2,
+        "slot": "morning"
+      },
+      {
+        "key": "route_yibin_food_1",
+        "type": "food",
+        "group": "宜宾市区",
+        "day": 1,
+        "slot": "noon"
+      },
+      {
+        "key": "route_yibin_attr_2",
+        "type": "attractions",
+        "group": "宜宾市区",
+        "day": 1,
+        "slot": "morning"
+      },
+      {
+        "key": "route_yibin_food_2",
+        "type": "food",
+        "group": "宜宾市区",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_yibin_attr_3",
+        "type": "attractions",
+        "group": "兴文石海",
+        "day": 3,
+        "slot": "morning"
+      },
+      {
+        "key": "route_yibin_attr_4",
+        "type": "attractions",
+        "group": "蜀南竹海",
+        "day": 2,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_yibin_cul_1",
+        "type": "culture",
+        "group": "宜宾市区",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_yibin_food_3",
+        "type": "food",
+        "group": "蜀南竹海",
+        "day": 2,
+        "slot": "noon"
+      },
+      {
+        "key": "route_yibin_shop_1",
+        "type": "shopping",
+        "group": "蜀南竹海",
+        "day": 2,
+        "slot": "afternoon"
+      }
+    ]
+  },
+  {
+    "id": "hulunbuir",
+    "cityId": "hulunbuir",
+    "cityKey": "route_hulunbuir_city",
+    "region": "dongbei",
+    "nameKey": "route_hulunbuir_name",
+    "descKey": "route_hulunbuir_desc",
+    "days": 3,
+    "difficulty": "level_easy",
+    "tags": {
+      "main": [
+        "nature",
+        "culture"
+      ],
+      "sub": [
+        "grassland",
+        "frontier",
+        "folk",
+        "snack"
+      ]
+    },
+    "items": [
+      {
+        "key": "route_hulunbuir_attr_1",
+        "type": "attractions",
+        "group": "海拉尔",
+        "day": 1,
+        "slot": "morning"
+      },
+      {
+        "key": "route_hulunbuir_food_1",
+        "type": "food",
+        "group": "海拉尔",
+        "day": 1,
+        "slot": "noon"
+      },
+      {
+        "key": "route_hulunbuir_attr_2",
+        "type": "attractions",
+        "group": "满洲里方向",
+        "day": 2,
+        "slot": "morning"
+      },
+      {
+        "key": "route_hulunbuir_food_2",
+        "type": "food",
+        "group": "满洲里方向",
+        "day": 2,
+        "slot": "noon"
+      },
+      {
+        "key": "route_hulunbuir_attr_3",
+        "type": "attractions",
+        "group": "满洲里方向",
+        "day": 2,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_hulunbuir_attr_4",
+        "type": "attractions",
+        "group": "满洲里方向",
+        "day": 3,
+        "slot": "morning"
+      },
+      {
+        "key": "route_hulunbuir_cul_1",
+        "type": "culture",
+        "group": "海拉尔",
+        "day": 1,
+        "slot": "evening"
+      },
+      {
+        "key": "route_hulunbuir_food_3",
+        "type": "food",
+        "group": "满洲里方向",
+        "day": 3,
+        "slot": "noon"
+      },
+      {
+        "key": "route_hulunbuir_shop_1",
+        "type": "shopping",
+        "group": "满洲里方向",
+        "day": 3,
+        "slot": "evening"
+      },
+      {
+        "key": "route_hulunbuir_attr_5",
+        "type": "attractions",
+        "group": "满洲里方向",
+        "day": 3,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_hulunbuir_cul_2",
+        "type": "culture",
+        "group": "海拉尔",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_hulunbuir_cul_3",
+        "type": "culture",
+        "group": "满洲里方向",
+        "day": 2,
+        "slot": "evening"
+      }
+    ]
+  },
+  {
+    "id": "yichun",
+    "cityId": "yichun",
+    "cityKey": "route_yichun_city",
+    "region": "dongbei",
+    "nameKey": "route_yichun_name",
+    "descKey": "route_yichun_desc",
+    "days": 4,
+    "difficulty": "level_easy",
+    "tags": {
+      "main": [
+        "nature"
+      ],
+      "sub": [
+        "forest",
+        "snack",
+        "folk",
+        "river"
+      ]
+    },
+    "items": [
+      {
+        "key": "route_yichun_attr_1",
+        "type": "attractions",
+        "group": "汤旺河",
+        "day": 1,
+        "slot": "morning"
+      },
+      {
+        "key": "route_yichun_food_1",
+        "type": "food",
+        "group": "汤旺河",
+        "day": 1,
+        "slot": "noon"
+      },
+      {
+        "key": "route_yichun_attr_2",
+        "type": "attractions",
+        "group": "五营",
+        "day": 4,
+        "slot": "morning"
+      },
+      {
+        "key": "route_yichun_food_2",
+        "type": "food",
+        "group": "嘉荫",
+        "day": 2,
+        "slot": "noon"
+      },
+      {
+        "key": "route_yichun_attr_3",
+        "type": "attractions",
+        "group": "嘉荫",
+        "day": 2,
+        "slot": "morning"
+      },
+      {
+        "key": "route_yichun_cul_1",
+        "type": "culture",
+        "group": "五营",
+        "day": 4,
+        "slot": "evening"
+      },
+      {
+        "key": "route_yichun_food_3",
+        "type": "food",
+        "group": "嘉荫",
+        "day": 2,
+        "slot": "evening"
+      },
+      {
+        "key": "route_yichun_shop_1",
+        "type": "shopping",
+        "group": "外围",
+        "day": 3,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_yichun_attr_5",
+        "type": "attractions",
+        "group": "外围",
+        "day": 3,
+        "slot": "morning"
+      },
+      {
+        "key": "route_yichun_food_4",
+        "type": "food",
+        "group": "外围",
+        "day": 3,
+        "slot": "noon"
+      }
+    ]
+  },
+  {
+    "id": "qiannan",
+    "cityId": "qiannan",
+    "cityKey": "route_qiannan_city",
+    "region": "xinan",
+    "nameKey": "route_qiannan_name",
+    "descKey": "route_qiannan_desc",
+    "days": 3,
+    "difficulty": "level_medium",
+    "tags": {
+      "main": [
+        "nature",
+        "culture"
+      ],
+      "sub": [
+        "karst",
+        "water",
+        "folk",
+        "bridge"
+      ]
+    },
+    "items": [
+      {
+        "key": "route_qiannan_attr_1",
+        "type": "attractions",
+        "group": "荔波",
+        "day": 1,
+        "slot": "morning"
+      },
+      {
+        "key": "route_qiannan_food_1",
+        "type": "food",
+        "group": "荔波",
+        "day": 1,
+        "slot": "noon"
+      },
+      {
+        "key": "route_qiannan_attr_2",
+        "type": "attractions",
+        "group": "平塘天眼",
+        "day": 3,
+        "slot": "morning"
+      },
+      {
+        "key": "route_qiannan_food_2",
+        "type": "food",
+        "group": "平塘天眼",
+        "day": 3,
+        "slot": "noon"
+      },
+      {
+        "key": "route_qiannan_attr_3",
+        "type": "attractions",
+        "group": "荔波",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_qiannan_attr_4",
+        "type": "attractions",
+        "group": "平塘天眼",
+        "day": 3,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_qiannan_cul_1",
+        "type": "culture",
+        "group": "荔波",
+        "day": 1,
+        "slot": "evening"
+      },
+      {
+        "key": "route_qiannan_food_3",
+        "type": "food",
+        "group": "荔波",
+        "day": 2,
+        "slot": "noon"
+      },
+      {
+        "key": "route_qiannan_shop_1",
+        "type": "shopping",
+        "group": "荔波",
+        "day": 2,
+        "slot": "evening"
+      },
+      {
+        "key": "route_qiannan_attr_5",
+        "type": "attractions",
+        "group": "荔波",
+        "day": 2,
+        "slot": "morning"
+      },
+      {
+        "key": "route_qiannan_attr_6",
+        "type": "attractions",
+        "group": "荔波",
+        "day": 2,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_qiannan_cul_2",
+        "type": "culture",
+        "group": "平塘天眼",
+        "day": 3,
+        "slot": "evening"
+      }
+    ]
+  },
+  {
+    "id": "qianxinan",
+    "cityId": "qianxinan",
+    "cityKey": "route_qianxinan_city",
+    "region": "xinan",
+    "nameKey": "route_qianxinan_name",
+    "descKey": "route_qianxinan_desc",
+    "days": 3,
+    "difficulty": "level_easy",
+    "tags": {
+      "main": [
+        "nature"
+      ],
+      "sub": [
+        "karst",
+        "canyon",
+        "folk",
+        "snack"
+      ]
+    },
+    "items": [
+      {
+        "key": "route_qianxinan_attr_1",
+        "type": "attractions",
+        "group": "兴义",
+        "day": 1,
+        "slot": "morning"
+      },
+      {
+        "key": "route_qianxinan_food_1",
+        "type": "food",
+        "group": "兴义",
+        "day": 1,
+        "slot": "noon"
+      },
+      {
+        "key": "route_qianxinan_attr_2",
+        "type": "attractions",
+        "group": "兴义",
+        "day": 2,
+        "slot": "morning"
+      },
+      {
+        "key": "route_qianxinan_food_2",
+        "type": "food",
+        "group": "兴义",
+        "day": 2,
+        "slot": "noon"
+      },
+      {
+        "key": "route_qianxinan_attr_3",
+        "type": "attractions",
+        "group": "贞丰",
+        "day": 3,
+        "slot": "morning"
+      },
+      {
+        "key": "route_qianxinan_attr_4",
+        "type": "attractions",
+        "group": "兴义",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_qianxinan_cul_1",
+        "type": "culture",
+        "group": "兴义",
+        "day": 2,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_qianxinan_food_3",
+        "type": "food",
+        "group": "贞丰",
+        "day": 3,
+        "slot": "noon"
+      },
+      {
+        "key": "route_qianxinan_shop_1",
+        "type": "shopping",
+        "group": "贞丰",
+        "day": 3,
+        "slot": "evening"
+      },
+      {
+        "key": "route_qianxinan_attr_5",
+        "type": "attractions",
+        "group": "贞丰",
+        "day": 3,
+        "slot": "afternoon"
+      }
+    ]
+  },
+  {
+    "id": "macau",
+    "cityId": "macau",
+    "cityKey": "route_macau_city",
+    "region": "huanan",
+    "nameKey": "route_macau_name",
+    "descKey": "route_macau_desc",
+    "days": 2,
+    "difficulty": "level_easy",
+    "tags": {
+      "main": [
+        "culture",
+        "food"
+      ],
+      "sub": [
+        "colonial",
+        "portuguese",
+        "heritage",
+        "snack"
+      ]
+    },
+    "items": [
+      {
+        "key": "route_macau_attr_1",
+        "type": "attractions",
+        "group": "澳门半岛",
+        "day": 1,
+        "slot": "morning"
+      },
+      {
+        "key": "route_macau_food_1",
+        "type": "food",
+        "group": "澳门半岛",
+        "day": 1,
+        "slot": "noon"
+      },
+      {
+        "key": "route_macau_attr_2",
+        "type": "attractions",
+        "group": "澳门半岛",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_macau_food_2",
+        "type": "food",
+        "group": "氹仔",
+        "day": 2,
+        "slot": "noon"
+      },
+      {
+        "key": "route_macau_attr_3",
+        "type": "attractions",
+        "group": "氹仔",
+        "day": 2,
+        "slot": "morning"
+      },
+      {
+        "key": "route_macau_attr_4",
+        "type": "attractions",
+        "group": "氹仔",
+        "day": 2,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_macau_cul_1",
+        "type": "culture",
+        "group": "澳门半岛",
+        "day": 1,
+        "slot": "evening"
+      },
+      {
+        "key": "route_macau_food_3",
+        "type": "food",
+        "group": "氹仔",
+        "day": 2,
+        "slot": "evening"
+      },
+      {
+        "key": "route_macau_shop_1",
+        "type": "shopping",
+        "group": "氹仔",
+        "day": 2,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_macau_cul_2",
+        "type": "culture",
+        "group": "澳门半岛",
+        "day": 1,
+        "slot": "evening"
+      }
+    ]
+  },
+  {
+    "id": "chongzuo",
+    "cityId": "chongzuo",
+    "cityKey": "route_chongzuo_city",
+    "region": "huanan",
+    "nameKey": "route_chongzuo_name",
+    "descKey": "route_chongzuo_desc",
+    "days": 3,
+    "difficulty": "level_easy",
+    "tags": {
+      "main": [
+        "nature"
+      ],
+      "sub": [
+        "karst",
+        "waterfall",
+        "border",
+        "folk"
+      ]
+    },
+    "items": [
+      {
+        "key": "route_chongzuo_attr_1",
+        "type": "attractions",
+        "group": "大新",
+        "day": 1,
+        "slot": "morning"
+      },
+      {
+        "key": "route_chongzuo_food_1",
+        "type": "food",
+        "group": "大新",
+        "day": 1,
+        "slot": "noon"
+      },
+      {
+        "key": "route_chongzuo_attr_2",
+        "type": "attractions",
+        "group": "大新",
+        "day": 2,
+        "slot": "morning"
+      },
+      {
+        "key": "route_chongzuo_food_2",
+        "type": "food",
+        "group": "大新",
+        "day": 2,
+        "slot": "noon"
+      },
+      {
+        "key": "route_chongzuo_attr_3",
+        "type": "attractions",
+        "group": "大新",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_chongzuo_attr_4",
+        "type": "attractions",
+        "group": "宁明",
+        "day": 3,
+        "slot": "morning"
+      },
+      {
+        "key": "route_chongzuo_cul_1",
+        "type": "culture",
+        "group": "大新",
+        "day": 2,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_chongzuo_food_3",
+        "type": "food",
+        "group": "宁明",
+        "day": 3,
+        "slot": "noon"
+      },
+      {
+        "key": "route_chongzuo_shop_1",
+        "type": "shopping",
+        "group": "宁明",
+        "day": 3,
+        "slot": "evening"
+      },
+      {
+        "key": "route_chongzuo_attr_5",
+        "type": "attractions",
+        "group": "宁明",
+        "day": 3,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_chongzuo_cul_2",
+        "type": "culture",
+        "group": "大新",
+        "day": 1,
+        "slot": "evening"
+      }
+    ]
+  },
+  {
+    "id": "baise",
+    "cityId": "baise",
+    "cityKey": "route_baise_city",
+    "region": "huanan",
+    "nameKey": "route_baise_name",
+    "descKey": "route_baise_desc",
+    "days": 3,
+    "difficulty": "level_easy",
+    "tags": {
+      "main": [
+        "nature",
+        "history"
+      ],
+      "sub": [
+        "karst",
+        "canyon",
+        "red",
+        "snack"
+      ]
+    },
+    "items": [
+      {
+        "key": "route_baise_attr_1",
+        "type": "attractions",
+        "group": "靖西",
+        "day": 1,
+        "slot": "morning"
+      },
+      {
+        "key": "route_baise_food_1",
+        "type": "food",
+        "group": "靖西",
+        "day": 1,
+        "slot": "noon"
+      },
+      {
+        "key": "route_baise_attr_2",
+        "type": "attractions",
+        "group": "靖西",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_baise_food_2",
+        "type": "food",
+        "group": "靖西",
+        "day": 2,
+        "slot": "noon"
+      },
+      {
+        "key": "route_baise_attr_3",
+        "type": "attractions",
+        "group": "乐业",
+        "day": 3,
+        "slot": "morning"
+      },
+      {
+        "key": "route_baise_attr_4",
+        "type": "attractions",
+        "group": "靖西",
+        "day": 2,
+        "slot": "morning"
+      },
+      {
+        "key": "route_baise_cul_1",
+        "type": "culture",
+        "group": "靖西",
+        "day": 2,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_baise_food_3",
+        "type": "food",
+        "group": "乐业",
+        "day": 3,
+        "slot": "noon"
+      },
+      {
+        "key": "route_baise_shop_1",
+        "type": "shopping",
+        "group": "乐业",
+        "day": 3,
+        "slot": "evening"
+      },
+      {
+        "key": "route_baise_attr_5",
+        "type": "attractions",
+        "group": "乐业",
+        "day": 3,
+        "slot": "afternoon"
+      }
+    ]
+  },
+  {
+    "id": "qingyuan",
+    "cityId": "qingyuan",
+    "cityKey": "route_qingyuan_city",
+    "region": "huanan",
+    "nameKey": "route_qingyuan_name",
+    "descKey": "route_qingyuan_desc",
+    "days": 3,
+    "difficulty": "level_easy",
+    "tags": {
+      "main": [
+        "nature"
+      ],
+      "sub": [
+        "karst",
+        "cave",
+        "rafting",
+        "folk"
+      ]
+    },
+    "items": [
+      {
+        "key": "route_qingyuan_attr_1",
+        "type": "attractions",
+        "group": "连州",
+        "day": 2,
+        "slot": "morning"
+      },
+      {
+        "key": "route_qingyuan_food_1",
+        "type": "food",
+        "group": "清城",
+        "day": 1,
+        "slot": "noon"
+      },
+      {
+        "key": "route_qingyuan_attr_2",
+        "type": "attractions",
+        "group": "清城",
+        "day": 1,
+        "slot": "morning"
+      },
+      {
+        "key": "route_qingyuan_food_2",
+        "type": "food",
+        "group": "连州",
+        "day": 2,
+        "slot": "noon"
+      },
+      {
+        "key": "route_qingyuan_attr_3",
+        "type": "attractions",
+        "group": "连南",
+        "day": 3,
+        "slot": "morning"
+      },
+      {
+        "key": "route_qingyuan_attr_4",
+        "type": "attractions",
+        "group": "连州",
+        "day": 2,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_qingyuan_cul_1",
+        "type": "culture",
+        "group": "连州",
+        "day": 2,
+        "slot": "evening"
+      },
+      {
+        "key": "route_qingyuan_food_3",
+        "type": "food",
+        "group": "连南",
+        "day": 3,
+        "slot": "noon"
+      },
+      {
+        "key": "route_qingyuan_shop_1",
+        "type": "shopping",
+        "group": "连南",
+        "day": 3,
+        "slot": "evening"
+      },
+      {
+        "key": "route_qingyuan_attr_5",
+        "type": "attractions",
+        "group": "清城",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_qingyuan_attr_6",
+        "type": "attractions",
+        "group": "连南",
+        "day": 3,
+        "slot": "afternoon"
+      }
+    ]
+  },
+  {
+    "id": "liangshan",
+    "cityId": "liangshan",
+    "cityKey": "route_liangshan_city",
+    "region": "xinan",
+    "nameKey": "route_liangshan_name",
+    "descKey": "route_liangshan_desc",
+    "days": 3,
+    "difficulty": "level_medium",
+    "tags": {
+      "main": [
+        "nature",
+        "culture"
+      ],
+      "sub": [
+        "lake",
+        "mountain",
+        "folk",
+        "ethnic"
+      ]
+    },
+    "items": [
+      {
+        "key": "route_liangshan_attr_1",
+        "type": "attractions",
+        "group": "西昌",
+        "day": 1,
+        "slot": "morning"
+      },
+      {
+        "key": "route_liangshan_food_1",
+        "type": "food",
+        "group": "西昌",
+        "day": 1,
+        "slot": "noon"
+      },
+      {
+        "key": "route_liangshan_attr_2",
+        "type": "attractions",
+        "group": "螺髻山",
+        "day": 2,
+        "slot": "morning"
+      },
+      {
+        "key": "route_liangshan_food_2",
+        "type": "food",
+        "group": "螺髻山",
+        "day": 2,
+        "slot": "noon"
+      },
+      {
+        "key": "route_liangshan_attr_3",
+        "type": "attractions",
+        "group": "泸沽湖",
+        "day": 3,
+        "slot": "morning"
+      },
+      {
+        "key": "route_liangshan_attr_4",
+        "type": "attractions",
+        "group": "泸沽湖",
+        "day": 3,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_liangshan_cul_1",
+        "type": "culture",
+        "group": "西昌",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_liangshan_food_3",
+        "type": "food",
+        "group": "泸沽湖",
+        "day": 3,
+        "slot": "noon"
+      },
+      {
+        "key": "route_liangshan_shop_1",
+        "type": "shopping",
+        "group": "螺髻山",
+        "day": 2,
+        "slot": "evening"
+      },
+      {
+        "key": "route_liangshan_attr_5",
+        "type": "attractions",
+        "group": "螺髻山",
+        "day": 2,
+        "slot": "afternoon"
+      }
+    ]
+  },
+  {
+    "id": "ordos",
+    "cityId": "ordos",
+    "cityKey": "route_ordos_city",
+    "region": "huabei",
+    "nameKey": "route_ordos_name",
+    "descKey": "route_ordos_desc",
+    "days": 3,
+    "difficulty": "level_easy",
+    "tags": {
+      "main": [
+        "culture",
+        "nature"
+      ],
+      "sub": [
+        "desert",
+        "heritage",
+        "modern",
+        "snack"
+      ]
+    },
+    "items": [
+      {
+        "key": "route_ordos_attr_1",
+        "type": "attractions",
+        "group": "成陵",
+        "day": 1,
+        "slot": "morning"
+      },
+      {
+        "key": "route_ordos_food_1",
+        "type": "food",
+        "group": "成陵",
+        "day": 1,
+        "slot": "noon"
+      },
+      {
+        "key": "route_ordos_attr_2",
+        "type": "attractions",
+        "group": "响沙湾",
+        "day": 2,
+        "slot": "morning"
+      },
+      {
+        "key": "route_ordos_food_2",
+        "type": "food",
+        "group": "响沙湾",
+        "day": 2,
+        "slot": "noon"
+      },
+      {
+        "key": "route_ordos_attr_3",
+        "type": "attractions",
+        "group": "康巴什",
+        "day": 3,
+        "slot": "morning"
+      },
+      {
+        "key": "route_ordos_attr_4",
+        "type": "attractions",
+        "group": "康巴什",
+        "day": 3,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_ordos_cul_1",
+        "type": "culture",
+        "group": "成陵",
+        "day": 1,
+        "slot": "afternoon"
+      },
+      {
+        "key": "route_ordos_food_3",
+        "type": "food",
+        "group": "康巴什",
+        "day": 3,
+        "slot": "noon"
+      },
+      {
+        "key": "route_ordos_shop_1",
+        "type": "shopping",
+        "group": "康巴什",
+        "day": 3,
+        "slot": "evening"
+      },
+      {
+        "key": "route_ordos_attr_5",
+        "type": "attractions",
+        "group": "响沙湾",
+        "day": 2,
         "slot": "afternoon"
       }
     ]

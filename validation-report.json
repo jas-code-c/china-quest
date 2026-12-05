@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2026-11-26T11:22:19.710Z",
+  "mode": "online",
+  "summary": {
+    "routes": 110,
+    "cities": 110,
+    "uniquePois": 1287,
+    "checkedPois": 1287,
+    "fieldIssues": 0,
+    "coordinateIssues": 0,
+    "deadLinks": 0,
+    "linkErrors": 0,
+    "affiliateChecks": 8,
+    "affiliateFailures": 0,
+    "statusCounts": {
+      "200": 981,
+      "403": 891,
+      "429": 702
+    }
+  },
+  "fieldErrors": [],
+  "coordinateErrors": [],
+  "deadLinks": [],
+  "linkErrors": [],
+  "affiliateChecks": [
+    {
+      "name": "Klook generic Hotpot",
+      "kind": "klook",
+      "url": "https://tp.media/r?campaign_id=137&marker=804219&p=4110&trs=599337&u=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fsearch%2Fresult%2F%3Fquery%3DHotpot",
+      "validShape": true,
+      "status": 403,
+      "ok": false,
+      "note": "decoded target: /en-US/search/result/?query=Hotpot | HTTP 403"
+    },
+    {
+      "name": "Klook POI Tiananmen Square",
+      "kind": "klook",
+      "url": "https://tp.media/r?campaign_id=137&marker=804219&p=4110&trs=599337&u=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fsearch%2Fresult%2F%3Fquery%3DTiananmen%2520Square",
+      "validShape": true,
+      "status": 403,
+      "ok": false,
+      "note": "decoded target: /en-US/search/result/?query=Tiananmen%20Square | HTTP 403"
+    },
+    {
+      "name": "Trip.com flight Beijing",
+      "kind": "flight",
+      "url": "https://www.trip.com/flights/to-beijing/airfares-bjs",
+      "validShape": true,
+      "status": 200,
+      "ok": true,
+      "note": "path=/flights/to-beijing/airfares-bjs"
+    },
+    {
+      "name": "Trip.com flight Chengdu",
+      "kind": "flight",
+      "url": "https://www.trip.com/flights/to-chengdu/airfares-ctu",
+      "validShape": true,
+      "status": 200,
+      "ok": true,
+      "note": "path=/flights/to-chengdu/airfares-ctu"
+    },
+    {
+      "name": "Trip.com flight Xi'an",
+      "kind": "flight",
+      "url": "https://www.trip.com/flights/to-xi-an/airfares-sia",
+      "validShape": true,
+      "status": 200,
+      "ok": true,
+      "note": "path=/flights/to-xi-an/airfares-sia"
+    },
+    {
+      "name": "Trip.com train Beijing",
+      "kind": "train",
+      "url": "https://www.trip.com/trains/china/list?arrivalStation=Beijing&displayArrivalStation=Beijing",
+      "validShape": true,
+      "status": 200,
+      "ok": true,
+      "note": "arrival=Beijing"
+    },
+    {
+      "name": "Trip.com hotel Beijing",
+      "kind": "hotel",
+      "url": "https://www.trip.com/hotels/list?city=1",
+      "validShape": true,
+      "status": 200,
+      "ok": true,
+      "note": "cityId=1 | allianceid=missing"
+    },
+    {
+      "name": "Welcome Pickups Beijing",
+      "kind": "welcome",
+      "url": "https://tp.media/r?campaign_id=627&marker=804219&p=8919&sub_id=web&trs=599337&u=https%3A%2F%2Fwww.welcomepickups.com%2F%3Fcity%3DBeijing",
+      "validShape": true,
+      "status": 403,
+      "ok": false,
+      "note": "decoded target: /?city=Beijing | HTTP 403"
+    }
+  ]
+}

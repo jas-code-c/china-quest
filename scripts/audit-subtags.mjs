@@ -34,7 +34,7 @@ const COAST_OK = [
 // 喀斯特：西南喀斯特区 + 华中/华南喀斯特带
 const KARST_PROV = ['guangxi', 'guizhou', 'yunnan', 'sichuan', 'chongqing', 'hubei', 'hunan', 'guangdong'];
 // 但以下城市的地貌主体不是喀斯特（如丹霞、砂岩峰林）
-const KARST_DENY_CITY = ['zhangjiajie', 'wuyishan', 'shaoguan', 'zhangye'];
+const KARST_DENY_CITY = ['zhangjiajie', 'nanping', 'shaoguan', 'zhangye'];
 
 // 沙漠：仅西北干旱区 + 内蒙古西部
 const DESERT_PROV = ['xinjiang', 'gansu', 'ningxia', 'qinghai', 'neimenggu'];

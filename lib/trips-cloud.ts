@@ -10,6 +10,7 @@
 // 集合字段：_openid（SDK 自动写入）、title、days、cities、shareId、localId、updated_at
 import { getCachedUser, getDB, isCloudBaseConfigured } from './cloudbase';
 import { normalizeTrip, type Trip } from './my-trips';
+import { mergeTrips, pendingTripUploads } from './merge';
 
 const COLLECTION = 'web_trips';
 const TIMEOUT = 6000;
@@ -26,11 +27,27 @@ export function tripsCloudEnabled(): boolean {
   return isCloudBaseConfigured() && !!getCachedUser();
 }
 
-/** 创建者信息展示（只拿得到 openid，做脱敏） */
-export function maskOwner(openid?: string): string {
-  const s = String(openid || '');
-  if (!s) return 'traveler';
-  return `traveler_${s.slice(-4)}`;
+/**
+ * 作者昵称：按 web_trips._openid 去 web_profiles 查 nickname。
+ * 查不到 / 没设过 / 无权限读取 → 返回空串，由页面统一显示「A Traveler」。
+ * ⚠️ 不要再退回 openid 尾号（`traveler_1568`），那等于把用户 id 暴露给陌生人。
+ */
+export async function ownerNickname(openid?: string): Promise<string> {
+  const id = String(openid || '');
+  if (!id) return '';
+  try {
+    const db = await getDB();
+    if (!db) return '';
+    const res: any = await withTimeout(
+      db.collection('web_profiles').where({ _openid: id }).limit(1).get()
+    );
+    const nick = String((res?.data ?? [])[0]?.nickname || '').trim();
+    return nick.slice(0, 32);
+  } catch (err) {
+    // 集合权限没放开时读不到，静默降级为匿名
+    console.warn('[trips-cloud] 读取作者昵称失败，按匿名显示：', err);
+    return '';
+  }
 }
 
 function docOf(trip: Trip) {
@@ -39,6 +56,7 @@ function docOf(trip: Trip) {
     days: trip.days,
     cities: trip.cities || [],
     pocket: trip.pocket || [],
+    todos: trip.todos || [],
     shareId: trip.shareId || '',
     localId: trip.tripId,
     updated_at: new Date(trip.updatedAt || Date.now()).toISOString()
@@ -55,6 +73,7 @@ function docToTrip(doc: any): Trip | null {
     cities: doc.cities,
     days: doc.days,
     pocket: doc.pocket,
+    todos: doc.todos,
     updatedAt: doc.updated_at ? new Date(doc.updated_at).getTime() : Date.now()
   });
 }
@@ -142,7 +161,7 @@ export async function fetchSharedTrip(shareId: string): Promise<SharedTrip | nul
     const doc = (res?.data ?? [])[0];
     const trip = docToTrip(doc);
     if (!trip) return null;
-    return { trip, owner: maskOwner(doc?._openid) };
+    return { trip, owner: await ownerNickname(doc?._openid) };
   } catch (err) {
     console.warn('[trips-cloud] 分享行程读取失败：', err);
     return null;
@@ -173,4 +192,48 @@ export async function copySharedTrip(source: Trip, title: string): Promise<Trip 
   const cloudId = await upsertCloudTrip(copy);
   if (!cloudId) return null;
   return { ...copy, cloudId };
+}
+
+/** 行程同步的单飞锁：全局 CloudSync 与 /my-trip 可能同时触发 */
+let inflightTrips: Promise<Trip[]> | null = null;
+
+/**
+ * 登录后的行程并集合并：
+ *   1) 拉云端（失败 → 原样返回本地，绝不覆盖）；
+ *   2) 本地 ∪ 云端，按 tripId 去重，updatedAt 更晚者胜；
+ *   3) **把本地新建、云端没有的行程回推**（旧版只同步「当前打开的那一条」）；
+ *   4) 写回本地并广播 `tt-trips-updated`。
+ */
+export async function reconcileTrips(local: Trip[]): Promise<Trip[]> {
+  if (typeof window === 'undefined' || !tripsCloudEnabled()) return local;
+  if (inflightTrips) return inflightTrips;
+
+  inflightTrips = (async () => {
+    const cloud = await fetchCloudTrips();
+    if (!cloud) return local;
+
+    const merged = mergeTrips(local, cloud);
+    const pending = pendingTripUploads(merged, cloud);
+    for (const t of pending) {
+      const cloudId = await upsertCloudTrip(t);
+      if (cloudId && !t.cloudId) t.cloudId = cloudId;
+    }
+
+    try {
+      window.localStorage.setItem('travel_trace_my_trips', JSON.stringify(merged));
+      window.dispatchEvent(new CustomEvent('tt-trips-updated'));
+    } catch {
+      /* 配额/隐私模式：内存态仍然可用 */
+    }
+    return merged;
+  })()
+    .catch((err) => {
+      console.warn('[trips-cloud] 合并失败，保留本地：', err);
+      return local;
+    })
+    .finally(() => {
+      inflightTrips = null;
+    });
+
+  return inflightTrips;
 }

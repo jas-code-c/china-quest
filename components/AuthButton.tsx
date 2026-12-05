@@ -8,6 +8,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslations } from 'next-intl';
+import { LogOut } from 'lucide-react';
+import ModalCloseButton from './ModalCloseButton';
 import {
   getAuth,
   isCloudBaseConfigured,
@@ -60,15 +62,20 @@ export default function AuthButton() {
     return () => clearTimeout(id);
   }, [toast]);
 
-  // Modal 打开时聚焦 & Esc 关闭
+  // Modal 打开时聚焦 & Esc 关闭 & 锁定背景滚动
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeModal();
     };
     window.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     setTimeout(() => (step === 'email' ? emailRef : codeRef).current?.focus(), 60);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [open, step]);
 
   function closeModal() {
@@ -76,7 +83,6 @@ export default function AuthButton() {
     setStep('email');
     setCode('');
     setError('');
-    setNotice('');
     setLoading(false);
   }
 
@@ -87,6 +93,8 @@ export default function AuthButton() {
       return;
     }
     setError('');
+    // 弹窗内常驻：只讲语言说明；「已发送 + 查收垃圾箱」交给全局 Toast，两者不再重复
+    setNotice(t('auth_email_lang_note'));
     setOpen(true);
   }
 
@@ -105,10 +113,18 @@ export default function AuthButton() {
         setError(t('auth_err_unavailable'));
         return;
       }
+      // ⚠️ 邮件模板语言无法由前端指定：
+      //   · CloudBase 的 LocalizedTemplate 只有 ZhCN / EnUS 两套，其余语种回落到默认模板
+      //   · 本 SDK 的 GetVerificationRequest（oauth/dist/auth/models.d.ts:37）字段只有
+      //     email / target / usage / phone_number / client_id，**没有 locale / lang / template**
+      //   · 官方文档「验证管理」也没有语言参数
+      // 因此 zh 用默认中文模板、其余 16 语种回落英文/默认模板，这是平台行为，前端不改发码请求。
+      // 降级手段：弹窗内 notice 常驻「仅中英文邮件」，发码成功后只弹全局 Toast
+      // 「已发送 + 查收收件箱和垃圾邮件」—— 两条提示各司其职，不再重复。
       const res = await auth.getVerification({ email: email.trim(), target: 'ANY' });
       setVerification({ id: res?.verification_id, isUser: res?.is_user });
       setStep('code');
-      setNotice(t('auth_code_sent'));
+      setToast(t('auth_code_sent'));
     } catch (err: any) {
       console.warn('[auth] getVerification 失败：', err);
       setError(err?.message || t('auth_err_send'));
@@ -167,7 +183,7 @@ export default function AuthButton() {
   return (
     <>
       {user ? (
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           <span
             className="flex h-8 w-8 items-center justify-center rounded-full bg-glaze text-sm font-semibold text-white"
             title={user.email}
@@ -175,12 +191,19 @@ export default function AuthButton() {
           >
             {initial}
           </span>
+          {/* 移动端只留图标：登录后多出「头像 + Sign Out」两个块，
+              长语种（Abmelden / Se déconnecter）会把语言切换器顶出屏幕（390px 实测） */}
           <button
             type="button"
             onClick={signOut}
-            className="rounded-full border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-600 transition hover:border-glaze hover:text-glaze"
+            aria-label={t('auth_sign_out')}
+            title={t('auth_sign_out')}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gray-300 text-gray-600 transition hover:border-glaze hover:text-glaze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glaze/30 lg:w-auto lg:gap-1.5 lg:px-3"
           >
-            {t('auth_sign_out')}
+            <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+            <span className="hidden whitespace-nowrap text-xs font-medium lg:inline">
+              {t('auth_sign_out')}
+            </span>
           </button>
         </div>
       ) : (
@@ -212,12 +235,14 @@ export default function AuthButton() {
       )}
 
       {/* Toast —— 必须用 Portal 挂到 body：
-          header 带了 backdrop-blur，会形成包含块，让内部 position:fixed 相对 header 定位而非视口 */}
+          header 带了 backdrop-blur，会形成包含块，让内部 position:fixed 相对 header 定位而非视口。
+          z-[1200] 必须高于登录 Modal 的 z-50：发码成功时 Modal 仍开着，同层级会被遮罩盖住。
+          AI 悬浮球 1100 / TripShortcut 1090，所以取 1200 保证 Toast 永远在最上层。 */}
       {mounted && toast
         ? createPortal(
             <div
               role="status"
-              className="fixed left-1/2 top-20 z-50 w-[min(92vw,26rem)] -translate-x-1/2 rounded-xl bg-ink px-4 py-3 text-center text-sm text-white shadow-lg"
+              className="fixed left-1/2 top-20 z-[1200] w-[min(92vw,26rem)] -translate-x-1/2 rounded-xl bg-ink px-4 py-3 text-center text-sm text-white shadow-lg"
             >
               {toast}
             </div>,
@@ -234,11 +259,12 @@ export default function AuthButton() {
           role="presentation"
         >
           <div
-            className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl"
+            className="tt-modal-panel relative rounded-2xl bg-white p-6 pt-8 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
           >
+            <ModalCloseButton onClose={closeModal} className="absolute end-3 top-3" />
             <h2 className="mb-1 text-lg font-semibold text-ink">{t('auth_sign_in')}</h2>
             <p className="mb-4 text-xs text-gray-500">{t('auth_hint')}</p>
 
@@ -302,7 +328,6 @@ export default function AuthButton() {
                     setStep('email');
                     setCode('');
                     setError('');
-                    setNotice('');
                   }}
                   className="mt-2 w-full text-center text-xs text-gray-500 underline"
                 >
@@ -311,7 +336,12 @@ export default function AuthButton() {
               </>
             )}
 
-            {notice ? <p className="mt-3 text-xs text-emerald-600">{notice}</p> : null}
+            {/* 常驻语言说明：两步都在，发码前给预期、发码后也不被 Toast 内容覆盖 */}
+            {notice ? (
+              <p className="mt-3 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] leading-snug text-amber-800">
+                {notice}
+              </p>
+            ) : null}
             {error ? <p className="mt-3 break-words text-xs text-red-600">{error}</p> : null}
 
             <button

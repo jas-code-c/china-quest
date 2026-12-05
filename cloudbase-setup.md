@@ -47,8 +47,11 @@
 
 这样每个用户只能读写自己的打卡，天然隔离，无需额外写安全规则。
 
-> 如果你想让打卡数据可以公开统计（比如做「全国打卡热力图」），可以另建一个只读的聚合集合，
-> **不要**把 `web_checkins` 改成「所有人可读」。
+> **不要再改成「所有人可读」。** 打卡明细（`_openid` / `item_key` / `route_id` / `created_at`）
+> 一旦放开，等于「谁去过哪儿」对任何打开网页的人都公开。
+>
+> 排行榜（`getLeaderboard`）和评论区的等级徽章（`getUserLevels`）都走**云函数 + 管理员权限**，
+> 聚合完只回分数、不回明细 —— 集合保持封闭也能拿到别人的等级。
 
 ---
 
@@ -181,6 +184,52 @@ NEXT_PUBLIC_CLOUDBASE_ENV_ID=你的环境ID
 | `components/LeaderboardClient.tsx` | 四 Tab、前 50、奖牌与名次配色、本人高亮 |
 | `components/ProfileClient.tsx` | Edit Profile 按钮（仅登录可见）+ 昵称编辑弹窗 |
 | `app/[locale]/leaderboard/page.tsx` | 排行榜路由 |
+
+---
+
+# 部署云函数 `getUserLevels`（评论区作者等级）
+
+代码已写好：`cloudfunctions/getUserLevels/{index.js, package.json, config.json}`。
+
+作用：前端把评论区出现过的去重 `openids`（最多 50 个）丢过来，云函数用**管理员权限**读
+`web_checkins`，按与排行榜一致的口径聚合，只回 `{ openid: 综合分 }`。
+**不返回任何 `item_key` / `route_id` / `created_at` 明细**，所以 `web_checkins` 可以保持
+「仅创建者可读写」—— 客户端拿不到别人的打卡，却仍能显示别人的等级。
+
+| 项 | 值 |
+| --- | --- |
+| 函数名 | `getUserLevels`（大小写敏感，前端按这个名字调） |
+| 运行环境 | Nodejs 16.13 / 18 |
+| 内存 | 256MB |
+| 超时 | **10 秒**（默认 3 秒偏紧；一次最多拉 50 人的打卡） |
+| 触发器 | 无 |
+| 环境变量 | 无 |
+
+## 控制台部署（推荐）
+
+1. [腾讯云开发控制台](https://tcb.cloud.tencent.com/) → 选环境 `cloudbase-d8g85bw7g5e62e210`。
+2. 左侧 **云函数** → **新建云函数** → 函数名填 `getUserLevels`。
+3. 运行环境 Nodejs16.13，内存 256MB → 创建。
+4. 进入函数详情 → **函数代码** → 把 `cloudfunctions/getUserLevels/index.js` 全文粘贴进去。
+5. **函数配置** → 超时时间改 **10s** → 保存。
+6. 点 **部署**，看到「部署成功」即可。
+
+> `@cloudbase/node-sdk` 由云端按 package.json 自动安装，本地不用 npm install。
+
+## 命令行部署
+
+```bash
+cd travel-trace-web
+tcb fn deploy getUserLevels --envId cloudbase-d8g85bw7g5e62e210 --force
+```
+
+## 部署后自检
+
+1. 打开任意路线详情页，滚到「旅行者留言」。
+2. 用给某条评论点过赞/发过评论的账号打卡几个景点后刷新，昵称旁应出现 `Lv.N`。
+3. 浏览器 Network 里能看到对 `getUserLevels` 的调用，**响应只有 `{ ok, scores: {...} }`**，
+   没有任何打卡明细 —— 这就是隐私边界所在。
+4. 若徽章不出现：先看云函数日志有没有报错，再确认函数名拼写、以及前端是否已部署到最新版本。
 
 ---
 
@@ -318,6 +367,37 @@ tcb fn invoke getLeaderboard --params '{"dimension":"overall"}' --envId cloudbas
 **权限**：`所有用户可读，仅创建者可写`
 
 **建议索引**：`targetId`（升序）+ `created_at`（降序），分享页留言量大时避免全表扫描。
+
+## 三、新建集合 `web_comment_likes`（评论点赞）
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `_openid` | string | SDK 自动写入，点赞人 |
+| `comment_id` | string | 被点赞评论的 `_id`（web_comments 文档 id） |
+| `created_at` | string(ISO) | 点赞时间（仅用于排查，不参与排序） |
+
+**权限**：`所有用户可读，仅创建者可写`
+
+> 为什么单独开一个集合、而不是在 `web_comments` 上存 `likes` 数组：
+> 评论集合是「仅创建者可写」，别人点赞时改不动那条文档；点赞单独成集合后，
+> 每个人只能增删自己那一行，天然满足「取消点赞 = 删自己那条」，也不会出现并发覆盖。
+
+**建议索引**：`comment_id`（升序）—— 列表页按评论 id 批量查点赞数（`in` 查询）。
+可选再加 `_openid` 组合索引，用于「我点过哪些」。
+
+## 四、集合权限一览（评论相关）
+
+| 集合 | 权限 | 说明 |
+| --- | --- | --- |
+| `web_comments` | 所有用户可读，仅创建者可写 | 删除按钮依赖「仅创建者可写」，别人删不掉 |
+| `web_comment_likes` | 所有用户可读，仅创建者可写 | 取消点赞 = 删除自己那行 |
+| `web_profiles` | 所有用户可读，仅创建者可写 | 分享页要显示作者昵称，必须可读 |
+| `web_checkins` | 仅创建者可读写 | 等级/排行榜均由云函数以管理员权限聚合，客户端不需要直读 |
+
+> 等级数据源是**网页端的 `web_checkins`**，不是小程序的 `user_progress`（两个端各存各的，
+> 只在网页打卡的用户在小程序表里没有记录）。前端把评论作者的去重 openid 丢给云函数
+> `getUserLevels`，云函数以管理员权限聚合后**只回 `{ openid: 综合分 }`**，
+> 前端再用 `/api/level-stats` 的阈值换算 Lv —— 客户端全程看不到任何打卡明细。
 
 ### 防刷
 前端按 `targetId` 记录 `localStorage.tt_comment_rate`，同一用户 1 分钟只能发 1 条；

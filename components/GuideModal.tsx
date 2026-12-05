@@ -8,7 +8,8 @@
 //
 // localStorage 只记一个标记 `travel_trace_guide_shown`，关掉（按钮 / ✖ / 遮罩 / Esc）即写死。
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
 
 export const GUIDE_KEY = 'travel_trace_guide_shown';
 /** 手动重新打开：window.dispatchEvent(new CustomEvent('tt-open-guide')) */
@@ -19,13 +20,13 @@ const STEPS = [
     icon: '🌍',
     titleKey: 'guide_step1_title',
     descKey: 'guide_step1_desc',
-    tags: ['guide_step1_tag1', 'guide_step1_tag2']
+    tags: ['guide_step1_tag1', 'guide_step1_tag2', 'guide_step1_tag3']
   },
   {
     icon: '✨',
     titleKey: 'guide_step2_title',
     descKey: 'guide_step2_desc',
-    tags: ['guide_step2_tag1', 'guide_step2_tag2', 'guide_step2_tag3']
+    tags: ['guide_step2_tag1', 'guide_step2_tag2', 'guide_step2_tag3', 'guide_step2_tag4']
   },
   {
     icon: '📍',
@@ -35,8 +36,18 @@ const STEPS = [
   }
 ] as const;
 
-export default function GuideModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function GuideModal({
+  open,
+  onClose,
+  totalCities
+}: {
+  open: boolean;
+  onClose: () => void;
+  /** 城市总数由 layout 注入（不要在客户端 import data/cities，避免进全站共享 chunk） */
+  totalCities: number;
+}) {
   const t = useTranslations();
+  const locale = useLocale();
   const cardRef = useRef<HTMLDivElement | null>(null);
 
   // Esc 关闭 + 打开时锁滚动 + 聚焦主按钮
@@ -76,7 +87,7 @@ export default function GuideModal({ open, onClose }: { open: boolean; onClose: 
         role="dialog"
         aria-modal="true"
         aria-labelledby="guide-title"
-        className="tt-guide-pop relative flex max-h-[calc(100dvh-3rem)] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-white shadow-[0_24px_70px_rgba(13,27,38,0.35)] outline-none"
+        className="tt-guide-pop relative flex max-h-[90dvh] w-full max-w-[90vw] sm:max-w-md flex-col overflow-hidden rounded-3xl bg-white shadow-[0_24px_70px_rgba(13,27,38,0.35)] outline-none"
       >
         {/* 关闭：贴右上角（RTL 自动镜像） */}
         <button
@@ -121,9 +132,9 @@ export default function GuideModal({ open, onClose }: { open: boolean; onClose: 
                   {s.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-glaze/[0.09] px-2 py-0.5 text-[10px] font-medium leading-relaxed text-glaze"
+                      className="break-words rounded-full bg-glaze/[0.09] px-2 py-0.5 text-[10px] font-medium leading-relaxed text-glaze"
                     >
-                      {t(tag)}
+                      {t(tag, { cities: totalCities, routes: totalCities })}
                     </span>
                   ))}
                 </span>
@@ -140,6 +151,13 @@ export default function GuideModal({ open, onClose }: { open: boolean; onClose: 
           >
             {t('guide_start')}
           </button>
+          <Link
+            href={`/${locale}/how-it-works`}
+            onClick={onClose}
+            className="mt-2 block w-full rounded-xl border border-glaze/30 px-4 py-2.5 text-center text-[12.5px] font-semibold text-glaze transition hover:bg-glaze/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glaze/40"
+          >
+            {t('guide_view_full')} →
+          </Link>
         </div>
       </div>
     </div>
@@ -147,7 +165,7 @@ export default function GuideModal({ open, onClose }: { open: boolean; onClose: 
 }
 
 /** 触发逻辑：首次访问自动弹一次；随时可通过事件重新打开 */
-export function GuideHost() {
+export function GuideHost({ totalCities }: { totalCities: number }) {
   const [open, setOpen] = useState(false);
 
   const close = useCallback(() => {
@@ -162,7 +180,9 @@ export function GuideHost() {
   useEffect(() => {
     let timer = 0;
     try {
-      if (!window.localStorage.getItem(GUIDE_KEY)) {
+      // 已经进完整指南页时不再自动弹 3 步摘要，避免自己盖自己
+      const onFullGuide = /\/how-it-works\/?$/.test(window.location.pathname);
+      if (!window.localStorage.getItem(GUIDE_KEY) && !onFullGuide) {
         // 等首屏渲染稳定再弹，避免和字体/图片加载抢帧
         timer = window.setTimeout(() => setOpen(true), 1000);
       }
@@ -178,5 +198,5 @@ export function GuideHost() {
     };
   }, []);
 
-  return <GuideModal open={open} onClose={close} />;
+  return <GuideModal open={open} onClose={close} totalCities={totalCities} />;
 }

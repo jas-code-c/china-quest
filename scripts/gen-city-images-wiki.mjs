@@ -63,7 +63,7 @@ const TITLES = {
   kashi: 'Kashgar',
   yili: 'Ili Kazakh Autonomous Prefecture',
   leshan: 'Leshan',
-  emeishan: 'Mount Emei',
+  taiyuan: 'Taiyuan',
   taian: "Tai'an",
   qufu: 'Qufu',
   datong: 'Datong',

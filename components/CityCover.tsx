@@ -19,8 +19,7 @@ export default function CityCover({
   const { photo, gradient } = coverOf(route);
   const [failed, setFailed] = useState(false);
   const showPhoto = !!photo && !failed;
-  // Unsplash 走 next/image 服务端优化；Wikimedia 对优化器请求返回 500（直连正常），故设为 unoptimized 直连
-  const optimize = !!photo && photo.indexOf('images.unsplash.com') >= 0;
+  // 图片优化已全局关闭（next.config images.unoptimized=true），所有封面由浏览器直连图床。
 
   return (
     <div
@@ -32,7 +31,6 @@ export default function CityCover({
           src={photo}
           alt={route.city}
           fill
-          unoptimized={!optimize}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
           onError={() => setFailed(true)}

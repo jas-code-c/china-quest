@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useLocale, useTranslations } from 'next-intl';
+import { getFlightUrl, getHotelUrl, getKlookUrl, getTrainUrl, getWelcomePickupsUrl } from '@/lib/affiliates';
+import { useLocale, useMessages, useTranslations } from 'next-intl';
+import ModalCloseButton from './ModalCloseButton';
 import {
   addCityToTrip,
   addDay,
@@ -29,9 +31,12 @@ import {
   type TripEntry
 } from '@/lib/my-trips';
 import CitySelector, { type CityOption } from '@/components/CitySelector';
+import ItemModal from '@/components/ItemModal';
 import { makeShareId, renameTrip, tripTitle } from '@/lib/my-trips';
-import { deleteCloudTrip, ensureShareId, fetchCloudTrips, tripsCloudEnabled, upsertCloudTrip } from '@/lib/trips-cloud';
+import { deleteCloudTrip, ensureShareId, reconcileTrips, tripsCloudEnabled, upsertCloudTrip } from '@/lib/trips-cloud';
+import { buildAutoTodos, mergeTodos, transitPlaceOf, type TodoKind } from '@/lib/todos';
 import { isCloudBaseConfigured, useAuthUser } from '@/lib/cloudbase';
+import { SITE_URL } from '@/lib/site';
 
 interface Poi {
   key: string;
@@ -72,7 +77,10 @@ type Action =
   | { type: 'REMOVE_ITEM'; day: number; key: string }
   | { type: 'MOVE_ITEM'; day: number; key: string; dir: -1 | 1 }
   | { type: 'ADD_DAY' }
-  | { type: 'REMOVE_DAY'; day: number };
+  | { type: 'REMOVE_DAY'; day: number }
+  | { type: 'TOGGLE_TODO'; id: string; kind: TodoKind }
+  | { type: 'ADD_TODO'; text: string }
+  | { type: 'DELETE_TODO'; id: string; kind: TodoKind };
 
 function reducer(state: State, action: Action): State {
   const mutateActive = (fn: (t: Trip) => Trip): State => ({
@@ -136,6 +144,37 @@ function reducer(state: State, action: Action): State {
       return mutateActive((t) => moveItem(t, action.day, action.key, action.dir));
     case 'ADD_DAY':
       return mutateActive((t) => addDay(t));
+    case 'TOGGLE_TODO':
+      return mutateActive((t) => {
+        const list = [...(t.todos || [])];
+        const i = list.findIndex((x) => x.id === action.id);
+        if (i >= 0) list[i] = { ...list[i], checked: !list[i].checked };
+        else list.push({ id: action.id, kind: action.kind as any, checked: true });
+        return { ...t, todos: list, updatedAt: Date.now() };
+      });
+    case 'ADD_TODO':
+      return mutateActive((t) => ({
+        ...t,
+        todos: [
+          ...(t.todos || []),
+          { id: `custom_${Date.now().toString(36)}`, kind: 'custom' as const, text: action.text.slice(0, 80) }
+        ],
+        updatedAt: Date.now()
+      }));
+    case 'DELETE_TODO':
+      return mutateActive((t) => {
+        const list = [...(t.todos || [])];
+        const i = list.findIndex((x) => x.id === action.id);
+        if (action.kind === 'custom') {
+          if (i >= 0) list.splice(i, 1);
+        } else if (i >= 0) {
+          list[i] = { ...list[i], hidden: true };
+        } else {
+          // 自动任务还没被勾过：直接记一条隐藏标记，避免下次生成又冒出来
+          list.push({ id: action.id, kind: action.kind as any, hidden: true });
+        }
+        return { ...t, todos: list, updatedAt: Date.now() };
+      });
     case 'REMOVE_DAY':
       return mutateActive((t) => removeDay(t, action.day));
     default:
@@ -168,6 +207,15 @@ function ellipsize(text: string, max = 24): string {
 export default function MyTripClient({ cities }: { cities: CityOption[] }) {
   const t = useTranslations();
   const locale = useLocale();
+  // 联盟横幅要的是「城市名」，而 trip.cities 存的是 cityId（如 bj）；
+  // 用词库里的 route_<id>_city 换成当前语言的城市名，取不到就退回 id。
+  const messages = useMessages() as unknown as Record<string, unknown>;
+  const cityNameOf = (id?: string) => {
+    const key = id ? `route_${id}_city` : '';
+    const v = key ? messages[key] : undefined;
+    if (typeof v === 'string' && v) return v;
+    return id || 'China';
+  };
 
   const [state, dispatch] = useReducer(reducer, {
     ready: false,
@@ -185,6 +233,8 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
 
   /** 弹窗：custom / transport / null */
   const [dialog, setDialog] = useState<'custom' | 'transport' | null>(null);
+  /** 详情弹窗：存整个条目。官方 POI 走完整版，自定义地点走极简版 */
+  const [modalEntry, setModalEntry] = useState<TripEntry | null>(null);
   const [customName, setCustomName] = useState('');
   const [vehicle, setVehicle] = useState<(typeof VEHICLES)[number]>('train');
   const [note, setNote] = useState('');
@@ -203,6 +253,140 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
   const syncTimer = useRef<number | null>(null);
 
   const trip = state.trips.find((x) => x.tripId === state.activeTripId) || null;
+
+  // 待办：自定义输入框草稿 + 英文名（拼联盟链接用，客户端只有当前语种词库）
+  const [todoDraft, setTodoDraft] = useState('');
+  const [enNames, setEnNames] = useState<Record<string, string>>({});
+  /** 中文名：ItemModal 的百科 / 高德外链用；与英文名同一个接口一次返回 */
+  const [zhNames, setZhNames] = useState<Record<string, string>>({});
+  const enRequested = useRef<Set<string>>(new Set());
+
+  const textOf = (key: string) => (typeof messages[key] === 'string' ? (messages[key] as string) : '');
+
+  /** 弹窗数据：官方 POI 按 itemKey 查三个名字；自定义地点只有用户原文 */
+  const modalData = useMemo(() => {
+    if (!modalEntry) return null;
+    const key = entryKey(modalEntry);
+    const isCustom = typeof modalEntry !== 'string' && modalEntry.type === 'custom';
+
+    if (isCustom) {
+      const name = String((modalEntry as { customName?: string }).customName || key);
+      return {
+        item: { name, zhName: name },
+        custom: true,
+        type: undefined as string | undefined,
+        itemKey: undefined as string | undefined,
+        enName: undefined as string | undefined
+      };
+    }
+
+    let hit: Poi | undefined;
+    for (const list of Object.values(state.poiByCity)) {
+      const found = list.find((p) => p.key === key);
+      if (found) {
+        hit = found;
+        break;
+      }
+    }
+    const localName = hit?.name || textOf(key) || key;
+    // 类型优先用口袋 POI.type；POI 池还没加载完时按 itemKey 兜底解析，保证 Klook 文案正确
+    const type =
+      hit?.type ||
+      (/_(cul)_/.test(key)
+        ? 'culture'
+        : /_(food)_/.test(key)
+          ? 'food'
+          : /_(shop)_/.test(key)
+            ? 'shopping'
+            : /_(tech)_/.test(key)
+              ? 'tech'
+              : 'attractions');
+    return {
+      item: { name: localName, zhName: zhNames[key] || localName },
+      custom: false,
+      type,
+      itemKey: key,
+      enName: enNames[key]
+    };
+  }, [modalEntry, state.poiByCity, zhNames, enNames]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** 口袋 POI 的类型表：只给真·景点生成门票任务 */
+  const poiType = useMemo(() => {
+    const map: Record<string, string> = {};
+    Object.values(state.poiByCity).forEach((list) =>
+      list.forEach((p) => {
+        if (p.key) map[p.key] = p.type;
+      })
+    );
+    return map;
+  }, [state.poiByCity]);
+
+  // 按需拉英文名：城市名 + 行程里出现过的 POI key（一次最多 200 个，接口侧有缓存）
+  useEffect(() => {
+    if (!trip) return;
+    const need = new Set<string>();
+    (trip.cities || []).forEach((c) => need.add(`route_${c}_city`));
+    trip.days.forEach((d) =>
+      d.items.forEach((e) => {
+        const k = entryKey(e);
+        if (k.startsWith('route_')) need.add(k);
+      })
+    );
+    const missing = [...need].filter((k) => !enRequested.current.has(k)).slice(0, 200);
+    if (!missing.length) return;
+
+    missing.forEach((k) => enRequested.current.add(k));
+    let alive = true;
+    fetch(`/api/en-names?keys=${encodeURIComponent(missing.join(','))}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!alive || !d) return;
+        if (d.names) setEnNames((prev) => ({ ...prev, ...d.names }));
+        if (d.zhNames) setZhNames((prev) => ({ ...prev, ...d.zhNames }));
+      })
+      .catch(() => {
+        /* 拿不到就退回当前语言名，不影响功能 */
+      });
+    return () => {
+      alive = false;
+    };
+  }, [trip]);
+
+  /** 待办视图：自动任务 + 用户状态合并，并给每条挂上联盟链接 */
+  const todoList = useMemo(() => {
+    if (!trip) return [];
+    const auto = buildAutoTodos(trip, {
+      labelOf: (k) => textOf(k) || k,
+      targetOf: (k) => enNames[k] || textOf(k) || k,
+      typeOf: (k) => poiType[k],
+      // 复用已有 17 语种模板「购买 {name} 的门票」，不额外造文案
+      customTicketLabel: (name) => t('todo_ticket', { name }),
+      visaLabel: t('todo_visa_prep')
+    });
+    // 只有**跨城**交通才挂 Trip.com 预订；市内通勤（步行/打车/地铁）没有可订的票，
+    // 改成「看地图」—— 高德搜索，和详情页保持一致的外链口径（不引 Google Maps）。
+    return mergeTodos(auto, trip.todos).map((v) => {
+      const localTransit = v.kind === 'transport' && v.scope === 'local';
+      const place = localTransit ? transitPlaceOf(v.label) : '';
+      return {
+        ...v,
+        href:
+          v.kind === 'hotel'
+            ? getHotelUrl(v.target)
+            : v.kind === 'transport'
+              ? localTransit
+                ? ''
+                : v.icon === '🚄'
+                  ? getTrainUrl(v.target)
+                  : getFlightUrl(v.target)
+              : v.kind === 'ticket'
+                ? getKlookUrl(v.target)
+                : '',
+        mapHref: place ? `https://www.amap.com/search?query=${encodeURIComponent(place)}` : ''
+      };
+    });
+  }, [trip, enNames, poiType]); // eslint-disable-line react-hooks/exhaustive-deps
+
 
   // 行程涉及的所有城市（不再依赖单一 cityId）
   const tabCities = useMemo(() => (trip ? tripCities(trip) : []), [trip]);
@@ -232,15 +416,9 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
     if (!tripsCloudEnabled()) return;
 
     (async () => {
-      const cloud = await fetchCloudTrips();
-      if (!alive || !cloud || !cloud.length) return;
-
-      const map = new Map(local.map((x) => [x.tripId, x] as const));
-      for (const c of cloud) {
-        const l = map.get(c.tripId);
-        if (!l || (c.updatedAt || 0) >= (l.updatedAt || 0)) map.set(c.tripId, c);
-      }
-      const merged = [...map.values()].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      // 并集合并（本地 ∪ 云端）+ 回推本地新建的行程；失败自动保留本地
+      const merged = await reconcileTrips(local);
+      if (!alive || !merged.length) return;
       const active = merged.find((x) => x.tripId === qTrip) || merged[0];
       dispatch({ type: 'HYDRATE', trips: merged, activeTripId: active.tripId });
       writeTrips(merged);
@@ -441,9 +619,10 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
         dispatch({ type: 'SET_SHARE_ID', tripId: trip.tripId, shareId: sid });
         if (next.cloudId) dispatch({ type: 'SET_CLOUD_ID', tripId: trip.tripId, cloudId: next.cloudId });
       }
-      // 分享链接前缀：正式环境用 NEXT_PUBLIC_SITE_URL（= https://joinchinaquest.com），
-      // 本地/预览没配变量时退回当前 origin，避免本地测试生成线上地址
-      const shareBase = (process.env.NEXT_PUBLIC_SITE_URL || window.location.origin).replace(/\/+$/, '');
+      // 分享链接前缀：正式环境用 SITE_URL（已强制 www，= https://www.joinchinaquest.com），
+      // 本地/预览没配变量时退回当前 origin，避免本地测试生成线上地址。
+      // 不能直接读裸 process.env.NEXT_PUBLIC_SITE_URL —— 若部署时误填裸域会生成非 www 分享链接。
+      const shareBase = (process.env.NEXT_PUBLIC_SITE_URL ? SITE_URL : window.location.origin).replace(/\/+$/, '');
       setShareUrl(`${shareBase}/${locale}/share/${sid}`);
     } finally {
       setShareBusy(false);
@@ -703,7 +882,27 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
             </div>
 
             <div className="max-h-[340px] overflow-y-auto rounded-xl border border-gray-200 bg-white/70 p-2 lg:max-h-[60vh]">
-              {!state.poiByCity[activePocketCity] && !customRows.length ? (
+              {/* 空行程（从「从零开始规划」进来）没有城市：这不是加载中，别再转圈 */}
+              {!tabCities.length && !customRows.length ? (
+                <div className="flex flex-col items-center justify-center gap-2 py-4 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setCityModal(true)}
+                    className="rounded-full border border-dashed border-glaze/50 px-3 py-1.5 text-[12px] font-semibold text-glaze transition hover:bg-glaze/5"
+                  >
+                    ＋ {t('mytrip_add_city')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new CustomEvent('tt-open-ai'))}
+                    className="inline-flex items-center gap-1 text-[11px] text-gray-400 transition hover:text-glaze"
+                  >
+                    <span aria-hidden="true">✨</span>
+                    {t('trip_empty_ai_hint')}
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              ) : activePocketCity && !state.poiByCity[activePocketCity] && !customRows.length ? (
                 <div className="flex h-24 items-center justify-center">
                   <span className="h-5 w-5 animate-spin rounded-full border-2 border-glaze/25 border-t-glaze/70" />
                 </div>
@@ -740,6 +939,10 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
         {/* 排期区 */}
         <section aria-label={t('mytrip_title')} className="order-1 lg:order-2">
           <div className="flex flex-col gap-4">
+            {/* 点击引导：整份行程只放一条，避免每个 Day 重复；强调「官方景点」才能点 */}
+            {trip ? (
+              <p className="mb-1 text-[11px] leading-snug text-gray-400">{t('itinerary_tap_hint')}</p>
+            ) : null}
             {trip?.days.map((d) => (
               <DayCard
                 key={d.day}
@@ -751,6 +954,7 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
                 onMove={(key, dir) => dispatch({ type: 'MOVE_ITEM', day: d.day, key, dir })}
                 onRemove={(key) => dispatch({ type: 'REMOVE_ITEM', day: d.day, key })}
                 onRemoveDay={() => dispatch({ type: 'REMOVE_DAY', day: d.day })}
+                onOpenPoi={setModalEntry}
               />
             ))}
 
@@ -761,6 +965,169 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
         </section>
       </div>
 
+      {/* 待办清单：自动从行程生成「订酒店 / 订交通 / 买门票」，勾选与删除都是本地态 + 云端防抖同步 */}
+      <section className="mt-6 rounded-2xl border border-gray-200 bg-white/80 p-4">
+        <div className="mb-1 flex items-center justify-between gap-2">
+          <h2 className="text-[13px] font-semibold text-ink">✅ {t('todo_title')}</h2>
+          {todoList.length ? (
+            <span className="text-[11px] text-gray-400">
+              {todoList.filter((x) => x.checked).length}/{todoList.length}
+            </span>
+          ) : null}
+        </div>
+
+        {todoList.length === 0 ? (
+          <p className="py-3 text-center text-[12px] text-gray-400">{t('mytrip_empty_day')}</p>
+        ) : (
+          TODO_GROUPS.map(({ kind, icon, labelKey }) => {
+            const rows = todoList.filter((x) => x.kind === kind && !x.checked);
+            if (!rows.length) return null;
+            // 交通分组的图标优先取**跨城**那条（✈️/🚄），否则会被第一条市内步行抢走
+            const groupIcon =
+              kind === 'transport'
+                ? rows.find((r) => r.scope === 'intercity' && r.icon)?.icon ||
+                  rows.find((r) => r.icon)?.icon ||
+                  icon
+                : icon;
+            return (
+              <div key={kind} className="mt-3">
+                <p className="mb-1 text-[11px] font-medium text-gray-400">
+                  <span aria-hidden="true">{groupIcon}</span> {t(labelKey)}
+                </p>
+                <ul className="flex flex-col gap-1">
+                  {rows.map((row) => (
+                    <li
+                      key={row.id}
+                      className="flex items-center gap-2 rounded-lg border border-gray-100 bg-white px-2 py-1.5"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={row.checked}
+                        onChange={() => dispatch({ type: 'TOGGLE_TODO', id: row.id, kind: row.kind })}
+                        aria-label={row.label}
+                        className="h-3.5 w-3.5 shrink-0 accent-glaze"
+                      />
+                      {/* 手动交通节点带自己的 ✈️ / 🚄 / 🚗，图标单独一层，不会被文字的下划线/截断影响 */}
+                      {row.icon ? (
+                        <span aria-hidden="true" className="shrink-0 text-[12px] leading-none">{row.icon}</span>
+                      ) : null}
+                      <span
+                        className={`min-w-0 flex-1 truncate text-[12.5px] ${
+                          row.checked ? 'text-gray-400 line-through' : 'text-ink'
+                        }`}
+                        title={row.label}
+                      >
+                        {row.label}
+                      </span>
+                      {row.kind !== 'custom' && row.href ? (
+                        <a
+                          href={row.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={t('aff_no_extra_cost')}
+                          className="shrink-0 rounded-md bg-glaze/10 px-1.5 py-0.5 text-[10.5px] font-medium text-glaze transition hover:bg-glaze hover:text-white"
+                        >
+                          {t('todo_btn_book')} ↗
+                        </a>
+                      ) : row.mapHref ? (
+                        /* 市内通勤（步行/打车/地铁）：没有票可订，只给地图 */
+                        <a
+                          href={row.mapHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={t('todo_btn_map')}
+                          className="shrink-0 rounded-md bg-[#F1EDE3] px-1.5 py-0.5 text-[10.5px] font-medium text-gray-600 transition hover:bg-gray-200"
+                        >
+                          {t('todo_btn_map')} ↗
+                        </a>
+                      ) : null}
+                      <button
+                        type="button"
+                        onClick={() => dispatch({ type: 'DELETE_TODO', id: row.id, kind: row.kind })}
+                        aria-label={t('todo_delete')}
+                        className="shrink-0 rounded p-1 text-gray-300 transition hover:bg-red-50 hover:text-red-500"
+                      >
+                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+                          <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+                        </svg>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })
+        )}
+
+        {/* 已完成的统一沉底，不再占分组的位置 */}
+        {todoList.some((x) => x.checked) ? (
+          <div className="mt-3">
+            <p className="mb-1 text-[11px] font-medium text-gray-400">
+              ✓ {t('todo_done')} · {todoList.filter((x) => x.checked).length}
+            </p>
+            <ul className="flex flex-col gap-1">
+              {todoList
+                .filter((x) => x.checked)
+                .map((row) => (
+                  <li key={row.id} className="flex items-center gap-2 rounded-lg bg-gray-50 px-2 py-1.5">
+                    <input
+                      type="checkbox"
+                      checked
+                      onChange={() => dispatch({ type: 'TOGGLE_TODO', id: row.id, kind: row.kind })}
+                      aria-label={row.label}
+                      className="h-3.5 w-3.5 shrink-0 accent-glaze"
+                    />
+                    {/* 保留类别图标（沉底后没有分组标题），且只给文字画删除线，图标不被划；
+                        手动交通节点优先用它自己的 ✈️ / 🚄 */}
+                    <span className="min-w-0 flex-1 truncate text-[12.5px] text-gray-400" title={row.label}>
+                      <span aria-hidden="true" className="me-1">{row.icon || TODO_ICON[row.kind]}</span>
+                      <span className="line-through">{row.label}</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => dispatch({ type: 'DELETE_TODO', id: row.id, kind: row.kind })}
+                      aria-label={t('todo_delete')}
+                      className="shrink-0 rounded p-1 text-gray-300 transition hover:bg-red-50 hover:text-red-500"
+                    >
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+                        <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+                      </svg>
+                    </button>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ) : null}
+
+        <input
+          value={todoDraft}
+          onChange={(e) => setTodoDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key !== 'Enter') return;
+            const v = todoDraft.trim();
+            if (!v) return;
+            dispatch({ type: 'ADD_TODO', text: v });
+            setTodoDraft('');
+          }}
+          placeholder={t('todo_add_placeholder')}
+          className="mt-3 w-full rounded-lg border border-dashed border-gray-300 bg-white px-2.5 py-1.5 text-[12px] text-ink outline-none placeholder:text-gray-400 focus:border-glaze/50"
+        />
+      </section>
+
+      {/* 联盟：接送机单独一条（订房/买票已经收进上面的待办清单，这里不再重复） */}
+      <section className="mt-3">
+        <a
+          href={getWelcomePickupsUrl(cityNameOf(trip?.cities?.[0]))}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-1.5 rounded-xl border border-glaze/25 bg-glaze/[0.05] px-3 py-2.5 text-[12.5px] font-medium text-glaze transition hover:border-glaze/50 hover:bg-glaze/10"
+        >
+          {t('trip_book_pickup')}
+          <span aria-hidden="true">↗</span>
+        </a>
+        <p className="mt-1 text-center text-[11px] leading-relaxed text-gray-400">{t('aff_note')}</p>
+      </section>
+
       {/* 城市选择弹窗 */}
       {cityModal ? (
         <CitySelector cities={cities} added={tabCities} onPick={pickCity} onClose={() => setCityModal(false)} />
@@ -769,7 +1136,8 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
       {/* 新增条目弹窗 */}
       {dialog ? (
         <div className="fixed inset-0 z-[1300] flex items-center justify-center bg-black/40 px-4" onMouseDown={(e) => { if (e.target === e.currentTarget) setDialog(null); }}>
-          <div role="dialog" aria-modal="true" aria-label={t(dialog === 'custom' ? 'mytrip_dialog_custom' : 'mytrip_dialog_transport')} className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-2xl">
+          <div role="dialog" aria-modal="true" aria-label={t(dialog === 'custom' ? 'mytrip_dialog_custom' : 'mytrip_dialog_transport')} className="tt-modal-panel relative rounded-2xl bg-white p-5 pt-8 shadow-2xl">
+            <ModalCloseButton onClose={() => setDialog(null)} className="absolute end-3 top-3" />
             <h2 className="text-base font-semibold text-ink">{t(dialog === 'custom' ? 'mytrip_dialog_custom' : 'mytrip_dialog_transport')}</h2>
 
             {dialog === 'custom' ? (
@@ -810,7 +1178,8 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
       {/* 删除行程二次确认 */}
       {deleteTarget ? (
         <div className="fixed inset-0 z-[1400] flex items-center justify-center bg-black/45 px-4" onMouseDown={(e) => { if (e.target === e.currentTarget) setDeleteTarget(null); }}>
-          <div role="dialog" aria-modal="true" aria-label={t('trip_delete')} className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-2xl">
+          <div role="dialog" aria-modal="true" aria-label={t('trip_delete')} className="tt-modal-panel relative rounded-2xl bg-white p-5 pt-8 shadow-2xl">
+            <ModalCloseButton onClose={() => setDeleteTarget(null)} className="absolute end-3 top-3" />
             <h2 className="text-base font-semibold text-ink">🗑️ {t('trip_delete')}</h2>
             <p className="mt-2 text-sm leading-relaxed text-gray-600">{t('trip_delete_confirm')}</p>
             <p className="mt-1 truncate text-[11px] text-gray-400">{tripTitle(deleteTarget, t('trip_untitled'))}</p>
@@ -825,7 +1194,8 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
       {/* 分享链接弹窗 */}
       {shareUrl ? (
         <div className="fixed inset-0 z-[1400] flex items-center justify-center bg-black/45 px-4" onMouseDown={(e) => { if (e.target === e.currentTarget) setShareUrl(''); }}>
-          <div role="dialog" aria-modal="true" aria-label={t('share_title')} className="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl">
+          <div role="dialog" aria-modal="true" aria-label={t('share_title')} className="tt-modal-panel relative rounded-2xl bg-white p-5 pt-8 shadow-2xl">
+            <ModalCloseButton onClose={() => setShareUrl('')} className="absolute end-3 top-3" />
             <h2 className="text-base font-semibold text-ink">🔗 {t('share_title')}</h2>
             <p className="mt-1 text-[11px] leading-relaxed text-gray-500">{t('share_hint')}</p>
             <input
@@ -843,6 +1213,18 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
           </div>
         </div>
       ) : null}
+
+      {/* 官方 POI 完整版（itemKey / 中文名 / 英文名 / type 决定 Klook 投放）；
+          自定义地点极简版（原文搜高德 + Klook，无百科） */}
+      <ItemModal
+        item={modalData?.item || null}
+        open={!!modalData}
+        onClose={() => setModalEntry(null)}
+        itemKey={modalData?.itemKey}
+        enName={modalData?.enName}
+        type={modalData?.type}
+        custom={modalData?.custom}
+      />
     </div>
   );
 }
@@ -878,7 +1260,7 @@ function PocketItem({ row, open, onToggle, onAdd, days, popRef }: { row: PocketR
 }
 
 function DayCard({
-  day, allItems, showCityTags, cityLabel, canRemoveDay, onMove, onRemove, onRemoveDay
+  day, allItems, showCityTags, cityLabel, canRemoveDay, onMove, onRemove, onRemoveDay, onOpenPoi
 }: {
   day: TripDay;
   allItems: Record<string, Poi[]>;
@@ -888,6 +1270,8 @@ function DayCard({
   onMove: (key: string, dir: -1 | 1) => void;
   onRemove: (key: string) => void;
   onRemoveDay: () => void;
+  /** 官方 POI 与自定义地点会回调（交通节点不会），把整个条目交给主组件 */
+  onOpenPoi: (entry: TripEntry) => void;
 }) {
   const t = useTranslations();
 
@@ -960,13 +1344,39 @@ function DayCard({
             const label = special ? entry.customName : poi?.name || (isTripItem(entry) ? entry.customName : '') || key;
             const icon = special ? entry.icon || '✨' : TYPE_ICON[poi?.type || ''] || '📍';
             const poiCity = special ? null : cityOfKey(key);
+            // 官方 POI = 纯 itemKey 字符串，或 type==='poi' 的 itemKey 对象（带 › 箭头）。
+            // 自定义地点也能点开极简弹窗，且与官方 POI 同样带 › 箭头保持整行视觉一致；
+            // 交通节点完全不可点、不加箭头。
+            const isOfficialPoi = !special && key.startsWith('route_');
+            const isCustomPlace = isTripItem(entry) && entry.type === 'custom';
+            const isClickable = isOfficialPoi || isCustomPlace;
 
             return (
               <li
                 key={key}
-                // 自建条目没有 itemKey，整行不绑定任何打卡/景点详情弹窗
+                // 官方 POI 与自定义地点可点；交通节点保持无点击状态
                 data-no-checkin={special ? 'custom' : undefined}
-                className="flex items-center gap-2 rounded-lg border border-gray-100 bg-white ps-2 pe-12 py-2 sm:pe-2"
+                data-item-key={isOfficialPoi ? key : undefined}
+                data-custom-poi={isCustomPlace ? '1' : undefined}
+                onClick={isClickable ? () => onOpenPoi(entry) : undefined}
+                onKeyDown={
+                  isClickable
+                    ? (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onOpenPoi(entry);
+                        }
+                      }
+                    : undefined
+                }
+                role={isClickable ? 'button' : undefined}
+                tabIndex={isClickable ? 0 : undefined}
+                aria-label={isClickable ? label : undefined}
+                className={`group flex items-center gap-2 rounded-lg border border-gray-100 bg-white ps-2 pe-12 py-2 sm:pe-2 ${
+                  isClickable
+                    ? 'cursor-pointer transition hover:bg-glaze/[0.045] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glaze/30'
+                    : ''
+                }`}
               >
                 <span aria-hidden="true" className="text-[13px] leading-none">{icon}</span>
                 {slotChip(slotOf(entry))}
@@ -974,6 +1384,10 @@ function DayCard({
                   <span className="shrink-0 rounded bg-glaze/8 px-1.5 py-0.5 text-[10px] font-medium text-glaze">{cityLabel(poiCity)}</span>
                 ) : null}
                 <span className="min-w-0 flex-1 truncate text-[13px] text-ink">{label}</span>
+                {/* 官方 POI 与自定义地点都可点，统一给右侧灰色小箭头；交通节点不加、不可点 */}
+                {isClickable ? (
+                  <span aria-hidden="true" className="shrink-0 text-base leading-none text-gray-300 transition group-hover:text-glaze/60">›</span>
+                ) : null}
                 <Controls index={i} total={display.length} onMove={(dir) => onMove(key, dir)} onRemove={() => onRemove(key)} />
               </li>
             );
@@ -987,7 +1401,8 @@ function DayCard({
 function Controls({ index, total, onMove, onRemove }: { index: number; total: number; onMove: (dir: -1 | 1) => void; onRemove: () => void }) {
   const t = useTranslations();
   return (
-    <div className="flex shrink-0 items-center gap-0.5">
+    // 移动 / 删除按钮不能冒泡触发整行的官方 POI 详情弹窗
+    <div className="flex shrink-0 items-center gap-0.5" onClick={(e) => e.stopPropagation()}>
       <IconBtn label={t('mytrip_move_up')} disabled={index === 0} onClick={() => onMove(-1)} path="M12 19V5M5 12l7-7 7 7" />
       <IconBtn label={t('mytrip_move_down')} disabled={index === total - 1} onClick={() => onMove(1)} path="M12 5v14M5 12l7 7 7-7" />
       <IconBtn label={t('mytrip_remove')} onClick={onRemove} path="M18 6 6 18M6 6l12 12" danger />
@@ -1002,3 +1417,19 @@ function IconBtn({ label, onClick, path, disabled, danger }: { label: string; on
     </button>
   );
 }
+
+/** kind → 图标（分组标题与「已完成」行共用，保证两处一致） */
+const TODO_ICON: Record<TodoKind, string> = {
+  hotel: '🏨',
+  transport: '🚄',
+  ticket: '🎫',
+  custom: '📝'
+};
+
+/** 待办分组：顺序 + 图标 + 标题 key */
+const TODO_GROUPS: { kind: TodoKind; icon: string; labelKey: string }[] = [
+  { kind: 'hotel', icon: '🏨', labelKey: 'todo_group_hotel' },
+  { kind: 'transport', icon: '🚄', labelKey: 'todo_group_transport' },
+  { kind: 'ticket', icon: '🎫', labelKey: 'todo_group_ticket' },
+  { kind: 'custom', icon: '📝', labelKey: 'todo_group_custom' }
+];

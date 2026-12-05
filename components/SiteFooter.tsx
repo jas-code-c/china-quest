@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import GuideButton from '@/components/GuideButton';
-import { HelpIcon, SendIcon } from '@/components/NavIcons';
+import { HelpIcon, SendIcon, TrophyIcon } from '@/components/NavIcons';
 import { FOOTER_LINK, NAV_ICON } from '@/components/navStyles';
 
 /**
@@ -39,15 +39,70 @@ export default function SiteFooter() {
           className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-black/5 pt-5"
         >
           <GuideButton variant="footer" />
+          <Link href={`/${locale}/check-in-challenge`} className={FOOTER_LINK}>
+            <TrophyIcon className={NAV_ICON} />
+            {t('nav_challenge')}
+          </Link>
           <Link href={`/${locale}/faq`} className={FOOTER_LINK}>
             <HelpIcon className={NAV_ICON} />
-            {t('faq_nav')}
+            {t('nav_travel_guides')}
           </Link>
           <Link href={`/${locale}/my-trip`} className={FOOTER_LINK}>
             <SendIcon className={NAV_ICON} />
             {t('nav_my_trip')}
           </Link>
         </nav>
+
+        {/* Resources：把藏在 FAQ 与独立页里的深度指南列全，页脚是最后的曝光兜底 */}
+        <div className="mx-auto mt-6 max-w-3xl border-t border-black/5 pt-5 text-center">
+          <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-400">
+            {t('footer_resources')}
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link href={`/${locale}/faq`} className={FOOTER_LINK}>
+              {t('nav_travel_guides')}
+            </Link>
+            <Link href={`/${locale}/hotel-guide`} className={FOOTER_LINK}>
+              {t('guides_hotels')}
+            </Link>
+            <Link href={`/${locale}/shopping-guide`} className={FOOTER_LINK}>
+              {t('guides_shopping')}
+            </Link>
+            <Link href={`/${locale}/how-it-works`} className={FOOTER_LINK}>
+              {t('hiw_title')}
+            </Link>
+          </div>
+        </div>
+
+        {/* 联盟披露：明确「不向用户收取额外费用」，消除「走联盟链接会更贵」的误解。
+            小号浅灰、居中；17 语种文案见 messages/*.json 的 footer_affiliate_note。 */}
+        <p className="mx-auto mt-5 max-w-3xl text-center text-xs leading-relaxed text-gray-400">
+          {t('footer_affiliate_note')}
+        </p>
+
+        {/* 版权 + 法务入口：联盟审核（Trip.com）与 GDPR/CCPA 合规要求必须有可点链接。
+            flex-wrap + justify-center 让 RTL 下同样居中；分隔点用 aria-hidden 避免被读屏念出来。 */}
+        <div className="mt-4 flex flex-col items-center gap-x-2 gap-y-1 text-center text-xs text-gray-400 sm:flex-row sm:flex-wrap sm:justify-center">
+          <span>{t('footer_copyright', { year: new Date().getFullYear() })}</span>
+          <span className="hidden sm:inline" aria-hidden="true">
+            ·
+          </span>
+          <Link
+            href={`/${locale}/privacy`}
+            className="transition hover:text-glaze hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glaze/30"
+          >
+            {t('footer_privacy')}
+          </Link>
+          <span className="hidden sm:inline" aria-hidden="true">
+            ·
+          </span>
+          <Link
+            href={`/${locale}/terms`}
+            className="transition hover:text-glaze hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glaze/30"
+          >
+            {t('footer_terms')}
+          </Link>
+        </div>
       </div>
     </footer>
   );

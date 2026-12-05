@@ -1,20 +1,29 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { getMessages } from 'next-intl/server';
 import routes from '@/data/routes';
 import i18n from '@/utils/i18n';
-import { geoLookup } from '@/lib/qweather';
+import { coordOfCity } from '@/data/cities';
 import { locales } from '@/lib/locales';
-import { OG_IMAGE, OG_LOCALE, SITE_NAME, metaDescription } from '@/lib/site';
+import { OG_IMAGE, OG_LOCALE, SITE_NAME, SITE_URL, metaDescription } from '@/lib/site';
+import { fillStats } from '@/lib/site-stats';
 import RouteDetailClient from '@/components/RouteDetailClient';
-import type { Route } from '@/components/types';
-import type { RouteSeed, Slot } from '@/lib/my-trips';
-
-const SLOTS: Slot[] = ['morning', 'noon', 'afternoon', 'evening'];
+import type { Route, RouteItem } from '@/components/types';
+import { toSeed } from '@/lib/route-seed';
 
 /**
- * 路线详情页的 SEO：100 城 × 17 语种，标题用「路线名 | China Quest」，
- * 描述取路线自带简介（压到 155 字以内），并给出 17 语种互链 + 分享卡。
+ * 路线详情页的 SEO：全量城市 × 17 语种，标题 = 城市 + 核心卖点 + 天数，
+ * 描述带城市名前缀（压到 155 字以内），并给出 17 语种互链 + 分享卡。
  */
+// 城市路线内容按天随数据版本更新，无需实时：预渲染后由 CDN 缓存 24h，
+// 避免 110 城 × 17 语种的每次请求都回源渲染（Fast Origin Transfer 主要来源）。
+export const revalidate = 86400;
+
+/** 110 城 × 17 语种全部预渲染，配合 revalidate 走 ISR；否则动态段仍会 no-store 回源 */
+export function generateStaticParams() {
+  const all = routes.getAllRoutes('en', []) as Route[];
+  return locales.flatMap((locale) => all.map((r) => ({ locale, id: r.id })));
+}
 export async function generateMetadata({
   params
 }: {
@@ -25,18 +34,28 @@ export async function generateMetadata({
   const route = routes.getRouteById(params.id, lang, []) as Route | null;
   if (!route) return {};
 
-  const description = metaDescription(route.desc || `${route.name} — ${route.city}`);
+  // 重点城市用 17 语 SEO 覆盖（seo_<id>_title/desc）；其余城市回退到「路线名 + 天数」。
+  // getMessages() 原生取值不走 next-intl 插值，{cities}/{routes} 占位符必须手动 fillStats()
+  // （与 layout 的 seo_home_desc 同一口径；规模数字唯一来源 lib/site-stats.ts，文案不写死）。
+  const messages = (await getMessages({ locale })) as Record<string, string>;
+  const seoTitle = fillStats(String(messages[`seo_${params.id}_title`] ?? '').trim());
+  const seoDesc = fillStats(String(messages[`seo_${params.id}_desc`] ?? '').trim());
+  const title = seoTitle || `${route.name} · ${i18n.fmt(lang, 'route_days', { n: route.days })} | ${SITE_NAME}`;
+  const description =
+    seoDesc ||
+    metaDescription(route.desc ? `${route.city}: ${route.desc}` : `${route.name} — ${route.city}`);
   const languages: Record<string, string> = { 'x-default': `/en/route/${params.id}` };
   for (const l of locales) languages[l] = `/${l}/route/${params.id}`;
 
   // 分享图走站内代理 /api/og/<cityId>：上游取不到城市实景时自动落回品牌图，
   // 抓取端不会因为第三方图床挂了而拿到空白卡片
+  // 代理出的图固定 1200×630，尺寸如实声明，各端不再自行猜测
   const ogImage = route.cityId
-    ? { url: `/api/og/${route.cityId}`, alt: `${route.name} — ${SITE_NAME}` }
+    ? { url: `/api/og/${route.cityId}`, width: 1200, height: 630, alt: `${route.name} — ${SITE_NAME}` }
     : OG_IMAGE;
 
   return {
-    title: `${route.name} | ${SITE_NAME}`,
+    title,
     description,
     alternates: {
       canonical: `/${locale}/route/${params.id}`,
@@ -47,66 +66,16 @@ export async function generateMetadata({
       siteName: SITE_NAME,
       locale: OG_LOCALE[locale] || 'en_US',
       url: `/${locale}/route/${params.id}`,
-      title: route.name,
+      title,
       description,
       images: [ogImage]
     },
     twitter: {
       card: 'summary_large_image',
-      title: route.name,
+      title,
       description,
       images: [ogImage.url]
     }
-  };
-}
-
-function asSlot(v: unknown): Slot | undefined {
-  return typeof v === 'string' && (SLOTS as string[]).includes(v) ? (v as Slot) : undefined;
-}
-
-/**
- * 把官方路线压成「个人行程种子」：只保留 day / itemKey / slot。
- * 这样客户端不用碰 170KB 的路线数据，深拷贝也只发生在这份精简结构上。
- */
-function toSeed(route: Route): RouteSeed {
-  const byDay = new Map<number, Array<{ key: string; slot?: Slot }>>();
-
-  // 有分时段计划：按 daysPlan 的顺序取，slot 用 slot.key（morning/noon/afternoon/evening）
-  if (route.hasDayPlan && route.daysPlan?.length) {
-    for (const d of route.daysPlan) {
-      const list = byDay.get(d.day) || [];
-      for (const slot of d.slots) {
-        const s = asSlot(slot.key) || asSlot(slot.items[0]?.slot);
-        for (const item of slot.items) {
-          const key = item.itemKey || item.key;
-          if (key) list.push({ key, ...(s ? { slot: s } : {}) });
-        }
-      }
-      byDay.set(d.day, list);
-    }
-  }
-
-  // 没有 daysPlan（按类型分组的路线）：用 item 自带 day / slot
-  if (!byDay.size) {
-    for (const g of route.groups) {
-      for (const item of g.items) {
-        const day = Number(item.day) || 1;
-        const list = byDay.get(day) || [];
-        const key = item.itemKey || item.key;
-        const s = asSlot(item.slot);
-        if (key) list.push({ key, ...(s ? { slot: s } : {}) });
-        byDay.set(day, list);
-      }
-    }
-  }
-
-  return {
-    routeId: route.id,
-    title: route.name,
-    cityId: route.cityId,
-    days: [...byDay.entries()]
-      .sort((a, b) => a[0] - b[0])
-      .map(([day, items]) => ({ day, items }))
   };
 }
 
@@ -115,14 +84,98 @@ export default async function RoutePage({ params }: { params: { locale: string; 
   const route = routes.getRouteById(params.id, lang, []) as Route | null;
   if (!route) notFound();
 
-  let coord: [number, number] | null = null;
-  try {
-    const zhCity = i18n.t('zh', route.cityKey);
-    const g = await geoLookup(zhCity);
-    if (g) coord = [g.lat, g.lon];
-  } catch (e) {
-    coord = null;
+  // 静态经纬度：直接从 data/cities.js 预置坐标读取（[lat, lng]），
+  // 不再运行时请求和风 GeoAPI —— 坐标本就是静态数据，SSR 每页白跑一次 GeoAPI 纯属浪费。
+  const coord = coordOfCity(route.cityId) as [number, number] | null;
+
+  // Klook 搜索必须用英文名（法语/日语的 POI 名在 Klook 站内基本搜不到）。
+  // 在服务端一次性查好「key → 英文名」随 props 下发，避免把 17 份词库塞进客户端。
+  const enNames: Record<string, string> = {};
+  const enRoute = routes.getRouteById(params.id, 'en', []) as Route | null;
+  const collect = (items: RouteItem[]) => {
+    for (const it of items) if (it.key && it.name) enNames[it.key] = it.name;
+  };
+  if (enRoute?.hasDayPlan && enRoute.daysPlan) {
+    enRoute.daysPlan.forEach((d) => d.slots.forEach((s) => collect(s.items)));
+  } else {
+    enRoute?.groups.forEach((g) => collect(g.items));
   }
 
-  return <RouteDetailClient route={route} coord={coord} locale={params.locale} tripSeed={toSeed(route)} />;
+  // 结构化数据：让 Google 识别这是旅游目的地，争取搜索结果富文本卡片。
+  // < 统一转义成 \u003c，防止路线简介里出现 </script> 打断脚本标签。
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'TouristDestination',
+    name: route.city || route.name,
+    description: route.desc || `${route.name} — ${route.city}`,
+    url: `${SITE_URL}/${params.locale}/route/${params.id}`,
+    image: route.cityId ? [`${SITE_URL}/api/og/${route.cityId}`] : [`${SITE_URL}/og.png`],
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: route.city || route.name,
+      addressCountry: 'CN'
+    },
+    ...(coord
+      ? {
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: coord[0],
+            longitude: coord[1]
+          }
+        }
+      : {})
+  };
+
+  // 特色咖啡馆结构化数据：CafeOrCoffeeShop（每家一条，@graph 聚合），
+  // 供 Google 富文本与 AI 引擎识别「某城市值得去的本地咖啡馆」。
+  // 与上面 TouristDestination 并列输出，同样把 < 转义成 \u003c。
+  const coffeeSpots = route.coffeeSpots || [];
+  const coffeeJsonLd =
+    coffeeSpots.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': coffeeSpots.map((spot) => ({
+            '@type': 'CafeOrCoffeeShop',
+            name: spot.name,
+            ...(spot.desc ? { description: spot.desc } : {}),
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: route.city || route.name,
+              addressCountry: 'CN'
+            },
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: spot.lat,
+              longitude: spot.lng
+            },
+            ...(route.cityId
+              ? { image: [`${SITE_URL}/api/og/${route.cityId}`] }
+              : {}),
+            url: spot.amapUrl
+          }))
+        }
+      : null;
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
+      {coffeeJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(coffeeJsonLd).replace(/</g, '\\u003c') }}
+        />
+      ) : null}
+      <RouteDetailClient
+        route={route}
+        coord={coord}
+        locale={params.locale}
+        tripSeed={toSeed(route)}
+        enNames={enNames}
+        enCity={enRoute?.city || route.city}
+      />
+    </>
+  );
 }

@@ -363,7 +363,7 @@ export default function HomeClient({
                   </div>
 
                   <div className="mt-2 flex items-center justify-between">
-                    <WeatherCard cityId={r.cityId} lang={locale} cityName={r.city} />
+                    <WeatherCard cityId={r.cityId} cityName={r.city} />
                     <span className="text-xs text-gray-400">
                       {checkedCount}/{r.total}
                     </span>

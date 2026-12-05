@@ -1,0 +1,10 @@
+{
+  "name": "getUserLevels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "行迹记录 Web 版：按 openids 聚合打卡等级分（管理员权限读 web_checkins，只返回 { openid: totalScore }）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.9.0"
+  }
+}

@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import ModalCloseButton from './ModalCloseButton';
+import EstimatedBudget from './EstimatedBudget';
+import { estimateBudgetFromAI } from '@/lib/budget';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import ReactMarkdown from 'react-markdown';
@@ -275,7 +278,7 @@ export default function AIChatWidget() {
 
         // 解析结果里真正出现的城市（parse 已过滤掉 routeId 这类上下文城市）
         const parsedCities: string[] = Array.isArray(data.cities)
-          ? data.cities.filter((c: any) => typeof c === 'string' && c)
+          ? [...new Set<string>(data.cities.filter((c: any) => typeof c === 'string' && c))]
           : [];
         const homeCity = parsedCities[0] || primary || 'bj';
 
@@ -378,16 +381,7 @@ export default function AIChatWidget() {
           >
             {t('ai_clear')}
           </button>
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            aria-label={t('ai_clear')}
-            className="rounded-lg p-1.5 text-gray-400 transition hover:bg-gray-100 hover:text-ink"
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
-          </button>
+          <ModalCloseButton onClose={() => setOpen(false)} className="-me-1 shrink-0" />
         </div>
       </div>
 
@@ -453,6 +447,14 @@ export default function AIChatWidget() {
                     <div className="tt-md max-w-none text-[13px] leading-relaxed text-ink">
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
                     </div>
+                  ) : null}
+
+                  {/* 费用预估：AI 规划结果同样展示三档；多城时 msgCityIds 决定跨城次数 C */}
+                  {m.state === 'done' && m.content.trim() ? (
+                    <EstimatedBudget
+                      estimate={estimateBudgetFromAI(m.content, msgCityIds[i] || (routeId ? [routeId] : []))}
+                      className="mt-2.5 !p-3 sm:!p-3"
+                    />
                   ) : null}
 
                   {m.state === 'aborted' ? (

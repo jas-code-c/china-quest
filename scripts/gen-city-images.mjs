@@ -63,7 +63,7 @@ const QUERIES = {
   kashi: 'Id Kah Mosque Kashgar',
   yili: 'Narati grassland Ili',
   leshan: 'Leshan Giant Buddha',
-  emeishan: 'Mount Emei',
+  taiyuan: 'Jinci Temple',
   taian: 'Mount Tai',
   qufu: 'Temple of Confucius Qufu',
   datong: 'Yungang Grottoes',

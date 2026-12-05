@@ -1,0 +1,787 @@
+[
+ {
+  "i": 1,
+  "en": "Jining",
+  "zh": "济宁",
+  "keys": [
+   "route_jining_city"
+  ]
+ },
+ {
+  "i": 2,
+  "en": "Jining · Land of Confucius & Mencius",
+  "zh": "济宁 · 孔孟故里",
+  "keys": [
+   "route_jining_name"
+  ]
+ },
+ {
+  "i": 3,
+  "en": "Confucian temples, Weishan Lake and Liangshan, home of the Water Margin.",
+  "zh": "孔庙孔林与微山湖、水泊梁山，儒家文化与水浒故里。",
+  "keys": [
+   "route_jining_desc"
+  ]
+ },
+ {
+  "i": 4,
+  "en": "Three Confucian Sites",
+  "zh": "三孔（孔庙孔府孔林）",
+  "keys": [
+   "route_jining_attr_1"
+  ]
+ },
+ {
+  "i": 5,
+  "en": "Confucian family cuisine",
+  "zh": "孔府菜",
+  "keys": [
+   "route_jining_food_1"
+  ]
+ },
+ {
+  "i": 6,
+  "en": "Weishan Lake",
+  "zh": "微山湖",
+  "keys": [
+   "route_jining_attr_2"
+  ]
+ },
+ {
+  "i": 7,
+  "en": "Jining braised pork rice",
+  "zh": "济宁甏肉干饭",
+  "keys": [
+   "route_jining_food_2"
+  ]
+ },
+ {
+  "i": 8,
+  "en": "Liangshan",
+  "zh": "水泊梁山",
+  "keys": [
+   "route_jining_attr_3"
+  ]
+ },
+ {
+  "i": 9,
+  "en": "Nishan Sacred Land",
+  "zh": "尼山圣境",
+  "keys": [
+   "route_jining_attr_4"
+  ]
+ },
+ {
+  "i": 10,
+  "en": "Confucius memorial music and dance",
+  "zh": "祭孔乐舞",
+  "keys": [
+   "route_jining_cul_1"
+  ]
+ },
+ {
+  "i": 11,
+  "en": "Confucian mansion pastries",
+  "zh": "孔府糕点",
+  "keys": [
+   "route_jining_food_3"
+  ]
+ },
+ {
+  "i": 12,
+  "en": "Kaimu wood carvings",
+  "zh": "楷雕工艺品",
+  "keys": [
+   "route_jining_shop_1"
+  ]
+ },
+ {
+  "i": 13,
+  "en": "Jinzhong",
+  "zh": "晋中",
+  "keys": [
+   "route_jinzhong_city"
+  ]
+ },
+ {
+  "i": 14,
+  "en": "Jinzhong · Jin Merchant Cities",
+  "zh": "晋中 · 晋商古城",
+  "keys": [
+   "route_jinzhong_name"
+  ]
+ },
+ {
+  "i": 15,
+  "en": "Pingyao old town, Qiao family mansion and Mianshan, the Jin merchant legacy.",
+  "zh": "平遥古城与乔家大院、绵山，晋商票号与明清古建。",
+  "keys": [
+   "route_jinzhong_desc"
+  ]
+ },
+ {
+  "i": 16,
+  "en": "Pingyao Ancient City",
+  "zh": "平遥古城",
+  "keys": [
+   "route_jinzhong_attr_1"
+  ]
+ },
+ {
+  "i": 17,
+  "en": "Pingyao beef",
+  "zh": "平遥牛肉",
+  "keys": [
+   "route_jinzhong_food_1"
+  ]
+ },
+ {
+  "i": 18,
+  "en": "Qiao Family Mansion",
+  "zh": "乔家大院",
+  "keys": [
+   "route_jinzhong_attr_2"
+  ]
+ },
+ {
+  "i": 19,
+  "en": "Kaolaolao noodles",
+  "zh": "栲栳栳",
+  "keys": [
+   "route_jinzhong_food_2"
+  ]
+ },
+ {
+  "i": 20,
+  "en": "Mianshan Mountain",
+  "zh": "绵山",
+  "keys": [
+   "route_jinzhong_attr_3"
+  ]
+ },
+ {
+  "i": 21,
+  "en": "Shuanglin Temple",
+  "zh": "双林寺",
+  "keys": [
+   "route_jinzhong_attr_4"
+  ]
+ },
+ {
+  "i": 22,
+  "en": "\"See Pingyao Again\" theatre",
+  "zh": "又见平遥情境剧",
+  "keys": [
+   "route_jinzhong_cul_1"
+  ]
+ },
+ {
+  "i": 23,
+  "en": "Pingyao wantuo noodles",
+  "zh": "平遥碗托",
+  "keys": [
+   "route_jinzhong_food_3"
+  ]
+ },
+ {
+  "i": 24,
+  "en": "Pingyao lacquerware",
+  "zh": "平遥推光漆器",
+  "keys": [
+   "route_jinzhong_shop_1"
+  ]
+ },
+ {
+  "i": 25,
+  "en": "Xinzhou",
+  "zh": "忻州",
+  "keys": [
+   "route_xinzhou_city"
+  ]
+ },
+ {
+  "i": 26,
+  "en": "Xinzhou · Mount Wutai Sanctuary",
+  "zh": "忻州 · 五台圣境",
+  "keys": [
+   "route_xinzhou_name"
+  ]
+ },
+ {
+  "i": 27,
+  "en": "Mount Wutai, Yanmen Pass and Luya Mountain: Buddhist peaks and frontier gates.",
+  "zh": "五台山与雁门关、芦芽山，佛教名山与边塞雄关。",
+  "keys": [
+   "route_xinzhou_desc"
+  ]
+ },
+ {
+  "i": 28,
+  "en": "Xiantong Temple",
+  "zh": "五台山显通寺",
+  "keys": [
+   "route_xinzhou_attr_1"
+  ]
+ },
+ {
+  "i": 29,
+  "en": "Mushroom vegetarian",
+  "zh": "台蘑素斋",
+  "keys": [
+   "route_xinzhou_food_1"
+  ]
+ },
+ {
+  "i": 30,
+  "en": "Yanmen Pass",
+  "zh": "雁门关",
+  "keys": [
+   "route_xinzhou_attr_2"
+  ]
+ },
+ {
+  "i": 31,
+  "en": "Xinzhou oat noodles",
+  "zh": "忻州莜面",
+  "keys": [
+   "route_xinzhou_food_2"
+  ]
+ },
+ {
+  "i": 32,
+  "en": "Luya Mountain",
+  "zh": "芦芽山",
+  "keys": [
+   "route_xinzhou_attr_3"
+  ]
+ },
+ {
+  "i": 33,
+  "en": "Pusa Ding",
+  "zh": "菩萨顶",
+  "keys": [
+   "route_xinzhou_attr_4"
+  ]
+ },
+ {
+  "i": 34,
+  "en": "Wutai Buddhist music",
+  "zh": "五台山佛乐",
+  "keys": [
+   "route_xinzhou_cul_1"
+  ]
+ },
+ {
+  "i": 35,
+  "en": "Daixian braised fish",
+  "zh": "代县熬鱼",
+  "keys": [
+   "route_xinzhou_food_3"
+  ]
+ },
+ {
+  "i": 36,
+  "en": "Dried Tai mushrooms",
+  "zh": "台蘑干货",
+  "keys": [
+   "route_xinzhou_shop_1"
+  ]
+ },
+ {
+  "i": 37,
+  "en": "Nanping",
+  "zh": "南平",
+  "keys": [
+   "route_nanping_city"
+  ]
+ },
+ {
+  "i": 38,
+  "en": "Nanping · Wuyi Landscapes",
+  "zh": "南平 · 武夷山水",
+  "keys": [
+   "route_nanping_name"
+  ]
+ },
+ {
+  "i": 39,
+  "en": "Wuyi Nine-Bend River, Xiamei village and Heping old town, Danxia cliffs and rock tea.",
+  "zh": "武夷山九曲溪与下梅古村、和平古镇，丹霞山水与岩茶。",
+  "keys": [
+   "route_nanping_desc"
+  ]
+ },
+ {
+  "i": 40,
+  "en": "Nine-Bend River",
+  "zh": "九曲溪",
+  "keys": [
+   "route_nanping_attr_1"
+  ]
+ },
+ {
+  "i": 41,
+  "en": "Wuyi rock tea",
+  "zh": "武夷岩茶",
+  "keys": [
+   "route_nanping_food_1",
+   "route_nanping_shop_1"
+  ]
+ },
+ {
+  "i": 42,
+  "en": "Tianyou Peak",
+  "zh": "天游峰",
+  "keys": [
+   "route_nanping_attr_2"
+  ]
+ },
+ {
+  "i": 43,
+  "en": "Nanping smoked goose",
+  "zh": "南平熏鹅",
+  "keys": [
+   "route_nanping_food_2"
+  ]
+ },
+ {
+  "i": 44,
+  "en": "Xiamei ancient village",
+  "zh": "下梅古村",
+  "keys": [
+   "route_nanping_attr_3"
+  ]
+ },
+ {
+  "i": 45,
+  "en": "Da Hong Pao scenic area",
+  "zh": "大红袍景区",
+  "keys": [
+   "route_nanping_attr_4"
+  ]
+ },
+ {
+  "i": 46,
+  "en": "Wuyi tea ceremony",
+  "zh": "武夷茶艺",
+  "keys": [
+   "route_nanping_cul_1"
+  ]
+ },
+ {
+  "i": 47,
+  "en": "Wuyi dried bamboo shoots",
+  "zh": "武夷笋干",
+  "keys": [
+   "route_nanping_food_3"
+  ]
+ },
+ {
+  "i": 48,
+  "en": "Baoshan",
+  "zh": "保山",
+  "keys": [
+   "route_baoshan_city"
+  ]
+ },
+ {
+  "i": 49,
+  "en": "Baoshan · Volcanoes & Hot Springs",
+  "zh": "保山 · 火山热海",
+  "keys": [
+   "route_baoshan_name"
+  ]
+ },
+ {
+  "i": 50,
+  "en": "Tengchong volcanoes, Heshun old town and Gaoligong Mountains on the frontier.",
+  "zh": "腾冲火山热海与和顺古镇、高黎贡山，边地侨乡与地热奇观。",
+  "keys": [
+   "route_baoshan_desc"
+  ]
+ },
+ {
+  "i": 51,
+  "en": "Hot Sea",
+  "zh": "热海",
+  "keys": [
+   "route_baoshan_attr_1"
+  ]
+ },
+ {
+  "i": 52,
+  "en": "Dajiujia",
+  "zh": "大救驾",
+  "keys": [
+   "route_baoshan_food_1"
+  ]
+ },
+ {
+  "i": 53,
+  "en": "Heshun old town",
+  "zh": "和顺古镇",
+  "keys": [
+   "route_baoshan_attr_2"
+  ]
+ },
+ {
+  "i": 54,
+  "en": "Ersi noodles",
+  "zh": "腾冲饵丝",
+  "keys": [
+   "route_baoshan_food_2"
+  ]
+ },
+ {
+  "i": 55,
+  "en": "Volcano Geopark",
+  "zh": "火山地质公园",
+  "keys": [
+   "route_baoshan_attr_3"
+  ]
+ },
+ {
+  "i": 56,
+  "en": "Ginkgo Village",
+  "zh": "银杏村",
+  "keys": [
+   "route_baoshan_attr_4"
+  ]
+ },
+ {
+  "i": 57,
+  "en": "Tengchong shadow puppetry",
+  "zh": "腾冲皮影戏",
+  "keys": [
+   "route_baoshan_cul_1"
+  ]
+ },
+ {
+  "i": 58,
+  "en": "Tengchong clay-pot stew",
+  "zh": "腾冲土锅子",
+  "keys": [
+   "route_baoshan_food_3"
+  ]
+ },
+ {
+  "i": 59,
+  "en": "Tengchong jade",
+  "zh": "腾冲翡翠",
+  "keys": [
+   "route_baoshan_shop_1"
+  ]
+ },
+ {
+  "i": 60,
+  "en": "Qiandongnan",
+  "zh": "黔东南",
+  "keys": [
+   "route_qiandongnan_city"
+  ]
+ },
+ {
+  "i": 61,
+  "en": "Qiandongnan · Miao & Dong Culture",
+  "zh": "黔东南 · 苗侗风情",
+  "keys": [
+   "route_qiandongnan_name"
+  ]
+ },
+ {
+  "i": 62,
+  "en": "Xijiang Miao village, Zhenyuan and Zhaoxing Dong villages, silverwork and feasts.",
+  "zh": "西江千户苗寨、镇远古镇与肇兴侗寨，苗侗村寨与银饰长桌宴。",
+  "keys": [
+   "route_qiandongnan_desc"
+  ]
+ },
+ {
+  "i": 63,
+  "en": "Xijiang Miao Village",
+  "zh": "西江千户苗寨",
+  "keys": [
+   "route_qiandongnan_attr_1"
+  ]
+ },
+ {
+  "i": 64,
+  "en": "Sour soup fish",
+  "zh": "酸汤鱼",
+  "keys": [
+   "route_qiandongnan_food_1"
+  ]
+ },
+ {
+  "i": 65,
+  "en": "Zhenyuan ancient town",
+  "zh": "镇远古镇",
+  "keys": [
+   "route_qiandongnan_attr_2"
+  ]
+ },
+ {
+  "i": 66,
+  "en": "Long-table feast",
+  "zh": "苗族长桌宴",
+  "keys": [
+   "route_qiandongnan_food_2"
+  ]
+ },
+ {
+  "i": 67,
+  "en": "Zhaoxing Dong village",
+  "zh": "肇兴侗寨",
+  "keys": [
+   "route_qiandongnan_attr_3"
+  ]
+ },
+ {
+  "i": 68,
+  "en": "Yuntai Mountain",
+  "zh": "云台山",
+  "keys": [
+   "route_qiandongnan_attr_4"
+  ]
+ },
+ {
+  "i": 69,
+  "en": "Miao silver forging",
+  "zh": "苗族银饰锻造",
+  "keys": [
+   "route_qiandongnan_cul_1"
+  ]
+ },
+ {
+  "i": 70,
+  "en": "Dong pickled fish",
+  "zh": "侗家腌鱼",
+  "keys": [
+   "route_qiandongnan_food_3"
+  ]
+ },
+ {
+  "i": 71,
+  "en": "Miao embroidery",
+  "zh": "苗族刺绣",
+  "keys": [
+   "route_qiandongnan_shop_1"
+  ]
+ },
+ {
+  "i": 72,
+  "en": "Weifang",
+  "zh": "潍坊",
+  "keys": [
+   "route_weifang_city"
+  ]
+ },
+ {
+  "i": 73,
+  "en": "Weifang · Kite Capital",
+  "zh": "潍坊 · 风筝之都",
+  "keys": [
+   "route_weifang_name"
+  ]
+ },
+ {
+  "i": 74,
+  "en": "The world kite capital, Yangjiabu woodprints and Qingzhou old town.",
+  "zh": "世界风筝都，杨家埠年画与青州古城，风筝飞满天。",
+  "keys": [
+   "route_weifang_desc"
+  ]
+ },
+ {
+  "i": 75,
+  "en": "Yangjiabu Folk Art Park",
+  "zh": "杨家埠民间艺术大观园",
+  "keys": [
+   "route_weifang_attr_1"
+  ]
+ },
+ {
+  "i": 76,
+  "en": "Weifang meat huoshao",
+  "zh": "潍坊肉火烧",
+  "keys": [
+   "route_weifang_food_1"
+  ]
+ },
+ {
+  "i": 77,
+  "en": "Qingzhou Ancient City",
+  "zh": "青州古城",
+  "keys": [
+   "route_weifang_attr_2"
+  ]
+ },
+ {
+  "i": 78,
+  "en": "Weixian radish",
+  "zh": "潍县萝卜",
+  "keys": [
+   "route_weifang_food_2"
+  ]
+ },
+ {
+  "i": 79,
+  "en": "Shihu Garden",
+  "zh": "十笏园",
+  "keys": [
+   "route_weifang_attr_3"
+  ]
+ },
+ {
+  "i": 80,
+  "en": "Yishan Mountain",
+  "zh": "沂山",
+  "keys": [
+   "route_weifang_attr_4"
+  ]
+ },
+ {
+  "i": 81,
+  "en": "Weifang kite making",
+  "zh": "潍坊风筝制作",
+  "keys": [
+   "route_weifang_cul_1"
+  ]
+ },
+ {
+  "i": 82,
+  "en": "Weifang gangzitou bread",
+  "zh": "潍坊杠子头火烧",
+  "keys": [
+   "route_weifang_food_3"
+  ]
+ },
+ {
+  "i": 83,
+  "en": "Yangjiabu woodblock print",
+  "zh": "杨家埠木版年画",
+  "keys": [
+   "route_weifang_shop_1"
+  ]
+ },
+ {
+  "i": 84,
+  "en": "Yibin",
+  "zh": "宜宾",
+  "keys": [
+   "route_yibin_city"
+  ]
+ },
+ {
+  "i": 85,
+  "en": "Yibin · Bamboo Sea & Wine Capital",
+  "zh": "宜宾 · 竹海酒都",
+  "keys": [
+   "route_yibin_name"
+  ]
+ },
+ {
+  "i": 86,
+  "en": "Southern Sichuan bamboo sea, Wuliangye liquor town and the first city on the Yangtze.",
+  "zh": "蜀南竹海与五粮液酒都，长江首城与燃面飘香。",
+  "keys": [
+   "route_yibin_desc"
+  ]
+ },
+ {
+  "i": 87,
+  "en": "Southern Sichuan Bamboo Sea",
+  "zh": "蜀南竹海",
+  "keys": [
+   "route_yibin_attr_1"
+  ]
+ },
+ {
+  "i": 88,
+  "en": "Yibin ranmian noodles",
+  "zh": "宜宾燃面",
+  "keys": [
+   "route_yibin_food_1"
+  ]
+ },
+ {
+  "i": 89,
+  "en": "Lizhuang Ancient Town",
+  "zh": "李庄古镇",
+  "keys": [
+   "route_yibin_attr_2"
+  ]
+ },
+ {
+  "i": 90,
+  "en": "Wuliangye liquor",
+  "zh": "五粮液",
+  "keys": [
+   "route_yibin_food_2"
+  ]
+ },
+ {
+  "i": 91,
+  "en": "Xingwen Stone Sea",
+  "zh": "兴文石海",
+  "keys": [
+   "route_yibin_attr_3"
+  ]
+ },
+ {
+  "i": 92,
+  "en": "Bamboo Sea Viewing Tower",
+  "zh": "蜀南竹海观海楼",
+  "keys": [
+   "route_yibin_attr_4"
+  ]
+ },
+ {
+  "i": 93,
+  "en": "Wuliangye liquor culture",
+  "zh": "五粮液酒文化",
+  "keys": [
+   "route_yibin_cul_1"
+  ]
+ },
+ {
+  "i": 94,
+  "en": "Yibin pickled greens",
+  "zh": "宜宾芽菜",
+  "keys": [
+   "route_yibin_food_3"
+  ]
+ },
+ {
+  "i": 95,
+  "en": "Yibin bamboo crafts",
+  "zh": "宜宾竹工艺品",
+  "keys": [
+   "route_yibin_shop_1"
+  ]
+ },
+ {
+  "i": 96,
+  "en": "Zitui steamed bun",
+  "zh": "子推馍",
+  "keys": [
+   "route_jinzhong_food_4"
+  ]
+ },
+ {
+  "i": 97,
+  "en": "Nanyang Ancient Town",
+  "zh": "南阳古镇",
+  "keys": [
+   "route_jining_attr_5"
+  ]
+ },
+ {
+  "i": 98,
+  "en": "Shanhua Temple",
+  "zh": "善化寺",
+  "keys": [
+   "route_datong_attr_5"
+  ]
+ }
+]

@@ -185,6 +185,8 @@ export default function ChinaFootprintMap({ lit, cityMeta, cityProgress, locale 
 
   return (
     <div
+      role="region"
+      aria-label={t('footprint_title')}
       className="overflow-hidden rounded-xl"
       // 固定高度：Leaflet 必须有确定高度的容器，否则不渲染
       // 460px：中国全图（含南海诸岛）比例接近方形，太扁的容器会让地图被迫缩到 zoom 3

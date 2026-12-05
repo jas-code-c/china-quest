@@ -25,29 +25,8 @@ const packs = {
 
 const DEFAULT_LANG = 'en' // 面向外国游客，默认英文兜底
 
-// group 用于下拉框分组：common 常用 / asia 东亚东南亚 / europe 欧洲 / other 其他
-const LANG_LIST = [
-  { code: 'zh', short: '中', native: '简体中文', rtl: false, group: 'common' },
-  { code: 'en', short: 'EN', native: 'English', rtl: false, group: 'common' },
-  { code: 'ja', short: 'JA', native: '日本語', rtl: false, group: 'asia' },
-  { code: 'ko', short: 'KO', native: '한국어', rtl: false, group: 'asia' },
-  { code: 'th', short: 'TH', native: 'ไทย', rtl: false, group: 'asia' },
-  { code: 'vi', short: 'VI', native: 'Tiếng Việt', rtl: false, group: 'asia' },
-  { code: 'id', short: 'ID', native: 'Bahasa Indonesia', rtl: false, group: 'asia' },
-  { code: 'ms', short: 'MS', native: 'Bahasa Melayu', rtl: false, group: 'asia' },
-  { code: 'fr', short: 'FR', native: 'Français', rtl: false, group: 'europe' },
-  { code: 'de', short: 'DE', native: 'Deutsch', rtl: false, group: 'europe' },
-  { code: 'es', short: 'ES', native: 'Español', rtl: false, group: 'europe' },
-  { code: 'it', short: 'IT', native: 'Italiano', rtl: false, group: 'europe' },
-  { code: 'pt', short: 'PT', native: 'Português', rtl: false, group: 'europe' },
-  { code: 'nl', short: 'NL', native: 'Nederlands', rtl: false, group: 'europe' },
-  { code: 'ru', short: 'RU', native: 'Русский', rtl: false, group: 'europe' },
-  { code: 'ar', short: 'AR', native: 'العربية', rtl: true, group: 'other' },
-  { code: 'tr', short: 'TR', native: 'Türkçe', rtl: false, group: 'other' }
-]
-
-// 分组顺序（下拉框按此顺序渲染 optgroup）
-const LANG_GROUPS = ['common', 'asia', 'europe', 'other']
+// 语种元数据统一放在 data/lang-list.js（纯常量，避免客户端 import 时把词库一起打进 bundle）
+const { LANG_LIST, LANG_GROUPS } = require('../data/lang-list.js')
 
 function normalize(lang) {
   const hit = LANG_LIST.some(function (m) { return m.code === lang })

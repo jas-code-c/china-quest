@@ -15,13 +15,14 @@
 // 组件侧通过 useCheckins() 在 useEffect 中读取，避免 hydration mismatch。
 import { useEffect, useState } from 'react';
 import { getCachedUser, getDB, isCloudBaseConfigured, useAuthUser } from './cloudbase';
+import { mergeCheckins, pendingCheckinUploads, type Tombstones } from './merge';
 
 const KEY = 'travel_trace_checkins';
 const EVENT = 'tt-checkin-change';
 const COLLECTION = 'web_checkins';
 
-/** 云端同步的 flush 标记：同一会话只做一次「本地存量上传」 */
-const PUSHED_FLAG = 'tt_checkins_pushed';
+/** 删除墓碑：itemKey → 删除时间（ms）。防止「本地删了、云端又合并回来」 */
+const TOMB_KEY = 'tt_checkin_tombstones';
 
 /** 云端请求超时（ms）：超时即视为失败，退回本地 */
 const CLOUD_TIMEOUT = 6000;
@@ -39,6 +40,50 @@ interface ToggleInput {
   type: string;
 }
 
+// ---------------- 城市归一化迁移（2026-11）----------------
+// 阳朔并入桂林、神农架并入十堰、6 个县级市改名为地级市后，
+// 老用户本地/云端打卡里的旧 itemKey / routeId 会失效。读取时按下表即时迁移，
+// 保证用户足迹不丢失（后续 write 会持久化成新 key）。
+const CITY_ALIAS: Record<string, string> = {
+  yangshuo: 'guilin',
+  shennongjia: 'shiyan',
+  qufu: 'jining', pingyao: 'jinzhong', wutaishan: 'xinzhou',
+  wuyishan: 'nanping', tengchong: 'baoshan', kaili: 'qiandongnan'
+};
+// 逐条目精确映射（旧 itemKey → 新 itemKey）；未列出的旧 key 走前缀兜底（见 migrateCheckin）
+const ITEM_ALIAS: Record<string, string> = {
+  // 阳朔 → 桂林（西街与桂林 attr_2「阳朔西街」重复，指向同一条）
+  route_yangshuo_attr_1: 'route_guilin_attr_6', // 遇龙河
+  route_yangshuo_attr_2: 'route_guilin_attr_7', // 十里画廊
+  route_yangshuo_attr_3: 'route_guilin_attr_2', // 西街 → 桂林阳朔西街
+  route_yangshuo_attr_4: 'route_guilin_attr_8', // 月亮山
+  // 神农架 → 十堰
+  route_shennongjia_attr_1: 'route_shiyan_attr_5',
+  route_shennongjia_attr_2: 'route_shiyan_attr_6',
+  route_shennongjia_attr_3: 'route_shiyan_attr_7',
+  route_shennongjia_attr_4: 'route_shiyan_attr_8',
+  route_shennongjia_food_1: 'route_shiyan_food_4',
+  route_shennongjia_food_3: 'route_shiyan_food_5',
+  route_shennongjia_cul_1: 'route_shiyan_cul_2',
+  route_shennongjia_shop_1: 'route_shiyan_shop_2'
+};
+
+/** 迁移单条打卡的 itemKey 与 routeId（cityId）。纯函数。 */
+export function migrateCheckin(c: Checkin): Checkin {
+  const oldKey = String(c.itemKey || '');
+  let itemKey = ITEM_ALIAS[oldKey];
+  if (!itemKey) {
+    // 改名的 6 城：仅替换 cityId 前缀，后缀沿用（新城市条目 key 编号与原一致）
+    itemKey = oldKey.replace(/^route_(qufu|pingyao|wutaishan|wuyishan|tengchong|kaili)_/, (_, city) => 'route_' + CITY_ALIAS[city] + '_');
+  }
+  let id = String(c.id || '');
+  if (id.includes('|')) {
+    const [rid, ik] = id.split('|');
+    id = (CITY_ALIAS[rid] || rid) + '|' + (itemKey || ik);
+  }
+  return { ...c, itemKey: itemKey || oldKey, id };
+}
+
 // ---------------- 本地层 ----------------
 
 function safeParse(raw: string | null): Checkin[] {
@@ -46,7 +91,9 @@ function safeParse(raw: string | null): Checkin[] {
   try {
     const arr = JSON.parse(raw);
     if (!Array.isArray(arr)) return [];
-    return arr.filter((c): c is Checkin => !!c && typeof c.itemKey === 'string');
+    return arr
+      .filter((c): c is Checkin => !!c && typeof c.itemKey === 'string')
+      .map(migrateCheckin);
   } catch {
     return [];
   }
@@ -69,6 +116,49 @@ function write(list: Checkin[], silent = false) {
   } catch {
     /* 忽略写入配额等异常 */
   }
+}
+
+// ---------------- 墓碑（本地删除记录）----------------
+
+function readTombstones(): Tombstones {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(TOMB_KEY);
+    if (!raw) return {};
+    const obj = JSON.parse(raw);
+    if (!obj || typeof obj !== 'object') return {};
+    const out: Tombstones = {};
+    Object.keys(obj).forEach((k) => {
+      const v = Number((obj as any)[k]);
+      if (k && Number.isFinite(v) && v > 0) out[k] = v;
+    });
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+function writeTombstones(map: Tombstones) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(TOMB_KEY, JSON.stringify(map));
+  } catch {
+    /* 忽略 */
+  }
+}
+
+function addTombstone(itemKey: string, at = Date.now()) {
+  if (!itemKey) return;
+  const map = readTombstones();
+  map[itemKey] = Math.max(map[itemKey] || 0, at);
+  writeTombstones(map);
+}
+
+function clearTombstone(itemKey: string) {
+  const map = readTombstones();
+  if (!(itemKey in map)) return;
+  delete map[itemKey];
+  writeTombstones(map);
 }
 
 // ---------------- 云端层 ----------------
@@ -140,78 +230,80 @@ export async function fetchCloudCheckins(): Promise<Checkin[] | null> {
         itemKey: r.item_key,
         type: r.item_type || '',
         checkedAt: r.created_at ? new Date(r.created_at).getTime() : Date.now()
-      }));
+      }))
+      .map(migrateCheckin); // 城市归一化：旧 itemKey/routeId 迁移到新城市
   } catch (err) {
     console.warn('[checkins] 云端拉取失败，回退本地：', err);
     return null;
   }
 }
 
-/** 把本地存量批量上传到云端（首次登录时执行一次） */
-export async function pushLocalToCloud(): Promise<boolean> {
-  if (typeof window === 'undefined' || !cloudEnabled()) return false;
+/** 单条上传（失败静默，调用方保留本地） */
+async function pushOne(c: Checkin): Promise<boolean> {
   try {
-    if (window.localStorage.getItem(PUSHED_FLAG) === '1') return true;
-    const local = read();
-    if (!local.length) {
-      window.localStorage.setItem(PUSHED_FLAG, '1');
-      return true;
-    }
     const db = await getDB();
     if (!db) return false;
-    const col = db.collection(COLLECTION);
-
-    // 先取云端已有 item_key，避免重复插入
-    let existing = new Set<string>();
-    try {
-      const res: any = await withTimeout(col.limit(1000).get());
-      existing = new Set((res?.data ?? []).map((r: any) => r.item_key));
-    } catch {
-      /* 取不到就当作空，后面靠 upsert 语义兜底 */
-    }
-
-    const pending = local.filter((c) => !existing.has(c.itemKey));
-    for (const c of pending) {
-      try {
-        await withTimeout(
-          col.add({
-            item_key: c.itemKey,
-            item_type: c.type,
-            route_id: cityIdOf(c) || '',
-            created_at: new Date(c.checkedAt).toISOString()
-          })
-        );
-      } catch (err) {
-        console.warn('[checkins] 单条上传失败，跳过：', c.itemKey, err);
-      }
-    }
-    window.localStorage.setItem(PUSHED_FLAG, '1');
+    await withTimeout(
+      db.collection(COLLECTION).add({
+        item_key: c.itemKey,
+        item_type: c.type,
+        route_id: cityIdOf(c) || '',
+        created_at: new Date(c.checkedAt).toISOString()
+      })
+    );
     return true;
   } catch (err) {
-    console.warn('[checkins] 批量上传失败，保持本地：', err);
+    console.warn('[checkins] 单条上传失败，已保留本地：', c.itemKey, err);
     return false;
   }
 }
 
-/**
- * 登录后同步：拉云端 → 与本地合并（并集，按 itemKey 去重）→ 写回本地。
- * 任何失败都静默返回当前本地数据。
- */
-export async function syncFromCloud(): Promise<Checkin[]> {
-  const local = read();
-  if (!cloudEnabled()) return local;
-  const cloud = await fetchCloudCheckins();
-  if (!cloud) return local; // 拉取失败 → 纯本地
+/** 正在进行中的同步（并发去重：useCheckins 与全局 CloudSync 可能同时触发） */
+let inflight: Promise<Checkin[]> | null = null;
 
-  const map = new Map<string, Checkin>();
-  // 云端优先保留较早的打卡时间
-  [...cloud, ...local].forEach((c) => {
-    const prev = map.get(c.itemKey);
-    if (!prev || c.checkedAt < prev.checkedAt) map.set(c.itemKey, c);
-  });
-  const merged = [...map.values()];
-  write(merged);
-  return merged;
+/**
+ * 登录后（或打开页面时已登录）做一次**并集合并**：
+ *   1) 拉云端；
+ *   2) 本地 ∪ 云端，按 itemKey 去重（保留更早的 checkedAt），并应用墓碑；
+ *   3) **把云端缺失的本地记录回推**（这是之前漏掉的一步：旧版只在首次登录推一次，
+ *      登出期间新增的打卡永远上不了云）；
+ *   4) 写回本地 + 广播 tt-checkin-change，全站组件自动刷新。
+ *
+ * 任何一步失败都保留本地数据，绝不出现「一登录本地就没了」。
+ */
+export async function reconcileCheckins(): Promise<Checkin[]> {
+  const local = read();
+  if (typeof window === 'undefined' || !cloudEnabled()) return local;
+  if (inflight) return inflight;
+
+  inflight = (async () => {
+    const cloud = await fetchCloudCheckins();
+    // 拉取失败：本地原样保留，先不回推（避免半同步造成重复）
+    if (!cloud) return local;
+
+    const tombstones = readTombstones();
+    const merged = mergeCheckins(local, cloud, tombstones);
+    write(merged);
+
+    const pending = pendingCheckinUploads(merged, cloud);
+    if (pending.length) {
+      // 串行上传，避免一次性打满（条目通常只有几十条）
+      for (const c of pending) {
+        const ok = await pushOne(c);
+        if (!ok) break;
+      }
+    }
+    return merged;
+  })()
+    .catch((err) => {
+      console.warn('[checkins] 登录同步失败，继续使用本地数据：', err);
+      return local;
+    })
+    .finally(() => {
+      inflight = null;
+    });
+
+  return inflight;
 }
 
 /** 单条写入云端（失败静默） */
@@ -267,6 +359,8 @@ export function toggleCheckin(item: ToggleInput): boolean {
 
   if (idx >= 0) {
     const [removed] = list.splice(idx, 1);
+    // 先落墓碑再删云端：即使云端删除失败，下次合并也不会把它复活
+    addTombstone(removed.itemKey);
     write(list);
     if (cloudEnabled()) void cloudRemove(removed.itemKey);
     return false;
@@ -278,6 +372,8 @@ export function toggleCheckin(item: ToggleInput): boolean {
     type: item.type,
     checkedAt: Date.now()
   };
+  // 重新打卡 → 作废之前的墓碑
+  clearTombstone(item.itemKey);
   list.push(next);
   write(list);
   if (cloudEnabled()) void cloudAdd(next);
@@ -306,14 +402,13 @@ export function useCheckins(): Checkin[] {
     };
   }, []);
 
-  // 登录 → 上传本地存量 → 拉云端合并；登出 → 仅保留本地
+  // 登录 → 并集合并（本地 ∪ 云端）+ 回推本地新增；登出 → 仅本地
   useEffect(() => {
     if (!user) return;
     let cancelled = false;
     (async () => {
       try {
-        await pushLocalToCloud();
-        const merged = await syncFromCloud();
+        const merged = await reconcileCheckins();
         if (!cancelled) setList(merged);
       } catch (err) {
         console.warn('[checkins] 登录后同步失败，继续使用本地数据：', err);
