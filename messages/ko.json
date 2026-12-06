@@ -3085,5 +3085,10 @@
   "guest_first_checkin_toast": "발자국이 로컬에 저장되었습니다. 클라우드 동기화를 위해 로그인하세요.",
   "guest_signin_short": "로그인",
   "guest_master_signin_msg": "로그인하면 마스터 배지를 저장하고 여행 포스터를 만들 수 있어요!",
-  "trophy_save_title": "업적 저장"
+  "trophy_save_title": "업적 저장",
+  "top_percent_travelers": "모든 여행자 중 상위 {x}%에 해당합니다!",
+  "anonymous_traveler": "익명 여행자",
+  "anonymous_rank": "{n}위",
+  "claim_rank_button": "로그인해 순위를 가져오고 배지를 보관하세요!",
+  "merge_success_toast": "🎉 성공! 로컬 발자국을 병합하고 순위를 가져왔습니다. 여전히 상위 {x}%입니다."
 }

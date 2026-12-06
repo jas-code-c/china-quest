@@ -3085,5 +3085,10 @@
   "guest_first_checkin_toast": "Huellas guardadas localmente. Inicia sesión para sincronizar con la nube.",
   "guest_signin_short": "Iniciar sesión",
   "guest_master_signin_msg": "¡Inicia sesión para guardar tu Insignia Maestra y generar tu póster de viaje!",
-  "trophy_save_title": "Guarda tu logro"
+  "trophy_save_title": "Guarda tu logro",
+  "top_percent_travelers": "¡Estás en el top {x}% de todos los viajeros!",
+  "anonymous_traveler": "Viajero anónimo",
+  "anonymous_rank": "Puesto #{n}",
+  "claim_rank_button": "¡Inicia sesión para reclamar este puesto y conservar tus insignias!",
+  "merge_success_toast": "🎉 ¡Éxito! Hemos fusionado tus huellas locales y reclamado tu puesto. Sigues en el top {x}%."
 }

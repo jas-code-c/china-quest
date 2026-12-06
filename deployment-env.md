@@ -12,6 +12,7 @@
 | --- | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | 站点对外正式地址（canonical / og:url / 分享链接前缀） | `https://joinchinaquest.com`（**不带结尾斜杠**） | 回退代码里的默认值 `https://joinchinaquest.com`；分享链接退回浏览器 `window.location.origin` |
 | `NEXT_PUBLIC_CLOUDBASE_ENV_ID` | 腾讯云开发环境 ID（Web SDK 登录/打卡/行程同步/留言） | `cloudbase-xxxxxxxxxxxx`（形如 `cloudbase-d8g85bw7g5e62e210`） | 前端整套云能力关闭，打卡与行程只写 localStorage；控制台不会报错 |
+| `CLOUDBASE_ANON_FN_URL` | `cloudfunctions/leaderboardAnon` 的 HTTP 触发地址（匿名分数上报/百分位/排名认领） | `https://<env>.service.tcloudbase.com/leaderboardAnon` | 使用进程内 Map 兜底：本地可验证，Railway 重启后匿名分数会丢，生产必须配置 |
 | `AI_API_KEY` | 大模型 Key（DeepSeek / 任意 OpenAI 兼容服务） | `sk-` 开头的一串（约 35~64 字符） | AI 助手进入「演示模式」，回复内容为内置示例，不能真实规划 |
 | `AI_BASE_URL` | 模型接口地址 | `https://api.deepseek.com/v1`（**结尾不要带 `/chat/completions`**） | 回退默认 `https://api.deepseek.com/v1` |
 | `AI_MODEL` | 模型名 | `deepseek-chat` / `deepseek-reasoner` 等 | 回退 `deepseek-chat` |

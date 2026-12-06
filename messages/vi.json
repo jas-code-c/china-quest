@@ -3085,5 +3085,10 @@
   "guest_first_checkin_toast": "Dấu chân đã được lưu cục bộ. Đăng nhập để đồng bộ với đám mây.",
   "guest_signin_short": "Đăng nhập",
   "guest_master_signin_msg": "Đăng nhập để lưu Huy hiệu Bậc thầy và tạo áp phích du lịch của bạn!",
-  "trophy_save_title": "Lưu thành tích"
+  "trophy_save_title": "Lưu thành tích",
+  "top_percent_travelers": "Bạn nằm trong top {x}% của tất cả du khách!",
+  "anonymous_traveler": "Du khách ẩn danh",
+  "anonymous_rank": "Hạng #{n}",
+  "claim_rank_button": "Đăng nhập để nhận hạng này và giữ huy hiệu của bạn!",
+  "merge_success_toast": "🎉 Thành công! Chúng tôi đã hợp nhất dấu chân địa phương và nhận lại hạng. Bạn vẫn nằm trong top {x}%."
 }

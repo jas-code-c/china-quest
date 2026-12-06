@@ -3085,5 +3085,10 @@
   "guest_first_checkin_toast": "Jejak disimpan secara lokal. Masuk untuk menyinkronkan dengan cloud.",
   "guest_signin_short": "Masuk",
   "guest_master_signin_msg": "Masuk untuk menyimpan Lencana Master dan membuat poster perjalanan Anda!",
-  "trophy_save_title": "Simpan pencapaian"
+  "trophy_save_title": "Simpan pencapaian",
+  "top_percent_travelers": "Anda termasuk {x}% teratas dari semua pelancong!",
+  "anonymous_traveler": "Pelancong anonim",
+  "anonymous_rank": "Peringkat #{n}",
+  "claim_rank_button": "Masuk untuk klaim peringkat ini dan simpan lencana Anda!",
+  "merge_success_toast": "🎉 Berhasil! Jejak lokal Anda telah digabungkan dan peringkat diklaim. Anda masih berada di {x}% teratas."
 }

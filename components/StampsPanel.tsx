@@ -24,7 +24,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Map as MapIcon, CloudUpload, X, ChevronDown, Notebook } from 'lucide-react';
 import ItemTypeIcon from './ItemTypeIcon';
 import { useAuthUser } from '@/lib/cloudbase';
-import { cityIdOf, toggleCheckin, type Checkin } from '@/lib/checkins';
+import { cityIdOf, toggleCheckin, getCheckins, type Checkin } from '@/lib/checkins';
+import { reportGuestScore } from '@/lib/anonymous-rank';
 import { showToast } from '@/lib/toast';
 import { gradientOf, imageOf } from '@/lib/city-images';
 import {
@@ -282,6 +283,11 @@ export default function StampsPanel({
           })
         );
       }
+      void reportGuestScore(getCheckins()).then((info) => {
+        if (info && Number.isFinite(info.percentile)) {
+          showToast(t('top_percent_travelers', { x: info.percentile }), 5000);
+        }
+      });
     }
   }
 

@@ -3085,5 +3085,10 @@
   "guest_first_checkin_toast": "Footprints saved locally. Sign in to sync to the cloud.",
   "guest_signin_short": "Sign In",
   "guest_master_signin_msg": "Sign in to save your Master Badge and generate your travel poster!",
-  "trophy_save_title": "Save your achievement"
+  "trophy_save_title": "Save your achievement",
+  "top_percent_travelers": "You are in the top {x}% of all travelers!",
+  "anonymous_traveler": "Anonymous Traveler",
+  "anonymous_rank": "Rank #{n}",
+  "claim_rank_button": "Sign in to claim this rank & keep your badges!",
+  "merge_success_toast": "🎉 Success! We've merged your local footprints and claimed your rank! You are still in the Top {x}%."
 }

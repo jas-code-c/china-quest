@@ -3085,5 +3085,10 @@
   "guest_first_checkin_toast": "Voetafdrukken lokaal opgeslagen. Log in om te synchroniseren met de cloud.",
   "guest_signin_short": "Inloggen",
   "guest_master_signin_msg": "Log in om je Master-badge op te slaan en je reisposter te genereren!",
-  "trophy_save_title": "Bewaar je prestatie"
+  "trophy_save_title": "Bewaar je prestatie",
+  "top_percent_travelers": "Je behoort tot de beste {x}% van alle reizigers!",
+  "anonymous_traveler": "Anonieme reiziger",
+  "anonymous_rank": "Rang #{n}",
+  "claim_rank_button": "Log in om deze rang te claimen en je badges te behouden!",
+  "merge_success_toast": "🎉 Gelukt! We hebben je lokale voetafdrukken samengevoegd en je rang geclaimd. Je staat nog steeds in de top {x}%."
 }

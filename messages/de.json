@@ -3085,5 +3085,10 @@
   "guest_first_checkin_toast": "Footprints lokal gespeichert. Melde dich an, um in die Cloud zu synchronisieren.",
   "guest_signin_short": "Anmelden",
   "guest_master_signin_msg": "Melde dich an, um dein Master-Abzeichen zu speichern und dein Reiseplakat zu erstellen!",
-  "trophy_save_title": "Erfolg speichern"
+  "trophy_save_title": "Erfolg speichern",
+  "top_percent_travelers": "Du gehörst zu den besten {x}% aller Reisenden!",
+  "anonymous_traveler": "Anonymer Reisender",
+  "anonymous_rank": "Rang #{n}",
+  "claim_rank_button": "Melde dich an, um diesen Rang zu beanspruchen und deine Abzeichen zu behalten!",
+  "merge_success_toast": "🎉 Erfolg! Deine lokalen Spuren wurden zusammengeführt und dein Rang beansprucht. Du bist weiterhin in den Top {x}%."
 }

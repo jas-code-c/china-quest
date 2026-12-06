@@ -14,6 +14,7 @@ import ModalCloseButton from './ModalCloseButton';
 import { useCheckins, countByType, cityIdOf } from '@/lib/checkins';
 import { useAuthUser } from '@/lib/cloudbase';
 import { fetchMyProfile, saveMyProfile } from '@/lib/profile-store';
+import { fetchRank, type AnonRankInfo } from '@/lib/anonymous-rank';
 import { readTrips } from '@/lib/my-trips';
 import { provinceOfCity, type CityMetaLite } from '@/lib/province-map';
 
@@ -198,6 +199,16 @@ export default function ProfileClient({
   );
 
   const score = useMemo(() => calcScore(counts), [counts]);
+  const [rankInfo, setRankInfo] = useState<AnonRankInfo | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void fetchRank(score).then((info) => {
+      if (alive) setRankInfo(info);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [score]);
   const overall = useMemo(() => getOverallLevel(score, stats), [score, stats]);
   const radar = useMemo(() => getRadarData(counts, stats), [counts, stats]);
   const dims = useMemo(
@@ -315,6 +326,11 @@ export default function ProfileClient({
               {overall.available ? (
                 <span className="tabular-nums text-gray-400">
                   · {t('level_score')} {score}
+                </span>
+              ) : null}
+              {rankInfo && Number.isFinite(rankInfo.percentile) ? (
+                <span className="rounded-full bg-[#FBF1D8] px-2 py-0.5 text-[11px] font-semibold text-[#8A6A22]">
+                  {t('top_percent_travelers', { x: rankInfo.percentile })}
                 </span>
               ) : null}
             </p>

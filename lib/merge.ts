@@ -22,20 +22,26 @@ export function mergeCheckins<T extends CheckinLike>(
   tombstones: Tombstones = {}
 ): T[] {
   const map = new Map<string, T>();
+  // originId + itemKey 才是身份：访客打卡与账号历史打卡同条目也要并集保留，不能互相覆盖。
+  // 旧数据没有 originId（等价于 ''），仍按 itemKey 去重，行为与迁移前一致。
+  const keyOf = (c: T) => `${String(c.originId || '')}::${c.itemKey}`;
   // 先放云端，再放本地：同 key 时保留 checkedAt 更早的那个（首次打卡时间）
   [...cloud, ...local].forEach((c) => {
     if (!c || typeof c.itemKey !== 'string' || !c.itemKey) return;
-    const prev = map.get(c.itemKey);
-    if (!prev || (c.checkedAt || 0) < (prev.checkedAt || 0)) map.set(c.itemKey, c);
+    const key = keyOf(c);
+    const prev = map.get(key);
+    if (!prev || (c.checkedAt || 0) < (prev.checkedAt || 0)) map.set(key, c);
   });
   return [...map.values()].filter((c) => (tombstones[c.itemKey] || 0) < (c.checkedAt || 0));
 }
 
 /** 需要回推云端的打卡：云端缺失，或本地记录时间更早（首次打卡时间以更早为准） */
 export function pendingCheckinUploads<T extends CheckinLike>(merged: T[], cloud: T[]): T[] {
-  const cloudByKey = new Map(cloud.map((c) => [c.itemKey, c] as const));
+  const cloudByKey = new Map(
+    cloud.map((c) => [`${String(c.originId || '')}::${c.itemKey}`, c] as const)
+  );
   return merged.filter((c) => {
-    const hit = cloudByKey.get(c.itemKey);
+    const hit = cloudByKey.get(`${String(c.originId || '')}::${c.itemKey}`);
     if (!hit) return true;
     return (c.checkedAt || 0) < (hit.checkedAt || 0);
   });

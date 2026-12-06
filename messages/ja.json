@@ -3085,5 +3085,10 @@
   "guest_first_checkin_toast": "足跡はローカルに保存されました。クラウド同期にはログインしてください。",
   "guest_signin_short": "ログイン",
   "guest_master_signin_msg": "ログインしてマスターバッジを保存し、旅行ポスターを作成しましょう！",
-  "trophy_save_title": "実績を保存"
+  "trophy_save_title": "実績を保存",
+  "top_percent_travelers": "あなたは全旅行者の上位 {x}% です！",
+  "anonymous_traveler": "匿名の旅行者",
+  "anonymous_rank": "第 {n} 位",
+  "claim_rank_button": "ログインして順位を取得し、バッジを保持しましょう！",
+  "merge_success_toast": "🎉 成功！ローカルの足跡を統合し順位を取得しました。上位 {x}% を維持しています。"
 }

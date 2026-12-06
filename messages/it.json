@@ -3085,5 +3085,10 @@
   "guest_first_checkin_toast": "Impronte salvate localmente. Accedi per sincronizzare con il cloud.",
   "guest_signin_short": "Accedi",
   "guest_master_signin_msg": "Accedi per salvare il tuo Badge Master e generare il tuo poster di viaggio!",
-  "trophy_save_title": "Salva il tuo traguardo"
+  "trophy_save_title": "Salva il tuo traguardo",
+  "top_percent_travelers": "Sei tra il top {x}% di tutti i viaggiatori!",
+  "anonymous_traveler": "Viaggiatore anonimo",
+  "anonymous_rank": "Posizione #{n}",
+  "claim_rank_button": "Accedi per rivendicare questa posizione e mantenere i tuoi badge!",
+  "merge_success_toast": "🎉 Riuscito! Abbiamo unito le tue impronte locali e rivendicato la posizione. Sei ancora nel top {x}%."
 }

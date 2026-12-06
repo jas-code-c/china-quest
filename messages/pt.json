@@ -3085,5 +3085,10 @@
   "guest_first_checkin_toast": "Pegadas salvas localmente. Entre para sincronizar com a nuvem.",
   "guest_signin_short": "Entrar",
   "guest_master_signin_msg": "Entre para salvar seu Distintivo Mestre e gerar seu pôster de viagem!",
-  "trophy_save_title": "Salve sua conquista"
+  "trophy_save_title": "Salve sua conquista",
+  "top_percent_travelers": "Você está entre os {x}% melhores viajantes!",
+  "anonymous_traveler": "Viajante anônimo",
+  "anonymous_rank": "Posição #{n}",
+  "claim_rank_button": "Entre para reivindicar esta posição e manter seus distintivos!",
+  "merge_success_toast": "🎉 Sucesso! Suas pegadas locais foram mescladas e sua posição reivindicada. Você continua entre os {x}% melhores."
 }

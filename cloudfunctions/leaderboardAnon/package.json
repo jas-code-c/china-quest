@@ -1,0 +1,10 @@
+{
+  "name": "leaderboardAnon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "匿名访客最高分上报 / 百分位查询 / 登录后认领，只存分数不存打卡明细",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.9.0"
+  }
+}

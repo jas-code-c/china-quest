@@ -3085,5 +3085,10 @@
   "guest_first_checkin_toast": "İzler yerel olarak kaydedildi. Buluta senkronize olmak için giriş yapın.",
   "guest_signin_short": "Giriş yap",
   "guest_master_signin_msg": "Usta Rozetinizi kaydetmek ve seyahat posterinizi oluşturmak için giriş yapın!",
-  "trophy_save_title": "Başarınızı kaydedin"
+  "trophy_save_title": "Başarınızı kaydedin",
+  "top_percent_travelers": "Tüm gezginlerin en iyi {x}%`'indesin!",
+  "anonymous_traveler": "Anonim gezgin",
+  "anonymous_rank": "Sıra #{n}",
+  "claim_rank_button": "Bu sırayı almak ve rozetlerini korumak için giriş yap!",
+  "merge_success_toast": "🎉 Başarılı! Yerel izlerini birleştirdik ve sıranı aldık. Hâlâ ilk {x}% içindesin."
 }

@@ -3085,5 +3085,10 @@
   "guest_first_checkin_toast": "تم حفظ خطواتك محليًا. سجّل الدخول للمزامنة مع السحابة.",
   "guest_signin_short": "تسجيل الدخول",
   "guest_master_signin_msg": "سجّل الدخول لحفظ شارة الماستر وإنشاء ملصق رحلتك!",
-  "trophy_save_title": "احفظ إنجازك"
+  "trophy_save_title": "احفظ إنجازك",
+  "top_percent_travelers": "أنت ضمن أفضل {x}% من المسافرين!",
+  "anonymous_traveler": "مسافر مجهول",
+  "anonymous_rank": "المرتبة #{n}",
+  "claim_rank_button": "سجّل الدخول للمطالبة بهذا الترتيب والاحتفاظ بشاراتك!",
+  "merge_success_toast": "🎉 تم! تم دمج خطواتك المحلية والمطالبة بترتيبك. ما زلت ضمن أفضل {x}%."
 }

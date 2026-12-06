@@ -16,6 +16,7 @@
 import { useEffect, useState } from 'react';
 import { getCachedUser, getDB, isCloudBaseConfigured, useAuthUser } from './cloudbase';
 import { mergeCheckins, pendingCheckinUploads, type Tombstones } from './merge';
+import { getAnonymousUuid } from './anonymous-id';
 
 const KEY = 'travel_trace_checkins';
 const EVENT = 'tt-checkin-change';
@@ -32,6 +33,8 @@ export interface Checkin {
   itemKey: string; // 规范 key（data 中的 it.key）
   type: string; // 条目类型 attractions/food/culture/tech/shopping
   checkedAt: number; // 打卡时间戳（ms）
+  /** 产生该打卡的身份：匿名 UUID 或登录 uid；用于并集合并，避免登录时被覆盖 */
+  originId?: string;
 }
 
 interface ToggleInput {
@@ -228,6 +231,7 @@ export async function fetchCloudCheckins(): Promise<Checkin[] | null> {
         // 恢复 "routeId|itemKey" 结构，统计城市数时可直接取前半段
         id: r.route_id ? `${r.route_id}|${r.item_key}` : r.item_key,
         itemKey: r.item_key,
+        originId: typeof r.origin_id === 'string' ? r.origin_id : undefined,
         type: r.item_type || '',
         checkedAt: r.created_at ? new Date(r.created_at).getTime() : Date.now()
       }))
@@ -246,6 +250,7 @@ async function pushOne(c: Checkin): Promise<boolean> {
     await withTimeout(
       db.collection(COLLECTION).add({
         item_key: c.itemKey,
+        origin_id: c.originId || getAnonymousUuid(),
         item_type: c.type,
         route_id: cityIdOf(c) || '',
         created_at: new Date(c.checkedAt).toISOString()
@@ -314,6 +319,7 @@ async function cloudAdd(c: Checkin) {
     await withTimeout(
       db.collection(COLLECTION).add({
         item_key: c.itemKey,
+        origin_id: c.originId || getAnonymousUuid(),
         item_type: c.type,
         route_id: cityIdOf(c) || '',
         created_at: new Date(c.checkedAt).toISOString()
@@ -370,7 +376,8 @@ export function toggleCheckin(item: ToggleInput): boolean {
     id: item.id,
     itemKey: item.itemKey,
     type: item.type,
-    checkedAt: Date.now()
+    checkedAt: Date.now(),
+    originId: getAnonymousUuid()
   };
   // 重新打卡 → 作废之前的墓碑
   clearTombstone(item.itemKey);

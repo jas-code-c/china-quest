@@ -3085,5 +3085,10 @@
   "guest_first_checkin_toast": "Empreintes enregistrées localement. Connectez-vous pour synchroniser avec le cloud.",
   "guest_signin_short": "Se connecter",
   "guest_master_signin_msg": "Connectez-vous pour enregistrer votre badge Maître et générer votre affiche de voyage !",
-  "trophy_save_title": "Enregistrez votre exploit"
+  "trophy_save_title": "Enregistrez votre exploit",
+  "top_percent_travelers": "Vous êtes dans le top {x}% de tous les voyageurs !",
+  "anonymous_traveler": "Voyageur anonyme",
+  "anonymous_rank": "Rang n°{n}",
+  "claim_rank_button": "Connectez-vous pour réclamer ce rang et conserver vos badges !",
+  "merge_success_toast": "🎉 Réussi ! Vos empreintes locales ont été fusionnées et votre rang récupéré. Vous restez dans le top {x}%."
 }

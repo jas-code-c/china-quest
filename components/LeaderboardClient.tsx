@@ -13,7 +13,7 @@
 //   · 前三名头像外圈金/银/铜金属高光描边 + 金属渐变名次数字；
 //   · Tab 与列表之间是「维度展示区」：极淡维度底色 + 金属渐变大徽章 + 该维度 Slogan，
 //     切 Tab 时底色/徽章/Slogan 一起交叉淡入（不再用看不见的全屏暗纹）。
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useAuthUser } from '@/lib/cloudbase';
@@ -24,7 +24,9 @@ import {
   type LeaderDim,
   type LeaderboardPayload
 } from '@/lib/leaderboard';
-import { getDimLevel, getOverallLevel, type Dim, type LevelStats } from '@/lib/level';
+import { calcScore, getDimLevel, getOverallLevel, type Dim, type LevelStats } from '@/lib/level';
+import { useCheckins, countByType } from '@/lib/checkins';
+import { fetchRank, type AnonRankInfo } from '@/lib/anonymous-rank';
 import { DIM_ICON } from './DimIcon';
 import { DIM_STYLE } from '@/lib/dimension-style';
 
@@ -220,6 +222,19 @@ export default function LeaderboardClient({
 }) {
   const t = useTranslations();
   const user = useAuthUser();
+  const checkins = useCheckins();
+  const guestScore = useMemo(() => calcScore(countByType(checkins).counts), [checkins]);
+  const [guestRank, setGuestRank] = useState<AnonRankInfo | null>(null);
+  useEffect(() => {
+    if (user || !guestScore) return;
+    let alive = true;
+    void fetchRank(guestScore).then((info) => {
+      if (alive) setGuestRank(info);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [user, guestScore]);
 
   const [tab, setTab] = useState<LeaderDim>('overall');
   const [status, setStatus] = useState<Status>('loading');
@@ -440,6 +455,27 @@ export default function LeaderboardClient({
           );
         })}
       </div>
+
+      {/* 访客匿名排名：先体验后再认领 */}
+      {!user && guestScore > 0 && guestRank && Number.isFinite(guestRank.percentile) ? (
+        <div className="mb-3 rounded-2xl border border-[#D4A843]/40 bg-gradient-to-r from-[#FBF8F0] to-white p-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-ink">{t('anonymous_traveler')}</p>
+              <p className="mt-0.5 text-[12px] font-semibold text-[#A6762A]">
+                {t('anonymous_rank', { n: guestRank.rank })} · {t('top_percent_travelers', { x: guestRank.percentile })}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('tt-open-signin'))}
+              className="rounded-full bg-glaze px-4 py-2 text-[11.5px] font-semibold text-white transition hover:bg-glaze-dark"
+            >
+              {t('claim_rank_button')}
+            </button>
+          </div>
+        </div>
+      ) : null}
 
       {/* 榜单已正常加载时只提示「登录后能上榜」；
           signin 态已有完整的登录引导卡片，这里不再重复一条横幅 */}

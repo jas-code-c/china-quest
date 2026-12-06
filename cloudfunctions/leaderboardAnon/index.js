@@ -1,0 +1,101 @@
+// cloudfunctions/leaderboardAnon/index.js
+//
+// 匿名排行榜后端（只存分数，不存任何打卡明细）
+// action=report   { uuid, score }          → 同 uuid 只保留最高分
+// action=percentile { score }              → { percentile, rank, total, score }
+// action=claim    { uuid, userId }         → Math.max(匿名分, 账号历史最高分)，删除匿名记录
+//
+// 集合：web_anonymous_scores { uuid, score, claimed, updatedAt }
+//       web_profiles        { openid, best_score, ... }（复用昵称集合，新增 best_score 字段）
+
+const cloudbase = require('@cloudbase/node-sdk');
+const app = cloudbase.init({ env: cloudbase.SYMBOL_CURRENT_ENV });
+const db = app.database();
+const ANON = 'web_anonymous_scores';
+const PROFILES = 'web_profiles';
+
+function payloadOf(event) {
+  let p = event || {};
+  if (typeof p.body === 'string') {
+    try { p = JSON.parse(p.body); } catch (_) { p = {}; }
+  }
+  return p || {};
+}
+
+async function allDocs(collection) {
+  const res = await db.collection(collection).limit(1000).get();
+  return res.data || [];
+}
+
+function rankInfo(score, anonRows, profileRows) {
+  const scores = [
+    ...anonRows.filter((r) => !r.claimed).map((r) => Number(r.score) || 0),
+    ...profileRows.map((r) => Number(r.best_score) || 0)
+  ];
+  if (!scores.some((x) => x > 0)) scores.push(0);
+  const total = scores.length;
+  const better = scores.filter((x) => x > score).length;
+  const ties = scores.filter((x) => x === score).length;
+  const percentile = Math.max(1, Math.min(100, Math.ceil(((better + ties / 2) / total) * 100)));
+  return { ok: true, percentile, rank: better + 1, total, score };
+}
+
+exports.main = async (event = {}) => {
+  const p = payloadOf(event);
+  const action = String(p.action || '').trim();
+
+  try {
+    if (action === 'report') {
+      const uuid = String(p.uuid || '').trim();
+      const score = Number(p.score);
+      if (!uuid || uuid.length > 80 || !Number.isFinite(score) || score < 0) {
+        return { ok: false, error: 'invalid payload' };
+      }
+      const hit = await db.collection(ANON).where({ uuid }).limit(1).get();
+      const prev = (hit.data || [])[0];
+      if (prev) {
+        if (score > (Number(prev.score) || 0)) {
+          await db.collection(ANON).doc(prev._id).update({ score, claimed: false, updatedAt: Date.now() });
+        }
+      } else {
+        await db.collection(ANON).add({ uuid, score, claimed: false, updatedAt: Date.now() });
+      }
+      const [anonRows, profileRows] = await Promise.all([allDocs(ANON), allDocs(PROFILES)]);
+      return rankInfo(score, anonRows, profileRows);
+    }
+
+    if (action === 'percentile') {
+      const score = Number(p.score);
+      if (!Number.isFinite(score) || score < 0) return { ok: false, error: 'invalid score' };
+      const [anonRows, profileRows] = await Promise.all([allDocs(ANON), allDocs(PROFILES)]);
+      return rankInfo(score, anonRows, profileRows);
+    }
+
+    if (action === 'claim') {
+      const uuid = String(p.uuid || '').trim();
+      const userId = String(p.userId || '').trim();
+      if (!uuid || !userId) return { ok: false, error: 'invalid payload' };
+      const [anonHit, profileHit] = await Promise.all([
+        db.collection(ANON).where({ uuid }).limit(1).get(),
+        db.collection(PROFILES).where({ openid: userId }).limit(1).get()
+      ]);
+      const anon = (anonHit.data || [])[0];
+      const profile = (profileHit.data || [])[0];
+      const merged = Math.max(Number(anon?.score) || 0, Number(profile?.best_score) || 0);
+      if (profile) {
+        await db.collection(PROFILES).doc(profile._id).update({ best_score: merged, updatedAt: Date.now() });
+      } else {
+        await db.collection(PROFILES).add({ openid: userId, best_score: merged, updatedAt: Date.now() });
+      }
+      // 匿名记录完成任务：删除，避免榜单出现同一人两条
+      if (anon?._id) await db.collection(ANON).doc(anon._id).remove();
+      const [anonRows, profileRows] = await Promise.all([allDocs(ANON), allDocs(PROFILES)]);
+      return rankInfo(merged, anonRows, profileRows);
+    }
+
+    return { ok: false, error: 'unknown action' };
+  } catch (err) {
+    console.error('[leaderboardAnon]', err);
+    return { ok: false, error: 'internal error' };
+  }
+};

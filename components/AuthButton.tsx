@@ -18,6 +18,8 @@ import {
   setCachedUser,
   useAuthUser
 } from '@/lib/cloudbase';
+import { claimAnonymousRank } from '@/lib/anonymous-rank';
+import { showToast } from '@/lib/toast';
 
 type Step = 'email' | 'code';
 
@@ -158,6 +160,13 @@ export default function AuthButton() {
       const u = normalizeUser(state) ?? { uid: email.trim(), email: email.trim() };
       setCachedUser(u);
       closeModal();
+      // CloudSync 已并行 reconcileCheckins()；这里认领匿名最高分并给出强心剂反馈。
+      void (async () => {
+        const info = await claimAnonymousRank(u.uid);
+        if (info && Number.isFinite(info.percentile)) {
+          showToast(t('merge_success_toast', { x: info.percentile }), 7000);
+        }
+      })();
     } catch (err: any) {
       console.warn('[auth] signInWithEmail 失败：', err);
       setError(err?.message || t('auth_err_verify'));
