@@ -1,0 +1,10 @@
+{
+  "envId": "cloudbase-d8g85bw7g5e62e210",
+  "functions": [
+    {
+      "name": "leaderboardAnon",
+      "timeout": 60,
+      "memorySize": 256
+    }
+  ]
+}

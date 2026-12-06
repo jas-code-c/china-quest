@@ -149,13 +149,21 @@ export async function fetchPublicLeaderboard(): Promise<{
 }
 
 /** 一次性注入冷启动 NPC（幂等） */
-export async function seedNpcRows(items: PublicLeaderRow[]): Promise<{
+export async function seedNpcRows(
+  items: PublicLeaderRow[],
+  replace = false
+): Promise<{
   ok: boolean;
   inserted: number;
   total: number;
 } | null> {
-  const remote = await cloud('seedNpc', { items });
+  const remote = await cloud('seedNpc', { items, replace });
   if (remote) return remote as { ok: boolean; inserted: number; total: number };
+  if (replace) {
+    for (const [key, doc] of store.anon) {
+      if (doc.is_npc) store.anon.delete(key);
+    }
+  }
   let inserted = 0;
   for (const it of items) {
     if (store.anon.has(it.uuid)) continue;

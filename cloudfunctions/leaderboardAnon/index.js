@@ -25,8 +25,16 @@ function payloadOf(event) {
 }
 
 async function allDocs(collection) {
-  const res = await db.collection(collection).limit(1000).get();
-  return res.data || [];
+  // CloudBase 单次 get 实际可能只回 20 条，必须分页拉全，否则 50 个 NPC 只露出 17 个。
+  const rows = [];
+  const PAGE = 100;
+  for (let page = 0; page < 20; page += 1) {
+    const res = await db.collection(collection).skip(page * PAGE).limit(PAGE).get();
+    const batch = res.data || [];
+    rows.push(...batch);
+    if (batch.length < PAGE) break;
+  }
+  return rows;
 }
 
 function rankInfo(score, anonRows, profileRows) {
@@ -133,23 +141,32 @@ exports.main = async (event = {}) => {
     if (action === 'seedNpc') {
       const items = Array.isArray(p.items) ? p.items.slice(0, 100) : [];
       if (!items.length) return { ok: false, error: 'invalid payload' };
-      const existing = await allDocs(ANON);
+      let existing = await allDocs(ANON);
+      // replace=true：先清空旧 NPC，避免改名后新旧两套一起留在榜上
+      if (p.replace) {
+        await Promise.all(
+          existing.filter((r) => r.is_npc && r._id).map((row) => db.collection(ANON).doc(row._id).remove())
+        );
+        existing = await allDocs(ANON);
+      }
       const npcCount = existing.filter((r) => r.is_npc).length;
       if (npcCount >= items.length) return { ok: true, inserted: 0, total: npcCount };
       let inserted = 0;
-      for (const it of items) {
-        if (!it || !it.uuid || existing.some((r) => r.uuid === it.uuid)) continue;
-        await db.collection(ANON).add({
-          uuid: String(it.uuid),
-          score: Number(it.score) || 0,
-          nickname: String(it.nickname || 'Anonymous Traveler'),
-          counts: it.counts || { cities: 0, attractions: 0, food: 0, culture: 0 },
-          is_npc: true,
-          claimed: false,
-          updatedAt: Number(it.updatedAt) || Date.now()
-        });
-        inserted += 1;
-      }
+      const newItems = items.filter((it) => it && it.uuid && !existing.some((r) => r.uuid === it.uuid));
+      await Promise.all(
+        newItems.map((it) =>
+          db.collection(ANON).add({
+            uuid: String(it.uuid),
+            score: Number(it.score) || 0,
+            nickname: String(it.nickname || 'Anonymous Traveler'),
+            counts: it.counts || { cities: 0, attractions: 0, food: 0, culture: 0 },
+            is_npc: true,
+            claimed: false,
+            updatedAt: Number(it.updatedAt) || Date.now()
+          })
+        )
+      );
+      inserted = newItems.length;
       return { ok: true, inserted, total: npcCount + inserted };
     }
 

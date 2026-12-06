@@ -9,7 +9,7 @@ export async function POST(request: Request) {
     if (!items.length) {
       return NextResponse.json({ ok: false, error: 'invalid payload' }, { status: 400 });
     }
-    const result = await seedNpcRows(items);
+    const result = await seedNpcRows(items, body?.replace === true);
     return NextResponse.json(
       result || { ok: false, inserted: 0, total: 0 },
       { headers: { 'Cache-Control': 'no-store' } }

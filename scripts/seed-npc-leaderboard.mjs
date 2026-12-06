@@ -1,22 +1,30 @@
 // scripts/seed-npc-leaderboard.mjs
 //
-// 一次性注入 50 个冷启动 NPC 到匿名排行榜（幂等，重复运行不会重复插入）。
+// 一次性注入 50 个冷启动 NPC 到匿名排行榜（替换旧 NPC，重复运行不会叠加）。
 // 用法：
 //   APP_URL=http://127.0.0.1:3000 npm run seed:npc
 //   APP_URL=https://www.joinchinaquest.com npm run seed:npc
 
-const NAMES = [
-  'Alex_M', 'Sofia_G', 'Kenji_T', 'Emma_L', 'Lucas_B',
-  'Olivia_R', 'Noah_K', 'Yuki_S', 'Mia_C', 'Ethan_W',
-  'Ava_P', 'Leo_H', 'Isabella_D', 'Mason_F', 'Haruto_N',
-  'Chloe_V', 'James_P', 'Amelia_S', 'Liam_O', 'Sakura_K',
-  'Benjamin_J', 'Charlotte_M', 'Daniel_L', 'Grace_Y', 'Henry_A',
-  'Zoe_F', 'Samuel_I', 'Lily_N', 'Jack_D', 'Nora_E',
-  'Ryan_C', 'Hana_T', 'Owen_B', 'Ella_V', 'Brandon_R',
-  'Aiko_M', 'Caleb_W', 'Scarlett_H', 'Nathan_G', 'Ren_K',
-  'Victoria_A', 'Aaron_S', 'Julia_P', 'Taylor_L', 'Mika_Y',
-  'Jeffrey_B', 'Sophie_J', 'Kevin_M', 'Anna_Z', 'Dylan_F'
+// 混合真实网友风格：30% 极简 / 20% 工整老派 / 30% 搞怪背包客 / 20% 数字地名
+const SHORT = ['JJ', 'Tom', 'Lily', 'Mike', 'Sam', 'Chris', 'Amy', 'Ben', 'Zoe', 'Leo', 'Nina', 'Max', 'Ivy', 'Ryan', 'Kate'];
+const CLASSIC = ['Alex_M', 'Sofia_G', 'David_H', 'Emma_W', 'Kenji_T', 'Olivia_R', 'Noah_K', 'Yuki_S', 'Mia_C', 'Ethan_W'];
+const QUIRKY = [
+  'WanderingSocks', 'LostInHutongs', 'PandaFueled', 'SpicyNoodleLover', 'DumplingDestroyer',
+  'BackpackChaos', 'NoodleNavigator', 'SleepyExplorer', 'MaplessWanderer', 'ChiliAddict',
+  'LostAndFound', 'TrainHopper', 'HostelGhost', 'SnackNomad', 'GreatWallGoblin'
 ];
+const PLACE_NUMBER = [
+  'Adventurer_42', 'Kai_the_Explorer', 'TokyoToBeijing', 'MiaOnTheMove', 'Seoul2Shanghai',
+  'BorisInChina', 'Route66Dreamer', 'OsakaToXiAn', 'Nomad_77', 'ArcticToAsia'
+];
+// 交错风格，避免高分前 15 名全是极简名，看起来像真人社区大杂烩
+const POOLS = [[...SHORT], [...CLASSIC], [...QUIRKY], [...PLACE_NUMBER]];
+const NAMES = [];
+while (NAMES.length < 50) {
+  for (const pool of POOLS) {
+    if (pool.length) NAMES.push(pool.shift());
+  }
+}
 
 if (NAMES.length !== 50) throw new Error(`NPC 名单应为 50 个，实际 ${NAMES.length}`);
 
@@ -47,7 +55,7 @@ const appUrl = (process.env.APP_URL || 'http://127.0.0.1:3000').replace(/\/$/, '
 const res = await fetch(`${appUrl}/api/leaderboard/seed-npc`, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ items })
+  body: JSON.stringify({ items, replace: true })
 });
 const out = await res.json().catch(() => ({}));
 if (!res.ok || !out.ok) {
