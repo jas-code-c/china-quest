@@ -1,5 +1,6 @@
 'use client';
 
+import AffiliateLink from '@/components/AffiliateLink';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
@@ -79,7 +80,7 @@ function InlineItemActions({
         {t('item_inline_map')}
       </a>
       {showKlook ? (
-        <a
+        <AffiliateLink
           href={klookHref}
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
@@ -88,7 +89,7 @@ function InlineItemActions({
         >
           <Ticket className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden="true" />
           {t('item_inline_klook')}
-        </a>
+        </AffiliateLink>
       ) : null}
     </div>
   );
@@ -288,7 +289,7 @@ export default function RouteDetailClient({
       {/* 联盟：落地交通（Welcome Pickups）。放在 Day 1 之前 —— 用户刚看完地图、
           正要开始第一天时，是最容易想到「怎么从机场到酒店」的时机 */}
       <section className="mb-6">
-        <a
+        <AffiliateLink
           href={getWelcomePickupsUrl(enCity || route.city)}
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
@@ -298,7 +299,7 @@ export default function RouteDetailClient({
             {t('aff_pickup_hint')}
           </span>
           <span aria-hidden="true" className="shrink-0 text-glaze/60">↗</span>
-        </a>
+        </AffiliateLink>
         <p className="mt-1 text-center text-[11px] leading-relaxed text-gray-400">{t('aff_note')}</p>
       </section>
 
@@ -402,7 +403,7 @@ export default function RouteDetailClient({
       {/* 联盟：住宿 + 城际交通。放在行程末尾，不打断阅读节奏 */}
       <section className="mb-8 rounded-2xl bg-white p-4 shadow-sm">
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <a
+          <AffiliateLink
             href={getHotelUrl(enCity || route.city)}
             target="_blank"
             rel="nofollow sponsored noopener noreferrer"
@@ -410,9 +411,9 @@ export default function RouteDetailClient({
           >
             {t('aff_find_hotels', { city: route.city })}
             <span aria-hidden="true">↗</span>
-          </a>
+          </AffiliateLink>
           <div className="flex flex-col gap-2">
-            <a
+            <AffiliateLink
               href={getFlightUrl(enCity || route.city)}
               target="_blank"
               rel="nofollow sponsored noopener noreferrer"
@@ -421,8 +422,8 @@ export default function RouteDetailClient({
             >
               {t('aff_book_flights')}
               <span aria-hidden="true">↗</span>
-            </a>
-            <a
+            </AffiliateLink>
+            <AffiliateLink
               href={getTrainUrl(enCity || route.city)}
               target="_blank"
               rel="nofollow sponsored noopener noreferrer"
@@ -431,7 +432,7 @@ export default function RouteDetailClient({
             >
               {t('aff_book_trains')}
               <span aria-hidden="true">↗</span>
-            </a>
+            </AffiliateLink>
           </div>
         </div>
         <p className="mt-2 text-center text-[11px] leading-relaxed text-gray-400">{t('aff_note')}</p>

@@ -1,5 +1,6 @@
 'use client';
 
+import AffiliateLink from '@/components/AffiliateLink';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import Link from 'next/link';
 import { getFlightUrl, getHotelUrl, getKlookUrl, getTrainUrl, getWelcomePickupsUrl } from '@/lib/affiliates';
@@ -1020,7 +1021,7 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
                         {row.label}
                       </span>
                       {row.kind !== 'custom' && row.href ? (
-                        <a
+                        <AffiliateLink
                           href={row.href}
                           target="_blank"
                           rel="nofollow sponsored noopener noreferrer"
@@ -1028,7 +1029,7 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
                           className="shrink-0 rounded-md bg-glaze/10 px-1.5 py-0.5 text-[10.5px] font-medium text-glaze transition hover:bg-glaze hover:text-white"
                         >
                           {t('todo_btn_book')} ↗
-                        </a>
+                        </AffiliateLink>
                       ) : row.mapHref ? (
                         /* 市内通勤（步行/打车/地铁）：没有票可订，只给地图 */
                         <a
@@ -1116,7 +1117,7 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
 
       {/* 联盟：接送机单独一条（订房/买票已经收进上面的待办清单，这里不再重复） */}
       <section className="mt-3">
-        <a
+        <AffiliateLink
           href={getWelcomePickupsUrl(cityNameOf(trip?.cities?.[0]))}
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
@@ -1124,7 +1125,7 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
         >
           {t('trip_book_pickup')}
           <span aria-hidden="true">↗</span>
-        </a>
+        </AffiliateLink>
         <p className="mt-1 text-center text-[11px] leading-relaxed text-gray-400">{t('aff_note')}</p>
       </section>
 

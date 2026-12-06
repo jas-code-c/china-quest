@@ -1,8 +1,10 @@
 'use client';
 
+import AffiliateLink from '@/components/AffiliateLink';
 import { useState } from 'react';
 import Link from 'next/link';
 import { parseFaqRich, splitBold } from '@/lib/faq-rich';
+import { getKlookUrl, getTrainUrl, getTripToursUrl } from '@/lib/affiliates';
 
 export interface FaqItem {
   id: string;
@@ -10,8 +12,8 @@ export interface FaqItem {
   a: string;
   /** 可选：答案末尾的跳转按钮（如酒店指南的 Read Full Hotel Guide） */
   cta?: { label: string; href: string };
-  /** 可选：答案末尾的一组联盟导流链接（如景点预约的 Trip.com / Klook） */
-  links?: Array<{ label: string; href: string }>;
+  /** 联盟导流链接只传 program+query，真实 URL 在客户端计算，避免 SSR HTML 泄露给爬虫 */
+  links?: Array<{ label: string; program: 'klook' | 'tripTours' | 'train'; query?: string }>;
 }
 
 /**
@@ -159,16 +161,22 @@ export default function FaqAccordion({ items, defaultOpen = 0 }: { items: FaqIte
                     {item.links && item.links.length ? (
                       <div className="mt-3 flex flex-wrap gap-2">
                         {item.links.map((link, li) => (
-                          <a
+                          <AffiliateLink
                             key={`${link.label}-${li}`}
-                            href={link.href}
+                            href={
+                              link.program === 'klook'
+                                ? getKlookUrl(link.query || '')
+                                : link.program === 'tripTours'
+                                  ? getTripToursUrl(link.query || '')
+                                  : getTrainUrl(link.query || '')
+                            }
                             target="_blank"
                             rel="nofollow sponsored noopener noreferrer"
                             className="inline-flex items-center gap-1.5 rounded-full border border-glaze/40 bg-white px-4 py-2 text-[12.5px] font-semibold text-glaze transition hover:bg-glaze hover:text-white"
                           >
                             {link.label}
                             <span aria-hidden="true">↗</span>
-                          </a>
+                          </AffiliateLink>
                         ))}
                       </div>
                     ) : null}

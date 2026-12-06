@@ -4,7 +4,6 @@ import { getMessages } from 'next-intl/server';
 import i18n from '@/utils/i18n';
 import { locales } from '@/lib/locales';
 import { OG_IMAGE, OG_LOCALE, SITE_NAME } from '@/lib/site';
-import { getKlookUrl, getTrainUrl, getTripToursUrl } from '@/lib/affiliates';
 import { faqRichToPlain } from '@/lib/faq-rich';
 import FaqAccordion, { type FaqItem } from '@/components/FaqAccordion';
 import FaqCta from '@/components/FaqCta';
@@ -95,8 +94,8 @@ export default async function FaqPage({ params }: { params: { locale: string } }
     q: t('faq_booking_q'),
     a: t('faq_booking_a'),
     links: [
-      { label: t('faq_booking_link_trip'), href: getTripToursUrl('Potala Palace') },
-      { label: t('faq_booking_link_klook'), href: getKlookUrl('Forbidden City') }
+      { label: t('faq_booking_link_trip'), program: 'tripTours', query: 'Potala Palace' },
+      { label: t('faq_booking_link_klook'), program: 'klook', query: 'Forbidden City' }
     ]
   });
 
@@ -114,7 +113,7 @@ export default async function FaqPage({ params }: { params: { locale: string } }
     id: 'faq-luggage',
     q: t('faq_luggage_q'),
     a: t('faq_luggage_a'),
-    links: [{ label: t('faq_luggage_link_trip'), href: getTrainUrl('') }]
+    links: [{ label: t('faq_luggage_link_trip'), program: 'train', query: '' }]
   });
 
   // JSON-LD：Schema.org FAQPage —— 让生成式引擎直接拿到「问-答」对
