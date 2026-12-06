@@ -8,6 +8,7 @@
 
 // ⚠️ 真实用户 / 朋友账号，禁止作为 NPC 名字生成
 const EXCLUDED_NAMES = new Set(['Traveler_3296', 'JJ']);
+// JJ 是真实用户的名字，NPC 命名池里永远不能有它
 
 // 混合真实网友风格：极简 / 工整 / 搞怪 / 数字地名 / 系统默认代号
 const SHORT = ['Tom', 'Lily', 'Mike', 'Sam', 'Chris', 'Amy', 'Ben', 'Zoe', 'Leo', 'Nina', 'Max', 'Ivy'];
@@ -79,9 +80,24 @@ const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
 const DAY = 24 * 60 * 60 * 1000;
 const now = Date.now();
 
+// 不规则分数阶梯：587 → 542 → … → 15，避免 600 整分与等差递减的机器感
+const rawGaps = Array.from({ length: 48 }, (_, i) => 4 + ((i * 13) % 19) + (i % 7 === 0 ? 11 : 0));
+const targetGapSum = 542 - 15;
+const rawGapSum = rawGaps.reduce((a, b) => a + b, 0);
+const gaps = rawGaps.map((g) => Math.max(1, Math.round((g * targetGapSum) / rawGapSum)));
+gaps[gaps.length - 1] += targetGapSum - gaps.reduce((a, b) => a + b, 0);
+const SCORES = [587];
+let cursor = 587;
+for (const gap of [45, ...gaps]) {
+  cursor -= gap;
+  SCORES.push(cursor);
+}
+if (SCORES.length !== 50 || SCORES[1] !== 542 || SCORES[SCORES.length - 1] !== 15) {
+  throw new Error('NPC 分数阶梯生成异常');
+}
+
 const items = filtered.map((name, i) => {
-  // 600 → 15 平滑递减
-  const score = Math.round(600 - (i * 585) / (filtered.length - 1));
+  const score = SCORES[i];
   return {
     uuid: `npc_${slug(name)}`,
     nickname: name,

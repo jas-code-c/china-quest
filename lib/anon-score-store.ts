@@ -63,9 +63,11 @@ async function cloud(action: string, payload: Record<string, unknown>): Promise<
 }
 
 function rankInfo(score: number): AnonRankInfo {
-  const scores = [...store.anon.values()].filter((x) => !x.claimed).map((x) => x.score);
-  scores.push(...[...store.users.values()].map((x) => x.score));
-  if (!scores.some((x) => x > 0)) scores.push(0);
+  const scores = [...store.anon.values()]
+    .filter((x) => !x.claimed && x.score > 0)
+    .map((x) => x.score);
+  scores.push(...[...store.users.values()].map((x) => x.score).filter((x) => x > 0));
+  if (!scores.length) scores.push(0);
   const total = scores.length;
   const better = scores.filter((x) => x > score).length;
   const rank = better + 1;
@@ -123,7 +125,7 @@ export async function fetchPublicLeaderboard(): Promise<{
   if (remote) return remote as { ok: boolean; rows: PublicLeaderRow[]; total: number };
   const rows: PublicLeaderRow[] = [];
   for (const [uuid, a] of store.anon) {
-    if (a.claimed) continue;
+    if (a.claimed || a.score <= 0) continue;
     rows.push({
       uuid,
       openid: uuid,
@@ -136,6 +138,7 @@ export async function fetchPublicLeaderboard(): Promise<{
     });
   }
   for (const [openid, u] of store.users) {
+    if (u.score <= 0) continue;
     rows.push({
       uuid: '',
       openid,

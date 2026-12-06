@@ -15,6 +15,7 @@ const app = cloudbase.init({ env: cloudbase.SYMBOL_CURRENT_ENV });
 const db = app.database();
 const ANON = 'web_anonymous_scores';
 const PROFILES = 'web_profiles';
+const CHECKINS = 'web_checkins';
 
 function payloadOf(event) {
   let p = event || {};
@@ -37,12 +38,50 @@ async function allDocs(collection) {
   return rows;
 }
 
-function rankInfo(score, anonRows, profileRows) {
-  const scores = [
-    ...anonRows.filter((r) => !r.claimed).map((r) => Number(r.score) || 0),
-    ...profileRows.map((r) => Number(r.best_score) || 0)
+function profileId(p) {
+  return String(p.openid || p._openid || '');
+}
+
+/** 从 web_checkins 现算真人分数，避免 profile 没有 best_score 时被当成 0 分 */
+function countsFromCheckins(openid, checkinRows) {
+  const cities = new Set();
+  const counts = { cities: 0, attractions: 0, food: 0, culture: 0 };
+  for (const r of checkinRows) {
+    if (String(r._openid || '') !== openid) continue;
+    const key = String(r.item_key || '');
+    const m = key.match(/^route_([^_]+)_/);
+    if (m) cities.add(m[1]);
+    const type = String(r.item_type || '');
+    if (Object.prototype.hasOwnProperty.call(counts, type)) counts[type] += 1;
+  }
+  counts.cities = cities.size;
+  return counts;
+}
+
+function scoreOfCounts(c) {
+  return c.cities * 3 + c.attractions + c.food * 1.5 + c.culture * 2;
+}
+
+function profileScore(p, checkinRows) {
+  const explicit = Number(p.best_score) || 0;
+  if (explicit > 0) return explicit;
+  return scoreOfCounts(countsFromCheckins(profileId(p), checkinRows));
+}
+
+function allScores(anonRows, profileRows, checkinRows) {
+  return [
+    ...anonRows.filter((r) => !r.claimed).map((r) => Number(r.score) || 0).filter((x) => x > 0),
+    ...profileRows.map((p) => profileScore(p, checkinRows)).filter((x) => x > 0)
   ];
-  if (!scores.some((x) => x > 0)) scores.push(0);
+}
+
+async function loadAll() {
+  return Promise.all([allDocs(ANON), allDocs(PROFILES), allDocs(CHECKINS)]);
+}
+
+function rankInfo(score, anonRows, profileRows, checkinRows) {
+  const scores = allScores(anonRows, profileRows, checkinRows);
+  if (!scores.length) scores.push(0);
   const total = scores.length;
   const better = scores.filter((x) => x > score).length;
   const rank = better + 1;
@@ -75,15 +114,15 @@ exports.main = async (event = {}) => {
       } else {
         await db.collection(ANON).add({ uuid, score, claimed: false, updatedAt: Date.now() });
       }
-      const [anonRows, profileRows] = await Promise.all([allDocs(ANON), allDocs(PROFILES)]);
-      return rankInfo(score, anonRows, profileRows);
+      const [anonRows, profileRows, checkinRows] = await loadAll();
+      return rankInfo(score, anonRows, profileRows, checkinRows);
     }
 
     if (action === 'percentile') {
       const score = Number(p.score);
       if (!Number.isFinite(score) || score < 0) return { ok: false, error: 'invalid score' };
-      const [anonRows, profileRows] = await Promise.all([allDocs(ANON), allDocs(PROFILES)]);
-      return rankInfo(score, anonRows, profileRows);
+      const [anonRows, profileRows, checkinRows] = await loadAll();
+      return rankInfo(score, anonRows, profileRows, checkinRows);
     }
 
     if (action === 'claim') {
@@ -104,14 +143,14 @@ exports.main = async (event = {}) => {
       }
       // 匿名记录完成任务：删除，避免榜单出现同一人两条
       if (anon?._id) await db.collection(ANON).doc(anon._id).remove();
-      const [anonRows, profileRows] = await Promise.all([allDocs(ANON), allDocs(PROFILES)]);
-      return rankInfo(merged, anonRows, profileRows);
+      const [anonRows, profileRows, checkinRows] = await loadAll();
+      return rankInfo(merged, anonRows, profileRows, checkinRows);
     }
 
     if (action === 'leaderboard') {
-      const [anonRows, profileRows] = await Promise.all([allDocs(ANON), allDocs(PROFILES)]);
+      const [anonRows, profileRows, checkinRows] = await loadAll();
       const rows = [];
-      for (const r of anonRows.filter((x) => !x.claimed)) {
+      for (const r of anonRows.filter((x) => !x.claimed && (Number(x.score) || 0) > 0)) {
         rows.push({
           uuid: String(r.uuid || ''),
           openid: String(r.uuid || ''),
@@ -124,12 +163,14 @@ exports.main = async (event = {}) => {
         });
       }
       for (const p of profileRows) {
+        const score = profileScore(p, checkinRows);
+        if (score <= 0) continue; // 0 分用户不上榜
         rows.push({
           uuid: '',
-          openid: String(p.openid || ''),
+          openid: profileId(p),
           nickname: String(p.nickname || 'Traveler'),
-          score: Number(p.best_score) || 0,
-          counts: p.counts || { cities: 0, attractions: 0, food: 0, culture: 0 },
+          score,
+          counts: countsFromCheckins(profileId(p), checkinRows),
           isNpc: false,
           isAnon: false,
           updatedAt: Number(p.updatedAt) || 0
