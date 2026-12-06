@@ -9,30 +9,33 @@
 // ⚠️ 真实用户 / 朋友账号，禁止作为 NPC 名字生成
 const EXCLUDED_NAMES = new Set(['Traveler_3296', 'JJ']);
 // JJ 是真实用户的名字，NPC 命名池里永远不能有它
+// 过度拼凑的地名风也彻底移除
+const FORBIDDEN_PATTERNS = [/TokyoToBeijing/, /Seoul2Shanghai/, /To.*(Beijing|Shanghai)/];
 
-// 混合真实网友风格：极简 / 工整 / 搞怪 / 数字地名 / 系统默认代号
-const SHORT = ['Tom', 'Lily', 'Mike', 'Sam', 'Chris', 'Amy', 'Ben', 'Zoe', 'Leo', 'Nina', 'Max', 'Ivy'];
-const CLASSIC = ['Alex_M', 'Sofia_G', 'David_H', 'Emma_W', 'Kenji_T', 'Olivia_R', 'Noah_K', 'Yuki_S'];
-const QUIRKY = [
-  'WanderingSocks', 'LostInHutongs', 'PandaFueled', 'SpicyNoodleLover', 'DumplingDestroyer',
-  'BackpackChaos', 'NoodleNavigator', 'SleepyExplorer', 'MaplessWanderer', 'ChiliAddict',
-  'LostAndFound', 'TrainHopper', 'HostelGhost', 'SnackNomad', 'GreatWallGoblin'
-];
-const PLACE_NUMBER = [
-  'Adventurer_42', 'Kai_the_Explorer', 'TokyoToBeijing', 'MiaOnTheMove', 'Seoul2Shanghai'
+// 极真实的网友风格：常见英文名 30% / 系统代号 20% / 极简拼音 20% / 短搞怪 20% / 常规数字 10%
+const COMMON = [
+  'David', 'Alice', 'Emily_R', 'Jason', 'Sam',
+  'Olivia', 'Ethan', 'Sophia', 'Lucas', 'Mia_R',
+  'Noah', 'Emma_W', 'Leo_P', 'Ava', 'Daniel'
 ];
 const SYSTEM = [
   'Traveler_1024', 'Traveler_8820', 'Traveler_7411', 'Traveler_2048', 'Traveler_5173',
-  'Traveler_6606', 'Traveler_7788', 'Traveler_1357', 'Traveler_9090', 'Traveler_4488'
+  'Traveler_6606', 'Traveler_7788', 'Traveler_1357', 'Guest_7391', 'Guest_2046'
 ];
+const SHORT_PINYIN = ['CC', 'Tom', 'Wei', 'Lin', 'Kai', 'Amy', 'Ben', 'Zoe', 'Max', 'Ivy'];
+const QUIRKY = [
+  'LostInHutongs', 'PandaFueled', 'SpicyNoodle', 'WanderingSocks', 'SleepyExplorer',
+  'NoodleNavigator', 'BackpackChaos', 'ChiliAddict', 'SnackNomad', 'HostelGhost'
+];
+const NUMBER = ['Alex_99', 'Wanderlust_23', 'Emma_07', 'Leo_42', 'Nina_88'];
 
-// 五类交错，让每个分数段都像真实社区大杂烩
+// 五类交错，前 10 名就能看到普通社区那种杂乱但自然的风格
 const POOLS = [
-  [...SHORT],
-  [...CLASSIC],
+  [...COMMON],
+  [...SYSTEM],
+  [...SHORT_PINYIN],
   [...QUIRKY],
-  [...PLACE_NUMBER],
-  [...SYSTEM]
+  [...NUMBER]
 ];
 const NAMES = [];
 while (NAMES.length < 50) {
@@ -45,6 +48,9 @@ const filtered = NAMES.filter((n) => !EXCLUDED_NAMES.has(n));
 if (filtered.length !== 50) throw new Error(`NPC 名单应为 50 个，实际 ${filtered.length}`);
 if (new Set(filtered).size !== 50) throw new Error('NPC 名单出现重复名字');
 if (filtered.includes('Traveler_3296')) throw new Error('安全红线：禁止生成 Traveler_3296');
+if (filtered.some((n) => FORBIDDEN_PATTERNS.some((re) => re.test(n)))) {
+  throw new Error('命名风格红线：禁止生成地名拼接风昵称');
+}
 
 // 偏科原型：每个 NPC 按序分配一种，切换榜单时前列会明显换人
 const ARCHETYPES = [
