@@ -3081,5 +3081,9 @@
   "hotel_cta_button": "Ücretsiz başla",
   "hotel_trust_cancel": "✓ \"Ücretsiz iptal\" odalarını filtrele",
   "hotel_trust_instant": "✓ Anında onay",
-  "hotel_trust_secure": "✓ Trip.com üzerinden güvenli rezervasyon"
+  "hotel_trust_secure": "✓ Trip.com üzerinden güvenli rezervasyon",
+  "guest_first_checkin_toast": "İzler yerel olarak kaydedildi. Buluta senkronize olmak için giriş yapın.",
+  "guest_signin_short": "Giriş yap",
+  "guest_master_signin_msg": "Usta Rozetinizi kaydetmek ve seyahat posterinizi oluşturmak için giriş yapın!",
+  "trophy_save_title": "Başarınızı kaydedin"
 }

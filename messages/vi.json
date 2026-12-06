@@ -3081,5 +3081,9 @@
   "hotel_cta_button": "Bắt đầu miễn phí",
   "hotel_trust_cancel": "✓ Lọc phòng có ghi \"hủy miễn phí\"",
   "hotel_trust_instant": "✓ Xác nhận ngay lập tức",
-  "hotel_trust_secure": "✓ Đặt phòng an toàn qua Trip.com"
+  "hotel_trust_secure": "✓ Đặt phòng an toàn qua Trip.com",
+  "guest_first_checkin_toast": "Dấu chân đã được lưu cục bộ. Đăng nhập để đồng bộ với đám mây.",
+  "guest_signin_short": "Đăng nhập",
+  "guest_master_signin_msg": "Đăng nhập để lưu Huy hiệu Bậc thầy và tạo áp phích du lịch của bạn!",
+  "trophy_save_title": "Lưu thành tích"
 }

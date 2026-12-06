@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { canvasToBlob, downloadCanvas, facebookIntent, renderTravelPoster, xIntent, type PosterRadar } from '@/lib/poster';
+import { useAuthUser } from '@/lib/cloudbase';
 
 export default function TravelPoster({
   cities,
@@ -26,6 +27,7 @@ export default function TravelPoster({
 }) {
   const t = useTranslations();
   const locale = useLocale();
+  const user = useAuthUser();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -124,7 +126,18 @@ export default function TravelPoster({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          // 访客模式：海报属于「高价值成果」，这里才强制登录
+          if (!user) {
+            window.dispatchEvent(
+              new CustomEvent('tt-open-badge-lock', {
+                detail: { message: t('guest_master_signin_msg') }
+              })
+            );
+            return;
+          }
+          setOpen(true);
+        }}
         className="inline-flex items-center gap-2 rounded-xl bg-[#D4A843] px-4 py-2.5 text-[13px] font-bold text-[#20180A] shadow-[0_6px_16px_rgba(212,168,67,0.32)] transition hover:-translate-y-0.5 hover:bg-[#E3BA5D] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#D4A843]/40"
       >
         <span aria-hidden="true">📸</span>

@@ -3081,5 +3081,9 @@
   "hotel_cta_button": "Mulai gratis",
   "hotel_trust_cancel": "✓ Filter kamar bertanda \"pembatalan gratis\"",
   "hotel_trust_instant": "✓ Konfirmasi instan",
-  "hotel_trust_secure": "✓ Pemesanan aman via Trip.com"
+  "hotel_trust_secure": "✓ Pemesanan aman via Trip.com",
+  "guest_first_checkin_toast": "Jejak disimpan secara lokal. Masuk untuk menyinkronkan dengan cloud.",
+  "guest_signin_short": "Masuk",
+  "guest_master_signin_msg": "Masuk untuk menyimpan Lencana Master dan membuat poster perjalanan Anda!",
+  "trophy_save_title": "Simpan pencapaian"
 }

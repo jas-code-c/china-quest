@@ -3081,5 +3081,9 @@
   "hotel_cta_button": "Commencer gratuitement",
   "hotel_trust_cancel": "✓ Filtrer les chambres « annulation gratuite »",
   "hotel_trust_instant": "✓ Confirmation immédiate",
-  "hotel_trust_secure": "✓ Réservation sécurisée via Trip.com"
+  "hotel_trust_secure": "✓ Réservation sécurisée via Trip.com",
+  "guest_first_checkin_toast": "Empreintes enregistrées localement. Connectez-vous pour synchroniser avec le cloud.",
+  "guest_signin_short": "Se connecter",
+  "guest_master_signin_msg": "Connectez-vous pour enregistrer votre badge Maître et générer votre affiche de voyage !",
+  "trophy_save_title": "Enregistrez votre exploit"
 }

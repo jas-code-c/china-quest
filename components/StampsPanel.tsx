@@ -251,15 +251,8 @@ export default function StampsPanel({
   function quickToggle(r: HomeCard, it: StampItem) {
     const item = { id: `${r.id}|${it.key}`, itemKey: it.key, type: it.type };
     const checked = checkedKeys.has(it.key);
-    if (!checked && !user) {
-      const cityId = cityIdOf(item as any) || r.cityId || r.id;
-      window.dispatchEvent(
-        new CustomEvent('tt-open-badge-lock', {
-          detail: { cityId, cityName: t(`route_${cityId}_city` as any) || r.city }
-        })
-      );
-      return;
-    }
+    // 访客模式：未登录也直接写本地；首次打卡只出轻提示
+    const firstGuestCheckin = !user && !checked && checkins.length === 0;
     const now = toggleCheckin(item);
     const cityId = r.cityId || cityIdOf(item as any) || r.id;
     window.dispatchEvent(
@@ -268,9 +261,27 @@ export default function StampsPanel({
       })
     );
     if (now) {
-      showToast(
-        t('checkin_success', { a: (checkedByCity.get(cityId) || 0) + 1, b: r.total || cityItems[r.id]?.length || 0 })
-      );
+      const total = r.total || cityItems[r.id]?.length || 0;
+      const done = (checkedByCity.get(cityId) || 0) + 1;
+      if (firstGuestCheckin) {
+        showToast(t('guest_first_checkin_toast'), 4200, {
+          label: t('guest_signin_short'),
+          event: 'tt-open-signin'
+        });
+      } else {
+        showToast(t('checkin_success', { a: done, b: total }));
+      }
+      if (!user && total > 0 && done >= total) {
+        window.dispatchEvent(
+          new CustomEvent('tt-open-badge-lock', {
+            detail: {
+              cityId,
+              cityName: t(`route_${cityId}_city` as any) || r.city,
+              message: t('guest_master_signin_msg')
+            }
+          })
+        );
+      }
     }
   }
 
@@ -320,8 +331,11 @@ export default function StampsPanel({
     if (!milestone) return;
     // 事件比 React 状态早一帧：首条打卡时这里可能还是 0，等 checkins 更新后本 effect 会重跑
     if (!claimCityBadge(r.cityId, milestone)) return;
+    // 访客模式：徽章照常领取，但首次探索徽章不再弹庆祝 Modal；
+    // 100% 大师徽章由 CheckinButton/quickToggle 的强制登录 Modal 承接。
+    if (!user) return;
     setBadgeCity(r);
-  }, [lastCheckin, checkedByCity, routes]);
+  }, [lastCheckin, checkedByCity, routes, user]);
 
   const badgeDate = useMemo(() => {
     if (!badgeCity) return '';

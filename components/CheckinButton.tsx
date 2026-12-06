@@ -19,6 +19,8 @@ export default function CheckinButton({ item, size = 'md', count = 0, total = 0 
   const user = useAuthUser();
   const checked = checkedSet.some((c) => c.itemKey === item.key);
   const box = size === 'sm' ? 'h-5 w-5' : 'h-6 w-6';
+  /** 访客第一次打卡：只给轻提示，不强制登录 */
+  const nowGuestFirstCheckin = () => !user && !checked && checkedSet.length === 0;
 
   return (
     <span className="inline-flex shrink-0 items-center gap-1.5" dir="ltr">
@@ -26,19 +28,8 @@ export default function CheckinButton({ item, size = 'md', count = 0, total = 0 
         type="button"
         onClick={(e) => {
           e.stopPropagation();
-          // 未登录 + 想打卡：不直接写入本地，先弹「未解锁勋章」拦截 Modal
-          if (!checked && !user) {
-            const cityId = cityIdOf({ id: item.id, itemKey: item.key, type: item.type } as any) || '';
-            window.dispatchEvent(
-              new CustomEvent('tt-open-badge-lock', {
-                detail: {
-                  cityId,
-                  cityName: cityId ? t(`route_${cityId}_city` as any) || cityId : t('app_name')
-                }
-              })
-            );
-            return;
-          }
+          // 访客模式：未登录也能打卡，数据照常写 localStorage。
+          const firstGuestCheckin = nowGuestFirstCheckin();
           const nowChecked = toggleCheckin({ id: item.id, itemKey: item.key, type: item.type });
           // 只标记「用户真的点了打卡」：成就页据此做升级快照比对。
           // 不能监听 tt-checkin-change —— 登录后的云端合并也会广播它，会误弹升级弹窗。
@@ -56,8 +47,27 @@ export default function CheckinButton({ item, size = 'md', count = 0, total = 0 
             })
           );
           if (nowChecked) {
-            if (total > 0) {
+            // ① 访客第一下：只出极轻 Toast + 小按钮，不拦截打卡
+            if (firstGuestCheckin) {
+              showToast(t('guest_first_checkin_toast'), 4200, {
+                label: t('guest_signin_short'),
+                event: 'tt-open-signin'
+              });
+            } else if (total > 0) {
               showToast(t('checkin_success', { a: Math.min(count + 1, total), b: total }));
+            }
+            // ② 城市 100%：此时才强制登录保存大师勋章
+            if (!user && total > 0 && count + 1 >= total) {
+              const cityId = cityIdOf({ id: item.id, itemKey: item.key, type: item.type } as any) || '';
+              window.dispatchEvent(
+                new CustomEvent('tt-open-badge-lock', {
+                  detail: {
+                    cityId,
+                    cityName: cityId ? t(`route_${cityId}_city` as any) || cityId : t('app_name'),
+                    message: t('guest_master_signin_msg')
+                  }
+                })
+              );
             }
           }
         }}

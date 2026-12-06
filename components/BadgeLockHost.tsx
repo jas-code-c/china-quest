@@ -13,8 +13,10 @@ import BadgeThumb from './BadgeThumb';
 import ModalCloseButton from './ModalCloseButton';
 
 export interface BadgeLockDetail {
-  cityId: string;
-  cityName: string;
+  cityId?: string;
+  cityName?: string;
+  /** 访客模式下的强制登录文案（大师勋章 / 生成海报） */
+  message?: string;
 }
 
 export default function BadgeLockHost() {
@@ -26,7 +28,7 @@ export default function BadgeLockHost() {
     setMounted(true);
     const onOpen = (e: Event) => {
       const d = (e as CustomEvent<BadgeLockDetail>).detail;
-      if (d?.cityId) setDetail(d);
+      if (d?.cityId || d?.message) setDetail(d);
     };
     window.addEventListener('tt-open-badge-lock', onOpen);
     return () => window.removeEventListener('tt-open-badge-lock', onOpen);
@@ -73,23 +75,31 @@ export default function BadgeLockHost() {
           style={{ background: 'radial-gradient(circle at 50% 0%, #F6E6BE 0%, rgba(246,230,190,0) 72%)' }}
         />
 
-        <div className="relative mx-auto flex h-28 w-28 items-center justify-center rounded-full border-2 border-dashed border-gray-300 bg-[#F4F2ED] opacity-80">
-          <BadgeThumb cityId={detail.cityId} className="h-20 w-20" />
-          <span
-            aria-hidden="true"
-            className="absolute -bottom-1 rounded-full bg-gray-200 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-gray-500"
-          >
-            🔒 {t('trophy_locked')}
-          </span>
-        </div>
+        {detail.cityId ? (
+          <div className="relative mx-auto flex h-28 w-28 items-center justify-center rounded-full border-2 border-dashed border-gray-300 bg-[#F4F2ED] opacity-80">
+            <BadgeThumb cityId={detail.cityId} className="h-20 w-20" />
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-1 rounded-full bg-gray-200 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-gray-500"
+            >
+              🔒 {t('trophy_locked')}
+            </span>
+          </div>
+        ) : (
+          <div className="relative mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-[#FBF8F0] text-4xl">
+            🏅
+          </div>
+        )}
 
         <h2 className="relative mt-6 text-lg font-bold leading-snug text-ink">
-          {t('trophy_modal_title')}
+          {detail.message ? t('trophy_save_title') : t('trophy_modal_title')}
         </h2>
         <p className="relative mt-2 text-[12.5px] leading-relaxed text-gray-500">
-          {t('trophy_modal_sub')}
+          {detail.message || t('trophy_modal_sub')}
         </p>
-        <p className="relative mt-1 text-[11px] font-semibold text-[#A6762A]">{detail.cityName}</p>
+        {detail.cityName ? (
+          <p className="relative mt-1 text-[11px] font-semibold text-[#A6762A]">{detail.cityName}</p>
+        ) : null}
 
         <div className="relative mt-6 flex flex-col gap-2">
           <button

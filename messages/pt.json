@@ -3081,5 +3081,9 @@
   "hotel_cta_button": "Começar de graça",
   "hotel_trust_cancel": "✓ Filtrar quartos com \"cancelamento gratuito\"",
   "hotel_trust_instant": "✓ Confirmação imediata",
-  "hotel_trust_secure": "✓ Reserva segura pelo Trip.com"
+  "hotel_trust_secure": "✓ Reserva segura pelo Trip.com",
+  "guest_first_checkin_toast": "Pegadas salvas localmente. Entre para sincronizar com a nuvem.",
+  "guest_signin_short": "Entrar",
+  "guest_master_signin_msg": "Entre para salvar seu Distintivo Mestre e gerar seu pôster de viagem!",
+  "trophy_save_title": "Salve sua conquista"
 }

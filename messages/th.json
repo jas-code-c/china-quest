@@ -3081,5 +3081,9 @@
   "hotel_cta_button": "เริ่มวางแผนฟรี",
   "hotel_trust_cancel": "✓ กรองห้องที่ระบุว่า \"ยกเลิกฟรี\"",
   "hotel_trust_instant": "✓ ยืนยันทันที",
-  "hotel_trust_secure": "✓ จองอย่างปลอดภัยผ่าน Trip.com"
+  "hotel_trust_secure": "✓ จองอย่างปลอดภัยผ่าน Trip.com",
+  "guest_first_checkin_toast": "บันทึกเท้าลงในเครื่องแล้ว เข้าสู่ระบบเพื่อซิงก์กับคลาวด์",
+  "guest_signin_short": "เข้าสู่ระบบ",
+  "guest_master_signin_msg": "เข้าสู่ระบบเพื่อบันทึกตราแม่แบบและสร้างโปสเตอร์การเดินทางของคุณ!",
+  "trophy_save_title": "บันทึกความสำเร็จ"
 }

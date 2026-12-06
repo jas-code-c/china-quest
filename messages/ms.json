@@ -3081,5 +3081,9 @@
   "hotel_cta_button": "Mula secara percuma",
   "hotel_trust_cancel": "✓ Tapis bilik dengan label \"pembatalan percuma\"",
   "hotel_trust_instant": "✓ Pengesahan segera",
-  "hotel_trust_secure": "✓ Tempahan selamat melalui Trip.com"
+  "hotel_trust_secure": "✓ Tempahan selamat melalui Trip.com",
+  "guest_first_checkin_toast": "Jejak disimpan secara setempat. Log masuk untuk menyegerak dengan awan.",
+  "guest_signin_short": "Log masuk",
+  "guest_master_signin_msg": "Log masuk untuk menyimpan Lencana Master dan menjana poster perjalanan anda!",
+  "trophy_save_title": "Simpan pencapaian"
 }

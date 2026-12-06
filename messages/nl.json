@@ -3081,5 +3081,9 @@
   "hotel_cta_button": "Gratis beginnen",
   "hotel_trust_cancel": "✓ Filter op kamers met \"gratis annulering\"",
   "hotel_trust_instant": "✓ Directe bevestiging",
-  "hotel_trust_secure": "✓ Veilig boeken via Trip.com"
+  "hotel_trust_secure": "✓ Veilig boeken via Trip.com",
+  "guest_first_checkin_toast": "Voetafdrukken lokaal opgeslagen. Log in om te synchroniseren met de cloud.",
+  "guest_signin_short": "Inloggen",
+  "guest_master_signin_msg": "Log in om je Master-badge op te slaan en je reisposter te genereren!",
+  "trophy_save_title": "Bewaar je prestatie"
 }

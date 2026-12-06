@@ -8,7 +8,9 @@
 export interface ToastAction {
   label: string;
   /** 站内绝对路径（含语种前缀），例如 /zh/my-trip?trip=trip_xxx */
-  href: string;
+  href?: string;
+  /** 不跳转、改为派发全局事件（如 tt-open-signin） */
+  event?: string;
 }
 
 export interface ToastDetail {

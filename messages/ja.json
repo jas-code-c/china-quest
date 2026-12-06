@@ -3081,5 +3081,9 @@
   "hotel_cta_button": "無料で計画を始める",
   "hotel_trust_cancel": "✓ 「無料キャンセル」可能な客室を絞り込む",
   "hotel_trust_instant": "✓ 即時確認",
-  "hotel_trust_secure": "✓ Trip.com で安全に予約"
+  "hotel_trust_secure": "✓ Trip.com で安全に予約",
+  "guest_first_checkin_toast": "足跡はローカルに保存されました。クラウド同期にはログインしてください。",
+  "guest_signin_short": "ログイン",
+  "guest_master_signin_msg": "ログインしてマスターバッジを保存し、旅行ポスターを作成しましょう！",
+  "trophy_save_title": "実績を保存"
 }

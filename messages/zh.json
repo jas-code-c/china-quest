@@ -3081,5 +3081,9 @@
   "hotel_cta_button": "免费开始规划",
   "hotel_trust_cancel": "✓ 筛选标注“免费取消”的房型",
   "hotel_trust_instant": "✓ 即时确认",
-  "hotel_trust_secure": "✓ 通过 Trip.com 安全预订"
+  "hotel_trust_secure": "✓ 通过 Trip.com 安全预订",
+  "guest_first_checkin_toast": "足迹已保存在本地。登录即可同步到云端。",
+  "guest_signin_short": "登录",
+  "guest_master_signin_msg": "登录保存大师勋章并生成旅行海报！",
+  "trophy_save_title": "保存你的成就"
 }

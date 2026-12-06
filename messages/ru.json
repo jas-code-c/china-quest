@@ -3081,5 +3081,9 @@
   "hotel_cta_button": "Начать бесплатно",
   "hotel_trust_cancel": "✓ Фильтр номеров с «бесплатной отменой»",
   "hotel_trust_instant": "✓ Мгновенное подтверждение",
-  "hotel_trust_secure": "✓ Безопасное бронирование через Trip.com"
+  "hotel_trust_secure": "✓ Безопасное бронирование через Trip.com",
+  "guest_first_checkin_toast": "Следы сохранены локально. Войдите, чтобы синхронизировать с облаком.",
+  "guest_signin_short": "Войти",
+  "guest_master_signin_msg": "Войдите, чтобы сохранить значок Мастера и создать постер путешествия!",
+  "trophy_save_title": "Сохраните достижение"
 }

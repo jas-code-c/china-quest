@@ -20,6 +20,7 @@ import CoffeeSpots from './CoffeeSpots';
 import EstimatedBudget from './EstimatedBudget';
 import { budgetFromRoute } from '@/lib/budget';
 import { useCheckins } from '@/lib/checkins';
+import { useAuthUser } from '@/lib/cloudbase';
 import { claimCityBadge, milestoneOf } from '@/lib/city-badge-trigger';
 import { getFlightUrl, getHotelUrl, getKlookUrl, getTrainUrl, getWelcomePickupsUrl } from '@/lib/affiliates';
 import type { Route, RouteItem } from './types';
@@ -116,6 +117,7 @@ export default function RouteDetailClient({
   const t = useTranslations();
   const [difficultyOpen, setDifficultyOpen] = useState(false);
   const checkedSet = useCheckins();
+  const user = useAuthUser();
 
   useEffect(() => {
     if (!difficultyOpen) return;
@@ -169,9 +171,12 @@ export default function RouteDetailClient({
     const milestone = milestoneOf(checkedCount, total);
     if (!milestone) return;
     if (!claimCityBadge(cityId, milestone)) return;
+    // 访客模式：徽章照常领取，但探索/大师庆祝弹窗等登录后或高价值动作再出现；
+    // 首次打卡只保留底部 Toast，100% 的强制登录由 CheckinButton 承接。
+    if (!user) return;
     const timer = window.setTimeout(() => setBadgeOpen(true), 500);
     return () => window.clearTimeout(timer);
-  }, [checkedCount, total, cityId]);
+  }, [checkedCount, total, cityId, user]);
 
   // 全局搜索点 POI 跳进来：?highlight=<itemKey> → 滚到对应行并短暂高亮。
   // 直接读 window.location.search，避免 searchParams 把这条 SSG 路线变成动态渲染。

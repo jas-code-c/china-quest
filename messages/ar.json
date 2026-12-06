@@ -3081,5 +3081,9 @@
   "hotel_cta_button": "ابدأ التخطيط مجانًا",
   "hotel_trust_cancel": "✓ تصفية الغرف التي تحمل علامة «إلغاء مجاني»",
   "hotel_trust_instant": "✓ تأكيد فوري",
-  "hotel_trust_secure": "✓ حجز آمن عبر Trip.com"
+  "hotel_trust_secure": "✓ حجز آمن عبر Trip.com",
+  "guest_first_checkin_toast": "تم حفظ خطواتك محليًا. سجّل الدخول للمزامنة مع السحابة.",
+  "guest_signin_short": "تسجيل الدخول",
+  "guest_master_signin_msg": "سجّل الدخول لحفظ شارة الماستر وإنشاء ملصق رحلتك!",
+  "trophy_save_title": "احفظ إنجازك"
 }

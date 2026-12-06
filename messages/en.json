@@ -3081,5 +3081,9 @@
   "hotel_cta_button": "Start Planning Free",
   "hotel_trust_cancel": "✓ Filter for \"Free Cancellation\" rooms",
   "hotel_trust_instant": "✓ Instant confirmation",
-  "hotel_trust_secure": "✓ Secure booking via Trip.com"
+  "hotel_trust_secure": "✓ Secure booking via Trip.com",
+  "guest_first_checkin_toast": "Footprints saved locally. Sign in to sync to the cloud.",
+  "guest_signin_short": "Sign In",
+  "guest_master_signin_msg": "Sign in to save your Master Badge and generate your travel poster!",
+  "trophy_save_title": "Save your achievement"
 }

@@ -57,7 +57,18 @@ export default function ToastHost() {
             ●
           </span>
           <span className="min-w-0">{it.message}</span>
-          {it.action ? (
+          {it.action?.event ? (
+            <button
+              type="button"
+              onClick={() => {
+                dismiss(it.id);
+                window.dispatchEvent(new Event(it.action!.event!));
+              }}
+              className="ms-1 shrink-0 self-center whitespace-nowrap rounded-full bg-white/12 px-2.5 py-1 text-[11.5px] font-semibold text-gold transition hover:bg-white/20"
+            >
+              {it.action.label}
+            </button>
+          ) : it.action?.href ? (
             <Link
               href={it.action.href}
               onClick={() => dismiss(it.id)}

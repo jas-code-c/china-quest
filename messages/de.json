@@ -3081,5 +3081,9 @@
   "hotel_cta_button": "Kostenlos starten",
   "hotel_trust_cancel": "✓ Nach Zimmern mit „kostenloser Stornierung“ filtern",
   "hotel_trust_instant": "✓ Sofortige Bestätigung",
-  "hotel_trust_secure": "✓ Sichere Buchung über Trip.com"
+  "hotel_trust_secure": "✓ Sichere Buchung über Trip.com",
+  "guest_first_checkin_toast": "Footprints lokal gespeichert. Melde dich an, um in die Cloud zu synchronisieren.",
+  "guest_signin_short": "Anmelden",
+  "guest_master_signin_msg": "Melde dich an, um dein Master-Abzeichen zu speichern und dein Reiseplakat zu erstellen!",
+  "trophy_save_title": "Erfolg speichern"
 }
