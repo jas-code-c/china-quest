@@ -3092,5 +3092,6 @@
   "claim_rank_button": "Masuk untuk klaim peringkat ini dan simpan lencana Anda!",
   "merge_success_toast": "🎉 Berhasil! Jejak lokal Anda telah digabungkan dan peringkat diklaim. Anda masih berada di {x}% teratas.",
   "rank_world_hot": "🔥 Anda saat ini berada di peringkat #{n} dunia!",
-  "you_anonymous_rank": "Anda (Pelancong anonim) · Peringkat #{n}"
+  "you_anonymous_rank": "Anda (Pelancong anonim) · Peringkat #{n}",
+  "beat_percent_travelers": "Anda telah mengungguli {x}% pelancong!"
 }

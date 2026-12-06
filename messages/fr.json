@@ -3092,5 +3092,6 @@
   "claim_rank_button": "Connectez-vous pour réclamer ce rang et conserver vos badges !",
   "merge_success_toast": "🎉 Réussi ! Vos empreintes locales ont été fusionnées et votre rang récupéré. Vous restez dans le top {x}%.",
   "rank_world_hot": "🔥 Vous êtes actuellement n°{n} au monde !",
-  "you_anonymous_rank": "Vous (Voyageur anonyme) · Rang n°{n}"
+  "you_anonymous_rank": "Vous (Voyageur anonyme) · Rang n°{n}",
+  "beat_percent_travelers": "Vous avez dépassé {x}% des voyageurs !"
 }

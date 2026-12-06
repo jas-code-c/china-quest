@@ -46,12 +46,13 @@ function rankInfo(score, anonRows, profileRows) {
   const total = scores.length;
   const better = scores.filter((x) => x > score).length;
   const rank = better + 1;
-  // 名次线性映射：第 1 名 = Top 1%，最后一名 = Top 99%
+  // Top X% = ceil(R/T*100)；击败 Y% = floor((T-R)/T*100)
+  // 48/54 → Top 89% / 击败 11%。第 1 名强制 Top 1%，末名击败 0%。
   const percentile =
-    total <= 1
-      ? 1
-      : Math.max(1, Math.min(99, Math.round(((rank - 1) / (total - 1)) * 98) + 1));
-  return { ok: true, percentile, rank, total, score };
+    rank <= 1 ? 1 : Math.max(1, Math.min(99, Math.ceil((rank / total) * 100)));
+  const beat =
+    rank >= total ? 0 : Math.max(0, Math.min(99, Math.floor(((total - rank) / total) * 100)));
+  return { ok: true, percentile, beat, rank, total, score };
 }
 
 exports.main = async (event = {}) => {

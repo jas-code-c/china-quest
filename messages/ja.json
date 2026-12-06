@@ -3092,5 +3092,6 @@
   "claim_rank_button": "ログインして順位を取得し、バッジを保持しましょう！",
   "merge_success_toast": "🎉 成功！ローカルの足跡を統合し順位を取得しました。上位 {x}% を維持しています。",
   "rank_world_hot": "🔥 現在、世界第 {n} 位です！",
-  "you_anonymous_rank": "あなた（匿名旅行者）・第 {n} 位"
+  "you_anonymous_rank": "あなた（匿名旅行者）・第 {n} 位",
+  "beat_percent_travelers": "あなたは旅行者の {x}% を上回りました！"
 }

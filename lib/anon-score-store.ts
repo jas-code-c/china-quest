@@ -5,7 +5,10 @@
 // 本地未配置：用进程内 Map 兜底，方便开发与截图验证；重启即清空。
 
 export interface AnonRankInfo {
+  /** Top X%：ceil(rank / total * 100) */
   percentile: number;
+  /** 击败 Y%：floor((total - rank) / total * 100) */
+  beat: number;
   rank: number;
   total: number;
   score: number;
@@ -66,13 +69,13 @@ function rankInfo(score: number): AnonRankInfo {
   const total = scores.length;
   const better = scores.filter((x) => x > score).length;
   const rank = better + 1;
-  // 样本很少时不能用「比自己高的人 / 总人数」——1 人第 1 名会被算成 50%。
-  // 用名次线性映射：第 1 名 = Top 1%，最后一名 = Top 99%，中间按比例递增。
+  // Top X% = ceil(R/T*100)；击败 Y% = floor((T-R)/T*100)
+  // 48/54 → Top 89% / 击败 11%。第 1 名强制 Top 1%，末名强制击败 0%。
   const percentile =
-    total <= 1
-      ? 1
-      : Math.max(1, Math.min(99, Math.round(((rank - 1) / (total - 1)) * 98) + 1));
-  return { percentile, rank, total, score };
+    rank <= 1 ? 1 : Math.max(1, Math.min(99, Math.ceil((rank / total) * 100)));
+  const beat =
+    rank >= total ? 0 : Math.max(0, Math.min(99, Math.floor(((total - rank) / total) * 100)));
+  return { percentile, beat, rank, total, score };
 }
 
 export async function reportAnonymousScore(uuid: string, score: number): Promise<AnonRankInfo | null> {

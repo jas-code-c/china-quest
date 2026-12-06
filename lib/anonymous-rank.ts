@@ -9,7 +9,10 @@ import { clearAnonymousUuid, getAnonymousUuid } from './anonymous-id';
 
 export interface AnonRankInfo {
   ok?: boolean;
+  /** Top X% */
   percentile: number;
+  /** 击败 Y% */
+  beat: number;
   rank: number;
   total: number;
   score: number;
@@ -51,8 +54,8 @@ export function rankMessage(
   t: (key: string, values?: Record<string, string | number>) => string,
   info: AnonRankInfo
 ): string {
-  // 冷启动阶段排名本身就是最强激励：排名与百分比同时给出，不再二选一。
-  return `${t('rank_world_hot', { n: info.rank })} · ${t('top_percent_travelers', { x: info.percentile })}`;
+  // 排名 + Top X% + 击败 Y% 三值同时给出，且分别绑定不同数据源，杜绝中英文语义错位。
+  return `${t('rank_world_hot', { n: info.rank })} · ${t('top_percent_travelers', { x: info.percentile })} · ${t('beat_percent_travelers', { x: info.beat })}`;
 }
 
 async function post(path: string, body: Record<string, unknown>): Promise<AnonRankInfo | null> {

@@ -3092,5 +3092,6 @@
   "claim_rank_button": "Sign in to claim this rank & keep your badges!",
   "merge_success_toast": "🎉 Success! We've merged your local footprints and claimed your rank! You are still in the Top {x}%.",
   "rank_world_hot": "🔥 You are currently Rank #{n} in the world!",
-  "you_anonymous_rank": "You (Anonymous Traveler) · Rank #{n}"
+  "you_anonymous_rank": "You (Anonymous Traveler) · Rank #{n}",
+  "beat_percent_travelers": "You've beaten {x}% of travelers!"
 }

@@ -3086,11 +3086,12 @@
   "guest_signin_short": "登录",
   "guest_master_signin_msg": "登录保存大师勋章并生成旅行海报！",
   "trophy_save_title": "保存你的成就",
-  "top_percent_travelers": "你已超越 {x}% 的旅行者！",
+  "top_percent_travelers": "你位列前 {x}% 的旅行者！",
   "anonymous_traveler": "匿名旅行者",
   "anonymous_rank": "第 {n} 名",
   "claim_rank_button": "登录认领排名并保留你的徽章！",
   "merge_success_toast": "🎉 成功！已合并你的本地足迹并认领排名，你仍位列前 {x}%。",
   "rank_world_hot": "🔥 你目前位列全球第 {n} 名！",
-  "you_anonymous_rank": "你（匿名旅行者）· 第 {n} 名"
+  "you_anonymous_rank": "你（匿名旅行者）· 第 {n} 名",
+  "beat_percent_travelers": "你已超越 {x}% 的旅行者！"
 }
