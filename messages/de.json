@@ -3091,5 +3091,6 @@
   "anonymous_rank": "Rang #{n}",
   "claim_rank_button": "Melde dich an, um diesen Rang zu beanspruchen und deine Abzeichen zu behalten!",
   "merge_success_toast": "🎉 Erfolg! Deine lokalen Spuren wurden zusammengeführt und dein Rang beansprucht. Du bist weiterhin in den Top {x}%.",
-  "rank_world_hot": "🔥 Du bist aktuell Rang #{n} in der Welt!"
+  "rank_world_hot": "🔥 Du bist aktuell Rang #{n} in der Welt!",
+  "you_anonymous_rank": "Du (Anonymer Reisender) · Rang #{n}"
 }

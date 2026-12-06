@@ -12,7 +12,8 @@
     "lint": "next lint",
     "audit:tags": "node scripts/audit-subtags.mjs",
     "indexnow": "node scripts/indexnow.mjs",
-    "validate:data": "node scripts/validate-data.mjs"
+    "validate:data": "node scripts/validate-data.mjs",
+    "seed:npc": "node scripts/seed-npc-leaderboard.mjs"
   },
   "dependencies": {
     "@cloudbase/js-sdk": "^3.11.0",

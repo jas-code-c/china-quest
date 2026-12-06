@@ -3091,5 +3091,6 @@
   "anonymous_rank": "Sıra #{n}",
   "claim_rank_button": "Bu sırayı almak ve rozetlerini korumak için giriş yap!",
   "merge_success_toast": "🎉 Başarılı! Yerel izlerini birleştirdik ve sıranı aldık. Hâlâ ilk {x}% içindesin.",
-  "rank_world_hot": "🔥 Şu anda dünyada #{n} sırasındasın!"
+  "rank_world_hot": "🔥 Şu anda dünyada #{n} sırasındasın!",
+  "you_anonymous_rank": "Sen (Anonim gezgin) · Sıra #{n}"
 }

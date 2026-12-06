@@ -4,8 +4,10 @@
 // action=report   { uuid, score }          → 同 uuid 只保留最高分
 // action=percentile { score }              → { percentile, rank, total, score }
 // action=claim    { uuid, userId }         → Math.max(匿名分, 账号历史最高分)，删除匿名记录
+// action=leaderboard                       → 公开榜单（NPC + 真人），只回名字/分数/四维
+// action=seedNpc   { items: [...] }         → 一次性注入冷启动 NPC 数据（幂等）
 //
-// 集合：web_anonymous_scores { uuid, score, claimed, updatedAt }
+// 集合：web_anonymous_scores { uuid, score, claimed, is_npc, nickname, counts, updatedAt }
 //       web_profiles        { openid, best_score, ... }（复用昵称集合，新增 best_score 字段）
 
 const cloudbase = require('@cloudbase/node-sdk');
@@ -95,6 +97,60 @@ exports.main = async (event = {}) => {
       if (anon?._id) await db.collection(ANON).doc(anon._id).remove();
       const [anonRows, profileRows] = await Promise.all([allDocs(ANON), allDocs(PROFILES)]);
       return rankInfo(merged, anonRows, profileRows);
+    }
+
+    if (action === 'leaderboard') {
+      const [anonRows, profileRows] = await Promise.all([allDocs(ANON), allDocs(PROFILES)]);
+      const rows = [];
+      for (const r of anonRows.filter((x) => !x.claimed)) {
+        rows.push({
+          uuid: String(r.uuid || ''),
+          openid: String(r.uuid || ''),
+          nickname: String(r.nickname || 'Anonymous Traveler'),
+          score: Number(r.score) || 0,
+          counts: r.counts || { cities: 0, attractions: 0, food: 0, culture: 0 },
+          isNpc: !!r.is_npc,
+          isAnon: true,
+          updatedAt: Number(r.updatedAt) || 0
+        });
+      }
+      for (const p of profileRows) {
+        rows.push({
+          uuid: '',
+          openid: String(p.openid || ''),
+          nickname: String(p.nickname || 'Traveler'),
+          score: Number(p.best_score) || 0,
+          counts: p.counts || { cities: 0, attractions: 0, food: 0, culture: 0 },
+          isNpc: false,
+          isAnon: false,
+          updatedAt: Number(p.updatedAt) || 0
+        });
+      }
+      rows.sort((a, b) => b.score - a.score || b.updatedAt - a.updatedAt);
+      return { ok: true, rows: rows.slice(0, 100), total: rows.length };
+    }
+
+    if (action === 'seedNpc') {
+      const items = Array.isArray(p.items) ? p.items.slice(0, 100) : [];
+      if (!items.length) return { ok: false, error: 'invalid payload' };
+      const existing = await allDocs(ANON);
+      const npcCount = existing.filter((r) => r.is_npc).length;
+      if (npcCount >= items.length) return { ok: true, inserted: 0, total: npcCount };
+      let inserted = 0;
+      for (const it of items) {
+        if (!it || !it.uuid || existing.some((r) => r.uuid === it.uuid)) continue;
+        await db.collection(ANON).add({
+          uuid: String(it.uuid),
+          score: Number(it.score) || 0,
+          nickname: String(it.nickname || 'Anonymous Traveler'),
+          counts: it.counts || { cities: 0, attractions: 0, food: 0, culture: 0 },
+          is_npc: true,
+          claimed: false,
+          updatedAt: Number(it.updatedAt) || Date.now()
+        });
+        inserted += 1;
+      }
+      return { ok: true, inserted, total: npcCount + inserted };
     }
 
     return { ok: false, error: 'unknown action' };

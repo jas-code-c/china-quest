@@ -3091,5 +3091,6 @@
   "anonymous_rank": "Hạng #{n}",
   "claim_rank_button": "Đăng nhập để nhận hạng này và giữ huy hiệu của bạn!",
   "merge_success_toast": "🎉 Thành công! Chúng tôi đã hợp nhất dấu chân địa phương và nhận lại hạng. Bạn vẫn nằm trong top {x}%.",
-  "rank_world_hot": "🔥 Bạn hiện đang ở hạng #{n} trên thế giới!"
+  "rank_world_hot": "🔥 Bạn hiện đang ở hạng #{n} trên thế giới!",
+  "you_anonymous_rank": "Bạn (Du khách ẩn danh) · Hạng #{n}"
 }

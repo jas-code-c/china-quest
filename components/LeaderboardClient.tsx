@@ -17,16 +17,10 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useAuthUser } from '@/lib/cloudbase';
-import {
-  NEED_SIGNIN,
-  fetchLeaderboard,
-  valueOf,
-  type LeaderDim,
-  type LeaderboardPayload
-} from '@/lib/leaderboard';
+import { valueOf, type LeaderDim } from '@/lib/leaderboard';
 import { calcScore, getDimLevel, getOverallLevel, type Dim, type LevelStats } from '@/lib/level';
 import { useCheckins, countByType } from '@/lib/checkins';
-import { fetchRank, rankMessage, type AnonRankInfo } from '@/lib/anonymous-rank';
+import { fetchPublicRows, fetchRank, guestUuid, rankMessage, type AnonRankInfo, type PublicLeaderRow } from '@/lib/anonymous-rank';
 import { DIM_ICON } from './DimIcon';
 import { DIM_STYLE } from '@/lib/dimension-style';
 
@@ -226,7 +220,7 @@ export default function LeaderboardClient({
   const guestScore = useMemo(() => calcScore(countByType(checkins).counts), [checkins]);
   const [guestRank, setGuestRank] = useState<AnonRankInfo | null>(null);
   useEffect(() => {
-    if (user || !guestScore) return;
+    if (user) return;
     let alive = true;
     void fetchRank(guestScore).then((info) => {
       if (alive) setGuestRank(info);
@@ -238,7 +232,7 @@ export default function LeaderboardClient({
 
   const [tab, setTab] = useState<LeaderDim>('overall');
   const [status, setStatus] = useState<Status>('loading');
-  const [data, setData] = useState<LeaderboardPayload | null>(null);
+  const [publicRows, setPublicRows] = useState<PublicLeaderRow[]>([]);
   const [errCode, setErrCode] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -247,21 +241,16 @@ export default function LeaderboardClient({
     setStatus('loading');
     setErrCode('');
 
-    fetchLeaderboard(tab, reloadKey > 0)
-      .then((payload) => {
+    fetchPublicRows()
+      .then((list) => {
         if (cancelled) return;
-        setData(payload);
-        setStatus('ready');
+        setPublicRows(list);
+        setErrCode(list.length ? '' : 'EMPTY_RESULT');
+        setStatus(list.length ? 'ready' : 'error');
       })
       .catch((err: Error) => {
         if (cancelled) return;
-        setData(null);
-        // 未登录 / 登录态失效属于可自助解决的状态，走登录引导，不渲染红色报错
-        if (err?.message === NEED_SIGNIN) {
-          setErrCode('');
-          setStatus('signin');
-          return;
-        }
+        setPublicRows([]);
         setErrCode(err?.message || 'UNKNOWN');
         setStatus('error');
       });
@@ -272,7 +261,8 @@ export default function LeaderboardClient({
     // 带上 user?.uid：登录弹窗登录成功后不必刷新页面，会自动重新拉一次榜单
   }, [tab, reloadKey, user?.uid]);
 
-  const rows = data?.rows ?? [];
+  const rows = publicRows;
+  const currentGuestId = guestUuid();
 
   /** 错误码 → 可读提示 */
   function errorText(code: string) {
@@ -313,7 +303,7 @@ export default function LeaderboardClient({
   }
 
   return (
-    <main className="relative mx-auto max-w-3xl px-4 pb-16">
+    <main className="relative mx-auto max-w-3xl px-4 pb-28">
       <Link
         href={`/${locale}`}
         className="mb-4 inline-flex items-center gap-1 text-sm text-glaze hover:underline"
@@ -349,9 +339,9 @@ export default function LeaderboardClient({
         {t('leaderboard')}
       </h1>
       <p className="mb-1 text-xs text-gray-500">{t('leaderboard_sub')}</p>
-      {status === 'ready' && data && data.totalUsers > 0 ? (
+      {status === 'ready' && rows.length > 0 ? (
         <p className="mb-3 text-[11px] text-gray-400">
-          {t('leaderboard_total_users', { n: data.totalUsers })}
+          {t('leaderboard_total_users', { n: rows.length })}
         </p>
       ) : (
         <div className="mb-3" />
@@ -457,13 +447,13 @@ export default function LeaderboardClient({
       </div>
 
       {/* 访客匿名排名：先体验后再认领 */}
-      {!user && guestScore > 0 && guestRank && Number.isFinite(guestRank.percentile) ? (
+      {!user && guestRank && Number.isFinite(guestRank.percentile) ? (
         <div className="mb-3 rounded-2xl border border-[#D4A843]/40 bg-gradient-to-r from-[#FBF8F0] to-white p-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-sm font-bold text-ink">{t('anonymous_traveler')}</p>
               <p className="mt-0.5 text-[12px] font-semibold text-[#A6762A]">
-                {t('anonymous_rank', { n: guestRank.rank })} · {rankMessage(t, guestRank)}
+                {rankMessage(t, guestRank)}
               </p>
             </div>
             <button
@@ -493,27 +483,6 @@ export default function LeaderboardClient({
               <div key={i} className="h-10 animate-pulse rounded-lg bg-gray-100" />
             ))}
           </div>
-        ) : status === 'signin' ? (
-          <div className="px-4 py-12 text-center" aria-live="polite">
-            <div
-              aria-hidden="true"
-              className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-glaze/10 text-2xl"
-            >
-              🔒
-            </div>
-            <p className="text-sm font-semibold text-ink">{t('leaderboard_signin_hint')}</p>
-            <p className="mx-auto mt-1.5 max-w-xs text-[11px] leading-relaxed text-gray-400">
-              {t('leaderboard_need_login')}
-            </p>
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new Event('tt-open-signin'))}
-              className="mt-5 rounded-full bg-glaze px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-glaze-dark"
-            >
-              {t('leaderboard_signin_action')}{' '}
-              <span aria-hidden="true" className="inline-block rtl:rotate-180">→</span>
-            </button>
-          </div>
         ) : status === 'error' ? (
           <div className="px-4 py-12 text-center">
             <p className="text-sm font-medium text-red-600">{t('leaderboard_error')}</p>
@@ -534,12 +503,15 @@ export default function LeaderboardClient({
           <ul className="divide-y divide-gray-100">
             {rows.map((row, i) => {
               const rank = i + 1;
-              const isMe = !!user && (row.openid === user.uid || row.openid === user.email);
+              const isMe =
+                (!!user && (row.openid === user.uid || row.openid === user.email)) ||
+                (!user && !!currentGuestId && row.uuid === currentGuestId);
               return (
                 <li
                   key={row.openid}
                   className={
-                    'flex items-center gap-3 px-3 py-2.5 sm:px-4 ' + (isMe ? 'bg-blue-50' : '')
+                    'flex items-center gap-3 px-3 py-2.5 sm:px-4 ' +
+                    (isMe ? 'bg-[#FFF8E6] ring-2 ring-inset ring-[#D4A843]/50' : '')
                   }
                 >
                   <span className="flex w-6 shrink-0 justify-center">{rankCell(rank)}</span>
@@ -556,7 +528,7 @@ export default function LeaderboardClient({
                       {row.nickname}
                       {isMe ? (
                         <span className="ms-1.5 rounded bg-glaze/10 px-1.5 py-0.5 text-[10px] font-medium text-glaze">
-                          {t('rank_you')}
+                          {!user ? t('you_anonymous_rank', { n: rank }) : t('rank_you')}
                         </span>
                       ) : null}
                     </p>
@@ -564,7 +536,7 @@ export default function LeaderboardClient({
                   </div>
 
                   <span className="shrink-0 text-sm font-semibold tabular-nums text-glaze">
-                    {valueOf(row, tab)}
+                    {valueOf(row as any, tab)}
                   </span>
                 </li>
               );
@@ -573,6 +545,24 @@ export default function LeaderboardClient({
         )}
       </section>
 
+
+      {!user && guestRank ? (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#D4A843]/40 bg-white/95 px-4 py-3 shadow-[0_-8px_28px_rgba(43,91,132,0.16)] backdrop-blur">
+          <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="truncate text-[12.5px] font-bold text-ink">{rankMessage(t, guestRank)}</p>
+              <p className="mt-0.5 truncate text-[11px] text-gray-500">{t('claim_rank_button')}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('tt-open-signin'))}
+              className="shrink-0 animate-pulse rounded-full bg-gradient-to-r from-[#D4A843] to-[#F0C96A] px-5 py-2.5 text-[12px] font-extrabold text-[#20180A] shadow-[0_6px_20px_rgba(212,168,67,0.45)] transition hover:scale-[1.03]"
+            >
+              {t('leaderboard_signin_action')} →
+            </button>
+          </div>
+        </div>
+      ) : null}
       <p className="mt-3 text-center text-[11px] text-gray-400">{t('leaderboard_footnote')}</p>
     </main>
   );

@@ -11,9 +11,29 @@ export interface AnonRankInfo {
   score: number;
 }
 
+export interface PublicLeaderRow {
+  uuid: string;
+  openid: string;
+  nickname: string;
+  score: number;
+  counts: { cities: number; attractions: number; food: number; culture: number };
+  isNpc: boolean;
+  isAnon: boolean;
+  updatedAt: number;
+}
+
+interface AnonDoc {
+  score: number;
+  claimed: boolean;
+  updatedAt: number;
+  nickname?: string;
+  counts?: PublicLeaderRow['counts'];
+  is_npc?: boolean;
+}
+
 interface Store {
-  anon: Map<string, { score: number; claimed: boolean; updatedAt: number }>;
-  users: Map<string, { score: number; updatedAt: number }>;
+  anon: Map<string, AnonDoc>;
+  users: Map<string, { score: number; updatedAt: number; nickname?: string; counts?: PublicLeaderRow['counts'] }>;
 }
 
 const g = globalThis as unknown as { __ttAnonScoreStore?: Store };
@@ -88,4 +108,67 @@ export async function claimAnonymousRank(
   store.users.set(userId, { score: merged, updatedAt: Date.now() });
   if (anon) store.anon.set(uuid, { ...anon, claimed: true, updatedAt: Date.now() });
   return rankInfo(merged);
+}
+
+/** 公开榜单：未登录也能读到，只返回名字/分数/四维，不含邮箱等敏感信息 */
+export async function fetchPublicLeaderboard(): Promise<{
+  ok: boolean;
+  rows: PublicLeaderRow[];
+  total: number;
+} | null> {
+  const remote = await cloud('leaderboard', {});
+  if (remote) return remote as { ok: boolean; rows: PublicLeaderRow[]; total: number };
+  const rows: PublicLeaderRow[] = [];
+  for (const [uuid, a] of store.anon) {
+    if (a.claimed) continue;
+    rows.push({
+      uuid,
+      openid: uuid,
+      nickname: a.nickname || 'Anonymous Traveler',
+      score: a.score,
+      counts: a.counts || { cities: 0, attractions: 0, food: 0, culture: 0 },
+      isNpc: !!a.is_npc,
+      isAnon: true,
+      updatedAt: a.updatedAt
+    });
+  }
+  for (const [openid, u] of store.users) {
+    rows.push({
+      uuid: '',
+      openid,
+      nickname: u.nickname || 'Traveler',
+      score: u.score,
+      counts: u.counts || { cities: 0, attractions: 0, food: 0, culture: 0 },
+      isNpc: false,
+      isAnon: false,
+      updatedAt: u.updatedAt
+    });
+  }
+  rows.sort((a, b) => b.score - a.score || b.updatedAt - a.updatedAt);
+  return { ok: true, rows: rows.slice(0, 100), total: rows.length };
+}
+
+/** 一次性注入冷启动 NPC（幂等） */
+export async function seedNpcRows(items: PublicLeaderRow[]): Promise<{
+  ok: boolean;
+  inserted: number;
+  total: number;
+} | null> {
+  const remote = await cloud('seedNpc', { items });
+  if (remote) return remote as { ok: boolean; inserted: number; total: number };
+  let inserted = 0;
+  for (const it of items) {
+    if (store.anon.has(it.uuid)) continue;
+    store.anon.set(it.uuid, {
+      score: it.score,
+      claimed: false,
+      updatedAt: it.updatedAt,
+      nickname: it.nickname,
+      counts: it.counts,
+      is_npc: true
+    });
+    inserted += 1;
+  }
+  const total = [...store.anon.values()].filter((x) => x.is_npc).length;
+  return { ok: true, inserted, total };
 }

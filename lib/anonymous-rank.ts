@@ -15,6 +15,34 @@ export interface AnonRankInfo {
   score: number;
 }
 
+export interface PublicLeaderRow {
+  uuid: string;
+  openid: string;
+  nickname: string;
+  score: number;
+  counts: { cities: number; attractions: number; food: number; culture: number };
+  isNpc: boolean;
+  isAnon: boolean;
+  updatedAt: number;
+}
+
+/** 公开榜单：未登录也能读，非敏感字段 */
+export async function fetchPublicRows(): Promise<PublicLeaderRow[]> {
+  try {
+    const res = await fetch('/api/leaderboard/rows', { cache: 'no-store' });
+    if (!res.ok) return [];
+    const payload = (await res.json()) as { ok?: boolean; rows?: PublicLeaderRow[] };
+    return Array.isArray(payload.rows) ? payload.rows : [];
+  } catch {
+    return [];
+  }
+}
+
+/** 当前访客匿名 UUID，用于高亮自己在榜单中的行 */
+export function guestUuid(): string {
+  return getAnonymousUuid();
+}
+
 /**
  * 小样本心理补偿：总人数 <= 50 且进入前十时，直接亮排名，不用「Top 50%」打击用户。
  * 总人数超过 50 或排名靠后时，才回到真实的 Top X%。
@@ -23,8 +51,8 @@ export function rankMessage(
   t: (key: string, values?: Record<string, string | number>) => string,
   info: AnonRankInfo
 ): string {
-  if (info.total <= 50 && info.rank <= 10) return t('rank_world_hot', { n: info.rank });
-  return t('top_percent_travelers', { x: info.percentile });
+  // 冷启动阶段排名本身就是最强激励：排名与百分比同时给出，不再二选一。
+  return `${t('rank_world_hot', { n: info.rank })} · ${t('top_percent_travelers', { x: info.percentile })}`;
 }
 
 async function post(path: string, body: Record<string, unknown>): Promise<AnonRankInfo | null> {
