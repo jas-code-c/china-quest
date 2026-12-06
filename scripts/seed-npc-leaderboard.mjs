@@ -1,24 +1,38 @@
 // scripts/seed-npc-leaderboard.mjs
 //
 // 一次性注入 50 个冷启动 NPC 到匿名排行榜（替换旧 NPC，重复运行不会叠加）。
+// 安全红线：绝不生成 EXCLUDED_NAMES 里的名字（真实用户的昵称/系统代号）。
 // 用法：
 //   APP_URL=http://127.0.0.1:3000 npm run seed:npc
 //   APP_URL=https://www.joinchinaquest.com npm run seed:npc
 
-// 混合真实网友风格：30% 极简 / 20% 工整老派 / 30% 搞怪背包客 / 20% 数字地名
-const SHORT = ['JJ', 'Tom', 'Lily', 'Mike', 'Sam', 'Chris', 'Amy', 'Ben', 'Zoe', 'Leo', 'Nina', 'Max', 'Ivy', 'Ryan', 'Kate'];
-const CLASSIC = ['Alex_M', 'Sofia_G', 'David_H', 'Emma_W', 'Kenji_T', 'Olivia_R', 'Noah_K', 'Yuki_S', 'Mia_C', 'Ethan_W'];
+// ⚠️ 真实用户 / 朋友账号，禁止作为 NPC 名字生成
+const EXCLUDED_NAMES = new Set(['Traveler_3296', 'JJ']);
+
+// 混合真实网友风格：极简 / 工整 / 搞怪 / 数字地名 / 系统默认代号
+const SHORT = ['Tom', 'Lily', 'Mike', 'Sam', 'Chris', 'Amy', 'Ben', 'Zoe', 'Leo', 'Nina', 'Max', 'Ivy'];
+const CLASSIC = ['Alex_M', 'Sofia_G', 'David_H', 'Emma_W', 'Kenji_T', 'Olivia_R', 'Noah_K', 'Yuki_S'];
 const QUIRKY = [
   'WanderingSocks', 'LostInHutongs', 'PandaFueled', 'SpicyNoodleLover', 'DumplingDestroyer',
   'BackpackChaos', 'NoodleNavigator', 'SleepyExplorer', 'MaplessWanderer', 'ChiliAddict',
   'LostAndFound', 'TrainHopper', 'HostelGhost', 'SnackNomad', 'GreatWallGoblin'
 ];
 const PLACE_NUMBER = [
-  'Adventurer_42', 'Kai_the_Explorer', 'TokyoToBeijing', 'MiaOnTheMove', 'Seoul2Shanghai',
-  'BorisInChina', 'Route66Dreamer', 'OsakaToXiAn', 'Nomad_77', 'ArcticToAsia'
+  'Adventurer_42', 'Kai_the_Explorer', 'TokyoToBeijing', 'MiaOnTheMove', 'Seoul2Shanghai'
 ];
-// 交错风格，避免高分前 15 名全是极简名，看起来像真人社区大杂烩
-const POOLS = [[...SHORT], [...CLASSIC], [...QUIRKY], [...PLACE_NUMBER]];
+const SYSTEM = [
+  'Traveler_1024', 'Traveler_8820', 'Traveler_7411', 'Traveler_2048', 'Traveler_5173',
+  'Traveler_6606', 'Traveler_7788', 'Traveler_1357', 'Traveler_9090', 'Traveler_4488'
+];
+
+// 五类交错，让每个分数段都像真实社区大杂烩
+const POOLS = [
+  [...SHORT],
+  [...CLASSIC],
+  [...QUIRKY],
+  [...PLACE_NUMBER],
+  [...SYSTEM]
+];
 const NAMES = [];
 while (NAMES.length < 50) {
   for (const pool of POOLS) {
@@ -26,30 +40,67 @@ while (NAMES.length < 50) {
   }
 }
 
-if (NAMES.length !== 50) throw new Error(`NPC 名单应为 50 个，实际 ${NAMES.length}`);
+const filtered = NAMES.filter((n) => !EXCLUDED_NAMES.has(n));
+if (filtered.length !== 50) throw new Error(`NPC 名单应为 50 个，实际 ${filtered.length}`);
+if (new Set(filtered).size !== 50) throw new Error('NPC 名单出现重复名字');
+if (filtered.includes('Traveler_3296')) throw new Error('安全红线：禁止生成 Traveler_3296');
+
+// 偏科原型：每个 NPC 按序分配一种，切换榜单时前列会明显换人
+const ARCHETYPES = [
+  { name: 'balanced', w: { cities: 0.32, attractions: 0.24, food: 0.18, culture: 0.26 } },
+  { name: 'foodie', w: { cities: 0.08, attractions: 0.08, food: 0.72, culture: 0.12 } },
+  { name: 'culture', w: { cities: 0.10, attractions: 0.08, food: 0.14, culture: 0.68 } },
+  { name: 'cities', w: { cities: 0.62, attractions: 0.16, food: 0.10, culture: 0.12 } },
+  { name: 'attractions', w: { cities: 0.12, attractions: 0.62, food: 0.12, culture: 0.14 } }
+];
+
+/** 生成满足 总分 = cities*3 + attractions + food*1.5 + culture*2 的偏科维度 */
+function countsFor(score, i) {
+  const w = ARCHETYPES[i % ARCHETYPES.length].w;
+  // food 保持偶数，保证总分是整数
+  let food = Math.max(2, Math.round((score * w.food) / 1.5 / 2) * 2);
+  let remaining = score - food * 1.5;
+  const norm = w.cities + w.attractions + w.culture;
+  let cities = Math.max(0, Math.floor((remaining * w.cities) / (3 * norm)));
+  let culture = Math.max(0, Math.floor((remaining * w.culture) / (2 * norm)));
+  let attractions = Math.round(remaining - cities * 3 - culture * 2);
+  while (attractions < 0 && cities > 0) {
+    cities -= 1;
+    attractions += 3;
+  }
+  while (attractions < 0 && culture > 0) {
+    culture -= 1;
+    attractions += 2;
+  }
+  return { cities, attractions, food, culture };
+}
 
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
 const DAY = 24 * 60 * 60 * 1000;
 const now = Date.now();
 
-const items = NAMES.map((name, i) => {
-  const score = Math.round(1500 - (i * 1450) / (NAMES.length - 1));
-  const ratio = score / 1500;
+const items = filtered.map((name, i) => {
+  // 600 → 15 平滑递减
+  const score = Math.round(600 - (i * 585) / (filtered.length - 1));
   return {
     uuid: `npc_${slug(name)}`,
     nickname: name,
     score,
-    counts: {
-      cities: Math.max(2, Math.round(ratio * 35)),
-      attractions: Math.max(1, Math.round(ratio * 220)),
-      food: Math.max(1, Math.round(ratio * 90)),
-      culture: Math.max(1, Math.round(ratio * 130))
-    },
+    counts: countsFor(score, i),
     isNpc: true,
     isAnon: true,
     updatedAt: now - (1 + ((i * 7) % 30)) * DAY
   };
 });
+
+// 自检：维度分必须严格等于总分，避免排行榜各维度算分对不上
+for (const it of items) {
+  const c = it.counts;
+  const derived = c.cities * 3 + c.attractions + c.food * 1.5 + c.culture * 2;
+  if (derived !== it.score) {
+    throw new Error(`${it.nickname} 维度分不等于总分：${derived} != ${it.score}`);
+  }
+}
 
 const appUrl = (process.env.APP_URL || 'http://127.0.0.1:3000').replace(/\/$/, '');
 const res = await fetch(`${appUrl}/api/leaderboard/seed-npc`, {

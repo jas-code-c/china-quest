@@ -261,7 +261,16 @@ export default function LeaderboardClient({
     // 带上 user?.uid：登录弹窗登录成功后不必刷新页面，会自动重新拉一次榜单
   }, [tab, reloadKey, user?.uid]);
 
-  const rows = publicRows;
+  // 云函数按综合分排序；各维度榜必须在客户端按该维度重新排序，否则切 Tab 前列不变
+  const rows = useMemo(
+    () =>
+      [...publicRows].sort((a, b) => {
+        const av = tab === 'overall' ? a.score : a.counts[tab as Dim];
+        const bv = tab === 'overall' ? b.score : b.counts[tab as Dim];
+        return bv - av;
+      }),
+    [publicRows, tab]
+  );
   const currentGuestId = guestUuid();
 
   /** 错误码 → 可读提示 */
