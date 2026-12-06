@@ -5,7 +5,7 @@ import i18n from '@/utils/i18n';
 import { locales } from '@/lib/locales';
 import { OG_IMAGE, OG_LOCALE, SITE_NAME, SITE_URL } from '@/lib/site';
 import { fillStats } from '@/lib/site-stats';
-import { getTripToursUrl } from '@/lib/affiliates';
+import AffiliateLink from '@/components/AffiliateLink';
 
 /**
  * 购物指南落地页（SEO/GEO 长尾）。
@@ -106,8 +106,6 @@ export default async function ShoppingGuidePage({ params }: { params: { locale: 
   const messages = (await getMessages({ locale })) as Record<string, string>;
   const t = (k: string) => fillStats(String(messages[k] ?? ''));
 
-  // 联盟托运/行李链接：走现成的 Trip.com 玩乐搜索 helper，配 env 后自动带 allianceid & sid
-  const gearUrl = getTripToursUrl('luggage travel gear');
   const pageUrl = `${SITE_URL}/${locale}/shopping-guide`;
 
   const jsonLd = {
@@ -211,10 +209,11 @@ export default async function ShoppingGuidePage({ params }: { params: { locale: 
 
       {/* 联盟导流：买大箱子装战利品 */}
       <section className="mt-6 rounded-2xl border border-glaze/20 bg-gradient-to-b from-white/85 to-glaze/[0.06] p-5 text-center shadow-sm">
-        <a
-          href={gearUrl}
+        <AffiliateLink
+          program="tripTours"
+          query="luggage travel gear"
           target="_blank"
-          rel="noopener noreferrer sponsored"
+          rel="nofollow sponsored noopener noreferrer"
           className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-glaze px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(43,91,132,0.28)] transition hover:bg-glaze-dark sm:w-auto"
         >
           <svg
@@ -230,7 +229,7 @@ export default async function ShoppingGuidePage({ params }: { params: { locale: 
           </svg>
           {t('shop_gear_cta')}
           <span aria-hidden="true">↗</span>
-        </a>
+        </AffiliateLink>
         <p className="mt-2.5 text-[11.5px] leading-relaxed text-gray-500">{t('shop_note')}</p>
         <p className="mt-1.5 text-[11px] leading-relaxed text-gray-400">{t('aff_note')}</p>
       </section>

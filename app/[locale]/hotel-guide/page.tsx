@@ -5,7 +5,7 @@ import i18n from '@/utils/i18n';
 import { locales } from '@/lib/locales';
 import { OG_IMAGE, OG_LOCALE, SITE_NAME, SITE_URL } from '@/lib/site';
 import { fillStats } from '@/lib/site-stats';
-import { getHotelUrl } from '@/lib/affiliates';
+import AffiliateLink from '@/components/AffiliateLink';
 
 /**
  * 酒店选择指南落地页（SEO/GEO 主力长尾）。
@@ -91,10 +91,6 @@ export default async function HotelGuidePage({ params }: { params: { locale: str
   const messages = (await getMessages({ locale })) as Record<string, string>;
   const t = (k: string) => fillStats(String(messages[k] ?? ''));
 
-  // Trip.com 酒店列表不支持按品牌名搜索；落到核心城市列表页（北京 city=1），
-  // 用户在左侧 Brands 筛选里勾选品牌 —— 提示文案见每张品牌卡。AID/SID 由 helper 拼接。
-  const hotelListUrl = getHotelUrl('Beijing');
-
   // FAQPage：3 组问-答，直接对应页面上的避坑与选店卖点
   const faqJsonLd = {
     '@type': 'FAQPage',
@@ -133,7 +129,8 @@ export default async function HotelGuidePage({ params }: { params: { locale: str
         name: b.name,
         description: t(b.descKey),
         priceRange: b.priceRange,
-        url: hotelListUrl,
+        // 不把联盟 URL 写进 JSON-LD：爬虫读 schema 也会拿到真实地址
+        url: `${SITE_URL}/${locale}/hotel-guide`,
         address: { '@type': 'PostalAddress', addressCountry: 'CN' }
       }
     }))
@@ -212,15 +209,16 @@ export default async function HotelGuidePage({ params }: { params: { locale: str
                 <h2 className="font-serif-cn text-[19px] font-semibold text-ink sm:text-[21px]">{t(tier.titleKey)}</h2>
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#5A6A7A]">{t(tier.descKey)}</p>
               </div>
-              <a
-                href={hotelListUrl}
+              <AffiliateLink
+                program="hotel"
+                query="Beijing"
                 target="_blank"
-                rel="noopener noreferrer sponsored"
+                rel="nofollow sponsored noopener noreferrer"
                 className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-glaze px-4 py-2.5 text-[13px] font-semibold text-gold shadow-[0_4px_14px_rgba(43,91,132,0.22)] transition hover:-translate-y-0.5 hover:bg-glaze-dark hover:shadow-[0_7px_18px_rgba(43,91,132,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glaze/40"
               >
                 {t('hotel_tier_cta')}
                 <span aria-hidden="true">↗</span>
-              </a>
+              </AffiliateLink>
             </div>
             {/* 灰色极小提示，位于按钮与档位描述下方 */}
             <p className="mt-2 text-[11px] leading-relaxed text-gray-400">{t('hotel_tier_tip')}</p>
