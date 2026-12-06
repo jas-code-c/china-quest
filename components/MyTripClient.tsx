@@ -23,6 +23,7 @@ import {
   sortEntriesForDisplay,
   TRANSPORT_ICONS,
   tripCities,
+  removeCityFromTrip,
   usedKeys,
   writeTrips,
   type ItemKind,
@@ -73,6 +74,7 @@ type Action =
   | { type: 'SET_CLOUD_ID'; tripId: string; cloudId: string }
   | { type: 'SET_SHARE_ID'; tripId: string; shareId: string }
   | { type: 'ADD_CITY'; cityId: string }
+  | { type: 'REMOVE_CITY'; cityId: string }
   | { type: 'ADD_CUSTOM'; kind: ItemKind; customName: string; icon: string }
   | { type: 'ADD_ENTRY'; day: number; entry: TripEntry }
   | { type: 'REMOVE_ITEM'; day: number; key: string }
@@ -123,6 +125,8 @@ function reducer(state: State, action: Action): State {
       };
     case 'ADD_CITY':
       return mutateActive((t) => addCityToTrip(t, action.cityId));
+    case 'REMOVE_CITY':
+      return mutateActive((t) => removeCityFromTrip(t, action.cityId));
     case 'ADD_CUSTOM':
       return mutateActive((t) => ({
         ...t,
@@ -664,7 +668,7 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
           <div className="flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
-              onClick={() => dispatch({ type: 'NEW_TRIP', cityId: 'bj', title: t('trip_new_title') })}
+              onClick={() => dispatch({ type: 'NEW_TRIP', cityId: '', title: t('trip_new_title') })}
               className="rounded-full bg-glaze px-4 py-2 text-sm font-semibold text-white transition hover:bg-glaze-dark"
             >
               ＋ {t('mytrip_new_trip')}
@@ -795,7 +799,7 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
             </button>
             <button
               type="button"
-              onClick={() => dispatch({ type: 'NEW_TRIP', cityId: tabCities[0] || 'bj', title: t('trip_new_title') })}
+              onClick={() => dispatch({ type: 'NEW_TRIP', cityId: '', title: t('trip_new_title') })}
               className="rounded-full border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-600 transition hover:bg-gray-50"
             >
               ＋ {t('mytrip_new_trip')}
@@ -817,14 +821,19 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
           <span className="text-[11px] text-gray-400">{t('mytrip_city_tabs')}：</span>
           <div className="flex min-w-0 flex-wrap gap-1">
             {tabCities.map((id) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setActivePocketCity(id)}
-                className="rounded-full bg-glaze/8 px-2 py-0.5 text-[11px] font-medium text-glaze transition hover:bg-glaze/15"
-              >
-                {cityLabel(id)}
-              </button>
+              <span key={id} className="inline-flex items-center gap-0.5 rounded-full bg-glaze/8 py-0.5 text-[11px] font-medium text-glaze">
+                <button type="button" onClick={() => setActivePocketCity(id)} className="px-2">
+                  {cityLabel(id)}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => dispatch({ type: 'REMOVE_CITY', cityId: id })}
+                  aria-label={`× ${cityLabel(id)}`}
+                  className="px-1 text-[12px] leading-none text-gray-400 transition hover:text-red-600"
+                >
+                  ×
+                </button>
+              </span>
             ))}
           </div>
         </div>
@@ -846,20 +855,32 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
             {/* 城市 Tab：横向滑动，紧凑不占垂直空间 */}
             <div className="mb-2 flex items-center gap-1 overflow-x-auto pb-1" role="tablist" aria-label={t('mytrip_city_tabs')}>
               {tabCities.map((id) => (
-                <button
+                <span
                   key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activePocketCity === id}
-                  onClick={() => setActivePocketCity(id)}
-                  className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-medium transition ${
+                  className={`inline-flex shrink-0 items-center gap-0.5 rounded-full py-1 text-[11.5px] font-medium transition ${
                     activePocketCity === id
                       ? 'bg-glaze text-white shadow-sm'
                       : 'border border-gray-200 bg-white text-gray-600 hover:border-glaze/40 hover:text-glaze'
                   }`}
                 >
-                  {cityLabel(id)}
-                </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activePocketCity === id}
+                    onClick={() => setActivePocketCity(id)}
+                    className="whitespace-nowrap px-2.5"
+                  >
+                    {cityLabel(id)}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => dispatch({ type: 'REMOVE_CITY', cityId: id })}
+                    aria-label={`× ${cityLabel(id)}`}
+                    className="px-1 text-[13px] leading-none text-gray-400 transition hover:text-red-600"
+                  >
+                    ×
+                  </button>
+                </span>
               ))}
               <button
                 type="button"

@@ -139,6 +139,31 @@ export function addCityToTrip(trip: Trip, cityId: string): Trip {
   return { ...trip, cities: [...cities, cityId], updatedAt: Date.now() };
 }
 
+/**
+ * 从行程里彻底移除一座城市：cities、旧版 cityId、该城的排期 POI、相关交通与待办。
+ * 只删 cities 字段会被 tripCities() 从 days 的 itemKey 再推断出来，必须一起清。
+ */
+export function removeCityFromTrip(trip: Trip, cityId: string): Trip {
+  const related = (e: TripEntry) => {
+    if (cityOfKey(entryKey(e)) === cityId) return true;
+    if (isTripItem(e) && e.type === 'transport' && (e.fromCity === cityId || e.toCity === cityId)) {
+      return true;
+    }
+    return false;
+  };
+  const esc = cityId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const todoHit = new RegExp(`(^|[:>_])${esc}([:>_]|$)`);
+  return {
+    ...trip,
+    cities: (trip.cities || []).filter((c) => c !== cityId),
+    ...(trip.cityId === cityId ? { cityId: undefined } : {}),
+    days: trip.days.map((d) => ({ ...d, items: d.items.filter((e) => !related(e)) })),
+    pocket: (trip.pocket || []).filter((e) => !related(e)),
+    todos: (trip.todos || []).filter((td) => !todoHit.test(td.id)),
+    updatedAt: Date.now()
+  };
+}
+
 const VALID_SLOTS: Slot[] = ['morning', 'noon', 'afternoon', 'evening'];
 
 function normalizeEntry(v: any): TripEntry | null {
