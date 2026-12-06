@@ -9,7 +9,7 @@ export async function GET(request: Request) {
   }
   const info = await getAnonymousRank(score);
   return NextResponse.json(
-    { ok: true, ...(info || { percentile: 100, rank: 1, total: 1, score }) },
+    { ok: true, ...(info || { percentile: 1, rank: 1, total: 1, score }) },
     { headers: { 'Cache-Control': 'no-store' } }
   );
 }

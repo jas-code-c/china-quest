@@ -35,9 +35,13 @@ function rankInfo(score, anonRows, profileRows) {
   if (!scores.some((x) => x > 0)) scores.push(0);
   const total = scores.length;
   const better = scores.filter((x) => x > score).length;
-  const ties = scores.filter((x) => x === score).length;
-  const percentile = Math.max(1, Math.min(100, Math.ceil(((better + ties / 2) / total) * 100)));
-  return { ok: true, percentile, rank: better + 1, total, score };
+  const rank = better + 1;
+  // 名次线性映射：第 1 名 = Top 1%，最后一名 = Top 99%
+  const percentile =
+    total <= 1
+      ? 1
+      : Math.max(1, Math.min(99, Math.round(((rank - 1) / (total - 1)) * 98) + 1));
+  return { ok: true, percentile, rank, total, score };
 }
 
 exports.main = async (event = {}) => {

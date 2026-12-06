@@ -3090,5 +3090,6 @@
   "anonymous_traveler": "Viajero anónimo",
   "anonymous_rank": "Puesto #{n}",
   "claim_rank_button": "¡Inicia sesión para reclamar este puesto y conservar tus insignias!",
-  "merge_success_toast": "🎉 ¡Éxito! Hemos fusionado tus huellas locales y reclamado tu puesto. Sigues en el top {x}%."
+  "merge_success_toast": "🎉 ¡Éxito! Hemos fusionado tus huellas locales y reclamado tu puesto. Sigues en el top {x}%.",
+  "rank_world_hot": "🔥 ¡Actualmente estás en el puesto #{n} del mundo!"
 }

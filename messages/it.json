@@ -3090,5 +3090,6 @@
   "anonymous_traveler": "Viaggiatore anonimo",
   "anonymous_rank": "Posizione #{n}",
   "claim_rank_button": "Accedi per rivendicare questa posizione e mantenere i tuoi badge!",
-  "merge_success_toast": "🎉 Riuscito! Abbiamo unito le tue impronte locali e rivendicato la posizione. Sei ancora nel top {x}%."
+  "merge_success_toast": "🎉 Riuscito! Abbiamo unito le tue impronte locali e rivendicato la posizione. Sei ancora nel top {x}%.",
+  "rank_world_hot": "🔥 Sei attualmente alla posizione #{n} nel mondo!"
 }

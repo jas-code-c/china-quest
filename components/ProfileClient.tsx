@@ -14,7 +14,7 @@ import ModalCloseButton from './ModalCloseButton';
 import { useCheckins, countByType, cityIdOf } from '@/lib/checkins';
 import { useAuthUser } from '@/lib/cloudbase';
 import { fetchMyProfile, saveMyProfile } from '@/lib/profile-store';
-import { fetchRank, type AnonRankInfo } from '@/lib/anonymous-rank';
+import { fetchRank, rankMessage, type AnonRankInfo } from '@/lib/anonymous-rank';
 import { readTrips } from '@/lib/my-trips';
 import { provinceOfCity, type CityMetaLite } from '@/lib/province-map';
 
@@ -330,7 +330,7 @@ export default function ProfileClient({
               ) : null}
               {rankInfo && Number.isFinite(rankInfo.percentile) ? (
                 <span className="rounded-full bg-[#FBF1D8] px-2 py-0.5 text-[11px] font-semibold text-[#8A6A22]">
-                  {t('top_percent_travelers', { x: rankInfo.percentile })}
+                  {rankMessage(t, rankInfo)}
                 </span>
               ) : null}
             </p>

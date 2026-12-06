@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useCheckins, toggleCheckin, cityIdOf, getCheckins } from '@/lib/checkins';
 import { useAuthUser } from '@/lib/cloudbase';
 import { showToast } from '@/lib/toast';
-import { reportGuestScore } from '@/lib/anonymous-rank';
+import { rankMessage, reportGuestScore } from '@/lib/anonymous-rank';
 
 interface CheckinButtonProps {
   item: { id: string; key: string; type: string };
@@ -73,7 +73,7 @@ export default function CheckinButton({ item, size = 'md', count = 0, total = 0 
             // ③ 静默上报当前最高分 + 立刻显示超越百分比
             void reportGuestScore(getCheckins()).then((info) => {
               if (info && Number.isFinite(info.percentile)) {
-                showToast(t('top_percent_travelers', { x: info.percentile }), 5000);
+                showToast(rankMessage(t, info), 5000);
               }
             });
           }

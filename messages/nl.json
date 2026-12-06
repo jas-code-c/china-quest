@@ -3090,5 +3090,6 @@
   "anonymous_traveler": "Anonieme reiziger",
   "anonymous_rank": "Rang #{n}",
   "claim_rank_button": "Log in om deze rang te claimen en je badges te behouden!",
-  "merge_success_toast": "🎉 Gelukt! We hebben je lokale voetafdrukken samengevoegd en je rang geclaimd. Je staat nog steeds in de top {x}%."
+  "merge_success_toast": "🎉 Gelukt! We hebben je lokale voetafdrukken samengevoegd en je rang geclaimd. Je staat nog steeds in de top {x}%.",
+  "rank_world_hot": "🔥 Je staat momenteel op rang #{n} ter wereld!"
 }

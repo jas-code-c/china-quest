@@ -26,7 +26,7 @@ import {
 } from '@/lib/leaderboard';
 import { calcScore, getDimLevel, getOverallLevel, type Dim, type LevelStats } from '@/lib/level';
 import { useCheckins, countByType } from '@/lib/checkins';
-import { fetchRank, type AnonRankInfo } from '@/lib/anonymous-rank';
+import { fetchRank, rankMessage, type AnonRankInfo } from '@/lib/anonymous-rank';
 import { DIM_ICON } from './DimIcon';
 import { DIM_STYLE } from '@/lib/dimension-style';
 
@@ -463,7 +463,7 @@ export default function LeaderboardClient({
             <div className="min-w-0">
               <p className="text-sm font-bold text-ink">{t('anonymous_traveler')}</p>
               <p className="mt-0.5 text-[12px] font-semibold text-[#A6762A]">
-                {t('anonymous_rank', { n: guestRank.rank })} · {t('top_percent_travelers', { x: guestRank.percentile })}
+                {t('anonymous_rank', { n: guestRank.rank })} · {rankMessage(t, guestRank)}
               </p>
             </div>
             <button

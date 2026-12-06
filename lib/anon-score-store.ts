@@ -45,9 +45,14 @@ function rankInfo(score: number): AnonRankInfo {
   if (!scores.some((x) => x > 0)) scores.push(0);
   const total = scores.length;
   const better = scores.filter((x) => x > score).length;
-  const ties = scores.filter((x) => x === score).length;
-  const percentile = Math.max(1, Math.min(100, Math.ceil(((better + ties / 2) / total) * 100)));
-  return { percentile, rank: better + 1, total, score };
+  const rank = better + 1;
+  // 样本很少时不能用「比自己高的人 / 总人数」——1 人第 1 名会被算成 50%。
+  // 用名次线性映射：第 1 名 = Top 1%，最后一名 = Top 99%，中间按比例递增。
+  const percentile =
+    total <= 1
+      ? 1
+      : Math.max(1, Math.min(99, Math.round(((rank - 1) / (total - 1)) * 98) + 1));
+  return { percentile, rank, total, score };
 }
 
 export async function reportAnonymousScore(uuid: string, score: number): Promise<AnonRankInfo | null> {

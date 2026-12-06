@@ -25,7 +25,7 @@ import { Map as MapIcon, CloudUpload, X, ChevronDown, Notebook } from 'lucide-re
 import ItemTypeIcon from './ItemTypeIcon';
 import { useAuthUser } from '@/lib/cloudbase';
 import { cityIdOf, toggleCheckin, getCheckins, type Checkin } from '@/lib/checkins';
-import { reportGuestScore } from '@/lib/anonymous-rank';
+import { rankMessage, reportGuestScore } from '@/lib/anonymous-rank';
 import { showToast } from '@/lib/toast';
 import { gradientOf, imageOf } from '@/lib/city-images';
 import {
@@ -285,7 +285,7 @@ export default function StampsPanel({
       }
       void reportGuestScore(getCheckins()).then((info) => {
         if (info && Number.isFinite(info.percentile)) {
-          showToast(t('top_percent_travelers', { x: info.percentile }), 5000);
+          showToast(rankMessage(t, info), 5000);
         }
       });
     }

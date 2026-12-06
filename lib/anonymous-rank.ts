@@ -15,6 +15,18 @@ export interface AnonRankInfo {
   score: number;
 }
 
+/**
+ * 小样本心理补偿：总人数 <= 50 且进入前十时，直接亮排名，不用「Top 50%」打击用户。
+ * 总人数超过 50 或排名靠后时，才回到真实的 Top X%。
+ */
+export function rankMessage(
+  t: (key: string, values?: Record<string, string | number>) => string,
+  info: AnonRankInfo
+): string {
+  if (info.total <= 50 && info.rank <= 10) return t('rank_world_hot', { n: info.rank });
+  return t('top_percent_travelers', { x: info.percentile });
+}
+
 async function post(path: string, body: Record<string, unknown>): Promise<AnonRankInfo | null> {
   try {
     const res = await fetch(path, {

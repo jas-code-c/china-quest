@@ -3090,5 +3090,6 @@
   "anonymous_traveler": "匿名旅行者",
   "anonymous_rank": "第 {n} 名",
   "claim_rank_button": "登录认领排名并保留你的徽章！",
-  "merge_success_toast": "🎉 成功！已合并你的本地足迹并认领排名，你仍位列前 {x}%。"
+  "merge_success_toast": "🎉 成功！已合并你的本地足迹并认领排名，你仍位列前 {x}%。",
+  "rank_world_hot": "🔥 你目前位列全球第 {n} 名！"
 }
