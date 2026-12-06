@@ -1959,7 +1959,7 @@
   "auth_guest": "Ospite",
   "profile_next_tier": "Livello successivo: {n}",
   "leaderboard": "Classifica",
-  "leaderboard_sub": "Classifica live dalle visite del sito · Top 50",
+  "leaderboard_sub": "Classifica in tempo reale dai check-in del sito",
   "rank_overall": "Generale",
   "rank_cities": "Città",
   "rank_food": "Cibo",
@@ -3093,5 +3093,6 @@
   "merge_success_toast": "🎉 Riuscito! Abbiamo unito le tue impronte locali e rivendicato la posizione. Sei ancora nel top {x}%.",
   "rank_world_hot": "🔥 Sei attualmente alla posizione #{n} nel mondo!",
   "you_anonymous_rank": "Tu (Viaggiatore anonimo) · Posizione #{n}",
-  "beat_percent_travelers": "Hai superato il {x}% dei viaggiatori!"
+  "beat_percent_travelers": "Hai superato il {x}% dei viaggiatori!",
+  "leaderboard_showing_top": "Mostrati i primi 50 · {n} viaggiatori in classifica"
 }

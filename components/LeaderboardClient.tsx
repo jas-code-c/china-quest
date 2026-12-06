@@ -272,6 +272,13 @@ export default function LeaderboardClient({
     [publicRows, tab]
   );
   const currentGuestId = guestUuid();
+  const TOP_LIMIT = 50;
+  const isMine = (row: PublicLeaderRow) =>
+    (!!user && (row.openid === user.uid || row.openid === user.email)) ||
+    (!user && !!currentGuestId && row.uuid === currentGuestId);
+  const myIndex = rows.findIndex(isMine);
+  const topRows = rows.slice(0, TOP_LIMIT);
+  const outsideMe = myIndex >= TOP_LIMIT ? { row: rows[myIndex], rank: myIndex + 1 } : null;
 
   /** 错误码 → 可读提示 */
   function errorText(code: string) {
@@ -309,6 +316,40 @@ export default function LeaderboardClient({
       return t(getOverallLevel(row.score, stats).badgeKey as any);
     }
     return t(getDimLevel(tab as Dim, row.counts[tab as Dim], stats).titleKey as any);
+  }
+
+  /** 统一渲染一行：榜外自己的行也复用它，保证高亮/认领逻辑一致 */
+  function renderRow(row: PublicLeaderRow, rank: number) {
+    const mine = isMine(row);
+    return (
+      <li
+        key={`${row.openid || row.uuid}-${rank}`}
+        className={
+          'flex items-center gap-3 px-3 py-2.5 sm:px-4 ' +
+          (mine ? 'bg-[#FFF8E6] ring-2 ring-inset ring-[#D4A843]/50' : '')
+        }
+      >
+        <span className="flex w-6 shrink-0 justify-center">{rankCell(rank)}</span>
+        <Avatar name={row.nickname} rank={rank} />
+        <div className="min-w-0 flex-1">
+          <p
+            className={'truncate text-sm ' + (rank <= 3 ? 'font-bold' : 'font-medium text-ink')}
+            style={rank <= 3 ? { color: METAL[rank - 1].ink } : undefined}
+          >
+            {row.nickname}
+            {mine ? (
+              <span className="ms-1.5 rounded bg-glaze/10 px-1.5 py-0.5 text-[10px] font-medium text-glaze">
+                {!user ? t('you_anonymous_rank', { n: rank }) : t('rank_you')}
+              </span>
+            ) : null}
+          </p>
+          <p className="truncate text-[11px] text-gray-400">{titleOf(row)}</p>
+        </div>
+        <span className="shrink-0 text-sm font-semibold tabular-nums text-glaze">
+          {valueOf(row as any, tab)}
+        </span>
+      </li>
+    );
   }
 
   return (
@@ -350,7 +391,9 @@ export default function LeaderboardClient({
       <p className="mb-1 text-xs text-gray-500">{t('leaderboard_sub')}</p>
       {status === 'ready' && rows.length > 0 ? (
         <p className="mb-3 text-[11px] text-gray-400">
-          {t('leaderboard_total_users', { n: rows.length })}
+          {rows.length <= TOP_LIMIT
+            ? t('leaderboard_total_users', { n: rows.length })
+            : t('leaderboard_showing_top', { n: rows.length })}
         </p>
       ) : (
         <div className="mb-3" />
@@ -510,46 +553,15 @@ export default function LeaderboardClient({
           <p className="px-4 py-14 text-center text-sm text-gray-500">{t('leaderboard_empty')}</p>
         ) : (
           <ul className="divide-y divide-gray-100">
-            {rows.map((row, i) => {
-              const rank = i + 1;
-              const isMe =
-                (!!user && (row.openid === user.uid || row.openid === user.email)) ||
-                (!user && !!currentGuestId && row.uuid === currentGuestId);
-              return (
-                <li
-                  key={row.openid}
-                  className={
-                    'flex items-center gap-3 px-3 py-2.5 sm:px-4 ' +
-                    (isMe ? 'bg-[#FFF8E6] ring-2 ring-inset ring-[#D4A843]/50' : '')
-                  }
-                >
-                  <span className="flex w-6 shrink-0 justify-center">{rankCell(rank)}</span>
-
-                  <Avatar name={row.nickname} rank={rank} />
-
-                  <div className="min-w-0 flex-1">
-                    <p
-                      className={
-                        'truncate text-sm ' + (rank <= 3 ? 'font-bold' : 'font-medium text-ink')
-                      }
-                      style={rank <= 3 ? { color: METAL[rank - 1].ink } : undefined}
-                    >
-                      {row.nickname}
-                      {isMe ? (
-                        <span className="ms-1.5 rounded bg-glaze/10 px-1.5 py-0.5 text-[10px] font-medium text-glaze">
-                          {!user ? t('you_anonymous_rank', { n: rank }) : t('rank_you')}
-                        </span>
-                      ) : null}
-                    </p>
-                    <p className="truncate text-[11px] text-gray-400">{titleOf(row)}</p>
-                  </div>
-
-                  <span className="shrink-0 text-sm font-semibold tabular-nums text-glaze">
-                    {valueOf(row as any, tab)}
-                  </span>
+            {topRows.map((row, i) => renderRow(row, i + 1))}
+            {outsideMe ? (
+              <>
+                <li aria-hidden="true" className="px-4 py-2 text-center text-xs tracking-[0.4em] text-gray-300">
+                  ···
                 </li>
-              );
-            })}
+                {renderRow(outsideMe.row, outsideMe.rank)}
+              </>
+            ) : null}
           </ul>
         )}
       </section>

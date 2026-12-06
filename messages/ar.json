@@ -1731,7 +1731,7 @@
   "auth_guest": "زائر",
   "profile_next_tier": "المستوى التالي: {n}",
   "leaderboard": "لوحة الصدارة",
-  "leaderboard_sub": "ترتيب مباشر من زيارات الموقع · أفضل 50",
+  "leaderboard_sub": "ترتيب مباشر من تسجيلات الوصول في الموقع",
   "rank_overall": "الإجمالي",
   "rank_cities": "المدن",
   "rank_food": "الطعام",
@@ -3093,5 +3093,6 @@
   "merge_success_toast": "🎉 تم! تم دمج خطواتك المحلية والمطالبة بترتيبك. ما زلت ضمن أفضل {x}%.",
   "rank_world_hot": "🔥 أنت حالياً في المرتبة #{n} عالمياً!",
   "you_anonymous_rank": "أنت (مسافر مجهول) · المرتبة #{n}",
-  "beat_percent_travelers": "لقد تفوقت على {x}% من المسافرين!"
+  "beat_percent_travelers": "لقد تفوقت على {x}% من المسافرين!",
+  "leaderboard_showing_top": "عرض أفضل 50 · {n} مسافرًا في القائمة"
 }

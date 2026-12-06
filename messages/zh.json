@@ -1959,7 +1959,7 @@
   "auth_guest": "未登录游客",
   "profile_next_tier": "下一档需 {n} 个",
   "leaderboard": "排行榜",
-  "leaderboard_sub": "基于全站打卡数据实时统计 · 展示前 50 名",
+  "leaderboard_sub": "基于全站打卡数据实时统计",
   "rank_overall": "综合榜",
   "rank_cities": "城市榜",
   "rank_food": "美食榜",
@@ -3093,5 +3093,6 @@
   "merge_success_toast": "🎉 成功！已合并你的本地足迹并认领排名，你仍位列前 {x}%。",
   "rank_world_hot": "🔥 你目前位列全球第 {n} 名！",
   "you_anonymous_rank": "你（匿名旅行者）· 第 {n} 名",
-  "beat_percent_travelers": "你已超越 {x}% 的旅行者！"
+  "beat_percent_travelers": "你已超越 {x}% 的旅行者！",
+  "leaderboard_showing_top": "展示前 50 名 · 共 {n} 位旅行者上榜"
 }

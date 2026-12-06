@@ -1959,7 +1959,7 @@
   "auth_guest": "Guest",
   "profile_next_tier": "Next tier: {n}",
   "leaderboard": "Leaderboard",
-  "leaderboard_sub": "Live rankings from check-ins across the site · Top 50",
+  "leaderboard_sub": "Live rankings from check-ins across the site",
   "rank_overall": "Overall",
   "rank_cities": "Cities",
   "rank_food": "Food",
@@ -3093,5 +3093,6 @@
   "merge_success_toast": "🎉 Success! We've merged your local footprints and claimed your rank! You are still in the Top {x}%.",
   "rank_world_hot": "🔥 You are currently Rank #{n} in the world!",
   "you_anonymous_rank": "You (Anonymous Traveler) · Rank #{n}",
-  "beat_percent_travelers": "You've beaten {x}% of travelers!"
+  "beat_percent_travelers": "You've beaten {x}% of travelers!",
+  "leaderboard_showing_top": "Showing top 50 · {n} travelers on the board"
 }

@@ -1731,7 +1731,7 @@
   "auth_guest": "게스트",
   "profile_next_tier": "다음 단계까지 {n}",
   "leaderboard": "리더보드",
-  "leaderboard_sub": "전체 체크인 데이터 집계 · 상위 50명",
+  "leaderboard_sub": "사이트 전체 체크인 기준 실시간 순위",
   "rank_overall": "종합",
   "rank_cities": "도시",
   "rank_food": "미식",
@@ -3093,5 +3093,6 @@
   "merge_success_toast": "🎉 성공! 로컬 발자국을 병합하고 순위를 가져왔습니다. 여전히 상위 {x}%입니다.",
   "rank_world_hot": "🔥 현재 세계 {n}위입니다!",
   "you_anonymous_rank": "당신(익명 여행자) · {n}위",
-  "beat_percent_travelers": "여행자 {x}%보다 앞섰습니다!"
+  "beat_percent_travelers": "여행자 {x}%보다 앞섰습니다!",
+  "leaderboard_showing_top": "상위 50명 표시 · 총 {n}명이 순위에 올랐어요"
 }

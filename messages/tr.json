@@ -1959,7 +1959,7 @@
   "auth_guest": "Misafir",
   "profile_next_tier": "Sonraki seviye: {n}",
   "leaderboard": "Liderlik tablosu",
-  "leaderboard_sub": "Sitedeki check-in’lerden canlı sıralama · İlk 50",
+  "leaderboard_sub": "Sitedeki check-in kayıtlarından canlı sıralama",
   "rank_overall": "Genel",
   "rank_cities": "Şehirler",
   "rank_food": "Yemek",
@@ -3093,5 +3093,6 @@
   "merge_success_toast": "🎉 Başarılı! Yerel izlerini birleştirdik ve sıranı aldık. Hâlâ ilk {x}% içindesin.",
   "rank_world_hot": "🔥 Şu anda dünyada #{n} sırasındasın!",
   "you_anonymous_rank": "Sen (Anonim gezgin) · Sıra #{n}",
-  "beat_percent_travelers": "Gezginlerin {x}% kadarına geçtin!"
+  "beat_percent_travelers": "Gezginlerin {x}% kadarına geçtin!",
+  "leaderboard_showing_top": "İlk 50 gösteriliyor · sıralamada {n} gezgin"
 }

@@ -1731,7 +1731,7 @@
   "auth_guest": "Invité",
   "profile_next_tier": "Palier suivant : {n}",
   "leaderboard": "Classement",
-  "leaderboard_sub": "Classement en direct des visites du site · Top 50",
+  "leaderboard_sub": "Classement en direct à partir des check-ins du site",
   "rank_overall": "Général",
   "rank_cities": "Villes",
   "rank_food": "Gastronomie",
@@ -3093,5 +3093,6 @@
   "merge_success_toast": "🎉 Réussi ! Vos empreintes locales ont été fusionnées et votre rang récupéré. Vous restez dans le top {x}%.",
   "rank_world_hot": "🔥 Vous êtes actuellement n°{n} au monde !",
   "you_anonymous_rank": "Vous (Voyageur anonyme) · Rang n°{n}",
-  "beat_percent_travelers": "Vous avez dépassé {x}% des voyageurs !"
+  "beat_percent_travelers": "Vous avez dépassé {x}% des voyageurs !",
+  "leaderboard_showing_top": "Top 50 affiché · {n} voyageurs au classement"
 }

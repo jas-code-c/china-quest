@@ -1959,7 +1959,7 @@
   "auth_guest": "Tetamu",
   "profile_next_tier": "Tahap seterusnya: {n}",
   "leaderboard": "Papan pendahulu",
-  "leaderboard_sub": "Kedudukan langsung daripada daftar masuk seluruh laman · 50 teratas",
+  "leaderboard_sub": "Kedudukan langsung daripada check-in di seluruh laman",
   "rank_overall": "Keseluruhan",
   "rank_cities": "Bandar",
   "rank_food": "Makanan",
@@ -3093,5 +3093,6 @@
   "merge_success_toast": "🎉 Berjaya! Jejak setempat anda telah digabungkan dan kedudukan dituntut. Anda masih berada dalam {x}% teratas.",
   "rank_world_hot": "🔥 Anda kini berada di kedudukan #{n} dunia!",
   "you_anonymous_rank": "Anda (Pengembara tanpa nama) · Kedudukan #{n}",
-  "beat_percent_travelers": "Anda telah mengatasi {x}% pengembara!"
+  "beat_percent_travelers": "Anda telah mengatasi {x}% pengembara!",
+  "leaderboard_showing_top": "Menunjukkan 50 teratas · {n} pengembara dalam senarai"
 }

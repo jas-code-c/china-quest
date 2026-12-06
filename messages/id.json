@@ -1959,7 +1959,7 @@
   "auth_guest": "Tamu",
   "profile_next_tier": "Tingkat berikutnya: {n}",
   "leaderboard": "Peringkat",
-  "leaderboard_sub": "Peringkat langsung dari check-in seluruh situs · 50 teratas",
+  "leaderboard_sub": "Peringkat langsung dari check-in di seluruh situs",
   "rank_overall": "Keseluruhan",
   "rank_cities": "Kota",
   "rank_food": "Kuliner",
@@ -3093,5 +3093,6 @@
   "merge_success_toast": "🎉 Berhasil! Jejak lokal Anda telah digabungkan dan peringkat diklaim. Anda masih berada di {x}% teratas.",
   "rank_world_hot": "🔥 Anda saat ini berada di peringkat #{n} dunia!",
   "you_anonymous_rank": "Anda (Pelancong anonim) · Peringkat #{n}",
-  "beat_percent_travelers": "Anda telah mengungguli {x}% pelancong!"
+  "beat_percent_travelers": "Anda telah mengungguli {x}% pelancong!",
+  "leaderboard_showing_top": "Menampilkan 50 teratas · {n} pelancong di papan peringkat"
 }

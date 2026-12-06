@@ -1959,7 +1959,7 @@
   "auth_guest": "Gast",
   "profile_next_tier": "Volgend niveau: {n}",
   "leaderboard": "Ranglijst",
-  "leaderboard_sub": "Live ranglijst van alle check-ins op de site · Top 50",
+  "leaderboard_sub": "Live ranglijst op basis van check-ins op de site",
   "rank_overall": "Totaal",
   "rank_cities": "Steden",
   "rank_food": "Eten",
@@ -3093,5 +3093,6 @@
   "merge_success_toast": "🎉 Gelukt! We hebben je lokale voetafdrukken samengevoegd en je rang geclaimd. Je staat nog steeds in de top {x}%.",
   "rank_world_hot": "🔥 Je staat momenteel op rang #{n} ter wereld!",
   "you_anonymous_rank": "Jij (Anonieme reiziger) · Rang #{n}",
-  "beat_percent_travelers": "Je hebt {x}% van de reizigers overtroffen!"
+  "beat_percent_travelers": "Je hebt {x}% van de reizigers overtroffen!",
+  "leaderboard_showing_top": "Top 50 getoond · {n} reizigers op het bord"
 }

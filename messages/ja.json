@@ -1731,7 +1731,7 @@
   "auth_guest": "ゲスト",
   "profile_next_tier": "次の段階まで {n}",
   "leaderboard": "ランキング",
-  "leaderboard_sub": "サイト全体のチェックインから集計 · 上位 50 名",
+  "leaderboard_sub": "サイト全体のチェックインからリアルタイム集計",
   "rank_overall": "総合",
   "rank_cities": "都市",
   "rank_food": "グルメ",
@@ -3093,5 +3093,6 @@
   "merge_success_toast": "🎉 成功！ローカルの足跡を統合し順位を取得しました。上位 {x}% を維持しています。",
   "rank_world_hot": "🔥 現在、世界第 {n} 位です！",
   "you_anonymous_rank": "あなた（匿名旅行者）・第 {n} 位",
-  "beat_percent_travelers": "あなたは旅行者の {x}% を上回りました！"
+  "beat_percent_travelers": "あなたは旅行者の {x}% を上回りました！",
+  "leaderboard_showing_top": "上位50名を表示 · 全{n}名がランクイン"
 }
