@@ -34,6 +34,18 @@ const nextConfig = {
     // /api/og/[city] 兜底时要读 public/og.png，显式声明才会被打进 serverless 产物
     outputFileTracingIncludes: {
       '/api/og/*': ['./public/og.png']
+    },
+    // Railway / 自定义域名的 Server Action CSRF origin 白名单。
+    // 注意：allowedOrigins 只解决 origin 校验，不解决「浏览器缓存旧 deployment 的 action id」。
+    serverActions: {
+      allowedOrigins: [
+        '*.up.railway.app',
+        'www.joinchinaquest.com',
+        'joinchinaquest.com',
+        // 本地开发
+        'localhost:3000',
+        '127.0.0.1:3000'
+      ]
     }
   }
 };
