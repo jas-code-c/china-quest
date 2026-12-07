@@ -377,7 +377,6 @@ export default function HomeSplit({
               sort={sort}
               onSortChange={setSort}
               focus={focus}
-              onOpenMap={openMapSheet}
             />
           </div>
         </div>

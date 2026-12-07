@@ -5,7 +5,7 @@
 // 结构：
 //   ① 登录促活条（未登录 + 本地有打卡）
 //   ② 进度卡：已点亮 X/110 + 百分比 + 进度条，右侧「记事本图标 + 打卡记录」入口（右侧抽屉）
-//   ③ 排行榜入口 / 手机端地图入口
+//   ③ 排行榜入口（地图入口统一由 FilterBar 手机端 / HomeSplit 桌面端提供）
 //   ④ 城市折叠卡列表：默认全量 110 城，受共享搜索 + 筛选器 + POI 命中控制；
 //      点击原地展开该城条目，右侧为精致打卡按钮。
 //   ⑤ 历史足迹抽屉：按时间倒序（不常驻页面底部，避免被 110 城淹没）。
@@ -21,7 +21,7 @@ import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import { Map as MapIcon, CloudUpload, X, ChevronDown, Notebook } from 'lucide-react';
+import { CloudUpload, X, ChevronDown, Notebook } from 'lucide-react';
 import ItemTypeIcon from './ItemTypeIcon';
 import { useAuthUser } from '@/lib/cloudbase';
 import { cityIdOf, toggleCheckin, getCheckins, type Checkin } from '@/lib/checkins';
@@ -117,8 +117,7 @@ export default function StampsPanel({
   poiCityIds,
   sort,
   onSortChange,
-  focus,
-  onOpenMap
+  focus
 }: {
   routes: HomeCard[];
   /** 服务端一次性下发的全城精简条目索引（展开零请求） */
@@ -140,8 +139,6 @@ export default function StampsPanel({
   onSortChange: (s: SortType) => void;
   /** 地图点选产生的定位请求（nonce 递增） */
   focus: { cityId: string; n: number } | null;
-  /** 手机端 Bottom Sheet 地图入口 */
-  onOpenMap: () => void;
 }) {
   const t = useTranslations();
   const uiLocale = useLocale();
@@ -495,17 +492,6 @@ export default function StampsPanel({
           →
         </span>
       </Link>
-
-      {/* 手机端地图入口 */}
-      <button
-        type="button"
-        onClick={onOpenMap}
-        aria-label={t('home_map_view')}
-        className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-glaze/45 bg-glaze/[0.07] px-3 py-2 text-[12.5px] font-semibold text-glaze transition hover:bg-glaze hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glaze/40 lg:hidden"
-      >
-        <MapIcon className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-        {t('home_map_view')}
-      </button>
 
       {/* 城市折叠打卡卡列表 */}
       <div className="mt-3.5">
