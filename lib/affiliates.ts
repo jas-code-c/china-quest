@@ -5,13 +5,25 @@
 import { tripCityIdOf, tripCityKeyOf } from '../data/trip-city-ids';
 import { CITY_TRAVEL_INFO } from '../data/city-travel-info';
 
+const env = (name: string) => (process.env[name] || '').trim();
+
 /**
- * Klook 走的是 Travelpayouts 的 **tp.media 跳转壳**，不是裸 aid 参数：
- * 真实目标地址要整体 encodeURIComponent 一次，接到 `u=` 后面。
- * marker 是我们的专属推广位，campaign_id / p / trs 由 Travelpayouts 分配，照抄即可。
+ * Travelpayouts 参数全部从环境变量读取，代码里不保留任何真实 ID。
+ * 任一必需参数缺失时不做套壳，直接返回裸目标链接（可用但不计佣）。
  */
-const KL_TP_MARKER = '804219';
-const KL_TP_BASE = `https://tp.media/r?campaign_id=137&marker=${KL_TP_MARKER}&p=4110&trs=599337&u=`;
+const TP_MARKER = env('TRAVELPAYOUTS_MARKER');
+const TP_TRS = env('TRAVELPAYOUTS_TRS');
+const KL_CAMPAIGN = env('TRAVELPAYOUTS_KLOOK_CAMPAIGN_ID');
+const KL_P = env('TRAVELPAYOUTS_KLOOK_P');
+const WELCOME_CAMPAIGN = env('TRAVELPAYOUTS_WELCOME_CAMPAIGN_ID');
+const WELCOME_P = env('TRAVELPAYOUTS_WELCOME_P');
+
+const tpBase = (campaign: string, p: string, extra = '') =>
+  campaign && p && TP_MARKER && TP_TRS
+    ? `https://tp.media/r?campaign_id=${encodeURIComponent(campaign)}&marker=${encodeURIComponent(TP_MARKER)}&p=${encodeURIComponent(p)}${extra}&trs=${encodeURIComponent(TP_TRS)}&u=`
+    : '';
+
+const KL_TP_BASE = tpBase(KL_CAMPAIGN, KL_P);
 
 /**
  * 酒店联盟开关：Booking 审核未通过，默认全部走 Trip.com。
@@ -20,23 +32,21 @@ const KL_TP_BASE = `https://tp.media/r?campaign_id=137&marker=${KL_TP_MARKER}&p=
 export const USE_BOOKING_AFFILIATE = false;
 
 /** 旧 Booking Travelpayouts ID：仅 USE_BOOKING_AFFILIATE=true 时使用 */
-export const TP_AID = 'YOUR_TRAVELPAYOUTS_AID';
+export const TP_AID = env('TRAVELPAYOUTS_AID');
 
 /**
  * Trip.com 联盟参数（走自家体系，不是 Travelpayouts 的 AID）。
- * 通过 NEXT_PUBLIC_TRIP_AID / NEXT_PUBLIC_TRIP_SID 注入，避免把账号信息写进仓库。
+ * 通过 TRIP_AID / TRIP_SID 注入（兼容旧 NEXT_PUBLIC_TRIP_AID / NEXT_PUBLIC_TRIP_SID）。
  * 两个都配好才拼追踪参数；没配时链接照常可用，只是不计佣。
  */
-export const TRIP_AID = (process.env.NEXT_PUBLIC_TRIP_AID || '').trim();
-export const TRIP_SID = (process.env.NEXT_PUBLIC_TRIP_SID || '').trim();
+export const TRIP_AID = env('TRIP_AID') || env('NEXT_PUBLIC_TRIP_AID');
+export const TRIP_SID = env('TRIP_SID') || env('NEXT_PUBLIC_TRIP_SID');
 
 /** Trip.com 是否已配置完整（任一为空都不拼参数） */
-export const tripReady = Boolean(
-  TRIP_AID && TRIP_SID && !TRIP_AID.startsWith('YOUR_') && !TRIP_SID.startsWith('YOUR_')
-);
+export const tripReady = Boolean(TRIP_AID && TRIP_SID);
 
 /** 旧 Booking 是否已填入真实 AID：占位符状态下不拼分成参数 */
-export const affiliateReady = !TP_AID.startsWith('YOUR_');
+export const affiliateReady = Boolean(TP_AID);
 
 /** 统一做一次 trim + 编码，避免城市名带空格（如 "Xi'an"）时 query 出错 */
 const q = (s: string) => encodeURIComponent(String(s || '').trim());
@@ -147,32 +157,13 @@ export const getKlookUrl = (poiName: string) => {
 
 // ── Welcome Pickups（接送机）────────────────────────────────────
 //
-// Welcome Pickups（接送机）走 Travelpayouts 的 tp.media 套壳，
-// campaign_id / p 是广告主维度（Klook 137 / Welcome 627）。
-// 下面的 BASE 已填真实值；若哪天被清空，会退化成「裸目标地址 + marker 参数」，链接仍可用。
-export const TP_WELCOME_MARKER = '804219';
+// Welcome Pickups 与 Klook 共用 Travelpayouts marker / trs，但 campaign_id / p
+// 是广告主维度。全部由环境变量注入，代码里不留真实值。
+const WELCOME_TP_BASE = tpBase(WELCOME_CAMPAIGN, WELCOME_P, '&sub_id=web');
 
-/**
- * Welcome Pickups 的 tp.media 套壳（marker / trs 已经写在里面，别拆开）：
- *   · campaign_id / p 是广告主维度，与 Klook 不同
- *   · 多带一个 sub_id=web，用来区分站点来源
- * 目标地址整条 encodeURIComponent 后接到 `u=` 后面，与 Klook 同一套做法。
- */
-const WELCOME_TP_BASE =
-  'https://tp.media/r?campaign_id=627&marker=804219&p=8919&sub_id=web&trs=599337&u=';
-
-/** 占位符一律视为「未配置」，不拼任何追踪参数，链接仍然可用 */
-const isConfigured = (v: string) => Boolean(v) && !v.startsWith('YOUR_');
-
-/**
- * 有 tp.media 套壳就按 Klook 那套整体编码；没有但有 marker 就退化成
- * `?marker=`（不计佣但能看出流量来源）；两者都没有则返回裸链接。
- */
-function affiliateLink(target: string, base: string, marker: string): string {
-  if (base && isConfigured(marker)) return base + encodeURIComponent(target);
-  if (!isConfigured(marker)) return target;
-  const sep = target.includes('?') ? '&' : '?';
-  return `${target}${sep}marker=${encodeURIComponent(marker)}`;
+/** 有套壳就整体编码后接 u=；没有则直接返回裸目标地址 */
+function affiliateLink(target: string, base: string): string {
+  return base ? base + encodeURIComponent(target) : target;
 }
 
 /**
@@ -182,11 +173,10 @@ function affiliateLink(target: string, base: string, marker: string): string {
  */
 export const getWelcomePickupsUrl = (cityName: string) => {
   const city = String(cityName || '').trim();
-  // ?city= 只是给落地页的提示参数（对方站不认也无害），别拼成 /{city}/ 路径
   const target = city
     ? `https://www.welcomepickups.com/?city=${q(city)}`
     : 'https://www.welcomepickups.com/';
-  return affiliateLink(target, WELCOME_TP_BASE, TP_WELCOME_MARKER);
+  return affiliateLink(target, WELCOME_TP_BASE);
 };
 
 /** 旧 Booking 酒店链接：只在 USE_BOOKING_AFFILIATE=true 时启用 */

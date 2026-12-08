@@ -44,18 +44,22 @@
 | --- | --- |
 | `WEATHER_API_KEY` | 旧变量名的兜底别名（`QWEATHER_API_KEY` 为空时才会用），新部署不必配 |
 | `PORT` | 本地 `npm run start` 用；Vercel 自动注入，无需配置 |
-| `NEXT_PUBLIC_TRIP_AID` | **Trip.com 联盟 AID**（后台已验证后获取）。必须和 SID 一起填，才会在酒店 `/hotels/list` 与列车 `/trains/` 链接拼 `allianceid` |
-| `NEXT_PUBLIC_TRIP_SID` | **Trip.com 联盟 SID**。与 AID 一起填入 Vercel Production + Preview，改完 **Redeploy** |
+| `TRIP_AID` | **Trip.com 联盟 AID**（推荐，无 `NEXT_PUBLIC_` 前缀，仅服务端读取）。必须和 SID 一起填 |
+| `TRIP_SID` | **Trip.com 联盟 SID**。与 AID 一起填入 Railway 环境变量，改完 **Redeploy** |
+| `NEXT_PUBLIC_TRIP_AID` / `NEXT_PUBLIC_TRIP_SID` | 旧变量名，代码仍兼容；建议迁移到 `TRIP_AID` / `TRIP_SID` 后删除 |
+| `TRAVELPAYOUTS_AID` | 旧 Booking 联盟 AID（当前 `USE_BOOKING_AFFILIATE=false`，可不填） |
+| `TRAVELPAYOUTS_MARKER` | Travelpayouts 推广位 marker，Klook / Welcome Pickups 共用 |
+| `TRAVELPAYOUTS_TRS` | Travelpayouts trs，Klook / Welcome Pickups 共用 |
+| `TRAVELPAYOUTS_KLOOK_CAMPAIGN_ID` / `TRAVELPAYOUTS_KLOOK_P` | Klook 的 campaign_id / p |
+| `TRAVELPAYOUTS_WELCOME_CAMPAIGN_ID` / `TRAVELPAYOUTS_WELCOME_P` | Welcome Pickups 的 campaign_id / p |
 
-### Trip.com 联盟接入检查
+### 联盟链接接入检查
 
-- 两个变量都是 `NEXT_PUBLIC_*`，build 时内联进产物，**改完必须重新部署**才生效。
-- 只填一个不算配置成功：代码要求 AID、SID 同时非空且不还是 `YOUR_` 占位符。
-- 配置成功后，路线页「Find hotels」、行程待办酒店链接会走
-  `https://www.trip.com/hotels/list?city=…&allianceid=…&sid=…`；
-  「Book trains & flights」与交通待办走 `/trains/`，同样带联盟参数。
-  未配置时仍是普通 Trip 搜索链接，不会变成死链。
-- Klook / Welcome Pickups 走 Travelpayouts 的 `tp.media` 套壳，与这两个变量无关。
+- 所有联盟 ID 都只从 Railway 环境变量读取，代码里没有硬编码真实值。
+- Trip.com 的 `TRIP_AID` / `TRIP_SID` 必须同时非空；只填一个不算配置成功。
+- Travelpayouts 的 marker / trs / campaign_id / p 任一缺失时，链接退化为裸目标地址（可用但不计佣）。
+- 链接现在统一走 `/api/go?target=...&item=...`，真实 URL 只在服务端拼装后 302。
+- Klook / Welcome Pickups 走 Travelpayouts 的 `tp.media` 套壳；酒店默认走 Trip.com。
 - 酒店默认走 Trip.com；Booking 旧逻辑保留在 `USE_BOOKING_AFFILIATE=false` 开关后，默认关闭。
 
 ## 三、部署后还要做的两件“非环境变量”配置
