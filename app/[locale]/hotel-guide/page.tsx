@@ -6,6 +6,7 @@ import { locales } from '@/lib/locales';
 import { OG_IMAGE, OG_LOCALE, SITE_NAME, SITE_URL } from '@/lib/site';
 import { fillStats } from '@/lib/site-stats';
 import AffiliateLink from '@/components/AffiliateLink';
+import { goHref } from '@/lib/affiliate-go';
 
 /**
  * 酒店选择指南落地页（SEO/GEO 主力长尾）。
@@ -210,8 +211,7 @@ export default async function HotelGuidePage({ params }: { params: { locale: str
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#5A6A7A]">{t(tier.descKey)}</p>
               </div>
               <AffiliateLink
-                program="hotel"
-                query="Beijing"
+                href={goHref('hotel', 'Beijing')}
                 target="_blank"
                 rel="nofollow sponsored noopener noreferrer"
                 className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-glaze px-4 py-2.5 text-[13px] font-semibold text-gold shadow-[0_4px_14px_rgba(43,91,132,0.22)] transition hover:-translate-y-0.5 hover:bg-glaze-dark hover:shadow-[0_7px_18px_rgba(43,91,132,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glaze/40"

@@ -4,7 +4,7 @@ import AffiliateLink from '@/components/AffiliateLink';
 import { useState } from 'react';
 import Link from 'next/link';
 import { parseFaqRich, splitBold } from '@/lib/faq-rich';
-import { getKlookUrl, getTrainUrl, getTripToursUrl } from '@/lib/affiliates';
+import { goHref } from '@/lib/affiliate-go';
 
 export interface FaqItem {
   id: string;
@@ -163,13 +163,14 @@ export default function FaqAccordion({ items, defaultOpen = 0 }: { items: FaqIte
                         {item.links.map((link, li) => (
                           <AffiliateLink
                             key={`${link.label}-${li}`}
-                            href={
-                              link.program === 'klook'
-                                ? getKlookUrl(link.query || '')
+                            href={goHref(
+                              (link.program === 'klook'
+                                ? 'klook'
                                 : link.program === 'tripTours'
-                                  ? getTripToursUrl(link.query || '')
-                                  : getTrainUrl(link.query || '')
-                            }
+                                  ? 'tripTours'
+                                  : 'train') as 'klook' | 'tripTours' | 'train',
+                              link.query || ''
+                            )}
                             target="_blank"
                             rel="nofollow sponsored noopener noreferrer"
                             className="inline-flex items-center gap-1.5 rounded-full border border-glaze/40 bg-white px-4 py-2 text-[12.5px] font-semibold text-glaze transition hover:bg-glaze hover:text-white"

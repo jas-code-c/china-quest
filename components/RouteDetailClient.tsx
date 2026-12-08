@@ -22,7 +22,7 @@ import { budgetFromRoute } from '@/lib/budget';
 import { useCheckins } from '@/lib/checkins';
 import { useAuthUser } from '@/lib/cloudbase';
 import { claimCityBadge, milestoneOf } from '@/lib/city-badge-trigger';
-import { getFlightUrl, getHotelUrl, getKlookUrl, getTrainUrl, getWelcomePickupsUrl } from '@/lib/affiliates';
+import { goHref } from '@/lib/affiliate-go';
 import type { Route, RouteItem } from './types';
 
 const MapView = dynamic(() => import('./MapView'), { ssr: false });
@@ -51,7 +51,7 @@ function InlineItemActions({
   const wikiHref = 'https://en.wikipedia.org/wiki/Special:Search?search=' + encodeURIComponent(enName || item.zhName);
   const baikeHref = 'https://baike.baidu.com/search/word?word=' + encodeURIComponent(item.zhName || enName || '');
   const mapHref = 'https://www.amap.com/search?query=' + encodeURIComponent(item.zhName);
-  const klookHref = getKlookUrl(enName || item.name);
+  const klookHref = goHref('klook', enName || item.name);
   const showKlook = item.type === 'attractions' || item.type === 'culture';
 
   // 中文版百度主推、维基兜底；其它语种维基主推、百度兜底（永远常驻，不判断词条是否存在）
@@ -295,7 +295,7 @@ export default function RouteDetailClient({
           正要开始第一天时，是最容易想到「怎么从机场到酒店」的时机 */}
       <section className="mb-6">
         <AffiliateLink
-          href={getWelcomePickupsUrl(enCity || route.city)}
+          href={goHref('welcome', enCity || route.city)}
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
           className="flex items-center gap-2.5 rounded-xl border border-glaze/25 bg-glaze/[0.04] px-3 py-2.5 transition hover:border-glaze/45 hover:bg-glaze/[0.08]"
@@ -409,7 +409,7 @@ export default function RouteDetailClient({
       <section className="mb-8 rounded-2xl bg-white p-4 shadow-sm">
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <AffiliateLink
-            href={getHotelUrl(enCity || route.city)}
+            href={goHref('hotel', enCity || route.city)}
             target="_blank"
             rel="nofollow sponsored noopener noreferrer"
             className="flex items-center justify-center gap-1.5 rounded-xl bg-glaze px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-glaze-dark"
@@ -419,7 +419,7 @@ export default function RouteDetailClient({
           </AffiliateLink>
           <div className="flex flex-col gap-2">
             <AffiliateLink
-              href={getFlightUrl(enCity || route.city)}
+              href={goHref('flight', enCity || route.city)}
               target="_blank"
               rel="nofollow sponsored noopener noreferrer"
               title={t('aff_no_extra_cost')}
@@ -429,7 +429,7 @@ export default function RouteDetailClient({
               <span aria-hidden="true">↗</span>
             </AffiliateLink>
             <AffiliateLink
-              href={getTrainUrl(enCity || route.city)}
+              href={goHref('train', enCity || route.city)}
               target="_blank"
               rel="nofollow sponsored noopener noreferrer"
               title={t('aff_no_extra_cost')}

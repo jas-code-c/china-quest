@@ -3,7 +3,7 @@
 import AffiliateLink from '@/components/AffiliateLink';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import Link from 'next/link';
-import { getFlightUrl, getHotelUrl, getKlookUrl, getTrainUrl, getWelcomePickupsUrl } from '@/lib/affiliates';
+import { goHref } from '@/lib/affiliate-go';
 import { useLocale, useMessages, useTranslations } from 'next-intl';
 import ModalCloseButton from './ModalCloseButton';
 import {
@@ -377,15 +377,15 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
         ...v,
         href:
           v.kind === 'hotel'
-            ? getHotelUrl(v.target)
+            ? goHref('hotel', v.target)
             : v.kind === 'transport'
               ? localTransit
                 ? ''
                 : v.icon === '🚄'
-                  ? getTrainUrl(v.target)
-                  : getFlightUrl(v.target)
+                  ? goHref('train', v.target)
+                  : goHref('flight', v.target)
               : v.kind === 'ticket'
-                ? getKlookUrl(v.target)
+                ? goHref('klook', v.target)
                 : '',
         mapHref: place ? `https://www.amap.com/search?query=${encodeURIComponent(place)}` : ''
       };
@@ -1139,7 +1139,7 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
       {/* 联盟：接送机单独一条（订房/买票已经收进上面的待办清单，这里不再重复） */}
       <section className="mt-3">
         <AffiliateLink
-          href={getWelcomePickupsUrl(cityNameOf(trip?.cities?.[0]))}
+          href={goHref('welcome', cityNameOf(trip?.cities?.[0]))}
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
           className="flex items-center justify-center gap-1.5 rounded-xl border border-glaze/25 bg-glaze/[0.05] px-3 py-2.5 text-[12.5px] font-medium text-glaze transition hover:border-glaze/50 hover:bg-glaze/10"

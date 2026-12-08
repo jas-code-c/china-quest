@@ -4,7 +4,7 @@ import AffiliateLink from '@/components/AffiliateLink';
 import { useEffect } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import ModalCloseButton from './ModalCloseButton';
-import { getKlookUrl } from '@/lib/affiliates';
+import { goHref } from '@/lib/affiliate-go';
 
 interface ItemModalProps {
   item: {
@@ -67,7 +67,7 @@ export default function ItemModal({
   const wikiHref = 'https://en.wikipedia.org/wiki/Special:Search?search=' + encodeURIComponent(enName || item.zhName);
   const baikeHref = 'https://baike.baidu.com/search/word?word=' + encodeURIComponent(item.zhName || enName || '');
   // 自定义地点是用户原文，没有英文名映射，只能按原文搜；官方 POI 一律用英文名
-  const klookHref = getKlookUrl(custom ? item.name : enName || item.name);
+  const klookHref = goHref('klook', custom ? item.name : enName || item.name);
   const klookKey = custom ? 'custom_search_klook' : klookLabelKey(type);
 
   // 百科双端共存：按 locale 决定「主按钮(主推百科) + 副链接(备选百科)」，避免按钮过多 UI 臃肿。

@@ -6,6 +6,7 @@ import { locales } from '@/lib/locales';
 import { OG_IMAGE, OG_LOCALE, SITE_NAME, SITE_URL } from '@/lib/site';
 import { fillStats } from '@/lib/site-stats';
 import AffiliateLink from '@/components/AffiliateLink';
+import { goHref } from '@/lib/affiliate-go';
 
 /**
  * 购物指南落地页（SEO/GEO 长尾）。
@@ -210,8 +211,7 @@ export default async function ShoppingGuidePage({ params }: { params: { locale: 
       {/* 联盟导流：买大箱子装战利品 */}
       <section className="mt-6 rounded-2xl border border-glaze/20 bg-gradient-to-b from-white/85 to-glaze/[0.06] p-5 text-center shadow-sm">
         <AffiliateLink
-          program="tripTours"
-          query="luggage travel gear"
+          href={goHref('tripTours', 'luggage travel gear')}
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
           className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-glaze px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(43,91,132,0.28)] transition hover:bg-glaze-dark sm:w-auto"
