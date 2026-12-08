@@ -76,6 +76,14 @@ function tagPublicCache(res: NextResponse, pathname: string): NextResponse {
   return res;
 }
 
+/** 首页 root document 需要裁剪词库；用内部 request header 告诉 layout，不暴露给浏览器 */
+function withRouteFamily(req: NextRequest, headers?: Headers): NextRequest {
+  const h = headers || new Headers(req.headers);
+  const parts = req.nextUrl.pathname.split('/').filter(Boolean);
+  h.set('x-route-family', parts.length === 1 && locales.includes(parts[0] as any) ? 'home' : 'other');
+  return new NextRequest(req, { headers: h });
+}
+
 export default function middleware(req: NextRequest) {
   // ── 幽灵爬虫急救：在 i18n 与任何渲染之前直接挡掉 ──────────────────────────
   // 放行 Googlebot / bingbot（SEO 命脉）；其余 bot/spider/crawl/scan/semrush/ahrefs
@@ -100,10 +108,10 @@ export default function middleware(req: NextRequest) {
     const headers = new Headers(req.headers);
     if (strict) headers.set('accept-language', strict);
     else headers.delete('accept-language');
-    return tagPublicCache(tagVary(handleI18n(new NextRequest(req, { headers }))), req.nextUrl.pathname);
+    return tagPublicCache(tagVary(handleI18n(withRouteFamily(req, headers))), req.nextUrl.pathname);
   }
 
-  return tagPublicCache(tagVary(handleI18n(req)), req.nextUrl.pathname);
+  return tagPublicCache(tagVary(handleI18n(withRouteFamily(req))), req.nextUrl.pathname);
 }
 
 export const config = {

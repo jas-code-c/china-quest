@@ -9,7 +9,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { gradientOf, imageOf } from '@/lib/city-images';
+import { gradientOf, proxiedImageOf } from '@/lib/city-images';
 
 export default function RouteCityPhoto({
   cityId,
@@ -21,7 +21,7 @@ export default function RouteCityPhoto({
   region?: string;
 }) {
   const [failed, setFailed] = useState(false);
-  const photo = imageOf(cityId);
+  const photo = proxiedImageOf(cityId);
   const gradient = gradientOf(cityId, region);
   const showPhoto = !!photo && !failed;
 
@@ -38,6 +38,7 @@ export default function RouteCityPhoto({
           fill
           unoptimized
           sizes="128px"
+          loading="lazy"
           className="object-cover"
           onError={() => setFailed(true)}
         />

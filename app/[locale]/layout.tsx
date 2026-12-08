@@ -7,6 +7,8 @@ import '../globals.css';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { headers } from 'next/headers';
+import { pickHomeMessages } from '@/lib/client-message-keys';
 import { locales, isRTL } from '@/lib/locales';
 import { OG_IMAGE, OG_LOCALE, SITE_NAME, SITE_URL } from '@/lib/site';
 import { TOTAL_CITIES, fillStats } from '@/lib/site-stats';
@@ -116,7 +118,10 @@ export default async function LocaleLayout({
   const { locale } = params;
   if (!locales.includes(locale as any)) notFound();
 
-  const messages = await getMessages();
+  const fullMessages = await getMessages();
+  // 首页 root document 只注入客户端真正会用的 key；其他页面仍是完整词库，避免缺译
+  const isHome = headers().get('x-route-family') === 'home';
+  const messages = isHome ? pickHomeMessages(fullMessages as Record<string, string>) : fullMessages;
   const dir = isRTL(locale) ? 'rtl' : 'ltr';
 
   return (

@@ -29,7 +29,7 @@ import type { SortType } from '@/lib/sort-utils';
 import TrophyShowcase from './TrophyShowcase';
 import HomeMap from './HomeMap';
 import { ExploreIcon, StampsIcon, SearchIcon } from './HomeIcons';
-import type { HomeCard, StampItemIndex } from './types';
+import type { HomeCard } from './types';
 
 type TabId = 'explore' | 'stamps';
 
@@ -48,13 +48,11 @@ interface RegionGroup {
 export default function HomeSplit({
   locale,
   routes,
-  cityItems,
   prefs,
   regionGroups
 }: {
   locale: string;
   routes: HomeCard[];
-  cityItems: StampItemIndex;
   prefs: Pref[];
   regionGroups: RegionGroup[];
 }) {
@@ -365,7 +363,6 @@ export default function HomeSplit({
           >
             <StampsPanel
               routes={routes}
-              cityItems={cityItems}
               checkins={checkins}
               locale={locale}
               q={q}

@@ -160,7 +160,7 @@ export default function HomeClient({
       <section className="relative mb-6 overflow-hidden rounded-3xl bg-glaze px-6 py-16 text-white sm:px-10 sm:py-24">
         {/* 图挂了就隐藏（露出釉蓝底 + 遮罩），否则浏览器会把 alt 文字顶在 hero 左上角 */}
         <Image
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Cloud_sea_-_huangshan.jpg/1920px-Cloud_sea_-_huangshan.jpg"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Cloud_sea_-_huangshan.jpg/500px-Cloud_sea_-_huangshan.jpg"
           alt="Huangshan sea of clouds, China"
           fill
           priority

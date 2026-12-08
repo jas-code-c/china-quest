@@ -16,7 +16,7 @@
 //   · 搜索/筛选生效且命中 ≤8 城时自动全部展开；地图点选时定位并展开该城（被过滤挡住则先清条件）。
 //   · 打卡满 100% 触发城市大师弹窗（与详情页同一套 `tt_badge_seen_<cityId>` 去重）。
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -27,7 +27,7 @@ import { useAuthUser } from '@/lib/cloudbase';
 import { cityIdOf, toggleCheckin, getCheckins, type Checkin } from '@/lib/checkins';
 import { rankMessage, reportGuestScore } from '@/lib/anonymous-rank';
 import { showToast } from '@/lib/toast';
-import { gradientOf, imageOf } from '@/lib/city-images';
+import { gradientOf, proxiedImageOf } from '@/lib/city-images';
 import {
   EMPTY_FILTERS,
   countFilters,
@@ -39,9 +39,8 @@ import { sortCities, type SortType } from '@/lib/sort-utils';
 import { claimCityBadge, milestoneOf } from '@/lib/city-badge-trigger';
 import { scrollIntoCenter } from '@/lib/scroll';
 import { TrophyIcon } from './NavIcons';
-import BadgeThumb from './BadgeThumb';
 import CityBadgeModal from './CityBadgeModal';
-import type { HomeCard, StampItem, StampItemIndex } from './types';
+import type { HomeCard, StampItem } from './types';
 
 /**
  * 轻量打卡圈：110 城 × ~13 条 ≈ 1300 个实例，不能每个都跑 useCheckins/useAuthUser。
@@ -106,7 +105,6 @@ function ymd(ts: number): string {
 
 export default function StampsPanel({
   routes,
-  cityItems,
   checkins,
   locale,
   q,
@@ -121,7 +119,6 @@ export default function StampsPanel({
 }: {
   routes: HomeCard[];
   /** 服务端一次性下发的全城精简条目索引（展开零请求） */
-  cityItems: StampItemIndex;
   checkins: Checkin[];
   locale: string;
   /** 两 Tab 共用的共享搜索框输入 */
@@ -232,16 +229,34 @@ export default function StampsPanel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusN]);
 
-  // 全城条目按类型分组：服务端一次下发，展开时同步取值，零网络请求
+  // 条目明细只在用户展开某城时按需拉取，绝不随首页 RSC 一次性下发 110 城全量数据
+  const [loadedItems, setLoadedItems] = useState<Record<string, StampItem[]>>({});
+  const loadingRef = useRef<Set<string>>(new Set());
+  const ensureItems = useCallback(
+    async (routeId: string) => {
+      if (loadedItems[routeId] || loadingRef.current.has(routeId)) return;
+      loadingRef.current.add(routeId);
+      try {
+        const res = await fetch(`/api/city-items?routeId=${encodeURIComponent(routeId)}&locale=${encodeURIComponent(locale)}`);
+        const data = await res.json().catch(() => ({}));
+        setLoadedItems((prev) => ({ ...prev, [routeId]: Array.isArray(data.items) ? data.items : [] }));
+      } catch {
+        setLoadedItems((prev) => ({ ...prev, [routeId]: [] }));
+      } finally {
+        loadingRef.current.delete(routeId);
+      }
+    },
+    [loadedItems, locale]
+  );
   const byTypeIndex = useMemo(() => {
     const index: Record<string, Record<string, StampItem[]>> = {};
-    for (const [id, list] of Object.entries(cityItems)) {
+    for (const [id, list] of Object.entries(loadedItems)) {
       const byType: Record<string, StampItem[]> = {};
       for (const it of list) (byType[it.type] ||= []).push(it);
       index[id] = byType;
     }
     return index;
-  }, [cityItems]);
+  }, [loadedItems]);
 
   const checkedKeys = useMemo(() => new Set(checkins.map((c) => c.itemKey)), [checkins]);
 
@@ -259,7 +274,7 @@ export default function StampsPanel({
       })
     );
     if (now) {
-      const total = r.total || cityItems[r.id]?.length || 0;
+      const total = r.total || loadedItems[r.id]?.length || 0;
       const done = (checkedByCity.get(cityId) || 0) + 1;
       if (firstGuestCheckin) {
         showToast(t('guest_first_checkin_toast'), 4200, {
@@ -549,7 +564,7 @@ export default function StampsPanel({
             {cityList.map((r) => {
               const count = checkedByCity.get(r.cityId) || 0;
               const ratio = r.total ? Math.round((count / r.total) * 100) : 0;
-              const photo = imageOf(r.cityId);
+              const photo = proxiedImageOf(r.cityId);
               const isExpanded = expanded.has(r.id);
               return (
                 <li
@@ -567,14 +582,15 @@ export default function StampsPanel({
                   >
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={() => {
                         setExpanded((prev) => {
                           const n = new Set(prev);
                           if (n.has(r.id)) n.delete(r.id);
                           else n.add(r.id);
                           return n;
-                        })
-                      }
+                        });
+                        void ensureItems(r.id);
+                      }}
                       aria-expanded={isExpanded}
                       className="flex w-full items-center gap-2.5 p-2.5 text-start transition hover:bg-black/[0.015] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glaze/30"
                     >
@@ -590,17 +606,25 @@ export default function StampsPanel({
                             alt=""
                             fill
                             sizes="44px"
+                            loading="lazy"
                             className="object-cover"
                           />
                         ) : null}
                         <span className="absolute -bottom-0.5 -end-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-white/80 bg-[#0B1F2E]/90 shadow-sm">
-                          <BadgeThumb
-                            cityId={r.cityId}
-                            tier={tierOf(r, count) as any}
+                          {/* 列表角标用轻量字形，避免 110 套巨型 SVG 内联进首屏 HTML */}
+                          <span
+                            aria-hidden="true"
                             className={
-                              'h-3.5 w-3.5 ' + (r.total > 0 && count >= r.total ? 'tt-badge-unlocked' : '')
+                              'text-[11px] leading-none ' +
+                              (r.total > 0 && count >= r.total
+                                ? 'text-gold tt-badge-unlocked'
+                                : count > 0
+                                  ? 'text-[#D4A843]'
+                                  : 'text-white/45')
                             }
-                          />
+                          >
+                            {r.total > 0 && count >= r.total ? '★' : count > 0 ? '✦' : '·'}
+                          </span>
                         </span>
                       </span>
 
@@ -629,7 +653,7 @@ export default function StampsPanel({
                       />
                     </button>
 
-                    {/* 条目早已挂载，仅用 grid-rows 过渡展开：点击瞬间可见，全程零网络请求 */}
+                    {/* 条目仅在展开时挂载，避免 1287 行隐藏 DOM 把首屏 HTML 撑大 */}
                     <div
                       aria-hidden={!isExpanded}
                       className={
@@ -640,8 +664,9 @@ export default function StampsPanel({
                       }
                     >
                       <div className="overflow-hidden">
+                        {isExpanded ? (
                         <div className="stamps-expand border-t border-black/[0.05] px-2.5 pb-2.5 pt-2">
-                          {(cityItems[r.id] || []).length ? (
+                          {(loadedItems[r.id] || []).length ? (
                             <div className="no-scrollbar max-h-[320px] space-y-1 overflow-y-auto pe-1">
                               {QUICK_GROUPS.map((g) => {
                                 const list = byTypeIndex[r.id]?.[g] || [];
@@ -677,6 +702,7 @@ export default function StampsPanel({
                             <p className="py-2 text-[11px] text-gray-400">{t('stamps_no_city')}</p>
                           )}
                         </div>
+                        ) : null}
                       </div>
                     </div>
                   </div>

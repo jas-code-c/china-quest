@@ -5,24 +5,13 @@
 
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { BADGE_ICONS } from '@/data/city-badge-icons';
-import BadgeThumb from './BadgeThumb';
-
-// 首页只精选前 20 枚，兼顾 LCP / 渲染性能；完整清单在 /check-in-challenge 与 /profile 可见。
-// 优先级：一线城市 + 特色旅游城市打头，其余已配置城市按 Object.keys 顺序补齐，
-// 全量城市 > 20 时自动截断，不足 20 则有多少显示多少。
-const FEATURED_ORDER = [
+// 首页横幅只显示轻量字形，不内联完整城市勋章 SVG（20×2 枚就能把 HTML 撑到 MB 级）。
+// 完整勋章在 /check-in-challenge 与 /profile 里按需展示。
+const SHOWCASE = [
   'beijing', 'shanghai', 'xian', 'chengdu', 'guilin', 'hangzhou',
   'chongqing', 'suzhou', 'guangzhou', 'shenzhen', 'lasa', 'nanjing',
   'lijiang', 'dali', 'sanya', 'xiamen', 'tianjin', 'chengde', 'wuhan', 'zhangjiajie'
 ];
-
-const SHOWCASE: string[] = (() => {
-  const configured = Object.keys(BADGE_ICONS);
-  const featured = FEATURED_ORDER.filter((id) => configured.includes(id));
-  const rest = configured.filter((id) => !FEATURED_ORDER.includes(id));
-  return [...featured, ...rest].slice(0, 20);
-})();
 
 export default function TrophyShowcase({ locale }: { locale: string }) {
   const t = useTranslations();
@@ -56,7 +45,7 @@ export default function TrophyShowcase({ locale }: { locale: string }) {
         >
           {items.map((city, i) => (
             <span key={`${city}-${i}`} className="tt-trophy-badge relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D4A843]/60 bg-[#102733]">
-              <BadgeThumb cityId={city} className="h-5 w-5" />
+              <span aria-hidden="true" className="text-[13px] leading-none text-[#D4A843]">★</span>
             </span>
           ))}
         </span>

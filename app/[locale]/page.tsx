@@ -4,7 +4,7 @@ import { rankOf } from '@/data/city-rank.js';
 import { calcScore } from '@/lib/level';
 import i18n from '@/utils/i18n';
 import HomeSplit from '@/components/HomeSplit';
-import type { HomeCard, Route, StampItemIndex } from '@/components/types';
+import type { HomeCard, Route } from '@/components/types';
 
 const pdata: any = provinceData;
 
@@ -18,11 +18,8 @@ const pdata: any = provinceData;
  */
 export default function Home({ params }: { params: { locale: string } }) {
   const lang = i18n.normalize(params.locale);
-
-  // 打卡面板的精简条目索引：一次随 RSC 下发（约 74KB 原始 / 21KB gzip），
-  // 取代原来点击城市才 fetch /api/city-items 的 110 次网络往返。
-  const cityItems: StampItemIndex = {};
   const allRoutes = routes.getAllRoutes(lang, []) as Route[];
+
   const all: HomeCard[] = allRoutes.map((r) => ({
     id: r.id,
     city: r.city,
@@ -52,16 +49,7 @@ export default function Home({ params }: { params: { locale: string } }) {
     pinyin: r.cityId === 'bj' ? 'beijing' : r.cityId
   }));
 
-  for (const r of allRoutes) {
-    cityItems[r.id] = (r.groups || []).flatMap((g) =>
-      (g.items || []).map((it) => ({
-        key: it.key,
-        name: it.name,
-        type: it.type,
-        group: g.title || it.group || ''
-      }))
-    );
-  }
+
 
   const prefs = routes.getPreferenceList().map((p: any) => ({
     code: p.code,
@@ -79,5 +67,5 @@ export default function Home({ params }: { params: { locale: string } }) {
     }))
   }));
 
-  return <HomeSplit locale={params.locale} routes={all} cityItems={cityItems} prefs={prefs} regionGroups={regionGroups} />;
+  return <HomeSplit locale={params.locale} routes={all} prefs={prefs} regionGroups={regionGroups} />;
 }

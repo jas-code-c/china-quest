@@ -18,12 +18,11 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import BadgeThumb from './BadgeThumb';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { CircleHelp, MapPin, X } from 'lucide-react';
-import { gradientOf, imageOf } from '@/lib/city-images';
+import { gradientOf, proxiedImageOf } from '@/lib/city-images';
 import { useCheckins, cityIdOf } from '@/lib/checkins';
 import { scrollIntoCenter } from '@/lib/scroll';
 import { SearchIcon } from './HomeIcons';
@@ -398,10 +397,10 @@ export default function ExplorePanel({
         <>
           {/* 桌面列表变宽后走两列网格：一屏看到更多城市，卡片不会被拉成细长条 */}
           <ul className="mt-2 grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3">
-            {shown.map((r) => {
+            {shown.map((r, i) => {
               const checkedCount = checkedByCity.get(r.cityId) || 0;
               const pct = r.total ? Math.round((checkedCount / r.total) * 100) : 0;
-              const photo = imageOf(r.cityId);
+              const photo = proxiedImageOf(r.cityId);
               const isActive = activeCity === r.cityId;
 
               return (
@@ -434,6 +433,7 @@ export default function ExplorePanel({
                           alt={t('home_city_alt', { city: r.city })}
                           fill
                           sizes="62px"
+                          loading={i < 6 ? 'eager' : 'lazy'}
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : null}
@@ -448,17 +448,20 @@ export default function ExplorePanel({
                               : t('trophy_locked')
                         }
                       >
-                        <BadgeThumb
-                          cityId={r.cityId}
-                          tier={
-                            r.total > 0 && pct >= 100
-                              ? 'mastered'
+                        {/* 首屏卡片不渲染 110 套巨型城市勋章 SVG：用轻量字形代替，详情页仍保留完整勋章 */}
+                        <span
+                          aria-hidden="true"
+                          className={
+                            'text-sm leading-none ' +
+                            (r.total > 0 && pct >= 100
+                              ? 'text-gold tt-badge-unlocked'
                               : checkedCount > 0
-                                ? 'explored'
-                                : 'locked'
+                                ? 'text-[#D4A843]'
+                                : 'text-white/45')
                           }
-                          className={'h-5 w-5 ' + (r.total > 0 && pct >= 100 ? 'tt-badge-unlocked' : '')}
-                        />
+                        >
+                          {r.total > 0 && pct >= 100 ? '★' : checkedCount > 0 ? '✦' : '·'}
+                        </span>
                       </span>
                     </span>
 

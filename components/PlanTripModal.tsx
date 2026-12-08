@@ -22,7 +22,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { gradientOf, imageOf } from '@/lib/city-images';
+import { gradientOf, proxiedImageOf } from '@/lib/city-images';
 import {
   createTrip,
   readTrips,
@@ -371,7 +371,7 @@ export default function PlanTripModal({
               {templates.map((r) => {
                 const added = addedIds.has(r.id);
                 const busy = busyId === r.id;
-                const photo = imageOf(r.cityId);
+                const photo = proxiedImageOf(r.cityId);
                 return (
                   <li key={r.id}>
                     <button
