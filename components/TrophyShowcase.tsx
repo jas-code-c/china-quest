@@ -5,8 +5,8 @@
 
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-// 首页横幅只显示轻量字形，不内联完整城市勋章 SVG（20×2 枚就能把 HTML 撑到 MB 级）。
-// 完整勋章在 /check-in-challenge 与 /profile 里按需展示。
+import BadgeSvg from './BadgeSvg';
+// 横幅加载预导出的静态城市徽章 SVG：真实地标，但不把 path 内联进 HTML。
 const SHOWCASE = [
   'beijing', 'shanghai', 'xian', 'chengdu', 'guilin', 'hangzhou',
   'chongqing', 'suzhou', 'guangzhou', 'shenzhen', 'lasa', 'nanjing',
@@ -45,7 +45,7 @@ export default function TrophyShowcase({ locale }: { locale: string }) {
         >
           {items.map((city, i) => (
             <span key={`${city}-${i}`} className="tt-trophy-badge relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D4A843]/60 bg-[#102733]">
-              <span aria-hidden="true" className="text-[13px] leading-none text-[#D4A843]">★</span>
+              <BadgeSvg cityId={city} tier="locked" className="h-5 w-5" eager={i < 20} />
             </span>
           ))}
         </span>

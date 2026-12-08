@@ -39,6 +39,7 @@ import { sortCities, type SortType } from '@/lib/sort-utils';
 import { claimCityBadge, milestoneOf } from '@/lib/city-badge-trigger';
 import { scrollIntoCenter } from '@/lib/scroll';
 import { TrophyIcon } from './NavIcons';
+import BadgeSvg from './BadgeSvg';
 import CityBadgeModal from './CityBadgeModal';
 import type { HomeCard, StampItem } from './types';
 
@@ -611,20 +612,11 @@ export default function StampsPanel({
                           />
                         ) : null}
                         <span className="absolute -bottom-0.5 -end-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-white/80 bg-[#0B1F2E]/90 shadow-sm">
-                          {/* 列表角标用轻量字形，避免 110 套巨型 SVG 内联进首屏 HTML */}
-                          <span
-                            aria-hidden="true"
-                            className={
-                              'text-[11px] leading-none ' +
-                              (r.total > 0 && count >= r.total
-                                ? 'text-gold tt-badge-unlocked'
-                                : count > 0
-                                  ? 'text-[#D4A843]'
-                                  : 'text-white/45')
-                            }
-                          >
-                            {r.total > 0 && count >= r.total ? '★' : count > 0 ? '✦' : '·'}
-                          </span>
+                          <BadgeSvg
+                            cityId={r.cityId}
+                            tier={r.total > 0 && count >= r.total ? 'mastered' : count > 0 ? 'explored' : 'locked'}
+                            className={'h-4 w-4 ' + (r.total > 0 && count >= r.total ? 'tt-badge-unlocked' : '')}
+                          />
                         </span>
                       </span>
 

@@ -26,6 +26,7 @@ import { gradientOf, proxiedImageOf } from '@/lib/city-images';
 import { useCheckins, cityIdOf } from '@/lib/checkins';
 import { scrollIntoCenter } from '@/lib/scroll';
 import { SearchIcon } from './HomeIcons';
+import BadgeSvg from './BadgeSvg';
 import { DIM_ICON } from './DimIcon';
 import { DIM_STYLE } from '@/lib/dimension-style';
 import { entryCity, entryLabel, type SearchEntry } from '@/lib/poi-search';
@@ -448,20 +449,11 @@ export default function ExplorePanel({
                               : t('trophy_locked')
                         }
                       >
-                        {/* 首屏卡片不渲染 110 套巨型城市勋章 SVG：用轻量字形代替，详情页仍保留完整勋章 */}
-                        <span
-                          aria-hidden="true"
-                          className={
-                            'text-sm leading-none ' +
-                            (r.total > 0 && pct >= 100
-                              ? 'text-gold tt-badge-unlocked'
-                              : checkedCount > 0
-                                ? 'text-[#D4A843]'
-                                : 'text-white/45')
-                          }
-                        >
-                          {r.total > 0 && pct >= 100 ? '★' : checkedCount > 0 ? '✦' : '·'}
-                        </span>
+                        <BadgeSvg
+                          cityId={r.cityId}
+                          tier={r.total > 0 && pct >= 100 ? 'mastered' : checkedCount > 0 ? 'explored' : 'locked'}
+                          className={'h-5 w-5 ' + (r.total > 0 && pct >= 100 ? 'tt-badge-unlocked' : '')}
+                        />
                       </span>
                     </span>
 
