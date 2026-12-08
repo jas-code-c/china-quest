@@ -45,7 +45,7 @@ export default function TrophyShowcase({ locale }: { locale: string }) {
         >
           {items.map((city, i) => (
             <span key={`${city}-${i}`} className="tt-trophy-badge relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D4A843]/60 bg-[#102733]">
-              <BadgeSvg cityId={city} tier="locked" className="h-5 w-5" eager={i < 20} />
+              <BadgeSvg cityId={city} tier="explored" className="h-5 w-5" eager={i < 20} />
             </span>
           ))}
         </span>
