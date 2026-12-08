@@ -30,6 +30,15 @@ const nextConfig = {
       }
     ]
   },
+  // 本地 250px 城市缩略图：同源静态资源，浏览器/CDN 长期缓存，二次加载 0 回源
+  async headers() {
+    return [
+      {
+        source: '/thumbs/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
+      }
+    ];
+  },
   experimental: {
     // /api/og/[city] 兜底时要读 public/og.png，显式声明才会被打进 serverless 产物
     outputFileTracingIncludes: {
