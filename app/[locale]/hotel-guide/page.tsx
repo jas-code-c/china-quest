@@ -213,7 +213,7 @@ export default async function HotelGuidePage({ params }: { params: { locale: str
               <AffiliateLink
                 href={goHref('hotel', 'Beijing')}
                 target="_blank"
-                rel="nofollow sponsored noopener noreferrer"
+                rel="nofollow sponsored"
                 className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-glaze px-4 py-2.5 text-[13px] font-semibold text-gold shadow-[0_4px_14px_rgba(43,91,132,0.22)] transition hover:-translate-y-0.5 hover:bg-glaze-dark hover:shadow-[0_7px_18px_rgba(43,91,132,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glaze/40"
               >
                 {t('hotel_tier_cta')}

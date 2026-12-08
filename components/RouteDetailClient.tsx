@@ -84,7 +84,7 @@ function InlineItemActions({
         <AffiliateLink
           href={klookHref}
           target="_blank"
-          rel="nofollow sponsored noopener noreferrer"
+          rel="nofollow sponsored"
           title={t('aff_no_extra_cost')}
           className="inline-flex items-center gap-1 rounded-md bg-[#FBF7EC] px-1.5 py-0.5 text-[11px] font-medium leading-none text-[#9A7B3C] transition hover:bg-[#F3E9D1] hover:text-[#7A5E22]"
         >
@@ -297,7 +297,7 @@ export default function RouteDetailClient({
         <AffiliateLink
           href={goHref('welcome', enCity || route.city)}
           target="_blank"
-          rel="nofollow sponsored noopener noreferrer"
+          rel="nofollow sponsored"
           className="flex items-center gap-2.5 rounded-xl border border-glaze/25 bg-glaze/[0.04] px-3 py-2.5 transition hover:border-glaze/45 hover:bg-glaze/[0.08]"
         >
           <span className="min-w-0 flex-1 text-[12.5px] font-medium leading-snug text-glaze">
@@ -411,7 +411,7 @@ export default function RouteDetailClient({
           <AffiliateLink
             href={goHref('hotel', enCity || route.city)}
             target="_blank"
-            rel="nofollow sponsored noopener noreferrer"
+            rel="nofollow sponsored"
             className="flex items-center justify-center gap-1.5 rounded-xl bg-glaze px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-glaze-dark"
           >
             {t('aff_find_hotels', { city: route.city })}
@@ -421,7 +421,7 @@ export default function RouteDetailClient({
             <AffiliateLink
               href={goHref('flight', enCity || route.city)}
               target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
+              rel="nofollow sponsored"
               title={t('aff_no_extra_cost')}
               className="flex items-center justify-center gap-1.5 rounded-xl border border-glaze/40 bg-white px-4 py-2.5 text-center text-sm font-semibold text-glaze transition hover:bg-glaze hover:text-white"
             >
@@ -431,7 +431,7 @@ export default function RouteDetailClient({
             <AffiliateLink
               href={goHref('train', enCity || route.city)}
               target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
+              rel="nofollow sponsored"
               title={t('aff_no_extra_cost')}
               className="flex items-center justify-center gap-1.5 rounded-xl border border-glaze/40 bg-white px-4 py-2.5 text-center text-sm font-semibold text-glaze transition hover:bg-glaze hover:text-white"
             >

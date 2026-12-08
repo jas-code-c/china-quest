@@ -172,7 +172,7 @@ export default function FaqAccordion({ items, defaultOpen = 0 }: { items: FaqIte
                               link.query || ''
                             )}
                             target="_blank"
-                            rel="nofollow sponsored noopener noreferrer"
+                            rel="nofollow sponsored"
                             className="inline-flex items-center gap-1.5 rounded-full border border-glaze/40 bg-white px-4 py-2 text-[12.5px] font-semibold text-glaze transition hover:bg-glaze hover:text-white"
                           >
                             {link.label}

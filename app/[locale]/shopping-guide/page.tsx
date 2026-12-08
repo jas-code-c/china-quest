@@ -213,7 +213,7 @@ export default async function ShoppingGuidePage({ params }: { params: { locale: 
         <AffiliateLink
           href={goHref('tripTours', 'luggage travel gear')}
           target="_blank"
-          rel="nofollow sponsored noopener noreferrer"
+          rel="nofollow sponsored"
           className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-glaze px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(43,91,132,0.28)] transition hover:bg-glaze-dark sm:w-auto"
         >
           <svg
