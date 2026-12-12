@@ -145,6 +145,7 @@ function allocateDays(order: any[], legs: MultiCityLeg[], totalDays: number): nu
 interface SourceItem {
   key: string;
   slot?: Slot;
+  type?: string;
 }
 
 function sourceDaysOf(route: any): SourceItem[][] {
@@ -153,13 +154,14 @@ function sourceDaysOf(route: any): SourceItem[][] {
       (d.slots || []).flatMap((s: any) =>
         (s.items || []).map((it: any) => ({
           key: String(it.key),
+          type: String(it.type || ''),
           ...(s.key && s.key !== '__none__' ? { slot: s.key as Slot } : {})
         }))
       )
     );
   }
   const flat = (route.groups || []).flatMap((g: any) =>
-    (g.items || []).map((it: any) => ({ key: String(it.key) }))
+    (g.items || []).map((it: any) => ({ key: String(it.key), type: String(it.type || '') }))
   );
   const out: SourceItem[][] = [];
   for (let i = 0; i < flat.length; i += 4) out.push(flat.slice(i, i + 4));
@@ -184,6 +186,40 @@ function toEntries(items: SourceItem[], override?: 'train'): TripEntry[] {
         : it.key;
     })
     .filter(Boolean) as TripEntry[];
+}
+
+/**
+ * 跨城抵达日：上午已被交通占用，剩下按「先吃饭、再轻景点、晚上演出」排。
+ * 不再机械顺延原 slot —— 否则会出现中午城墙、下午羊肉泡馍这种反人类日程。
+ */
+function transitDayEntries(allItems: SourceItem[], used: Set<string>): TripEntry[] {
+  const take = (pred: (x: SourceItem) => boolean): SourceItem | null => {
+    const hit = allItems.find((x) => !used.has(x.key) && pred(x));
+    if (!hit) return null;
+    used.add(hit.key);
+    return hit;
+  };
+  const toEntry = (it: SourceItem | null, slot: Slot): TripEntry[] =>
+    it ? [{ key: it.key, type: 'poi', customName: '', slot } as TripItem] : [];
+
+  // 中午：美食优先（咖啡馆也归在 food / culture 池里，作为轻松第一餐）
+  const noon = take((x) => x.type === 'food') || take((x) => x.type === 'culture');
+  // 下午：正式景点；没有则退到文化/购物这类轻活动
+  const afternoon =
+    take((x) => x.type === 'attractions') ||
+    take((x) => x.type === 'shopping') ||
+    take((x) => x.type === 'culture');
+  // 晚上：演出/文化体验，其次再来一顿美食
+  const evening =
+    take((x) => x.type === 'culture') ||
+    take((x) => x.type === 'food') ||
+    take((x) => x.type === 'shopping');
+
+  return [
+    ...toEntry(noon, 'noon'),
+    ...toEntry(afternoon, 'afternoon'),
+    ...toEntry(evening, 'evening')
+  ];
 }
 
 function transportItem(leg: MultiCityLeg, day: number): TripItem {
@@ -226,6 +262,8 @@ export function buildMultiCityPlan(input: {
   order.forEach((route, cityIndex) => {
     const incoming = cityIndex > 0 ? legs[cityIndex - 1] : null;
     const sourceDays = sourceByCity.get(route.id) || [];
+    const allCityItems = sourceDays.flat();
+    const used = new Set<string>();
 
     for (let localDay = 1; localDay <= alloc[cityIndex]; localDay += 1) {
       globalDay += 1;
@@ -235,12 +273,16 @@ export function buildMultiCityPlan(input: {
         // 长途航班：全天交通，留白让用户休息，不塞当天原计划景点
         items = [transportItem(incoming, globalDay)];
       } else if (localDay === 1 && incoming?.mode === 'train') {
-        // 短途高铁：上午出发，原 Day 1 的景点顺延到中午/下午/晚上
-        const source = sourceDays[0] || [];
-        items = [transportItem(incoming, globalDay), ...toEntries(source, 'train')];
+        // 短途高铁：上午到达；中午先吃饭，下午景点，晚上演出/夜生活
+        items = [
+          transportItem(incoming, globalDay),
+          ...transitDayEntries(allCityItems, used)
+        ];
       } else {
         const sourceIndex = incoming?.mode === 'flight' ? localDay - 2 : localDay - 1;
-        items = toEntries(sourceDays[sourceIndex] || []);
+        const source = (sourceDays[sourceIndex] || []).filter((it) => !used.has(it.key));
+        source.forEach((it) => used.add(it.key));
+        items = toEntries(source);
       }
 
       days.push({ day: globalDay, items });
