@@ -10,6 +10,17 @@
 
 export type SortType = 'score' | 'az';
 
+/**
+ * 确定性文本比较：不要用 localeCompare。
+ * Node 与浏览器的 ICU 排序规则不同，中文城市在 SSR / hydration 时可能换位，
+ * 直接触发 React #425/#418/#423。UTF-16 码位比较两端完全一致。
+ */
+export function stableTextCompare(a: string, b: string): number {
+  const x = String(a || '');
+  const y = String(b || '');
+  return x < y ? -1 : x > y ? 1 : 0;
+}
+
 export interface SortableCity {
   city: string;
   /** 编辑榜序号：榜内 0..N，榜外 999 */
@@ -21,14 +32,14 @@ export interface SortableCity {
 export function sortCities<T extends SortableCity>(list: readonly T[], sort: SortType): T[] {
   const out = [...list];
   if (sort === 'az') {
-    out.sort((a, b) => String(a.city).localeCompare(String(b.city)));
+    out.sort((a, b) => stableTextCompare(a.city, b.city));
     return out;
   }
   out.sort(
     (a, b) =>
       (a.rank ?? 999) - (b.rank ?? 999) ||
       (b.score ?? 0) - (a.score ?? 0) ||
-      String(a.city).localeCompare(String(b.city))
+      stableTextCompare(a.city, b.city)
   );
   return out;
 }

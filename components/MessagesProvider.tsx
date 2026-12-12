@@ -31,10 +31,16 @@ export default function MessagesProvider({
   children: ReactNode;
 }) {
   const [messages, setMessages] = useState<Messages>(initialMessages);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    // hydration 完成前绝不替换 messages，也不渲染任何占位符，避免 SSR/CSR 文本不一致
     setMessages(initialMessages);
-    if (!slim || typeof window === 'undefined') return;
+    if (!mounted || !slim || typeof window === 'undefined') return;
     let alive = true;
     void loadFullMessages(locale).then((full) => {
       if (alive && Object.keys(full).length) setMessages(full);
@@ -42,7 +48,7 @@ export default function MessagesProvider({
     return () => {
       alive = false;
     };
-  }, [initialMessages, locale, slim]);
+  }, [initialMessages, locale, mounted, slim]);
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>

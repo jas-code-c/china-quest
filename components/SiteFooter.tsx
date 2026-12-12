@@ -83,7 +83,7 @@ export default function SiteFooter() {
         {/* 版权 + 法务入口：联盟审核（Trip.com）与 GDPR/CCPA 合规要求必须有可点链接。
             flex-wrap + justify-center 让 RTL 下同样居中；分隔点用 aria-hidden 避免被读屏念出来。 */}
         <div className="mt-4 flex flex-col items-center gap-x-2 gap-y-1 text-center text-xs text-gray-400 sm:flex-row sm:flex-wrap sm:justify-center">
-          <span>{t('footer_copyright', { year: new Date().getFullYear() })}</span>
+          <span suppressHydrationWarning>{t('footer_copyright', { year: new Date().getFullYear() })}</span>
           <span className="hidden sm:inline" aria-hidden="true">
             ·
           </span>

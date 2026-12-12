@@ -5,6 +5,7 @@ import { useRouter, usePathname } from '@/lib/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { Globe, Check, ChevronDown } from 'lucide-react';
 import { LANG_LIST, LANG_GROUPS } from '@/data/lang-list';
+import { stableTextCompare } from '@/lib/sort-utils';
 
 /**
  * 语言选择器：自绘下拉面板（不使用原生 <select>）。
@@ -57,7 +58,7 @@ export default function LangSwitcher() {
     label: t(`lang_group_${g}` as any),
     items: (LANG_LIST as any[])
       .filter((m) => m.group === g)
-      .sort((a, b) => String(a.native).localeCompare(String(b.native)))
+      .sort((a, b) => stableTextCompare(a.native, b.native))
   }));
 
   const current = (LANG_LIST as any[]).find((m) => m.code === locale);

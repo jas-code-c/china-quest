@@ -9,6 +9,7 @@ import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import BadgeThumb, { type BadgeThumbTier } from './BadgeThumb';
 import CityBadgeModal from './CityBadgeModal';
+import { stableTextCompare } from '@/lib/sort-utils';
 
 export interface CityBadgeEntry {
   id: string;
@@ -22,7 +23,7 @@ export default function CityBadgeShelf({ cities }: { cities: CityBadgeEntry[] })
   const [active, setActive] = useState<CityBadgeEntry | null>(null);
 
   const earned = useMemo(
-    () => cities.filter((c) => c.checked > 0).sort((a, b) => b.checked - a.checked || a.id.localeCompare(b.id)),
+    () => cities.filter((c) => c.checked > 0).sort((a, b) => b.checked - a.checked || stableTextCompare(a.id, b.id)),
     [cities]
   );
 

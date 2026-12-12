@@ -138,7 +138,7 @@ gtag('config', '${GA_MEASUREMENT_ID}', { anonymize_ip: true });`}
         </Script>
       </head>
       {/* pt 补偿 fixed 导航条占位；移动端用更小的留白（导航条更矮） */}
-      <body className="flex min-h-screen flex-col pt-14 sm:pt-16">
+      <body className="flex min-h-screen flex-col pt-14 sm:pt-16" suppressHydrationWarning>
         <MessagesProvider locale={locale} initialMessages={messages as Record<string, string>} slim={isHome}>
           {/* 毛玻璃浮动导航条：半透明背景 + 极细底边框，固定顶部 */}
           <header className="fixed inset-x-0 top-0 z-40 border-b border-gray-200/80 bg-white/80 backdrop-blur-md">

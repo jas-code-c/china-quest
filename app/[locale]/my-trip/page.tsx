@@ -1,3 +1,4 @@
+import { stableTextCompare } from '@/lib/sort-utils';
 import type { Metadata } from 'next';
 import { getMessages } from 'next-intl/server';
 import routes from '@/data/routes';
@@ -36,7 +37,7 @@ export default function MyTripPage({ params }: { params: { locale: string } }) {
       pinyin: r.cityId === 'bj' ? 'beijing' : String(r.cityId || r.id),
       region: String(r.region || '')
     }))
-    .sort((a, b) => a.city.localeCompare(b.city, lang));
+    .sort((a, b) => stableTextCompare(a.city, b.city));
 
   return <MyTripClient cities={cities} />;
 }
