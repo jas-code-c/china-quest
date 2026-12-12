@@ -27,6 +27,12 @@ function withTimeout<T>(p: Promise<T>, ms = TIMEOUT): Promise<T> {
   ]);
 }
 
+/** 未登录/凭证缺失属于预期状态，静默处理，不污染控制台 */
+function isUnauthenticated(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err || '');
+  return /unauthenticated|credentials not found|missing credentials|login required|not signed in/i.test(msg);
+}
+
 export function commentsAvailable(): boolean {
   return isCloudBaseConfigured();
 }
@@ -64,7 +70,9 @@ function toComment(doc: any): TravelComment {
 
 /** 时间倒序拉取；失败返回 null */
 export async function fetchComments(targetId: string): Promise<TravelComment[] | null> {
+  // 未登录不发需要凭证的云 DB 请求；组件会显示「登录后查看评论」
   if (!targetId || typeof window === 'undefined' || !commentsAvailable()) return null;
+  if (!getCachedUser()) return [];
   try {
     const db = await getDB();
     if (!db) return null;
@@ -73,7 +81,7 @@ export async function fetchComments(targetId: string): Promise<TravelComment[] |
     );
     return (res?.data ?? []).map(toComment).filter((c: TravelComment) => c.content);
   } catch (err) {
-    console.warn('[comments] 读取失败：', err);
+    if (!isUnauthenticated(err)) console.warn('[comments] 读取失败：', err);
     return null;
   }
 }
@@ -163,6 +171,7 @@ export async function fetchCommentLikes(commentIds: string[]): Promise<CommentLi
   const empty: CommentLikeState = { counts: {}, mine: new Set() };
   const ids = commentIds.filter((id) => id && !id.startsWith('pending_'));
   if (!ids.length || typeof window === 'undefined' || !commentsAvailable()) return empty;
+  if (!getCachedUser()) return empty;
 
   try {
     const db = await getDB();
@@ -188,7 +197,7 @@ export async function fetchCommentLikes(commentIds: string[]): Promise<CommentLi
     }
     return { counts, mine };
   } catch (err) {
-    console.warn('[comments] 读取点赞失败（按 0 处理）：', err);
+    if (!isUnauthenticated(err)) console.warn('[comments] 读取点赞失败（按 0 处理）：', err);
     return empty;
   }
 }
@@ -282,6 +291,7 @@ export async function fetchUserLevels(openids: string[]): Promise<Record<string,
   const ids = Array.from(new Set(openids.filter(Boolean))).slice(0, 50);
   const out: Record<string, number> = {};
   if (!ids.length || typeof window === 'undefined' || !commentsAvailable()) return out;
+  if (!getCachedUser()) return out;
 
   try {
     const [{ levelIndexFromScore }, stats, app] = await Promise.all([
@@ -304,7 +314,7 @@ export async function fetchUserLevels(openids: string[]): Promise<Record<string,
     }
     return out;
   } catch (err) {
-    console.warn('[comments] 云函数 getUserLevels 调用失败（不显示徽章）：', err);
+    if (!isUnauthenticated(err)) console.warn('[comments] 云函数 getUserLevels 调用失败（不显示徽章）：', err);
     return out;
   }
 }

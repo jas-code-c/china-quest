@@ -85,7 +85,9 @@ export interface AuthUser {
 }
 
 const AUTH_EVENT = 'tt-auth-change';
+const AUTH_READY_EVENT = 'tt-auth-ready';
 let cachedUser: AuthUser | null = null;
+let authReady = false;
 
 export function getCachedUser(): AuthUser | null {
   return cachedUser;
@@ -93,9 +95,27 @@ export function getCachedUser(): AuthUser | null {
 
 export function setCachedUser(user: AuthUser | null) {
   cachedUser = user;
+  authReady = true;
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent(AUTH_EVENT));
+    window.dispatchEvent(new CustomEvent(AUTH_READY_EVENT));
   }
+}
+
+/** 登录态是否已检查完（未登录也算检查完），供评论区决定是否发请求 */
+export function isAuthReady(): boolean {
+  return authReady;
+}
+
+export function useAuthReady(): boolean {
+  const [ready, setReady] = useState(authReady);
+  useEffect(() => {
+    setReady(authReady);
+    const onReady = () => setReady(true);
+    window.addEventListener(AUTH_READY_EVENT, onReady);
+    return () => window.removeEventListener(AUTH_READY_EVENT, onReady);
+  }, []);
+  return ready;
 }
 
 /** 从 ILoginState / auth 实例里尽力解析出用户信息 */
@@ -122,7 +142,11 @@ export function useAuthUser(): AuthUser | null {
 
 /** 主动刷新一次登录态（页面加载时调用，恢复持久化会话） */
 export async function refreshAuthUser(): Promise<AuthUser | null> {
-  if (typeof window === 'undefined' || !isCloudBaseConfigured()) return null;
+  if (typeof window === 'undefined' || !isCloudBaseConfigured()) {
+    authReady = true;
+    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(AUTH_READY_EVENT));
+    return null;
+  }
   try {
     const auth = await getAuth();
     if (!auth) return null;

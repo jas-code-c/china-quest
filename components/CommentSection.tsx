@@ -12,7 +12,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import ModalCloseButton from './ModalCloseButton';
-import { useAuthUser } from '@/lib/cloudbase';
+import { useAuthReady, useAuthUser } from '@/lib/cloudbase';
 import {
   addComment,
   commentsAvailable,
@@ -40,6 +40,7 @@ export default function CommentSection({
 }) {
   const t = useTranslations();
   const user = useAuthUser();
+  const authReady = useAuthReady();
 
   const [list, setList] = useState<TravelComment[]>([]);
   const [likes, setLikes] = useState<CommentLikeState>({ counts: {}, mine: new Set() });
@@ -53,8 +54,17 @@ export default function CommentSection({
   const [busyId, setBusyId] = useState<string | null>(null);
 
   useEffect(() => {
+    // 登录态检查完成前不发请求；未登录直接跳过需要凭证的云 DB 调用
+    if (!authReady) return;
     let alive = true;
     setLoading(true);
+    if (!user) {
+      setList([]);
+      setLoading(false);
+      return () => {
+        alive = false;
+      };
+    }
     fetchComments(targetId).then(async (rows) => {
       if (!alive) return;
       if (rows) {
@@ -73,7 +83,7 @@ export default function CommentSection({
     return () => {
       alive = false;
     };
-  }, [targetId]);
+  }, [authReady, targetId, user]);
 
   /**
    * 留言显示名：来自 web_profiles.nickname（个人中心设置的昵称），
@@ -263,7 +273,9 @@ export default function CommentSection({
       {loading ? (
         <p className="py-4 text-center text-[12px] text-gray-400">{t('share_loading')}</p>
       ) : list.length === 0 ? (
-        <p className="py-4 text-center text-[12px] text-gray-400">{t('comments_empty')}</p>
+        <p className="py-4 text-center text-[12px] text-gray-400">
+          {!user && commentsAvailable() ? t('comments_login') : t('comments_empty')}
+        </p>
       ) : (
         <ul className="flex flex-col gap-2">
           {list.map((c) => {

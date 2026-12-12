@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import Script from 'next/script';
@@ -18,18 +17,8 @@ import AuthButton from '@/components/AuthButton';
 import SiteFooter from '@/components/SiteFooter';
 import AIChatWidget from '@/components/AIChatWidget';
 
-/**
- * GA4：代码不硬编码 ID。
- * 首选 NEXT_PUBLIC_GA_MEASUREMENT_ID；兼容 NEXT_PUBLIC_GA_ID / GA_MEASUREMENT_ID，
- * 避免 Railway 用了常见别名时白等。格式校验挡住占位符和误填值。
- */
-const GA_RAW = (
-  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ||
-  process.env.NEXT_PUBLIC_GA_ID ||
-  process.env.GA_MEASUREMENT_ID ||
-  ''
-).trim();
-const GA_MEASUREMENT_ID = /^G-[A-Z0-9]+$/.test(GA_RAW) ? GA_RAW : '';
+/** GA4 measurement ID 是公开统计 ID（非凭证）：直接硬编码，避免 Railway 漏配导致漏采 */
+const GA_MEASUREMENT_ID = 'G-VGQ5L20Y78';
 import CloudSync from '@/components/CloudSync';
 import LevelUpWatcher from '@/components/LevelUpWatcher';
 import BadgeLockHost from '@/components/BadgeLockHost';
@@ -136,23 +125,20 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir={dir}>
-      {/* pt 补偿 fixed 导航条占位；移动端用更小的留白（导航条更矮） */}
-      <body className="flex min-h-screen flex-col pt-14 sm:pt-16">
-        {/* GA4：afterInteractive 不阻塞首屏；anonymize_ip 保护欧盟访客隐私；未配置时不注入 */}
-        {GA_MEASUREMENT_ID ? (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
+      <head>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${GA_MEASUREMENT_ID}', { anonymize_ip: true });`}
-            </Script>
-          </>
-        ) : null}
+        </Script>
+      </head>
+      {/* pt 补偿 fixed 导航条占位；移动端用更小的留白（导航条更矮） */}
+      <body className="flex min-h-screen flex-col pt-14 sm:pt-16">
         <NextIntlClientProvider messages={messages}>
           {/* 毛玻璃浮动导航条：半透明背景 + 极细底边框，固定顶部 */}
           <header className="fixed inset-x-0 top-0 z-40 border-b border-gray-200/80 bg-white/80 backdrop-blur-md">
@@ -254,8 +240,6 @@ gtag('config', '${GA_MEASUREMENT_ID}', { anonymize_ip: true });`}
           {/* 全局搜索：Header 图标已删（搜索已并入左栏），此处仅挂载以保留 Cmd+K 监听 / 非首页浮层 */}
           <GlobalSearch totalCities={TOTAL_CITIES} />
         </NextIntlClientProvider>
-        {/* Vercel Web Analytics：放在 body 末尾，不包进 Provider，避免多包一层影响现有布局 */}
-        <Analytics />
       </body>
     </html>
   );
