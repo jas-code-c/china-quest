@@ -52,6 +52,8 @@
 | `TRAVELPAYOUTS_TRS` | Travelpayouts trs，Klook / Welcome Pickups 共用 |
 | `TRAVELPAYOUTS_KLOOK_CAMPAIGN_ID` / `TRAVELPAYOUTS_KLOOK_P` | Klook 的 campaign_id / p |
 | `TRAVELPAYOUTS_WELCOME_CAMPAIGN_ID` / `TRAVELPAYOUTS_WELCOME_P` | Welcome Pickups 的 campaign_id / p |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | **GA4 首选变量名**，值形如 `G-XXXXXXXXXX`；不填则完全不注入 GA 脚本 |
+| `NEXT_PUBLIC_GA_ID` / `GA_MEASUREMENT_ID` | GA4 兼容别名，任选其一即可；代码会按上面顺序读取 |
 
 ### 联盟链接接入检查
 

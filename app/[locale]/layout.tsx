@@ -18,8 +18,18 @@ import AuthButton from '@/components/AuthButton';
 import SiteFooter from '@/components/SiteFooter';
 import AIChatWidget from '@/components/AIChatWidget';
 
-/** GA4：只认 Railway / .env.local 注入的 NEXT_PUBLIC_GA_MEASUREMENT_ID，代码里不放默认 ID */
-const GA_MEASUREMENT_ID = (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '').trim();
+/**
+ * GA4：代码不硬编码 ID。
+ * 首选 NEXT_PUBLIC_GA_MEASUREMENT_ID；兼容 NEXT_PUBLIC_GA_ID / GA_MEASUREMENT_ID，
+ * 避免 Railway 用了常见别名时白等。格式校验挡住占位符和误填值。
+ */
+const GA_RAW = (
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ||
+  process.env.NEXT_PUBLIC_GA_ID ||
+  process.env.GA_MEASUREMENT_ID ||
+  ''
+).trim();
+const GA_MEASUREMENT_ID = /^G-[A-Z0-9]+$/.test(GA_RAW) ? GA_RAW : '';
 import CloudSync from '@/components/CloudSync';
 import LevelUpWatcher from '@/components/LevelUpWatcher';
 import BadgeLockHost from '@/components/BadgeLockHost';
