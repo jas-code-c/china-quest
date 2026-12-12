@@ -3095,7 +3095,7 @@
   "you_anonymous_rank": "Sen (Anonim gezgin) · Sıra #{n}",
   "beat_percent_travelers": "Gezginlerin {x}% kadarına geçtin!",
   "leaderboard_showing_top": "İlk 50 gösteriliyor · sıralamada {n} gezgin",
-  "multi_city_button": "Çok şehirli rota planla",
+  "multi_city_button": "Çok şehirli rota",
   "multi_city_intro": "2–6 şehir seçin. Coğrafyaya göre sıralar, gerçek yerleri doldurur ve tren/uçak günleri ekleriz.",
   "multi_city_total_days": "Toplam gün",
   "multi_city_generate": "Güzergâh oluştur",

@@ -3095,7 +3095,7 @@
   "you_anonymous_rank": "Jij (Anonieme reiziger) · Rang #{n}",
   "beat_percent_travelers": "Je hebt {x}% van de reizigers overtroffen!",
   "leaderboard_showing_top": "Top 50 getoond · {n} reizigers op het bord",
-  "multi_city_button": "Meerdaagse stedenroute plannen",
+  "multi_city_button": "Meerdaagse stedenroute",
   "multi_city_intro": "Kies 2–6 steden. We ordenen ze geografisch, vullen echte plekken in en voegen trein/vluchtdagen toe.",
   "multi_city_total_days": "Totaal aantal dagen",
   "multi_city_generate": "Route genereren",

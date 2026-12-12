@@ -3095,7 +3095,7 @@
   "you_anonymous_rank": "Du (Anonymer Reisender) · Rang #{n}",
   "beat_percent_travelers": "Du hast {x}% der Reisenden übertroffen!",
   "leaderboard_showing_top": "Top 50 angezeigt · {n} Reisende auf der Liste",
-  "multi_city_button": "Multi-Städte-Route planen",
+  "multi_city_button": "Multi-Städte-Route",
   "multi_city_intro": "Wähle 2–6 Städte. Wir ordnen sie geografisch, füllen echte Orte ein und ergänzen Zug-/Flugtage.",
   "multi_city_total_days": "Gesamttage",
   "multi_city_generate": "Route erstellen",

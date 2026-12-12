@@ -3095,7 +3095,7 @@
   "you_anonymous_rank": "Você (Viajante anônimo) · Posição #{n}",
   "beat_percent_travelers": "Você superou {x}% dos viajantes!",
   "leaderboard_showing_top": "Mostrando o top 50 · {n} viajantes no ranking",
-  "multi_city_button": "Planear uma rota multi-cidade",
+  "multi_city_button": "Rota multi-cidade",
   "multi_city_intro": "Escolha 2–6 cidades. Organizamos por geografia, preenchemos locais reais e adicionamos dias de trem/voo.",
   "multi_city_total_days": "Total de dias",
   "multi_city_generate": "Gerar itinerário",

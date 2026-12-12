@@ -4,12 +4,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { CityOption } from '@/components/CitySelector';
 import type { Trip } from '@/lib/my-trips';
+import { stableTextCompare } from '@/lib/sort-utils';
 import ModalCloseButton from './ModalCloseButton';
-import { CompassIcon } from './NavIcons';
+import { MultiCityIcon } from './NavIcons';
 
 const MIN_CITIES = 2;
 const MAX_CITIES = 6;
 const MAX_DAYS = 21;
+const REGION_ORDER = ['huabei', 'dongbei', 'huadong', 'huazhong', 'huanan', 'xinan', 'xibei'];
 
 /** 原生多城串联入口：勾 2~6 城 → 输入天数 → 后端贪心 TSP 生成行程 */
 export default function MultiCityPlanner({
@@ -45,12 +47,30 @@ export default function MultiCityPlanner({
     if (days < selected.length) setDays(Math.max(MIN_CITIES, selected.length));
   }, [selected.length, days]);
 
-  const filtered = useMemo(() => {
+  const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return cities;
-    return cities.filter((c) =>
-      [c.city, c.cityZh, c.cityEn, c.pinyin].filter(Boolean).some((v) => String(v).toLowerCase().includes(q))
+    const hit = cities.filter(
+      (c) =>
+        !q ||
+        [c.city, c.cityZh, c.cityEn, c.pinyin].filter(Boolean).some((v) => String(v).toLowerCase().includes(q))
     );
+    const rank = (r: string) => {
+      const i = REGION_ORDER.indexOf(String(r || ''));
+      return i < 0 ? REGION_ORDER.length : i;
+    };
+    const sorted = [...hit].sort(
+      (a, b) =>
+        rank(a.region) - rank(b.region) ||
+        stableTextCompare(String(a.pinyin || a.cityEn || a.city), String(b.pinyin || b.cityEn || b.city))
+    );
+    const out: Array<[string, CityOption[]]> = [];
+    for (const c of sorted) {
+      const region = String(c.region || 'other');
+      const last = out[out.length - 1];
+      if (last && last[0] === region) last[1].push(c);
+      else out.push([region, [c]]);
+    }
+    return out;
   }, [cities, query]);
 
   const toggle = (id: string) => {
@@ -104,7 +124,7 @@ export default function MultiCityPlanner({
         <div className="shrink-0">
           <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#A89154]">China Quest</p>
           <div className="mt-1 flex items-center gap-2">
-            <CompassIcon className="h-5 w-5 shrink-0 text-[#B0812F]" />
+            <MultiCityIcon className="h-5 w-5 shrink-0 text-[#B0812F]" />
             <h2 className="font-serif-cn text-xl font-semibold text-ink">{t('multi_city_button')}</h2>
           </div>
           <p className="mt-1 text-[12px] leading-5 text-gray-500">{t('multi_city_intro')}</p>
@@ -175,38 +195,47 @@ export default function MultiCityPlanner({
             className="w-full shrink-0 rounded-lg border border-gray-200 bg-white px-3 py-2 text-[12.5px] text-ink outline-none focus:border-glaze/50"
           />
           <div className="no-scrollbar mt-2 grid min-h-0 flex-1 grid-cols-2 gap-1.5 overflow-y-auto pe-1 sm:grid-cols-3">
-            {filtered.map((c) => {
-              const active = selected.includes(c.id);
-              const full = selected.length >= MAX_CITIES && !active;
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => toggle(c.id)}
-                  disabled={full}
-                  aria-pressed={active}
-                  className={
-                    'flex items-center gap-2 rounded-lg border px-2 py-1.5 text-start text-[12px] transition ' +
-                    (active
-                      ? 'border-[#D4A843] bg-[#FBF3DD] text-[#8A6A25]'
-                      : 'border-gray-200 bg-white text-gray-600 hover:border-glaze/40 hover:bg-glaze/5') +
-                    (full ? ' cursor-not-allowed opacity-40' : '')
-                  }
-                >
-                  <span
-                    aria-hidden="true"
+            {groups.flatMap(([region, list]) => [
+              <div
+                key={`h-${region}`}
+                className="col-span-full flex items-center gap-2 pb-0.5 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A89154] first:pt-0"
+              >
+                <span>{region === 'other' ? 'Other' : t(`region_${region}` as any)}</span>
+                <span className="h-px flex-1 bg-[#E4D5B2]/70" />
+              </div>,
+              ...list.map((c) => {
+                const active = selected.includes(c.id);
+                const full = selected.length >= MAX_CITIES && !active;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => toggle(c.id)}
+                    disabled={full}
+                    aria-pressed={active}
                     className={
-                      'flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[9px] ' +
-                      (active ? 'border-[#D4A843] bg-[#D4A843] text-white' : 'border-gray-300 text-transparent')
+                      'flex items-center gap-2 rounded-lg border px-2 py-1.5 text-start text-[12px] transition ' +
+                      (active
+                        ? 'border-[#D4A843] bg-[#FBF3DD] text-[#8A6A25]'
+                        : 'border-gray-200 bg-white text-gray-600 hover:border-glaze/40 hover:bg-glaze/5') +
+                      (full ? ' cursor-not-allowed opacity-40' : '')
                     }
                   >
-                    ✓
-                  </span>
-                  <span className="min-w-0 flex-1 truncate">{c.city}</span>
-                  <span className="shrink-0 text-[10px] text-gray-400">{c.region}</span>
-                </button>
-              );
-            })}
+                    <span
+                      aria-hidden="true"
+                      className={
+                        'flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[9px] ' +
+                        (active ? 'border-[#D4A843] bg-[#D4A843] text-white' : 'border-gray-300 text-transparent')
+                      }
+                    >
+                      ✓
+                    </span>
+                    <span className="min-w-0 flex-1 truncate">{c.city}</span>
+                    <span className="shrink-0 text-[10px] text-gray-400">{c.pinyin}</span>
+                  </button>
+                );
+              })
+            ])}
           </div>
         </div>
       </div>

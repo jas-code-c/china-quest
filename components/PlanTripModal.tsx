@@ -37,7 +37,7 @@ import { showToast } from '@/lib/toast';
 import { SearchIcon } from './HomeIcons';
 import ModalCloseButton from './ModalCloseButton';
 import MultiCityPlanner from './MultiCityPlanner';
-import { CompassIcon } from './NavIcons';
+import { MultiCityIcon } from './NavIcons';
 import type { HomeCard } from './types';
 
 /** 顶部只列最近 3 条，再多就去 /my-trip */
@@ -301,9 +301,9 @@ export default function PlanTripModal({
         <button
           type="button"
           onClick={() => setMultiOpen(true)}
-          className="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl border border-[#D4A843] bg-[#FBF3DD] px-4 py-3 text-sm font-semibold text-[#8A6A25] transition hover:bg-[#F6E9C8] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#D4A843]/25"
+          className="mt-2 flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-[#D4A843] bg-[#FBF3DD] px-4 py-3 text-sm font-semibold text-[#8A6A25] transition hover:bg-[#F6E9C8] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#D4A843]/25"
         >
-          <CompassIcon className="h-4 w-4 shrink-0" />
+          <MultiCityIcon className="h-4 w-4 shrink-0" />
           {t('multi_city_button')}
         </button>
 

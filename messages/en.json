@@ -3095,7 +3095,7 @@
   "you_anonymous_rank": "You (Anonymous Traveler) · Rank #{n}",
   "beat_percent_travelers": "You've beaten {x}% of travelers!",
   "leaderboard_showing_top": "Showing top 50 · {n} travelers on the board",
-  "multi_city_button": "Plan a Multi-City Route",
+  "multi_city_button": "Plan Multi-City Route",
   "multi_city_intro": "Pick 2–6 cities. We’ll order them by geography, fill real POIs, and add train/flight days.",
   "multi_city_total_days": "Total days",
   "multi_city_generate": "Generate itinerary",

@@ -3095,7 +3095,7 @@
   "you_anonymous_rank": "أنت (مسافر مجهول) · المرتبة #{n}",
   "beat_percent_travelers": "لقد تفوقت على {x}% من المسافرين!",
   "leaderboard_showing_top": "عرض أفضل 50 · {n} مسافرًا في القائمة",
-  "multi_city_button": "خطّط لمسار متعدد المدن",
+  "multi_city_button": "مسار متعدد المدن",
   "multi_city_intro": "اختر 2–6 مدن. سنرتّبها جغرافيًا، ونملأ أماكن حقيقية، ونضيف أيام القطار/الطيران.",
   "multi_city_total_days": "إجمالي الأيام",
   "multi_city_generate": "إنشاء المسار",
