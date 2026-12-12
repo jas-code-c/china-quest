@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import Script from 'next/script';
 import '../globals.css';
-import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { headers } from 'next/headers';
@@ -16,6 +15,7 @@ import BrandLogo from '@/components/BrandLogo';
 import AuthButton from '@/components/AuthButton';
 import SiteFooter from '@/components/SiteFooter';
 import AIChatWidget from '@/components/AIChatWidget';
+import MessagesProvider from '@/components/MessagesProvider';
 
 /** GA4 measurement ID 是公开统计 ID（非凭证）：直接硬编码，避免 Railway 漏配导致漏采 */
 const GA_MEASUREMENT_ID = 'G-VGQ5L20Y78';
@@ -139,7 +139,7 @@ gtag('config', '${GA_MEASUREMENT_ID}', { anonymize_ip: true });`}
       </head>
       {/* pt 补偿 fixed 导航条占位；移动端用更小的留白（导航条更矮） */}
       <body className="flex min-h-screen flex-col pt-14 sm:pt-16">
-        <NextIntlClientProvider messages={messages}>
+        <MessagesProvider locale={locale} initialMessages={messages as Record<string, string>} slim={isHome}>
           {/* 毛玻璃浮动导航条：半透明背景 + 极细底边框，固定顶部 */}
           <header className="fixed inset-x-0 top-0 z-40 border-b border-gray-200/80 bg-white/80 backdrop-blur-md">
             <div className="mx-auto flex max-w-6xl items-center gap-1 px-2 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
@@ -239,7 +239,7 @@ gtag('config', '${GA_MEASUREMENT_ID}', { anonymize_ip: true });`}
           <ToastHost />
           {/* 全局搜索：Header 图标已删（搜索已并入左栏），此处仅挂载以保留 Cmd+K 监听 / 非首页浮层 */}
           <GlobalSearch totalCities={TOTAL_CITIES} />
-        </NextIntlClientProvider>
+        </MessagesProvider>
       </body>
     </html>
   );
