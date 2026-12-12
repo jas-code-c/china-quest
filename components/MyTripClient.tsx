@@ -33,6 +33,7 @@ import {
   type TripEntry
 } from '@/lib/my-trips';
 import CitySelector, { type CityOption } from '@/components/CitySelector';
+import MultiCityPlanner from '@/components/MultiCityPlanner';
 import ItemModal from '@/components/ItemModal';
 import { makeShareId, renameTrip, tripTitle } from '@/lib/my-trips';
 import { deleteCloudTrip, ensureShareId, reconcileTrips, tripsCloudEnabled, upsertCloudTrip } from '@/lib/trips-cloud';
@@ -234,6 +235,7 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
   const inFlight = useRef<Set<string>>(new Set());
 
   const [cityModal, setCityModal] = useState(false);
+  const [multiOpen, setMultiOpen] = useState(false);
   const [activePocketCity, setActivePocketCity] = useState<string>('');
 
   /** 弹窗：custom / transport / null */
@@ -542,6 +544,16 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
     setActivePocketCity(cityId);
   }, []);
 
+  const handleMultiCreated = useCallback(
+    (created: Trip) => {
+      const next = [created, ...readTrips().filter((x) => x.tripId !== created.tripId)];
+      writeTrips(next);
+      setMultiOpen(false);
+      window.location.href = `/${locale}/my-trip?trip=${encodeURIComponent(created.tripId)}`;
+    },
+    [locale]
+  );
+
   const openDialog = (kind: 'custom' | 'transport') => {
     setCustomName('');
     setVehicle('train');
@@ -673,6 +685,13 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
             >
               ＋ {t('mytrip_new_trip')}
             </button>
+            <button
+              type="button"
+              onClick={() => setMultiOpen(true)}
+              className="rounded-full border border-[#D4A843] bg-[#FBF3DD] px-4 py-2 text-sm font-semibold text-[#8A6A25] transition hover:bg-[#F6E9C8]"
+            >
+              🗺️ Plan a Multi-City Route
+            </button>
             <Link href={`/${locale}`} className="rounded-full border border-glaze/40 px-4 py-2 text-sm font-medium text-glaze transition hover:bg-glaze/5">
               {t('ai_fab')}
             </Link>
@@ -789,7 +808,14 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
             {tripsCloudEnabled() ? t('trip_synced') : t('trip_local_only')}
           </span>
 
-          <div className="ms-auto flex items-center gap-2">
+          <div className="ms-auto flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setMultiOpen(true)}
+              className="rounded-full border border-[#D4A843] bg-[#FBF3DD] px-3 py-1.5 text-xs font-semibold text-[#8A6A25] transition hover:bg-[#F6E9C8]"
+            >
+              🗺️ Plan a Multi-City Route
+            </button>
             <button
               type="button"
               onClick={() => setCityModal(true)}
@@ -1150,6 +1176,14 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
         <p className="mt-1 text-center text-[11px] leading-relaxed text-gray-400">{t('aff_note')}</p>
       </section>
 
+      <MultiCityPlanner
+        open={multiOpen}
+        cities={cities}
+        locale={locale}
+        onClose={() => setMultiOpen(false)}
+        onCreated={handleMultiCreated}
+      />
+
       {/* 城市选择弹窗 */}
       {cityModal ? (
         <CitySelector cities={cities} added={tabCities} onPick={pickCity} onClose={() => setCityModal(false)} />
@@ -1329,7 +1363,22 @@ function DayCard({
       </header>
 
       {day.items.length === 0 ? (
-        <p className="rounded-lg bg-gray-50 px-3 py-4 text-center text-[12px] text-gray-400">{t('mytrip_empty_day')}</p>
+        <div className="rounded-lg bg-gray-50 px-3 py-3">
+          <p className="text-center text-[12px] text-gray-400">{t('mytrip_empty_day')}</p>
+          <ul className="mt-2 flex flex-col gap-1">
+            {(['morning', 'noon', 'afternoon', 'evening'] as Slot[]).map((s) => (
+              <li key={s} className="flex items-center gap-2">
+                {slotChip(s)}
+                <span className="min-w-0 flex-1 border-b border-dashed border-gray-200 pb-1 text-[11px] text-gray-300">
+                  —
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-center text-[10.5px] text-gray-400">
+            Add places from Available Places, or create a Custom activity.
+          </p>
+        </div>
       ) : (
         <ul className="flex flex-col gap-1.5">
           {display.map((entry, i) => {
@@ -1342,20 +1391,24 @@ function DayCard({
               const from = entry.fromCity ? cityLabel(entry.fromCity) : '';
               const to = entry.toCity ? cityLabel(entry.toCity) : '';
               const vehicleLabel = ICON_TO_VEHICLE[entry.icon || ''] ? t(`mytrip_vehicle_${ICON_TO_VEHICLE[entry.icon!]}`) : '';
+              const duration = entry.durationText ? ` (${entry.durationText})` : '';
               // 只有出发地或只有目的地时不要拼出「— → 日喀则」这种占位符
               const routeText =
-                from && to
-                  ? `${vehicleLabel || entry.customName}：${from} → ${to}`
+                (entry.allDay ? 'All Day · ' : '') +
+                (from && to
+                  ? `${vehicleLabel || entry.customName}：${from} → ${to}${duration}`
                   : from
-                    ? `${vehicleLabel || entry.customName}：${from} →`
+                    ? `${vehicleLabel || entry.customName}：${from} →${duration}`
                     : to
-                      ? `${vehicleLabel || entry.customName}：→ ${to}`
-                      : entry.customName;
+                      ? `${vehicleLabel || entry.customName}：→ ${to}${duration}`
+                      : entry.customName);
 
               return (
                 <li key={key} className="flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-100/80 px-2 py-2" data-no-checkin="transport" title={entry.customName}>
                   <span aria-hidden="true" className="text-[14px] leading-none">{entry.icon || '🚄'}</span>
-                  {slotChip(slotOf(entry))}
+                  {entry.allDay ? (
+                    <span className="shrink-0 rounded bg-[#F1EDE3] px-1.5 py-0.5 text-[9.5px] font-medium leading-4 text-gray-500">All Day</span>
+                  ) : slotChip(slotOf(entry))}
                   <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-gray-600">{routeText}</span>
                   <Controls index={i} total={display.length} onMove={(dir) => onMove(key, dir)} onRemove={() => onRemove(key)} />
                 </li>

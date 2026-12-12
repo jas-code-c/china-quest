@@ -23,6 +23,10 @@ export interface TripItem {
   toCity?: string;
   /** 时段标签；交通节点继承上一个地点的时段 */
   slot?: Slot;
+  /** 跨城交通耗时文案（4.5h / 5h 含机场往返） */
+  durationText?: string;
+  /** 长途航班占用全天，当天不再排密集景点 */
+  allDay?: boolean;
 }
 
 /** 普通 POI 用 itemKey 字符串；带 slot 的 POI 与自建条目用对象。三者可共存于同一天。 */
@@ -179,6 +183,8 @@ function normalizeEntry(v: any): TripEntry | null {
       ...(typeof v.icon === 'string' ? { icon: v.icon } : {}),
       ...(typeof v.fromCity === 'string' ? { fromCity: v.fromCity } : {}),
       ...(typeof v.toCity === 'string' ? { toCity: v.toCity } : {}),
+      ...(typeof v.durationText === 'string' ? { durationText: v.durationText } : {}),
+      ...(v.allDay === true ? { allDay: true } : {}),
       ...(VALID_SLOTS.includes(v.slot) ? { slot: v.slot as Slot } : {})
     } as TripItem;
   }
