@@ -3094,5 +3094,14 @@
   "rank_world_hot": "🔥 Anda kini berada di kedudukan #{n} dunia!",
   "you_anonymous_rank": "Anda (Pengembara tanpa nama) · Kedudukan #{n}",
   "beat_percent_travelers": "Anda telah mengatasi {x}% pengembara!",
-  "leaderboard_showing_top": "Menunjukkan 50 teratas · {n} pengembara dalam senarai"
+  "leaderboard_showing_top": "Menunjukkan 50 teratas · {n} pengembara dalam senarai",
+  "multi_city_button": "Rancang laluan berbilang bandar",
+  "multi_city_intro": "Pilih 2–6 bandar. Kami susun mengikut geografi, isi tempat sebenar dan tambah hari kereta/penerbangan.",
+  "multi_city_total_days": "Jumlah hari",
+  "multi_city_generate": "Jana itinerari",
+  "multi_city_search": "Cari bandar / pinyin",
+  "multi_city_empty": "Belum pilih bandar.",
+  "multi_city_building": "Menjana laluan…",
+  "multi_city_days_hint": "2–6 bandar · termasuk hari perjalanan",
+  "multi_city_error": "Pilih 2–6 bandar dan jumlah hari yang sah."
 }

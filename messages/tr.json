@@ -3094,5 +3094,14 @@
   "rank_world_hot": "🔥 Şu anda dünyada #{n} sırasındasın!",
   "you_anonymous_rank": "Sen (Anonim gezgin) · Sıra #{n}",
   "beat_percent_travelers": "Gezginlerin {x}% kadarına geçtin!",
-  "leaderboard_showing_top": "İlk 50 gösteriliyor · sıralamada {n} gezgin"
+  "leaderboard_showing_top": "İlk 50 gösteriliyor · sıralamada {n} gezgin",
+  "multi_city_button": "Çok şehirli rota planla",
+  "multi_city_intro": "2–6 şehir seçin. Coğrafyaya göre sıralar, gerçek yerleri doldurur ve tren/uçak günleri ekleriz.",
+  "multi_city_total_days": "Toplam gün",
+  "multi_city_generate": "Güzergâh oluştur",
+  "multi_city_search": "Şehir ara / pinyin",
+  "multi_city_empty": "Henüz şehir seçilmedi.",
+  "multi_city_building": "Rota oluşturuluyor…",
+  "multi_city_days_hint": "2–6 şehir · ulaşım günleri dahil",
+  "multi_city_error": "2–6 şehir ve geçerli bir gün sayısı seçin."
 }

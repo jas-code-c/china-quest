@@ -34,6 +34,7 @@ import {
 } from '@/lib/my-trips';
 import CitySelector, { type CityOption } from '@/components/CitySelector';
 import MultiCityPlanner from '@/components/MultiCityPlanner';
+import { CompassIcon } from '@/components/NavIcons';
 import ItemModal from '@/components/ItemModal';
 import { makeShareId, renameTrip, tripTitle } from '@/lib/my-trips';
 import { deleteCloudTrip, ensureShareId, reconcileTrips, tripsCloudEnabled, upsertCloudTrip } from '@/lib/trips-cloud';
@@ -690,7 +691,8 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
               onClick={() => setMultiOpen(true)}
               className="rounded-full border border-[#D4A843] bg-[#FBF3DD] px-4 py-2 text-sm font-semibold text-[#8A6A25] transition hover:bg-[#F6E9C8]"
             >
-              🗺️ Plan a Multi-City Route
+              <CompassIcon className="h-4 w-4" />
+              {t('multi_city_button')}
             </button>
             <Link href={`/${locale}`} className="rounded-full border border-glaze/40 px-4 py-2 text-sm font-medium text-glaze transition hover:bg-glaze/5">
               {t('ai_fab')}
@@ -814,7 +816,8 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
               onClick={() => setMultiOpen(true)}
               className="rounded-full border border-[#D4A843] bg-[#FBF3DD] px-3 py-1.5 text-xs font-semibold text-[#8A6A25] transition hover:bg-[#F6E9C8]"
             >
-              🗺️ Plan a Multi-City Route
+              <CompassIcon className="h-4 w-4" />
+              {t('multi_city_button')}
             </button>
             <button
               type="button"

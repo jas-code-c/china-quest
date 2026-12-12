@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import type { CityOption } from '@/components/CitySelector';
 import type { Trip } from '@/lib/my-trips';
 import ModalCloseButton from './ModalCloseButton';
+import { CompassIcon } from './NavIcons';
 
 const MIN_CITIES = 2;
 const MAX_CITIES = 6;
@@ -23,6 +25,7 @@ export default function MultiCityPlanner({
   onClose: () => void;
   onCreated: (trip: Trip) => void;
 }) {
+  const t = useTranslations();
   const [selected, setSelected] = useState<string[]>([]);
   const [query, setQuery] = useState('');
   const [days, setDays] = useState(10);
@@ -61,11 +64,11 @@ export default function MultiCityPlanner({
 
   const generate = async () => {
     if (selected.length < MIN_CITIES || selected.length > MAX_CITIES) {
-      setError('Pick 2 to 6 cities.');
+      setError(t('multi_city_error'));
       return;
     }
     if (days < selected.length || days > MAX_DAYS) {
-      setError(`Days must be between ${selected.length} and ${MAX_DAYS}.`);
+      setError(t('multi_city_error'));
       return;
     }
     setBusy(true);
@@ -80,7 +83,7 @@ export default function MultiCityPlanner({
       if (!res.ok || !data?.trip) throw new Error(data?.error || 'Failed to build route');
       onCreated(data.trip as Trip);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Failed to build route');
+      setError(e instanceof Error ? e.message : t('multi_city_error'));
     } finally {
       setBusy(false);
     }
@@ -93,17 +96,18 @@ export default function MultiCityPlanner({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Plan a Multi-City Route"
-        className="tt-modal-panel relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-[#FBF9F5] p-5 pt-9 shadow-2xl"
+        aria-label={t('multi_city_button')}
+        className="tt-modal-panel relative z-[1400] flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-[#FBF9F5] p-5 pt-9 shadow-2xl"
       >
         <ModalCloseButton onClose={onClose} className="absolute end-3 top-3" />
 
         <div className="shrink-0">
           <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#A89154]">China Quest</p>
-          <h2 className="mt-1 font-serif-cn text-xl font-semibold text-ink">Plan a Multi-City Route</h2>
-          <p className="mt-1 text-[12px] leading-5 text-gray-500">
-            Pick 2–6 cities. We’ll order them by geography, fill real POIs, and add train/flight days.
-          </p>
+          <div className="mt-1 flex items-center gap-2">
+            <CompassIcon className="h-5 w-5 shrink-0 text-[#B0812F]" />
+            <h2 className="font-serif-cn text-xl font-semibold text-ink">{t('multi_city_button')}</h2>
+          </div>
+          <p className="mt-1 text-[12px] leading-5 text-gray-500">{t('multi_city_intro')}</p>
         </div>
 
         {/* 已选城市 + 天数 */}
@@ -130,13 +134,13 @@ export default function MultiCityPlanner({
                 );
               })
             ) : (
-              <span className="text-[12px] text-gray-400">No cities selected yet.</span>
+              <span className="text-[12px] text-gray-400">{t('multi_city_empty')}</span>
             )}
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-[#E4D5B2]/60 pt-3">
             <label className="flex items-center gap-2 text-[12px] font-medium text-gray-600">
-              Total days
+              {t('multi_city_total_days')}
               <input
                 type="number"
                 min={Math.max(MIN_CITIES, selected.length)}
@@ -147,7 +151,7 @@ export default function MultiCityPlanner({
               />
             </label>
             <span className="text-[11px] text-gray-400">
-              {selected.length}/{MAX_CITIES} cities · travel days included
+              {selected.length}/{MAX_CITIES} · {t('multi_city_days_hint')}
             </span>
             <button
               type="button"
@@ -155,7 +159,7 @@ export default function MultiCityPlanner({
               disabled={busy || selected.length < MIN_CITIES}
               className="ms-auto rounded-full bg-glaze px-5 py-2 text-[12.5px] font-semibold text-white transition hover:bg-glaze-dark disabled:cursor-not-allowed disabled:opacity-45"
             >
-              {busy ? 'Building route…' : 'Generate itinerary'}
+              {busy ? t('multi_city_building') : t('multi_city_generate')}
             </button>
           </div>
         </div>
@@ -167,7 +171,7 @@ export default function MultiCityPlanner({
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search city / 城市 / pinyin"
+            placeholder={t('multi_city_search')}
             className="w-full shrink-0 rounded-lg border border-gray-200 bg-white px-3 py-2 text-[12.5px] text-ink outline-none focus:border-glaze/50"
           />
           <div className="no-scrollbar mt-2 grid min-h-0 flex-1 grid-cols-2 gap-1.5 overflow-y-auto pe-1 sm:grid-cols-3">

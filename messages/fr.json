@@ -3094,5 +3094,14 @@
   "rank_world_hot": "🔥 Vous êtes actuellement n°{n} au monde !",
   "you_anonymous_rank": "Vous (Voyageur anonyme) · Rang n°{n}",
   "beat_percent_travelers": "Vous avez dépassé {x}% des voyageurs !",
-  "leaderboard_showing_top": "Top 50 affiché · {n} voyageurs au classement"
+  "leaderboard_showing_top": "Top 50 affiché · {n} voyageurs au classement",
+  "multi_city_button": "Planifier un itinéraire multi-villes",
+  "multi_city_intro": "Choisissez 2 à 6 villes. Nous les ordonnons géographiquement, remplissons de vrais lieux et ajoutons les jours de train/vol.",
+  "multi_city_total_days": "Nombre total de jours",
+  "multi_city_generate": "Générer l’itinéraire",
+  "multi_city_search": "Rechercher une ville / pinyin",
+  "multi_city_empty": "Aucune ville sélectionnée.",
+  "multi_city_building": "Création de l’itinéraire…",
+  "multi_city_days_hint": "2 à 6 villes · jours de transport inclus",
+  "multi_city_error": "Choisissez 2 à 6 villes et un nombre de jours valide."
 }

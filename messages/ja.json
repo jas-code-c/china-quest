@@ -3094,5 +3094,14 @@
   "rank_world_hot": "🔥 現在、世界第 {n} 位です！",
   "you_anonymous_rank": "あなた（匿名旅行者）・第 {n} 位",
   "beat_percent_travelers": "あなたは旅行者の {x}% を上回りました！",
-  "leaderboard_showing_top": "上位50名を表示 · 全{n}名がランクイン"
+  "leaderboard_showing_top": "上位50名を表示 · 全{n}名がランクイン",
+  "multi_city_button": "マルチシティルートを計画",
+  "multi_city_intro": "2〜6都市を選択。地理的な順序で並べ、実際のスポットを埋め、鉄道/航空の移動日を追加します。",
+  "multi_city_total_days": "合計日数",
+  "multi_city_generate": "旅程を生成",
+  "multi_city_search": "都市を検索 / 拼音",
+  "multi_city_empty": "都市が選択されていません",
+  "multi_city_building": "ルートを生成中…",
+  "multi_city_days_hint": "2〜6都市・移動日を含む",
+  "multi_city_error": "2〜6都市と有効な日数を選択してください。"
 }

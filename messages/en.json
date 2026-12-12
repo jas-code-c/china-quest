@@ -3094,5 +3094,14 @@
   "rank_world_hot": "🔥 You are currently Rank #{n} in the world!",
   "you_anonymous_rank": "You (Anonymous Traveler) · Rank #{n}",
   "beat_percent_travelers": "You've beaten {x}% of travelers!",
-  "leaderboard_showing_top": "Showing top 50 · {n} travelers on the board"
+  "leaderboard_showing_top": "Showing top 50 · {n} travelers on the board",
+  "multi_city_button": "Plan a Multi-City Route",
+  "multi_city_intro": "Pick 2–6 cities. We’ll order them by geography, fill real POIs, and add train/flight days.",
+  "multi_city_total_days": "Total days",
+  "multi_city_generate": "Generate itinerary",
+  "multi_city_search": "Search city / 城市 / pinyin",
+  "multi_city_empty": "No cities selected yet.",
+  "multi_city_building": "Building route…",
+  "multi_city_days_hint": "2–6 cities · travel days included",
+  "multi_city_error": "Pick 2–6 cities and a valid number of days."
 }

@@ -3094,5 +3094,14 @@
   "rank_world_hot": "🔥 Je staat momenteel op rang #{n} ter wereld!",
   "you_anonymous_rank": "Jij (Anonieme reiziger) · Rang #{n}",
   "beat_percent_travelers": "Je hebt {x}% van de reizigers overtroffen!",
-  "leaderboard_showing_top": "Top 50 getoond · {n} reizigers op het bord"
+  "leaderboard_showing_top": "Top 50 getoond · {n} reizigers op het bord",
+  "multi_city_button": "Meerdaagse stedenroute plannen",
+  "multi_city_intro": "Kies 2–6 steden. We ordenen ze geografisch, vullen echte plekken in en voegen trein/vluchtdagen toe.",
+  "multi_city_total_days": "Totaal aantal dagen",
+  "multi_city_generate": "Route genereren",
+  "multi_city_search": "Stad zoeken / pinyin",
+  "multi_city_empty": "Nog geen steden geselecteerd.",
+  "multi_city_building": "Route wordt gemaakt…",
+  "multi_city_days_hint": "2–6 steden · reisdagen inbegrepen",
+  "multi_city_error": "Kies 2–6 steden en een geldig aantal dagen."
 }

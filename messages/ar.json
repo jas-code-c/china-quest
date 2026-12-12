@@ -3094,5 +3094,14 @@
   "rank_world_hot": "🔥 أنت حالياً في المرتبة #{n} عالمياً!",
   "you_anonymous_rank": "أنت (مسافر مجهول) · المرتبة #{n}",
   "beat_percent_travelers": "لقد تفوقت على {x}% من المسافرين!",
-  "leaderboard_showing_top": "عرض أفضل 50 · {n} مسافرًا في القائمة"
+  "leaderboard_showing_top": "عرض أفضل 50 · {n} مسافرًا في القائمة",
+  "multi_city_button": "خطّط لمسار متعدد المدن",
+  "multi_city_intro": "اختر 2–6 مدن. سنرتّبها جغرافيًا، ونملأ أماكن حقيقية، ونضيف أيام القطار/الطيران.",
+  "multi_city_total_days": "إجمالي الأيام",
+  "multi_city_generate": "إنشاء المسار",
+  "multi_city_search": "ابحث عن مدينة / بينيين",
+  "multi_city_empty": "لم يتم اختيار مدن بعد.",
+  "multi_city_building": "جارٍ إنشاء المسار…",
+  "multi_city_days_hint": "2–6 مدن · تشمل أيام التنقل",
+  "multi_city_error": "اختر 2–6 مدن وعددًا صالحًا من الأيام."
 }

@@ -36,6 +36,8 @@ import { tripsCloudEnabled, upsertCloudTrip } from '@/lib/trips-cloud';
 import { showToast } from '@/lib/toast';
 import { SearchIcon } from './HomeIcons';
 import ModalCloseButton from './ModalCloseButton';
+import MultiCityPlanner from './MultiCityPlanner';
+import { CompassIcon } from './NavIcons';
 import type { HomeCard } from './types';
 
 /** 顶部只列最近 3 条，再多就去 /my-trip */
@@ -64,6 +66,7 @@ export default function PlanTripModal({
   const [trips, setTrips] = useState<Trip[]>([]);
   const [q, setQ] = useState('');
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [multiOpen, setMultiOpen] = useState(false);
 
   const tripHref = useCallback(
     (tripId: string) => `/${locale}/my-trip?trip=${encodeURIComponent(tripId)}`,
@@ -294,6 +297,16 @@ export default function PlanTripModal({
           {t('plan_start_scratch')}
         </button>
 
+        {/* ②-b 多城串联：首页直接唤起同一个规划面板 */}
+        <button
+          type="button"
+          onClick={() => setMultiOpen(true)}
+          className="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl border border-[#D4A843] bg-[#FBF3DD] px-4 py-3 text-sm font-semibold text-[#8A6A25] transition hover:bg-[#F6E9C8] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#D4A843]/25"
+        >
+          <CompassIcon className="h-4 w-4 shrink-0" />
+          {t('multi_city_button')}
+        </button>
+
         {/* ③ 城市搜索 */}
         <div className="relative mt-3">
           <span className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true">
@@ -440,6 +453,24 @@ export default function PlanTripModal({
           </span>
         </button>
       </div>
+      <MultiCityPlanner
+        open={multiOpen}
+        cities={routes.map((r) => ({
+          id: r.id,
+          city: r.city,
+          cityZh: r.cityZh,
+          cityEn: r.cityEn,
+          pinyin: r.pinyin,
+          region: r.region
+        }))}
+        locale={locale}
+        onClose={() => setMultiOpen(false)}
+        onCreated={(trip) => {
+          writeTrips([trip, ...readTrips().filter((x) => x.tripId !== trip.tripId)]);
+          onClose();
+          router.push(tripHref(trip.tripId));
+        }}
+      />
     </div>
   );
 }

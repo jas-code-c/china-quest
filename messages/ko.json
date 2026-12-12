@@ -3094,5 +3094,14 @@
   "rank_world_hot": "🔥 현재 세계 {n}위입니다!",
   "you_anonymous_rank": "당신(익명 여행자) · {n}위",
   "beat_percent_travelers": "여행자 {x}%보다 앞섰습니다!",
-  "leaderboard_showing_top": "상위 50명 표시 · 총 {n}명이 순위에 올랐어요"
+  "leaderboard_showing_top": "상위 50명 표시 · 총 {n}명이 순위에 올랐어요",
+  "multi_city_button": "다중 도시 경로 계획",
+  "multi_city_intro": "2~6개 도시를 선택하세요. 지리적 순서로 정렬하고 실제 명소를 채우며 기차/항공 이동일을 추가합니다.",
+  "multi_city_total_days": "총 일수",
+  "multi_city_generate": "일정 생성",
+  "multi_city_search": "도시 검색 / 병음",
+  "multi_city_empty": "선택한 도시가 없습니다",
+  "multi_city_building": "경로 생성 중…",
+  "multi_city_days_hint": "2~6개 도시 · 이동일 포함",
+  "multi_city_error": "2~6개 도시와 유효한 일수를 선택하세요."
 }

@@ -288,6 +288,12 @@ export function buildAutoTodos(
     const id = manualTodoId(name, entryKey(e));
     if (seenManual.has(id)) return;
     seenManual.add(id);
+    // 跨城交通节点已经由 ② A 的「相邻两天换城」生成过同名 pair；
+    // 这里再按 fromCity/toCity 撞一次就会在待办里出现「纯文本 + 带图标」两条。
+    const fromCity = typeof e === 'string' ? '' : String((e as { fromCity?: string }).fromCity || '');
+    const toCityRaw = typeof e === 'string' ? '' : String((e as { toCity?: string }).toCity || '');
+    if (fromCity && toCityRaw && seenPair.has(`transport:${fromCity}>${toCityRaw}`)) return;
+
     const hintIcon = typeof e === 'string' ? undefined : (e as { icon?: string }).icon;
     const icon = transportIconOf(name, hintIcon);
     // 节点自带 toCity（解析时 detectCities 提取的到达城市）时按到达城市拼链接，

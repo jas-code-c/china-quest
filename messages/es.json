@@ -3094,5 +3094,14 @@
   "rank_world_hot": "🔥 ¡Actualmente estás en el puesto #{n} del mundo!",
   "you_anonymous_rank": "Tú (Viajero anónimo) · Puesto #{n}",
   "beat_percent_travelers": "¡Has superado al {x}% de los viajeros!",
-  "leaderboard_showing_top": "Mostrando los 50 primeros · {n} viajeros en la tabla"
+  "leaderboard_showing_top": "Mostrando los 50 primeros · {n} viajeros en la tabla",
+  "multi_city_button": "Planificar una ruta multi-ciudad",
+  "multi_city_intro": "Elige 2–6 ciudades. Las ordenamos por geografía, llenamos lugares reales y añadimos días de tren/vuelo.",
+  "multi_city_total_days": "Días totales",
+  "multi_city_generate": "Generar itinerario",
+  "multi_city_search": "Buscar ciudad / pinyin",
+  "multi_city_empty": "Aún no has elegido ciudades.",
+  "multi_city_building": "Creando itinerario…",
+  "multi_city_days_hint": "2–6 ciudades · días de transporte incluidos",
+  "multi_city_error": "Elige 2–6 ciudades y un número válido de días."
 }

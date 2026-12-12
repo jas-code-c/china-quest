@@ -3094,5 +3094,14 @@
   "rank_world_hot": "🔥 你目前位列全球第 {n} 名！",
   "you_anonymous_rank": "你（匿名旅行者）· 第 {n} 名",
   "beat_percent_travelers": "你已超越 {x}% 的旅行者！",
-  "leaderboard_showing_top": "展示前 50 名 · 共 {n} 位旅行者上榜"
+  "leaderboard_showing_top": "展示前 50 名 · 共 {n} 位旅行者上榜",
+  "multi_city_button": "规划多城串联路线",
+  "multi_city_intro": "勾选 2–6 座城市，我们会按地理顺序排列，自动填充真实景点，并插入高铁/航班日。",
+  "multi_city_total_days": "总天数",
+  "multi_city_generate": "生成行程",
+  "multi_city_search": "搜索城市 / 拼音",
+  "multi_city_empty": "尚未选择城市",
+  "multi_city_building": "正在生成路线…",
+  "multi_city_days_hint": "2–6 城 · 含交通天数",
+  "multi_city_error": "请选择 2–6 座城市并填写有效天数。"
 }
