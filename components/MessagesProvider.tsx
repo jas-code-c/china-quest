@@ -51,7 +51,16 @@ export default function MessagesProvider({
   }, [initialMessages, locale, mounted, slim]);
 
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
+    <NextIntlClientProvider
+      locale={locale}
+      messages={messages}
+      timeZone="Asia/Shanghai"
+      now={new Date()}
+      onError={(err) => {
+        // 时区/时钟缺失已在服务端与 provider 双重配置；仅静默这一类兜底噪音
+        if ((err as { code?: string }).code !== 'ENVIRONMENT_FALLBACK') console.error(err);
+      }}
+    >
       {children}
     </NextIntlClientProvider>
   );
