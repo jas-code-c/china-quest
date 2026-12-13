@@ -1,0 +1,20 @@
+{
+  "nature": {
+    "board": "China Nature & Landscapes",
+    "theme": "NATURE & LANDSCAPES",
+    "headline": "Discover the wild side of {city}.",
+    "fileSuffix": "nature"
+  },
+  "food": {
+    "board": "China Street Food & Cuisine",
+    "theme": "STREET FOOD & CUISINE",
+    "headline": "Eat your way through {city}.",
+    "fileSuffix": "food"
+  },
+  "culture": {
+    "board": "China Culture & Heritage",
+    "theme": "CULTURE & HERITAGE",
+    "headline": "Unlock the heritage of {city}.",
+    "fileSuffix": "culture"
+  }
+}

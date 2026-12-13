@@ -1,0 +1,20 @@
+{
+  "route_chengdu_attr_1": {
+    "file": "scripts/assets/pinterest/chengdu-panda-base.jpg",
+    "artist": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chengdu_Sichuan_China_Panda-breeding-and-research-center-02.jpg"
+  },
+  "route_chengdu_food_1": {
+    "file": "scripts/assets/pinterest/chengdu-hotpot-red.jpg",
+    "artist": "Fumikas Sagisavas",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sichuan-style_hotpot.jpg"
+  },
+  "route_chengdu_cul_1": {
+    "file": "scripts/assets/pinterest/chengdu-opera.jpg",
+    "artist": "Ann Lee",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%88%90%E9%83%BD_%E5%B7%9D%E5%8A%87%E8%AE%8A%E8%87%89_%E6%BB%BE%E7%87%88_(39288692845).jpg"
+  }
+}
