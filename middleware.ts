@@ -35,11 +35,20 @@ const handleI18n = createMiddleware({
  * 不再出现「308 补斜杠 → 301 别名」这种两跳重定向链。
  */
 const ROUTE_ALIASES: Record<string, string> = {
+  // 已合并城市（GSC 9 条 404：shennongjia 17 语种中的 9 个）
+  shennongjia: 'shiyan',
+  // 旧英文城市 ID / 常见拼写 → 当前 data/routes.js 的真实 id
   beijing: 'bj',
   macao: 'macau',
   'hong-kong': 'hongkong',
   'xi-an': 'xian',
-  'zhang-jia-jie': 'zhangjiajie'
+  'zhang-jia-jie': 'zhangjiajie',
+  shangrila: 'xianggelila',
+  'shangri-la': 'xianggelila',
+  hohhot: 'huhehaote',
+  harbin: 'haerbin',
+  kashgar: 'kashi',
+  lhasa: 'lasa'
 };
 
 /** 只保留主语言标签受支持的条目，保留原顺序与 q 值；一条都不剩时返回 null */
