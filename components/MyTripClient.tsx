@@ -237,6 +237,11 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
 
   const [cityModal, setCityModal] = useState(false);
   const [multiOpen, setMultiOpen] = useState(false);
+
+  // 城市页内链直接带 ?multi=1，落地即打开多城规划，不用再找按钮
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('multi') === '1') setMultiOpen(true);
+  }, []);
   const [activePocketCity, setActivePocketCity] = useState<string>('');
 
   /** 弹窗：custom / transport / null */

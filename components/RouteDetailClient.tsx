@@ -12,6 +12,7 @@ import CityBadgeModal from './CityBadgeModal';
 import RouteBadgePeek from './RouteBadgePeek';
 import RouteCityPhoto from './RouteCityPhoto';
 import CommentSection from '@/components/CommentSection';
+import RelatedGuides from '@/components/RelatedGuides';
 import AddRouteToTrip from '@/components/AddRouteToTrip';
 import type { RouteSeed } from '@/lib/my-trips';
 import WeatherCard from './WeatherCard';
@@ -442,6 +443,9 @@ export default function RouteDetailClient({
         </div>
         <p className="mt-2 text-center text-[11px] leading-relaxed text-gray-400">{t('aff_note')}</p>
       </section>
+
+      {/* 内链集群：把城市页权重导向商业页 / 工具页，避免 110 城成为孤岛 */}
+      <RelatedGuides locale={locale} />
 
       {/* 旅行者留言：与分享页共用同一套组件，targetId 用路线 id */}
       <CommentSection targetId={`route_${route.id}`} className="mt-6" />
