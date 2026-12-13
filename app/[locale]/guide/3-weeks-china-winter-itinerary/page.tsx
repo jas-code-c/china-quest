@@ -200,6 +200,9 @@ export default function ThreeWeeksChinaWinterPage({ params }: { params: { locale
           Open this route in the trip planner <span aria-hidden="true">→</span>
         </Link>
         <p className="mt-2 text-[11px] text-gray-400">The planner opens with Beijing, Xi’an, Chengdu and Shanghai already selected for 21 days.</p>
+        <Link href="/en/guide/china-in-january" className="mt-3 inline-flex items-center gap-1 text-[12px] font-semibold text-glaze hover:underline">
+          Need the January weather and packing detail first? Read China in January <span aria-hidden="true">→</span>
+        </Link>
       </header>
 
       <section className="mt-10 rounded-2xl border border-[#E4D5B2] bg-white p-5 sm:p-6">

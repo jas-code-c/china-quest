@@ -56,6 +56,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
     alternates: { languages: { 'x-default': `${SITE_URL}/en/guide/3-weeks-china-winter-itinerary` } }
   });
+
+  // January 支柱页：承接 “China in January / weather / costs” 上游搜索，互链 3 周路线
+  entries.push({
+    url: `${SITE_URL}/en/guide/china-in-january`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.8,
+    alternates: { languages: { 'x-default': `${SITE_URL}/en/guide/china-in-january` } }
+  });
   add('/leaderboard', 0.6, 'daily');
   // 法务页：优先级低，但必须可被发现（联盟审核 + GDPR/CCPA 合规）
   add('/privacy', 0.3, 'monthly');
