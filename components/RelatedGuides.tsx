@@ -8,7 +8,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
-export default function RelatedGuides({ locale }: { locale: string }) {
+export default function RelatedGuides({ locale, nearby = [] }: { locale: string; nearby?: string[] }) {
   const t = useTranslations();
 
   const items = [
@@ -41,6 +41,26 @@ export default function RelatedGuides({ locale }: { locale: string }) {
           </Link>
         ))}
       </div>
+
+      {nearby.length ? (
+        <div className="mt-4">
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A89154]">
+            {t('home_templates_title')}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {nearby.map((id) => (
+              <Link
+                key={id}
+                href={`/${locale}/route/${id}`}
+                className="inline-flex items-center gap-1 rounded-full border border-[#E4D5B2] bg-white/70 px-2.5 py-1 text-[11.5px] font-medium text-glaze transition hover:border-glaze/40 hover:bg-glaze/5"
+              >
+                {t(`route_${id}_city` as any)}
+                <span aria-hidden="true" className="text-[10px] text-[#A89154] rtl:rotate-180">→</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

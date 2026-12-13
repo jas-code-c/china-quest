@@ -11,6 +11,22 @@ import RouteDetailClient from '@/components/RouteDetailClient';
 import type { Route, RouteItem } from '@/components/types';
 import { toSeed } from '@/lib/route-seed';
 
+/** 最近城市：用经纬度欧氏距离排序即可，只用于内链推荐，不做地理计算展示 */
+function nearestRouteIds(currentId: string, lang: string, coord: [number, number], limit = 5): string[] {
+  const all = routes.getAllRoutes(lang as any, []) as Route[];
+  return all
+    .filter((r) => r.id !== currentId)
+    .map((r) => {
+      const c = coordOfCity(r.cityId) as [number, number] | null;
+      return c ? { id: r.id, d: Math.hypot(c[0] - coord[0], c[1] - coord[1]) } : null;
+    })
+    .filter((x): x is { id: string; d: number } => Boolean(x))
+    .sort((a, b) => a.d - b.d)
+    .slice(0, limit)
+    .map((x) => x.id);
+}
+
+
 /**
  * 路线详情页的 SEO：全量城市 × 17 语种，标题 = 城市 + 核心卖点 + 天数，
  * 描述带城市名前缀（压到 155 字以内），并给出 17 语种互链 + 分享卡。
@@ -87,6 +103,7 @@ export default async function RoutePage({ params }: { params: { locale: string; 
   // 静态经纬度：直接从 data/cities.js 预置坐标读取（[lat, lng]），
   // 不再运行时请求和风 GeoAPI —— 坐标本就是静态数据，SSR 每页白跑一次 GeoAPI 纯属浪费。
   const coord = coordOfCity(route.cityId) as [number, number] | null;
+  const nearby = coord ? nearestRouteIds(route.id, lang, coord) : [];
 
   // Klook 搜索必须用英文名（法语/日语的 POI 名在 Klook 站内基本搜不到）。
   // 在服务端一次性查好「key → 英文名」随 props 下发，避免把 17 份词库塞进客户端。
@@ -175,6 +192,7 @@ export default async function RoutePage({ params }: { params: { locale: string; 
         tripSeed={toSeed(route)}
         enNames={enNames}
         enCity={enRoute?.city || route.city}
+        nearby={nearby}
       />
     </>
   );

@@ -103,7 +103,8 @@ export default function RouteDetailClient({
   locale,
   tripSeed,
   enNames,
-  enCity
+  enCity,
+  nearby
 }: {
   route: Route;
   coord: [number, number] | null;
@@ -114,6 +115,8 @@ export default function RouteDetailClient({
   enNames?: Record<string, string>;
   /** 城市英文名：接送机落地页按英文城市名做提示，非英语页面也用它 */
   enCity?: string;
+  /** 同语种最近城市 route id，用于城市间交叉内链 */
+  nearby?: string[];
 }) {
   const t = useTranslations();
   const [difficultyOpen, setDifficultyOpen] = useState(false);
@@ -445,7 +448,7 @@ export default function RouteDetailClient({
       </section>
 
       {/* 内链集群：把城市页权重导向商业页 / 工具页，避免 110 城成为孤岛 */}
-      <RelatedGuides locale={locale} />
+      <RelatedGuides locale={locale} nearby={nearby} />
 
       {/* 旅行者留言：与分享页共用同一套组件，targetId 用路线 id */}
       <CommentSection targetId={`route_${route.id}`} className="mt-6" />
