@@ -35,6 +35,20 @@ function nearestRouteIds(currentId: string, lang: string, coord: [number, number
 // 避免 110 城 × 17 语种的每次请求都回源渲染（Fast Origin Transfer 主要来源）。
 export const revalidate = 86400;
 
+/** 土耳其/印尼市场词：所有城市路线页统一补本地高频词，避免只覆盖少数 seo_<id> 城市 */
+function withMarketPhrase(title: string, locale: string): string {
+  const brand = `| ${SITE_NAME}`;
+  const add = (phrase: string) => {
+    if (title.toLowerCase().includes(phrase.toLowerCase())) return title;
+    return title.endsWith(brand)
+      ? `${title.slice(0, -brand.length).trim()} | ${phrase} | ${SITE_NAME}`
+      : `${title} | ${phrase} | ${SITE_NAME}`;
+  };
+  if (locale === 'tr') return add('Çin Turu');
+  if (locale === 'id') return add('Rute China');
+  return title;
+}
+
 /** 110 城 × 17 语种全部预渲染，配合 revalidate 走 ISR；否则动态段仍会 no-store 回源 */
 export function generateStaticParams() {
   const all = routes.getAllRoutes('en', []) as Route[];
@@ -56,7 +70,9 @@ export async function generateMetadata({
   const messages = (await getMessages({ locale })) as Record<string, string>;
   const seoTitle = fillStats(String(messages[`seo_${params.id}_title`] ?? '').trim());
   const seoDesc = fillStats(String(messages[`seo_${params.id}_desc`] ?? '').trim());
-  const title = seoTitle || `${route.name} · ${i18n.fmt(lang, 'route_days', { n: route.days })} | ${SITE_NAME}`;
+  const baseTitle =
+    seoTitle || `${route.name} · ${i18n.fmt(lang, 'route_days', { n: route.days })} | ${SITE_NAME}`;
+  const title = withMarketPhrase(baseTitle, locale);
   const description =
     seoDesc ||
     metaDescription(route.desc ? `${route.city}: ${route.desc}` : `${route.name} — ${route.city}`);
