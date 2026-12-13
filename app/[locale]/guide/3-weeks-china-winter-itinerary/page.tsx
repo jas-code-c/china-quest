@@ -289,6 +289,9 @@ export default function ThreeWeeksChinaWinterPage({ params }: { params: { locale
           </table>
         </div>
         <p className="mt-2 text-[11px] leading-relaxed text-gray-400">Estimates exclude international flights. Winter is low season, so hotel prices are usually softer than spring or autumn.</p>
+        <Link href="/en/guide/china-travel-budget-2026" className="mt-3 inline-flex items-center gap-1 text-[12px] font-semibold text-glaze hover:underline">
+          Full China travel budget 2026, city by city <span aria-hidden="true">→</span>
+        </Link>
       </section>
 
       <section className="mt-10">
