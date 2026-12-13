@@ -112,49 +112,55 @@ async function loadManualImage(entry, kind) {
 }
 
 function templateSvg({ category, title, credit }) {
-  const lines = wrap(title, 15);
-  const fontSize = lines.length >= 3 ? 96 : 106;
-  const titleTop = lines.length >= 3 ? 252 : 292;
+  const lines = wrap(title, 16);
+  const fontSize = lines.length >= 3 ? 78 : 84;
+  const titlePanelTop = lines.length >= 3 ? 225 : 245;
+  const titlePanelHeight = lines.length >= 3 ? 342 : 272;
+  const titleFirstY = lines.length >= 3 ? 316 : 344;
+  const lineHeight = Math.round(fontSize * 0.94);
   const tspans = lines
-    .map((line, i) => `<tspan x="500" dy="${i === 0 ? 0 : Math.round(fontSize * 0.91)}">${escapeXml(line)}</tspan>`)
+    .map((line, i) => `<tspan x="500" dy="${i === 0 ? 0 : lineHeight}">${escapeXml(line)}</tspan>`)
     .join('');
 
   return `
   <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
     <defs>
-      <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#071a25" stop-opacity=".88"/>
-        <stop offset=".30" stop-color="#071a25" stop-opacity=".58"/>
-        <stop offset=".51" stop-color="#071a25" stop-opacity=".12"/>
-        <stop offset=".69" stop-color="#071a25" stop-opacity=".28"/>
-        <stop offset=".83" stop-color="#071a25" stop-opacity=".80"/>
-        <stop offset="1" stop-color="#071a25" stop-opacity=".96"/>
-      </linearGradient>
       <linearGradient id="button" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#F5E1AB"/>
-        <stop offset="1" stop-color="#D9AD5E"/>
+        <stop offset="0" stop-color="#F8E6B7"/>
+        <stop offset="1" stop-color="#DEB767"/>
       </linearGradient>
+      <filter id="panelShadow" x="-20%" y="-20%" width="140%" height="160%">
+        <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#173042" flood-opacity=".18"/>
+      </filter>
+      <filter id="buttonShadow" x="-20%" y="-20%" width="140%" height="170%">
+        <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#6F4E14" flood-opacity=".28"/>
+      </filter>
     </defs>
-    <rect width="1000" height="1500" fill="url(#navy)"/>
-    <rect x="26" y="26" width="948" height="1448" fill="none" stroke="#F0D899" stroke-opacity=".34"/>
 
     <g font-family="Helvetica, Arial, sans-serif">
-      <circle cx="71" cy="79" r="12" fill="none" stroke="#E7CC91" stroke-width="1.7"/>
-      <path d="M65 83l9-12 5 8" fill="none" stroke="#F6E7C2" stroke-width="1.8"/>
-      <text x="93" y="85" fill="#F8F2E7" font-size="13" font-weight="700" letter-spacing="3.8">CHINA QUEST · ${escapeXml(city.toUpperCase())}</text>
-      <text x="500" y="160" text-anchor="middle" fill="#E8CC8C" font-size="11" font-weight="700" letter-spacing="4.4">${escapeXml(category.toUpperCase())}</text>
+      <rect x="52" y="46" width="334" height="42" rx="21" fill="#FFFFFF" fill-opacity=".88" filter="url(#panelShadow)"/>
+      <circle cx="78" cy="67" r="10" fill="none" stroke="#B0812F" stroke-width="1.7"/>
+      <path d="M73 70l8-10 4 7" fill="none" stroke="#2B5B84" stroke-width="1.8"/>
+      <text x="97" y="73" fill="#2B5B84" font-size="12" font-weight="800" letter-spacing="3.1">CHINA QUEST · ${escapeXml(city.toUpperCase())}</text>
+
+      <rect x="318" y="112" width="364" height="31" rx="15.5" fill="#FFFFFF" fill-opacity=".90" filter="url(#panelShadow)"/>
+      <text x="500" y="133" text-anchor="middle" fill="#8A6A25" font-size="10.5" font-weight="800" letter-spacing="3.5">${escapeXml(category.toUpperCase())}</text>
     </g>
 
-    <g>
-      <line x1="402" y1="${titleTop - 58}" x2="598" y2="${titleTop - 58}" stroke="#E8CC8C" stroke-opacity=".58"/>
-      <text x="500" y="${titleTop}" text-anchor="middle" fill="#FFFFFF" font-family="Baskerville, Georgia, 'Times New Roman', serif" font-size="${fontSize}" font-weight="700" letter-spacing="-4">${tspans}</text>
+    <g filter="url(#panelShadow)">
+      <rect x="62" y="${titlePanelTop}" width="876" height="${titlePanelHeight}" rx="28" fill="#FFFFFF" fill-opacity=".87"/>
+      <rect x="62.75" y="${titlePanelTop + 0.75}" width="874.5" height="${titlePanelHeight - 1.5}" rx="27.5" fill="none" stroke="#FFFFFF" stroke-opacity=".72"/>
     </g>
+
+    <text x="500" y="${titleFirstY}" text-anchor="middle" fill="#2B5B84" font-family="Arial Black, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="${fontSize}" font-weight="900" letter-spacing="-2.6">${tspans}</text>
 
     <g font-family="Helvetica, Arial, sans-serif">
-      <rect x="264" y="1204" width="472" height="68" rx="34" fill="url(#button)"/>
-      <text x="500" y="1246" text-anchor="middle" fill="#122B38" font-size="19" font-weight="800">Discover the Free Itinerary →</text>
-      <text x="500" y="1412" text-anchor="middle" fill="#F8F2E7" fill-opacity=".66" font-size="12" font-weight="700" letter-spacing="3.4">JOINCHINAQUEST.COM</text>
-      <text x="500" y="1472" text-anchor="middle" fill="#F8F2E7" fill-opacity=".40" font-size="8">${escapeXml(credit || 'China Quest')}</text>
+      <rect x="260" y="1200" width="480" height="72" rx="36" fill="url(#button)" filter="url(#buttonShadow)"/>
+      <text x="500" y="1244" text-anchor="middle" fill="#17384A" font-size="18.5" font-weight="900" letter-spacing=".1">Discover the Free Itinerary →</text>
+
+      <rect x="272" y="1372" width="456" height="72" rx="18" fill="#FFFFFF" fill-opacity=".84" filter="url(#panelShadow)"/>
+      <text x="500" y="1402" text-anchor="middle" fill="#2B5B84" font-size="11.5" font-weight="800" letter-spacing="3.2">JOINCHINAQUEST.COM</text>
+      <text x="500" y="1427" text-anchor="middle" fill="#516878" font-size="8">${escapeXml(credit || 'China Quest')}</text>
     </g>
   </svg>`;
 }
@@ -162,10 +168,11 @@ function templateSvg({ category, title, credit }) {
 async function makePin(kind, entry, loaded) {
   const board = boards[kind];
   const out = path.join(outDir, `${cityId}-${board.fileSuffix}.jpg`);
+  // 不压暗：保留原图亮度与颜色，只轻微提饱和，白色文字板独立保证可读性
   const base = await sharp(loaded.buffer)
     .resize(1000, 1500, { fit: 'cover', position: 'centre' })
-    .modulate({ brightness: 0.86, saturation: 1.03 })
-    .sharpen({ sigma: 0.7 })
+    .modulate({ brightness: 1.01, saturation: 1.06 })
+    .sharpen({ sigma: 0.55 })
     .toBuffer();
   const svg = Buffer.from(templateSvg({
     category: entry.title,
