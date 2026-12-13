@@ -1,0 +1,22 @@
+{
+  "name": "China Quest",
+  "short_name": "China Quest",
+  "description": "China travel itineraries, maps, budgets and practical guides for foreign travellers.",
+  "start_url": "/en",
+  "display": "standalone",
+  "background_color": "#FBF9F5",
+  "theme_color": "#2B5B84",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

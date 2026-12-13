@@ -8,6 +8,8 @@ const nextConfig = {
   // Railway / Docker 部署：产出最小 standalone server（自带所需 node_modules），
   // 配合 package.json 的 start 脚本直接 node .next/standalone/server.js
   output: 'standalone',
+  // 尾斜杠统一交给 middleware 做单跳 301；否则 Next 先 308 再命中别名 301，形成重定向链
+  skipTrailingSlashRedirect: true,
   // 允许 next/image 加载外链封面（加载失败时组件会退回 CSS 渐变，不会红屏）
   images: {
     // 🔴 2026-12 紧急：关闭 Vercel 图片优化。首页 Tab B 常驻 110 张城市缩略图，

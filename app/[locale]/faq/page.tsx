@@ -12,6 +12,13 @@ import VisaFreeList from '@/components/VisaFreeList';
 /** 五个痛点的固定顺序与锚点 id（GEO：稳定的 URL 片段便于被引用） */
 const FAQ_IDS = ['visa', 'payment', 'internet', 'transport', 'language'] as const;
 
+/** FAQ 是强权重页，回链热门城市行程；给 110 个城市页增加一条稳定爬虫入口 */
+const POPULAR_ROUTE_IDS = [
+  'bj', 'shanghai', 'xian', 'chengdu', 'guilin', 'hangzhou',
+  'chongqing', 'zhangjiajie', 'guangzhou', 'shenzhen', 'suzhou', 'kunming',
+  'dali', 'lijiang', 'qingdao', 'xiamen'
+] as const;
+
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const locale = locales.includes(params.locale as any) ? params.locale : 'en';
 
@@ -194,6 +201,23 @@ export default async function FaqPage({ params }: { params: { locale: string } }
           oceania: t('continent_oceania')
         }}
       />
+
+      {/* 热门路线回链：FAQ 是强抓取页，给城市长尾页补稳定的站内入口 */}
+      <section aria-label={t('home_templates_title')} className="mt-8 border-t border-[#EAE3D4] pt-5">
+        <h2 className="font-serif-cn text-[17px] font-semibold text-ink">{t('home_templates_title')}</h2>
+        <div className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+          {POPULAR_ROUTE_IDS.map((id) => (
+            <Link
+              key={id}
+              href={`/${locale}/route/${id}`}
+              className="flex items-center justify-between gap-1 rounded-lg border border-[#EAE3D4] bg-white/70 px-2.5 py-2 text-[12px] font-medium text-glaze transition hover:border-glaze/40 hover:bg-glaze/5"
+            >
+              <span className="truncate">{t(`route_${id}_city`)}</span>
+              <span aria-hidden="true" className="shrink-0 rtl:rotate-180">→</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <p className="mt-8 border-t border-[#EAE3D4] pt-4 text-[11.5px] leading-relaxed text-gray-500">{t('faq_note')}</p>
 

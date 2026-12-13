@@ -29,6 +29,19 @@ const handleI18n = createMiddleware({
   localePrefix
 });
 
+/**
+ * 历史/外部链接的城市别名 → 真实 route id。
+ * 放在 middleware 最前面直接 301，能同时吃掉带尾斜杠的变体，
+ * 不再出现「308 补斜杠 → 301 别名」这种两跳重定向链。
+ */
+const ROUTE_ALIASES: Record<string, string> = {
+  beijing: 'bj',
+  macao: 'macau',
+  'hong-kong': 'hongkong',
+  'xi-an': 'xian',
+  'zhang-jia-jie': 'zhangjiajie'
+};
+
 /** 只保留主语言标签受支持的条目，保留原顺序与 q 值；一条都不剩时返回 null */
 function strictAcceptLanguage(header: string | null): string | null {
   if (!header) return null;
@@ -99,6 +112,22 @@ export default function middleware(req: NextRequest) {
   }
   // API 不走 next-intl 的语言重写；爬虫在上面已被挡住，其余请求直接放行
   if (req.nextUrl.pathname.startsWith('/api/')) return NextResponse.next();
+
+  // 尾斜杠 + 城市别名合成一次 301：/en/route/beijing/ → /en/route/bj
+  // skipTrailingSlashRedirect 已关闭 Next 自带 308，避免两跳重定向链。
+  const rawPath = req.nextUrl.pathname;
+  const cleanPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
+  const alias = cleanPath.match(/^\/([^/]+)\/route\/([^/]+)$/);
+  let redirectTo = rawPath !== cleanPath ? cleanPath : '';
+  if (alias && locales.includes(alias[1] as any)) {
+    const canonical = ROUTE_ALIASES[alias[2].toLowerCase()];
+    if (canonical) redirectTo = `/${alias[1]}/route/${canonical}`;
+  }
+  if (redirectTo) {
+    // 不要用 req.nextUrl.clone()：它可能保留尾斜杠标记，把 /bj 又补成 /bj/ 造成自循环
+    const target = new URL(`${redirectTo}${req.nextUrl.search}`, req.url);
+    return NextResponse.redirect(target, 301);
+  }
 
   const original = req.headers.get('accept-language');
   const strict = strictAcceptLanguage(original);
