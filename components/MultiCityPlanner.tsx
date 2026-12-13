@@ -18,12 +18,17 @@ export default function MultiCityPlanner({
   open,
   cities,
   locale,
+  initialCities,
+  initialDays,
   onClose,
   onCreated
 }: {
   open: boolean;
   cities: CityOption[];
   locale: string;
+  /** 从 guide / 外链预填，如 bj,xian,chengdu,shanghai + 21 天 */
+  initialCities?: string[];
+  initialDays?: number;
   onClose: () => void;
   onCreated: (trip: Trip) => void;
 }) {
@@ -34,14 +39,22 @@ export default function MultiCityPlanner({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
+  // 预填只在“打开面板”时接管一次，之后用户手动改选不被 URL 覆盖
+  const initialKey = (initialCities || []).join(',');
   useEffect(() => {
     if (!open) return;
+    const valid = (initialCities || []).filter((id) => cities.some((c) => c.id === id)).slice(0, MAX_CITIES);
+    if (valid.length >= MIN_CITIES) {
+      setSelected(valid);
+      const nextDays = Number.isFinite(initialDays) ? Math.round(initialDays as number) : 0;
+      if (nextDays >= valid.length) setDays(Math.min(MAX_DAYS, nextDays));
+    }
     setError('');
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [open]);
+  }, [open, initialKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (days < selected.length) setDays(Math.max(MIN_CITIES, selected.length));

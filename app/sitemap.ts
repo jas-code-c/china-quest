@@ -48,6 +48,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   add('/hotel-guide', 0.7, 'monthly');
   // 购物指南：SEO/GEO 长尾落地页（best places to buy clothes in China 等）
   add('/shopping-guide', 0.7, 'monthly');
+  // 3 周冬季路线：英文 pillar 内容簇，暂不做 17 语翻译，只提交英文 canonical
+  entries.push({
+    url: `${SITE_URL}/en/guide/3-weeks-china-winter-itinerary`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.85,
+    alternates: { languages: { 'x-default': `${SITE_URL}/en/guide/3-weeks-china-winter-itinerary` } }
+  });
   add('/leaderboard', 0.6, 'daily');
   // 法务页：优先级低，但必须可被发现（联盟审核 + GDPR/CCPA 合规）
   add('/privacy', 0.3, 'monthly');

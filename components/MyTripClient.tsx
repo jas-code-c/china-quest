@@ -237,10 +237,20 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
 
   const [cityModal, setCityModal] = useState(false);
   const [multiOpen, setMultiOpen] = useState(false);
+  const [multiSeed, setMultiSeed] = useState<{ cities?: string[]; days?: number }>({});
 
-  // 城市页内链直接带 ?multi=1，落地即打开多城规划，不用再找按钮
+  // 城市页/guide 可直接带预填：?multi=1&cities=bj,xian&days=21
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('multi') === '1') setMultiOpen(true);
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('multi') !== '1') return;
+    const cities = (params.get('cities') || '')
+      .split(',')
+      .map((x) => x.trim())
+      .filter(Boolean)
+      .slice(0, 6);
+    const days = Number(params.get('days'));
+    setMultiSeed({ ...(cities.length >= 2 ? { cities } : {}), ...(Number.isFinite(days) && days > 0 ? { days } : {}) });
+    setMultiOpen(true);
   }, []);
   const [activePocketCity, setActivePocketCity] = useState<string>('');
 
@@ -1188,6 +1198,8 @@ export default function MyTripClient({ cities }: { cities: CityOption[] }) {
         open={multiOpen}
         cities={cities}
         locale={locale}
+        initialCities={multiSeed.cities}
+        initialDays={multiSeed.days}
         onClose={() => setMultiOpen(false)}
         onCreated={handleMultiCreated}
       />
