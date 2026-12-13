@@ -1,21 +1,27 @@
 #!/usr/bin/env node
 /**
- * Pinterest daily factory — one city, one first POI per board, one visual system.
+ * Pinterest manual-asset pipeline — one city, three curated images, one visual system.
  *
- * Usage: node scripts/gen-pinterest-city.mjs chengdu
+ * Usage: npm run pinterest:city -- chengdu
  *
- * Image source priority:
- *   1. scripts/pinterest-poi-assets.json (curated POI image for an exact itemKey)
- *   2. an exact-name Wikimedia Commons search for that POI / dish / cultural experience
- *   3. hard failure — never substitute the generic city cover
+ * STRICT MANUAL MODE:
+ * - Reads ONLY scripts/pinterest-manual-assets.json.
+ * - No Commons search, no city-cover fallback, no automatic POI scraping.
+ * - Missing city or missing theme = skip. Nothing ugly is generated just to fill slots.
  *
- * Output: public/pinterest/<cityId>-nature.jpg | -food.jpg | -culture.jpg
- *         public/pinterest/captions.md (per-city block, idempotent)
- *         public/pinterest/CREDITS.md (per-city block, idempotent)
+ * Config:
+ *   { "<cityId>": { "nature|food|culture": { title, image, credit?, source? } } }
+ *   image = https URL or a local path relative to the Next.js project root.
+ *
+ * Output:
+ *   public/pinterest/<cityId>-<nature|food|culture>.jpg
+ *   public/pinterest/captions.md
+ *   public/pinterest/CREDITS.md
  */
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import sharp from 'sharp';
@@ -25,11 +31,11 @@ const root = path.resolve(__dirname, '..');
 const require = createRequire(import.meta.url);
 const routes = require(path.join(root, 'data/routes.js'));
 const boards = JSON.parse(await fsp.readFile(path.join(__dirname, 'pinterest-boards.json'), 'utf8'));
-const poiAssets = JSON.parse(await fsp.readFile(path.join(__dirname, 'pinterest-poi-assets.json'), 'utf8'));
+const manual = JSON.parse(await fsp.readFile(path.join(__dirname, 'pinterest-manual-assets.json'), 'utf8'));
 
 const cityArg = (process.argv[2] || '').trim().toLowerCase();
 if (!cityArg) {
-  console.error('Usage: node scripts/gen-pinterest-city.mjs <cityId>  e.g. chengdu');
+  console.error('Usage: npm run pinterest:city -- <cityId>   e.g. chengdu');
   process.exit(1);
 }
 
@@ -49,28 +55,13 @@ const cacheDir = path.join(outDir, '_cache');
 await fsp.mkdir(outDir, { recursive: true });
 await fsp.mkdir(cacheDir, { recursive: true });
 
-const UA = 'ChinaQuestPinterestBot/1.0 (https://www.joinchinaquest.com; editorial image generation)';
-
-const first = (type) => (route.groups || []).find((g) => g.type === type)?.items?.[0] || null;
-const POIS = {
-  nature: first('attractions'),
-  food: first('food'),
-  culture: first('culture')
-};
-if (!POIS.nature || !POIS.food || !POIS.culture) {
-  console.error('Route is missing attractions/food/culture items; cannot build all three pins.');
-  process.exit(1);
-}
-
 const HEADLINES = {
   nature: (c) => `The real ${c} is waiting.`,
   food: (c) => `Eat your way through ${c}.`,
   culture: (c) => `Unlock the soul of ${c}.`
 };
-
-function safeKey(s) {
-  return String(s).replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 120);
-}
+const BOARD_KEYS = ['nature', 'food', 'culture'];
+const UA = 'ChinaQuestPinterestBot/1.0 (https://www.joinchinaquest.com; curated editorial pins)';
 
 function escapeXml(s) {
   return String(s)
@@ -78,10 +69,6 @@ function escapeXml(s) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-}
-
-function stripHtml(s) {
-  return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function wrap(text, maxChars = 15) {
@@ -100,89 +87,28 @@ function wrap(text, maxChars = 15) {
   return lines;
 }
 
-async function fetchBuffer(url, timeout = 25000) {
-  const res = await fetch(url, {
-    headers: { 'User-Agent': UA, Accept: 'image/avif,image/webp,image/jpeg,image/png,*/*' },
-    signal: AbortSignal.timeout(timeout)
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  return Buffer.from(await res.arrayBuffer());
-}
+async function loadManualImage(entry, kind) {
+  const image = String(entry.image || '').trim();
+  if (!image) return null;
 
-async function commonsSearchPhoto(poi) {
-  const query = `${poi.name} ${city} China`;
-  const api = new URL('https://commons.wikimedia.org/w/api.php');
-  api.search = new URLSearchParams({
-    action: 'query',
-    generator: 'search',
-    gsrsearch: query,
-    gsrnamespace: '6',
-    gsrlimit: '10',
-    prop: 'imageinfo',
-    iiprop: 'url|mime|size|extmetadata',
-    iiurlwidth: '1600',
-    format: 'json',
-    origin: '*'
-  }).toString();
-  const res = await fetch(api, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20000) });
-  if (!res.ok) throw new Error(`Commons HTTP ${res.status}`);
-  const data = await res.json();
-  const pages = Object.values(data.query?.pages || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
-  for (const page of pages) {
-    const info = page.imageinfo?.[0];
-    if (!info || !String(info.mime || '').startsWith('image/') || Number(info.width || 0) < 900) continue;
-    const url = info.thumburl || info.url;
-    if (!url) continue;
-    const meta = info.extmetadata || {};
-    return {
-      buffer: await fetchBuffer(url),
-      artist: stripHtml(meta.Artist?.value || ''),
-      license: stripHtml(meta.LicenseShortName?.value || ''),
-      source: info.descriptionurl || page.title || url,
-      query
-    };
-  }
-  return null;
-}
-
-async function resolvePoiPhoto(poi, kind) {
-  const key = poi.itemKey || poi.key || `${cityId}-${kind}`;
-  const configured = poiAssets[key];
-  if (configured?.file) {
-    const file = path.resolve(root, configured.file);
-    if (!fs.existsSync(file)) throw new Error(`Configured image missing: ${configured.file}`);
-    return {
-      ...configured,
-      buffer: await fsp.readFile(file),
-      query: 'curated'
-    };
+  if (/^https?:\/\//i.test(image)) {
+    const hash = crypto.createHash('sha1').update(image).digest('hex').slice(0, 10);
+    const cacheFile = path.join(cacheDir, `${cityId}-${kind}-${hash}.jpg`);
+    if (fs.existsSync(cacheFile)) return { buffer: await fsp.readFile(cacheFile), resolved: image, cached: true };
+    const res = await fetch(image, {
+      headers: { 'User-Agent': UA, Accept: 'image/avif,image/webp,image/jpeg,image/png,*/*' },
+      signal: AbortSignal.timeout(30000)
+    });
+    if (!res.ok) throw new Error(`Image HTTP ${res.status}: ${image}`);
+    const buffer = Buffer.from(await res.arrayBuffer());
+    if (buffer.length < 50_000) throw new Error(`Image suspiciously small: ${image}`);
+    await fsp.writeFile(cacheFile, buffer);
+    return { buffer, resolved: image, cached: false };
   }
 
-  const manual = path.join(outDir, 'poi', `${safeKey(key)}.jpg`);
-  if (fs.existsSync(manual)) {
-    return { buffer: await fsp.readFile(manual), artist: 'China Quest', license: '', source: manual, query: 'local' };
-  }
-
-  const cached = path.join(cacheDir, `${safeKey(key)}-${kind}.jpg`);
-  const cachedMeta = path.join(cacheDir, `${safeKey(key)}-${kind}.json`);
-  if (fs.existsSync(cached)) {
-    const meta = fs.existsSync(cachedMeta) ? JSON.parse(await fsp.readFile(cachedMeta, 'utf8')) : {};
-    return { ...meta, buffer: await fsp.readFile(cached), source: meta.source || cached };
-  }
-
-  console.log(`  no curated asset for ${key}; searching Commons for "${poi.name}"`);
-  const found = await commonsSearchPhoto(poi);
-  if (!found) {
-    throw new Error(
-      `No image found for "${poi.name}" (${key}). Add a curated file to scripts/pinterest-poi-assets.json — do not substitute a city cover.`
-    );
-  }
-  await fsp.writeFile(cached, found.buffer);
-  await fsp.writeFile(
-    cachedMeta,
-    JSON.stringify({ artist: found.artist, license: found.license, source: found.source, query: found.query }, null, 2)
-  );
-  return found;
+  const local = path.isAbsolute(image) ? image : path.resolve(root, image);
+  if (!fs.existsSync(local)) throw new Error(`Local image not found: ${image}`);
+  return { buffer: await fsp.readFile(local), resolved: local, cached: true };
 }
 
 function templateSvg({ category, title, credit }) {
@@ -233,19 +159,18 @@ function templateSvg({ category, title, credit }) {
   </svg>`;
 }
 
-async function makePin(kind, poi, photo) {
+async function makePin(kind, entry, loaded) {
   const board = boards[kind];
   const out = path.join(outDir, `${cityId}-${board.fileSuffix}.jpg`);
-  // 只压暗、保留食物/戏服真实颜色；暗蓝交给渐变层，不做整张图单色化
-  const base = await sharp(photo.buffer)
+  const base = await sharp(loaded.buffer)
     .resize(1000, 1500, { fit: 'cover', position: 'centre' })
     .modulate({ brightness: 0.86, saturation: 1.03 })
     .sharpen({ sigma: 0.7 })
     .toBuffer();
   const svg = Buffer.from(templateSvg({
-    category: poi.name,
+    category: entry.title,
     title: HEADLINES[kind](city),
-    credit: `Photo: ${photo.artist || 'Wikimedia Commons'}${photo.license ? ` / ${photo.license}` : ''}`
+    credit: `Photo: ${entry.credit || 'China Quest'}`
   }));
   await sharp(base)
     .composite([{ input: svg }])
@@ -255,10 +180,10 @@ async function makePin(kind, poi, photo) {
     kind,
     board: board.board,
     img: out,
-    poi: poi.name,
-    title: HEADLINES[kind](city),
-    credit: `${photo.artist || 'China Quest'}${photo.license ? ` / ${photo.license}` : ''}`,
-    source: photo.source || ''
+    poi: entry.title,
+    credit: entry.credit || 'China Quest',
+    source: entry.source || loaded.resolved,
+    image: entry.image
   };
 }
 
@@ -314,7 +239,7 @@ async function writeCredits(results) {
   const file = path.join(outDir, 'CREDITS.md');
   let text = fs.existsSync(file) ? await fsp.readFile(file, 'utf8') : '# Pinterest image credits\n';
   const lines = results
-    .map((r) => `- ${r.kind}: ${r.poi} — ${r.credit} — ${r.source || 'China Quest asset'}`)
+    .map((r) => `- ${r.kind}: ${r.poi} — ${r.credit} — ${r.source}`)
     .join('\n');
   const block = `## ${city} (${cityId})\n${lines}\n`;
   const re = new RegExp(`## ${city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\(${cityId}\\)[\\s\\S]*?(?=\\n## |$)`);
@@ -323,26 +248,37 @@ async function writeCredits(results) {
 }
 
 async function main() {
-  console.log(`\nBuilding ${city} (${cityId}) — first POI per board:`);
-  for (const k of ['nature', 'food', 'culture']) console.log(`  ${k}: ${POIS[k].name}`);
+  const config = manual[cityId] || manual[cityArg] || null;
+  if (!config) {
+    console.log(`Skipped ${city} (${cityId}): add this city to scripts/pinterest-manual-assets.json first.`);
+    return;
+  }
 
-  const photos = {
-    nature: await resolvePoiPhoto(POIS.nature, 'nature'),
-    food: await resolvePoiPhoto(POIS.food, 'food'),
-    culture: await resolvePoiPhoto(POIS.culture, 'culture')
-  };
-  const results = [
-    await makePin('nature', POIS.nature, photos.nature),
-    await makePin('food', POIS.food, photos.food),
-    await makePin('culture', POIS.culture, photos.culture)
-  ];
+  const results = [];
+  for (const kind of BOARD_KEYS) {
+    const entry = config[kind];
+    if (!entry || !entry.title || !entry.image) {
+      console.log(`  skip ${kind}: no manual title/image configured.`);
+      continue;
+    }
+    console.log(`  ${kind}: ${entry.title}`);
+    const loaded = await loadManualImage(entry, kind);
+    results.push(await makePin(kind, entry, loaded));
+  }
+
+  if (!results.length) {
+    console.log(`Skipped ${city} (${cityId}): config has no complete nature/food/culture entries.`);
+    return;
+  }
+
   await writeCaptions(results);
   await writeCredits(results);
 
-  console.log('\nGenerated 1000×1500 Pinterest pins:');
+  console.log(`\nGenerated ${results.length} × 1000×1500 Pinterest pin(s) for ${city}:`);
   for (const r of results) console.log(`- ${path.relative(root, r.img)}  [${r.board}]`);
-  console.log(`- public/pinterest/captions.md`);
-  console.log('\nNext city: node scripts/gen-pinterest-city.mjs xian');
+  console.log('- public/pinterest/captions.md');
+  console.log('\nNext city: add its 3 curated images to scripts/pinterest-manual-assets.json, then run:');
+  console.log('npm run pinterest:city -- <cityId>');
 }
 
 main().catch((err) => {

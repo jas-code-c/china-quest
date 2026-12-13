@@ -1,0 +1,23 @@
+{
+  "chengdu": {
+    "nature": {
+      "title": "Giant Panda Base",
+      "image": "https://images.pexels.com/photos/33953352/pexels-photo-33953352.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "credit": "Snow Chang / Pexels",
+      "source": "https://www.pexels.com/photo/adorable-giant-panda-enjoying-bamboo-snack-33953352/"
+    },
+    "food": {
+      "title": "Chengdu Hotpot",
+      "image": "https://images.pexels.com/photos/29479440/pexels-photo-29479440.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "credit": "Lily Lili / Pexels",
+      "source": "https://www.pexels.com/photo/steaming-hot-pot-with-fresh-ingredients-on-table-29479440/"
+    },
+    "culture": {
+      "title": "Sichuan Opera",
+      "image": "https://images.pexels.com/photos/36545222/pexels-photo-36545222.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "credit": "David Lund / Pexels",
+      "source": "https://www.pexels.com/photo/colorful-traditional-chinese-opera-performer-36545222/"
+    }
+  },
+  "xian": {}
+}
