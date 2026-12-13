@@ -3103,5 +3103,7 @@
   "multi_city_empty": "Chưa chọn thành phố nào.",
   "multi_city_building": "Đang tạo lộ trình…",
   "multi_city_days_hint": "2–6 thành phố · đã gồm ngày di chuyển",
-  "multi_city_error": "Chọn 2–6 thành phố và số ngày hợp lệ."
+  "multi_city_error": "Chọn 2–6 thành phố và số ngày hợp lệ.",
+  "faq_medical_q": "Tôi nên làm gì nếu bị ốm hoặc cần cấp cứu tại Trung Quốc?",
+  "faq_medical_a": "L|Nếu bị ốm ở Trung Quốc, hãy đến khoa cấp cứu (急诊) của bệnh viện lớn hoặc phòng khám quốc tế. Đây là hướng dẫn thực tế:\nI|🏥|Cấp cứu bệnh viện lớn|Đến **khoa cấp cứu** của bệnh viện công lớn. Mang **hộ chiếu** để đăng ký (挂号). Tiếng Anh hạn chế nhưng xử lý nhanh và chi phí tương đối thấp.\nI|🌐|Phòng khám quốc tế|Các bệnh viện hàng đầu có **khoa quốc tế** với nhân viên nói tiếng Anh. Giá cao hơn nhưng thủ tục thuận tiện hơn nhiều.\nI|💳|Thanh toán|Cấp cứu thường **điều trị trước**, nhưng chăm sóc không khẩn cấp phải **thanh toán trước**. Liên kết **Alipay hoặc WeChat Pay với thẻ nước ngoài** trước khi cần. Tiền mặt và thẻ quốc tế không phải lúc nào cũng được chấp nhận.\nI|📱|Dịch thuật|Dùng **dịch bằng camera của WeChat** để đọc đơn thuốc hoặc nói chuyện với nhân viên không biết tiếng Anh. Lưu ngoại tuyến các câu như “Tôi cần bác sĩ” và “Tôi bị dị ứng với…”.\nI|🛡️|Bảo hiểm|Mua **bảo hiểm du lịch toàn diện** trước chuyến đi. Để sẵn số hợp đồng và đường dây khẩn cấp; thanh toán trực tiếp hiếm khi có, nên giữ hóa đơn.\nN|Số khẩn cấp: cứu thương **120**, cảnh sát **110**, cứu hỏa **119**. Với trường hợp không khẩn cấp, hỏi lễ tân khách sạn về phòng khám quốc tế gần nhất."
 }

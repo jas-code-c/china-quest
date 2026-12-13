@@ -43,7 +43,10 @@ export async function generateMetadata({ params }: { params: { locale: string } 
       'cheap outdoor gear China',
       'shopping in Guangzhou for foreigners',
       'China high-speed train luggage size',
-      '28 inch suitcase on China train'
+      '28 inch suitcase on China train',
+      'emergency medical care in China for tourists',
+      'international clinic China English speaking',
+      'hospital ER China passport registration'
     ],
     alternates: {
       canonical: `/${locale}/faq`,
@@ -114,6 +117,14 @@ export default async function FaqPage({ params }: { params: { locale: string } }
     q: t('faq_luggage_q'),
     a: t('faq_luggage_a'),
     links: [{ label: t('faq_luggage_link_trip'), program: 'train', query: '' }]
+  });
+
+  // 就医 / 急诊：外国游客高频安全问题。结构化答案由 FaqAccordion 渲染成 5 条干货，
+  // JSON-LD 用 faqRichToPlain() 转成连贯纯文本，页面与结构化数据共用同一份翻译。
+  items.push({
+    id: 'faq-medical',
+    q: t('faq_medical_q'),
+    a: t('faq_medical_a')
   });
 
   // JSON-LD：Schema.org FAQPage —— 让生成式引擎直接拿到「问-答」对

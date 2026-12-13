@@ -3103,5 +3103,7 @@
   "multi_city_empty": "No cities selected yet.",
   "multi_city_building": "Building route…",
   "multi_city_days_hint": "2–6 cities · travel days included",
-  "multi_city_error": "Pick 2–6 cities and a valid number of days."
+  "multi_city_error": "Pick 2–6 cities and a valid number of days.",
+  "faq_medical_q": "What should I do if I get sick or need emergency care in China?",
+  "faq_medical_a": "L|If you get sick in China, go to a major hospital's emergency department (急诊) or an international clinic. Here is the practical playbook:\nI|🏥|Major hospital ER (急诊)|Go to a major public hospital's **emergency department**. Bring your **passport** for registration (挂号). English is limited at most public hospitals, but care is fast and relatively affordable.\nI|🌐|International clinics|Top hospitals have **international departments** with English-speaking staff. Prices are higher, but the process is much smoother and easier to navigate.\nI|💳|Payment|ERs usually **treat you first**, but non-critical care must be **paid upfront**. Link **Alipay or WeChat Pay to a foreign card** before you need it; cash and international cards are not always accepted.\nI|📱|Translation|Use the **WeChat camera translation** to read prescriptions or communicate with non-English-speaking staff. Save key phrases such as “I need a doctor” and “I am allergic to...” offline.\nI|🛡️|Insurance|Buy **comprehensive travel insurance** before your trip. Keep your policy number and emergency hotline accessible; direct billing is rare, so keep receipts for reimbursement.\nN|Emergency numbers: **120** for ambulance, **110** for police, **119** for fire. For non-urgent care, ask your hotel concierge for the nearest international clinic."
 }

@@ -3103,5 +3103,7 @@
   "multi_city_empty": "Belum ada kota dipilih.",
   "multi_city_building": "Membuat rute…",
   "multi_city_days_hint": "2–6 kota · termasuk hari perjalanan",
-  "multi_city_error": "Pilih 2–6 kota dan jumlah hari yang valid."
+  "multi_city_error": "Pilih 2–6 kota dan jumlah hari yang valid.",
+  "faq_medical_q": "Apa yang harus saya lakukan jika sakit atau butuh perawatan darurat di Tiongkok?",
+  "faq_medical_a": "L|Jika Anda sakit di Tiongkok, pergi ke IGD (急诊) rumah sakit besar atau klinik internasional. Ini panduan praktisnya:\nI|🏥|IGD rumah sakit besar|Pergi ke **unit gawat darurat** rumah sakit umum besar. Bawa **paspor** untuk pendaftaran (挂号). Bahasa Inggris terbatas, tetapi penanganan cepat dan biayanya relatif terjangkau.\nI|🌐|Klinik internasional|Rumah sakit terkemuka punya **departemen internasional** dengan staf berbahasa Inggris. Harga lebih tinggi, tetapi prosesnya jauh lebih mudah.\nI|💳|Pembayaran|IGD biasanya **menangani lebih dulu**, tetapi perawatan non-kritis harus **dibayar di muka**. Hubungkan **Alipay atau WeChat Pay ke kartu asing** sebelum dibutuhkan. Uang tunai dan kartu internasional tidak selalu diterima.\nI|📱|Terjemahan|Gunakan **terjemahan kamera WeChat** untuk membaca resep atau berkomunikasi dengan staf yang tidak berbahasa Inggris. Simpan frasa seperti “Saya perlu dokter” dan “Saya alergi terhadap…” secara offline.\nI|🛡️|Asuransi|Beli **asuransi perjalanan menyeluruh** sebelum berangkat. Simpan nomor polis dan hotline darurat; pembayaran langsung jarang tersedia, jadi simpan kwitansi.\nN|Nomor darurat: ambulans **120**, polisi **110**, pemadam kebakaran **119**. Untuk perawatan tidak mendesak, tanyakan klinik internasional terdekat ke resepsionis hotel."
 }

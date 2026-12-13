@@ -143,7 +143,15 @@ export default function FaqAccordion({ items, defaultOpen = 0 }: { items: FaqIte
                           </ul>
                           {rich.note ? (
                             <p className="border-t border-[#EAE3D4] pt-2.5 text-[12.5px] italic leading-relaxed text-[#6B7A88]">
-                              {rich.note}
+                              {splitBold(rich.note).map((part, pi) =>
+                                part.bold ? (
+                                  <strong key={pi} className="font-semibold not-italic text-[#4F6472]">
+                                    {part.text}
+                                  </strong>
+                                ) : (
+                                  <span key={pi}>{part.text}</span>
+                                )
+                              )}
                             </p>
                           ) : null}
                         </div>

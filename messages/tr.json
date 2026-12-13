@@ -3103,5 +3103,7 @@
   "multi_city_empty": "Henüz şehir seçilmedi.",
   "multi_city_building": "Rota oluşturuluyor…",
   "multi_city_days_hint": "2–6 şehir · ulaşım günleri dahil",
-  "multi_city_error": "2–6 şehir ve geçerli bir gün sayısı seçin."
+  "multi_city_error": "2–6 şehir ve geçerli bir gün sayısı seçin.",
+  "faq_medical_q": "Çin’de hastalanırsam veya acil bakıma ihtiyacım olursa ne yapmalıyım?",
+  "faq_medical_a": "L|Çin’de hastalanırsanız büyük bir hastanenin acil servisine (急诊) veya uluslararası bir kliniğe gidin. Pratik rehber:\nI|🏥|Büyük hastanenin acil servisi|Büyük bir devlet hastanesinin **acil servisine** gidin. Kayıt (挂号) için **pasaportunuzu** getirin. İngilizce sınırlı olabilir, ancak tedavi hızlı ve nispeten uygun maliyetlidir.\nI|🌐|Uluslararası klinikler|Büyük hastanelerde İngilizce konuşan personelin olduğu **uluslararası bölümler** vardır. Fiyatlar daha yüksektir ama süreç çok daha kolaydır.\nI|💳|Ödeme|Acil servis genellikle **önce tedavi eder**, ancak kritik olmayan bakım için **ön ödeme** gerekir. İhtiyaç duymadan önce **Alipay veya WeChat Pay’i yabancı bir karta** bağlayın. Nakit ve uluslararası kartlar her zaman kabul edilmez.\nI|📱|Çeviri|Reçeteleri okumak veya İngilizce bilmeyen personelle iletişim kurmak için **WeChat kamera çevirisini** kullanın. “Doktora ihtiyacım var” ve “… alerjim var” gibi ifadeleri çevrimdışı kaydedin.\nI|🛡️|Sigorta|Yola çıkmadan önce **kapsamlı seyahat sigortası** yaptırın. Poliçe numaranızı ve acil hattı yanınızda bulundurun; doğrudan ödeme nadirdir, bu yüzden fişleri saklayın.\nN|Acil numaralar: ambulans **120**, polis **110**, itfaiye **119**. Acil olmayan durumlarda otel resepsiyonuna en yakın uluslararası kliniği sorun."
 }
