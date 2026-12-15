@@ -8,15 +8,15 @@
     },
     "food": {
       "title": "Chengdu Hotpot",
-      "image": "https://images.pexels.com/photos/29479440/pexels-photo-29479440.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "credit": "Lily Lili / Pexels",
-      "source": "https://www.pexels.com/photo/steaming-hot-pot-with-fresh-ingredients-on-table-29479440/"
+      "image": "public/images/pinterest/chengdu-hotpot-C.jpg",
+      "credit": "Сюй Фаньцзе / CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%88%90%E9%83%BD%E7%81%AB%E9%94%85.jpg"
     },
     "culture": {
       "title": "Sichuan Opera",
-      "image": "https://images.pexels.com/photos/36545222/pexels-photo-36545222.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "credit": "David Lund / Pexels",
-      "source": "https://www.pexels.com/photo/colorful-traditional-chinese-opera-performer-36545222/"
+      "image": "public/images/pinterest/chengdu-opera-B.jpg",
+      "credit": "xiquinhosilva / CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:35836-Chengdu_(49060123286).jpg"
     }
   },
   "xian": {},

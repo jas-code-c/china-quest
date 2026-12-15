@@ -28,8 +28,9 @@ function cityGalleryOf(cityId: string): CityGalleryItem[] {
   for (let i = 0; i < suffixes.length; i++) {
     const file = path.join(dir, `${cityId}-${suffixes[i]}-clean.jpg`);
     if (!fs.existsSync(file)) return [];
+    const version = Math.round(fs.statSync(file).mtimeMs);
     items.push({
-      src: `/images/cities/${cityId}-${suffixes[i]}-clean.jpg`,
+      src: `/images/cities/${cityId}-${suffixes[i]}-clean.jpg?v=${version}`,
       labelKey: CITY_GALLERY_THEMES[i].labelKey
     });
   }
