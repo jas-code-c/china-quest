@@ -21,11 +21,23 @@
   },
   "xian": {},
   "bj": {
+    "nature": {
+      "title": "Forbidden City",
+      "image": "public/images/pinterest/bj-forbidden-city-A.jpg",
+      "credit": "netograph .capture / Pexels",
+      "source": "https://www.pexels.com/photo/majestic-view-of-the-forbidden-city-in-beijing-40720185/"
+    },
     "food": {
       "title": "Peking Duck",
-      "image": "https://images.pexels.com/photos/40591744/pexels-photo-40591744.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "credit": "Alena Evseenko / Pexels",
-      "source": "https://www.pexels.com/photo/crispy-duck-with-glaze-on-white-plate-40591744/"
+      "image": "public/images/pinterest/bj-peking-duck-B.jpg",
+      "credit": "linghuxiaopao / PxHere (CC0)",
+      "source": "https://www.pxhere.com/en/photo/1657870"
+    },
+    "culture": {
+      "title": "Peking Opera",
+      "image": "public/images/pinterest/bj-peking-opera-A.png",
+      "credit": "Vincent Tan / Pexels",
+      "source": "https://www.pexels.com/photo/vibrant-peking-opera-performer-in-traditional-costume-33163350/"
     }
   }
 }

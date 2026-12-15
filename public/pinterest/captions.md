@@ -32,6 +32,14 @@
 <!-- city:bj:start -->
 ## Beijing — 2026-12-15
 
+### Nature — China Nature & Landscapes
+- **Image**: `public/pinterest/bj-nature.jpg`
+- **POI**: Forbidden City
+- **Title**: Beijing: Where China Gets Wild
+- **Description**: Forbidden City is the kind of place that makes the map worth opening. Follow this 5-day Beijing route for the view, the walk and the story behind it.
+- **Link**: https://www.joinchinaquest.com/en/route/bj
+- **Hashtags**: #Beijing #ChinaNature #ChinaTravel #Landscapes
+
 ### Food — China Street Food & Cuisine
 - **Image**: `public/pinterest/bj-food.jpg`
 - **POI**: Peking Duck
@@ -39,5 +47,13 @@
 - **Description**: Peking Duck is why Beijing deserves more than a quick stop. Find the right local plate, then build the rest of your route around it.
 - **Link**: https://www.joinchinaquest.com/en/route/bj
 - **Hashtags**: #Beijing #ChinaFood #ChineseCuisine #FoodTravel
+
+### Culture — China Culture & Heritage
+- **Image**: `public/pinterest/bj-culture.jpg`
+- **POI**: Peking Opera
+- **Title**: Beijing: Unlock Its Heritage
+- **Description**: Peking Opera turns a city break into something you remember. Explore Beijing's heritage, then collect its digital badge on the trip.
+- **Link**: https://www.joinchinaquest.com/en/route/bj
+- **Hashtags**: #Beijing #ChinaCulture #HeritageTravel #ChinaTravel
 
 <!-- city:bj:end -->

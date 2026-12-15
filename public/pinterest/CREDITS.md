@@ -6,4 +6,6 @@
 - culture: Sichuan Opera — David Lund / Pexels — https://www.pexels.com/photo/colorful-traditional-chinese-opera-performer-36545222/
 
 ## Beijing (bj)
-- food: Peking Duck — Alena Evseenko / Pexels — https://www.pexels.com/photo/crispy-duck-with-glaze-on-white-plate-40591744/
+- nature: Forbidden City — netograph .capture / Pexels — https://www.pexels.com/photo/majestic-view-of-the-forbidden-city-in-beijing-40720185/
+- food: Peking Duck — linghuxiaopao / PxHere (CC0) — https://www.pxhere.com/en/photo/1657870
+- culture: Peking Opera — Vincent Tan / Pexels — https://www.pexels.com/photo/vibrant-peking-opera-performer-in-traditional-costume-33163350/
