@@ -111,12 +111,12 @@ async function loadManualImage(entry, kind) {
   return { buffer: await fsp.readFile(local), resolved: local, cached: true };
 }
 
-function templateSvg({ category, title, credit }) {
+function templateSvg({ category, title, credit, panel = 'top' }) {
   const lines = wrap(title, 16);
   const fontSize = lines.length >= 3 ? 78 : 84;
-  const titlePanelTop = lines.length >= 3 ? 225 : 245;
   const titlePanelHeight = lines.length >= 3 ? 342 : 272;
-  const titleFirstY = lines.length >= 3 ? 316 : 344;
+  const titlePanelTop = panel === 'lower' ? (lines.length >= 3 ? 670 : 690) : (lines.length >= 3 ? 225 : 245);
+  const titleFirstY = titlePanelTop + (lines.length >= 3 ? 91 : 99);
   const lineHeight = Math.round(fontSize * 0.94);
   const tspans = lines
     .map((line, i) => `<tspan x="500" dy="${i === 0 ? 0 : lineHeight}">${escapeXml(line)}</tspan>`)
@@ -177,7 +177,8 @@ async function makePin(kind, entry, loaded) {
   const svg = Buffer.from(templateSvg({
     category: entry.title,
     title: HEADLINES[kind](city),
-    credit: `Photo: ${entry.credit || 'China Quest'}`
+    credit: `Photo: ${entry.credit || 'China Quest'}`,
+    panel: entry.panel || 'top'
   }));
   await sharp(base)
     .composite([{ input: svg }])

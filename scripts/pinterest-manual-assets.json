@@ -19,5 +19,26 @@
       "source": "https://www.pexels.com/photo/colorful-traditional-chinese-opera-performer-36545222/"
     }
   },
-  "xian": {}
+  "xian": {},
+  "bj": {
+    "nature": {
+      "title": "Forbidden City",
+      "image": "https://images.pexels.com/photos/39116597/pexels-photo-39116597.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "credit": "Guillaume Kremer / Pexels",
+      "source": "https://www.pexels.com/photo/forbidden-city-ancient-architecture-in-beijing-39116597/"
+    },
+    "food": {
+      "title": "Peking Duck",
+      "image": "https://images.pexels.com/photos/40591744/pexels-photo-40591744.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "credit": "Alena Evseenko / Pexels",
+      "source": "https://www.pexels.com/photo/crispy-duck-with-glaze-on-white-plate-40591744/"
+    },
+    "culture": {
+      "title": "Peking Opera",
+      "image": "https://images.pexels.com/photos/28803280/pexels-photo-28803280.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "credit": "Nuhyil Ahammed / Pexels",
+      "source": "https://www.pexels.com/photo/traditional-chinese-opera-performer-with-mask-and-fan-28803280/",
+      "panel": "lower"
+    }
+  }
 }
