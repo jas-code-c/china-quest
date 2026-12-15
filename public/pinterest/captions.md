@@ -1,7 +1,7 @@
 # Pinterest captions
 
 <!-- city:chengdu:start -->
-## Chengdu — 2026-12-13
+## Chengdu — 2026-12-15
 
 ### Nature — China Nature & Landscapes
 - **Image**: `public/pinterest/chengdu-nature.jpg`

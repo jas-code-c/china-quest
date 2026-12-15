@@ -18,6 +18,7 @@ import type { RouteSeed } from '@/lib/my-trips';
 import WeatherCard from './WeatherCard';
 import TravelTips from './TravelTips';
 import CoffeeSpots from './CoffeeSpots';
+import CityVisualGallery, { type CityGalleryItem } from './CityVisualGallery';
 import EstimatedBudget from './EstimatedBudget';
 import { budgetFromRoute } from '@/lib/budget';
 import { useCheckins } from '@/lib/checkins';
@@ -104,7 +105,8 @@ export default function RouteDetailClient({
   tripSeed,
   enNames,
   enCity,
-  nearby
+  nearby,
+  gallery
 }: {
   route: Route;
   coord: [number, number] | null;
@@ -117,6 +119,8 @@ export default function RouteDetailClient({
   enCity?: string;
   /** 同语种最近城市 route id，用于城市间交叉内链 */
   nearby?: string[];
+  /** 城市静态三联画（仅当三张 clean 竖图齐全时由服务端下发） */
+  gallery?: CityGalleryItem[];
 }) {
   const t = useTranslations();
   const [difficultyOpen, setDifficultyOpen] = useState(false);
@@ -287,6 +291,9 @@ export default function RouteDetailClient({
           <AddRouteToTrip seed={tripSeed} />
         </div>
       </header>
+
+      {/* 城市静态三联画：标题/天气下方、行程列表上方；三张不全时组件自动隐藏 */}
+      <CityVisualGallery images={gallery} city={route.city} />
 
       <TravelTips cityId={route.cityId} region={route.region} province={route.province} />
 

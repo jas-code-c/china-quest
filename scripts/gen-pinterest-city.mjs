@@ -51,8 +51,10 @@ if (!route) {
 const cityId = route.id;
 const city = route.city || route.name;
 const outDir = path.join(root, 'public', 'pinterest');
+const cleanDir = path.join(root, 'public', 'images', 'cities');
 const cacheDir = path.join(outDir, '_cache');
 await fsp.mkdir(outDir, { recursive: true });
+await fsp.mkdir(cleanDir, { recursive: true });
 await fsp.mkdir(cacheDir, { recursive: true });
 
 const HEADLINES = {
@@ -168,12 +170,14 @@ function templateSvg({ category, title, credit, panel = 'top' }) {
 async function makePin(kind, entry, loaded) {
   const board = boards[kind];
   const out = path.join(outDir, `${cityId}-${board.fileSuffix}.jpg`);
-  // 不压暗：保留原图亮度与颜色，只轻微提饱和，白色文字板独立保证可读性
+  const cleanOut = path.join(cleanDir, `${cityId}-${board.fileSuffix}-clean.jpg`);
+  // 不压暗：保留原图亮度与颜色，只轻微提饱和；同一份底图同时输出无字竖图与带字海报
   const base = await sharp(loaded.buffer)
     .resize(1000, 1500, { fit: 'cover', position: 'centre' })
     .modulate({ brightness: 1.01, saturation: 1.06 })
     .sharpen({ sigma: 0.55 })
     .toBuffer();
+  await sharp(base).jpeg({ quality: 93, mozjpeg: true }).toFile(cleanOut);
   const svg = Buffer.from(templateSvg({
     category: entry.title,
     title: HEADLINES[kind](city),
@@ -188,6 +192,7 @@ async function makePin(kind, entry, loaded) {
     kind,
     board: board.board,
     img: out,
+    cleanImg: cleanOut,
     poi: entry.title,
     credit: entry.credit || 'China Quest',
     source: entry.source || loaded.resolved,
@@ -282,8 +287,11 @@ async function main() {
   await writeCaptions(results);
   await writeCredits(results);
 
-  console.log(`\nGenerated ${results.length} × 1000×1500 Pinterest pin(s) for ${city}:`);
-  for (const r of results) console.log(`- ${path.relative(root, r.img)}  [${r.board}]`);
+  console.log(`\nGenerated ${results.length} × 1000×1500 poster + clean pair(s) for ${city}:`);
+  for (const r of results) {
+    console.log(`- ${path.relative(root, r.img)}  [${r.board}]`);
+    console.log(`- ${path.relative(root, r.cleanImg)}  [clean]`);
+  }
   console.log('- public/pinterest/captions.md');
   console.log('\nNext city: add its 3 curated images to scripts/pinterest-manual-assets.json, then run:');
   console.log('npm run pinterest:city -- <cityId>');

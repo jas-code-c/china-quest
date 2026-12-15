@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getMessages } from 'next-intl/server';
@@ -9,9 +11,31 @@ import { OG_IMAGE, OG_LOCALE, SITE_NAME, SITE_URL, metaDescription } from '@/lib
 import { fillStats } from '@/lib/site-stats';
 import RouteDetailClient from '@/components/RouteDetailClient';
 import type { Route, RouteItem } from '@/components/types';
+import type { CityGalleryItem } from '@/components/CityVisualGallery';
 import { toSeed } from '@/lib/route-seed';
 
 /** 最近城市：用经纬度欧氏距离排序即可，只用于内链推荐，不做地理计算展示 */
+/** 静态三联画：三张 clean 竖图齐全才返回，否则返回空数组让画廊整块隐藏 */
+const CITY_GALLERY_THEMES: CityGalleryItem[] = [
+  { src: '', labelKey: 'pref_nature' },
+  { src: '', labelKey: 'pref_food' },
+  { src: '', labelKey: 'pref_culture' }
+];
+function cityGalleryOf(cityId: string): CityGalleryItem[] {
+  const dir = path.join(process.cwd(), 'public', 'images', 'cities');
+  const suffixes = ['nature', 'food', 'culture'] as const;
+  const items: CityGalleryItem[] = [];
+  for (let i = 0; i < suffixes.length; i++) {
+    const file = path.join(dir, `${cityId}-${suffixes[i]}-clean.jpg`);
+    if (!fs.existsSync(file)) return [];
+    items.push({
+      src: `/images/cities/${cityId}-${suffixes[i]}-clean.jpg`,
+      labelKey: CITY_GALLERY_THEMES[i].labelKey
+    });
+  }
+  return items;
+}
+
 function nearestRouteIds(currentId: string, lang: string, coord: [number, number], limit = 5): string[] {
   const all = routes.getAllRoutes(lang as any, []) as Route[];
   return all
@@ -120,6 +144,7 @@ export default async function RoutePage({ params }: { params: { locale: string; 
   // 不再运行时请求和风 GeoAPI —— 坐标本就是静态数据，SSR 每页白跑一次 GeoAPI 纯属浪费。
   const coord = coordOfCity(route.cityId) as [number, number] | null;
   const nearby = coord ? nearestRouteIds(route.id, lang, coord) : [];
+  const gallery = cityGalleryOf(route.cityId || route.id);
 
   // Klook 搜索必须用英文名（法语/日语的 POI 名在 Klook 站内基本搜不到）。
   // 在服务端一次性查好「key → 英文名」随 props 下发，避免把 17 份词库塞进客户端。
@@ -209,6 +234,7 @@ export default async function RoutePage({ params }: { params: { locale: string; 
         enNames={enNames}
         enCity={enRoute?.city || route.city}
         nearby={nearby}
+        gallery={gallery}
       />
     </>
   );
