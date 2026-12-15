@@ -111,7 +111,7 @@ const CITIES = [
   { cityId: 'yibin', adcode: '101270701', lat: 28.77, lng: 104.62 },
   { cityId: 'hulunbuir', adcode: '101081001', lat: 49.21, lng: 119.77 },
   { cityId: 'yichun', adcode: '101050701', lat: 47.73, lng: 128.9 },
-  { cityId: 'qiannan', adcode: '101261101', lat: 26.26, lng: 107.52 },
+  { cityId: 'qiannan', adcode: '101260413', lat: 26.26, lng: 107.52 },
   { cityId: 'qianxinan', adcode: '101260901', lat: 25.09, lng: 104.89 },
   { cityId: 'macau', adcode: '101330101', lat: 22.19, lng: 113.54 },
   { cityId: 'chongzuo', adcode: '101290701', lat: 22.38, lng: 107.36 },
