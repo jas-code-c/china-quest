@@ -18,3 +18,7 @@
 ## China Trip Checklist
 - header photo: Huangshan — China Quest site asset (`public/huangshan-cloudsea.jpg`)
 - design + copy: China Quest original
+
+## Xi'an City Itinerary (xian)
+- layout + editorial day titles: China Quest original
+- thumbnails: `xian-{nature,food,culture}-clean.jpg` (credits above)

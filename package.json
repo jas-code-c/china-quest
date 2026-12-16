@@ -15,7 +15,8 @@
     "validate:data": "node scripts/validate-data.mjs",
     "seed:npc": "node scripts/seed-npc-leaderboard.mjs",
     "pinterest:city": "node scripts/gen-pinterest-city.mjs",
-    "pinterest:checklist": "node scripts/gen-pinterest-checklist.mjs"
+    "pinterest:checklist": "node scripts/gen-pinterest-checklist.mjs",
+    "pinterest:itinerary": "node scripts/gen-pinterest-itinerary.mjs"
   },
   "dependencies": {
     "@cloudbase/js-sdk": "^3.11.0",

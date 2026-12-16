@@ -97,3 +97,14 @@
 - **Hashtags**: #ChinaTravel #ChinaTrip #TravelChecklist #FirstTimeInChina #ChinaTravelTips
 
 <!-- pin:china-trip-checklist:end -->
+
+<!-- pin:itinerary:xian:start -->
+## Xi'an City Itinerary
+
+- **Image**: `public/pinterest/xian-itinerary.jpg`
+- **Title**: Xi'an in 5 Days: The Classic First-Timer Itinerary
+- **Description**: Five days in Xi'an, planned day by day: walk the City Wall, meet the Terracotta Army, eat mutton soup with bread, cold skin noodles and rou jia mo, then finish with shadow puppetry and calligraphy at the Stele Forest. Save the route, then open the interactive map and add stops to your own trip.
+- **Link**: https://www.joinchinaquest.com/en/route/xian
+- **Hashtags**: #Xian #ChinaTravel #XianItinerary #ChinaItinerary #TerracottaArmy
+
+<!-- pin:itinerary:xian:end -->
