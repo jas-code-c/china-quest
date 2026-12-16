@@ -19,7 +19,28 @@
       "source": "https://commons.wikimedia.org/wiki/File:35836-Chengdu_(49060123286).jpg"
     }
   },
-  "xian": {},
+  "xian": {
+    "nature": {
+      "title": "Terracotta Army",
+      "image": "public/images/pinterest/xian-terracotta-A.jpg",
+      "credit": "Paul Bill / Pexels",
+      "source": "https://www.pexels.com/photo/terracotta-warrior-statue-in-chinese-museum-37670351/",
+      "panel": "lower"
+    },
+    "food": {
+      "title": "Yangrou Paomo",
+      "image": "public/images/pinterest/xian-paomo-A.jpg",
+      "credit": "Sandykkzk / CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E7%BE%8A%E8%82%89%E6%B3%A1%E9%A6%8D%EF%BC%88xi%E2%80%99an%EF%BC%89.jpg"
+    },
+    "culture": {
+      "title": "Shadow Puppetry",
+      "image": "public/images/pinterest/xian-shadow-C.jpg",
+      "credit": "Hiart / CC0 · Lin Liu-Hsin Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:%27Young_Lady%27,_19th_century,_shadow_puppet_from_Sichuan_Province,_Lin_Liu-Hsin_Museum.JPG",
+      "panel": "lower"
+    }
+  },
   "bj": {
     "nature": {
       "title": "Forbidden City",

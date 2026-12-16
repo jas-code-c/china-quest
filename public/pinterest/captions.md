@@ -57,3 +57,32 @@
 - **Hashtags**: #Beijing #ChinaCulture #HeritageTravel #ChinaTravel
 
 <!-- city:bj:end -->
+
+<!-- city:xian:start -->
+## Xi'an — 2026-12-16
+
+### Nature — China Nature & Landscapes
+- **Image**: `public/pinterest/xian-nature.jpg`
+- **POI**: Terracotta Army
+- **Title**: Xi'an: Where China Gets Wild
+- **Description**: Terracotta Army is the kind of place that makes the map worth opening. Follow this 5-day Xi'an route for the view, the walk and the story behind it.
+- **Link**: https://www.joinchinaquest.com/en/route/xian
+- **Hashtags**: #Xian #ChinaNature #ChinaTravel #Landscapes
+
+### Food — China Street Food & Cuisine
+- **Image**: `public/pinterest/xian-food.jpg`
+- **POI**: Yangrou Paomo
+- **Title**: Xi'an: The Ultimate Foodie Destination
+- **Description**: Yangrou Paomo is why Xi'an deserves more than a quick stop. Find the right local plate, then build the rest of your route around it.
+- **Link**: https://www.joinchinaquest.com/en/route/xian
+- **Hashtags**: #Xian #ChinaFood #ChineseCuisine #FoodTravel
+
+### Culture — China Culture & Heritage
+- **Image**: `public/pinterest/xian-culture.jpg`
+- **POI**: Shadow Puppetry
+- **Title**: Xi'an: Unlock Its Heritage
+- **Description**: Shadow Puppetry turns a city break into something you remember. Explore Xi'an's heritage, then collect its digital badge on the trip.
+- **Link**: https://www.joinchinaquest.com/en/route/xian
+- **Hashtags**: #Xian #ChinaCulture #HeritageTravel #ChinaTravel
+
+<!-- city:xian:end -->
