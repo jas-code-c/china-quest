@@ -86,3 +86,14 @@
 - **Hashtags**: #Xian #ChinaCulture #HeritageTravel #ChinaTravel
 
 <!-- city:xian:end -->
+
+<!-- pin:china-trip-checklist:start -->
+## China Trip Checklist
+
+- **Image**: `public/pinterest/china-trip-checklist.jpg`
+- **Title**: China Trip Checklist: 12 Things to Sort Before You Fly
+- **Description**: Save this before your first trip to China: passport and visa check, China Railway 12306, Alipay or WeChat Pay, mobile data, offline maps, a plug adapter, insurance and more — a simple 12-point checklist for a smoother arrival.
+- **Link**: https://www.joinchinaquest.com/en
+- **Hashtags**: #ChinaTravel #ChinaTrip #TravelChecklist #FirstTimeInChina #ChinaTravelTips
+
+<!-- pin:china-trip-checklist:end -->

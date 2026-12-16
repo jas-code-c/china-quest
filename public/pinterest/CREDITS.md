@@ -14,3 +14,7 @@
 - nature: Terracotta Army — Paul Bill / Pexels — https://www.pexels.com/photo/terracotta-warrior-statue-in-chinese-museum-37670351/
 - food: Yangrou Paomo — Sandykkzk / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:%E7%BE%8A%E8%82%89%E6%B3%A1%E9%A6%8D%EF%BC%88xi%E2%80%99an%EF%BC%89.jpg
 - culture: Shadow Puppetry — Hiart / CC0 · Lin Liu-Hsin Museum — https://commons.wikimedia.org/wiki/File:%27Young_Lady%27,_19th_century,_shadow_puppet_from_Sichuan_Province,_Lin_Liu-Hsin_Museum.JPG
+
+## China Trip Checklist
+- header photo: Huangshan — China Quest site asset (`public/huangshan-cloudsea.jpg`)
+- design + copy: China Quest original
