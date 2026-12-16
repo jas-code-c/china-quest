@@ -125,7 +125,7 @@ async function renderPin() {
     <line x1="82" y1="786" x2="918" y2="786" stroke="#E7DDCB" stroke-width="1.5"/>
     ${cards}
     <rect x="40" y="1446" width="920" height="54" rx="0" fill="#2B5B84"/>
-    <text x="500" y="1479" text-anchor="middle" font-family="${FONT_SANS}" font-size="14.5" font-weight="800" letter-spacing="1.8" fill="#FFFFFF">FREE ROUTES &amp; CITY GUIDES → JOINCHINAQUEST.COM</text>
+    <text x="500" y="1479" text-anchor="middle" font-family="${FONT_SANS}" font-size="14.5" font-weight="800" letter-spacing="1.8" fill="#FFFFFF">FIRST-TRIP ANSWERS → JOINCHINAQUEST.COM/FAQ</text>
   </svg>`;
 
   await sharp(Buffer.from(svg)).jpeg({ quality: 94, mozjpeg: true }).toFile(outFile);
@@ -147,8 +147,8 @@ async function writeCaptions() {
 
 - **Image**: \`public/pinterest/china-trip-checklist.jpg\`
 - **Title**: China Trip Checklist: 12 Things to Sort Before You Fly
-- **Description**: Save this before your first trip to China: passport and visa check, China Railway 12306, Alipay or WeChat Pay, mobile data, offline maps, a plug adapter, insurance and more — a simple 12-point checklist for a smoother arrival.
-- **Link**: https://www.joinchinaquest.com/en
+- **Description**: First time in China? Save this 12-point checklist: check passport and visa or visa-free eligibility, book flights and stays, set up China Railway 12306, link Alipay or WeChat Pay, sort mobile data and offline maps, pack a Type A/I adapter — plus the small things that make arrival easier. Get the full China travel FAQ at the link.
+- **Link**: https://www.joinchinaquest.com/en/faq
 - **Hashtags**: #ChinaTravel #ChinaTrip #TravelChecklist #FirstTimeInChina #ChinaTravelTips
 
 <!-- pin:china-trip-checklist:end -->`;

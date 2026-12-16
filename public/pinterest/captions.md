@@ -92,8 +92,8 @@
 
 - **Image**: `public/pinterest/china-trip-checklist.jpg`
 - **Title**: China Trip Checklist: 12 Things to Sort Before You Fly
-- **Description**: Save this before your first trip to China: passport and visa check, China Railway 12306, Alipay or WeChat Pay, mobile data, offline maps, a plug adapter, insurance and more — a simple 12-point checklist for a smoother arrival.
-- **Link**: https://www.joinchinaquest.com/en
+- **Description**: First time in China? Save this 12-point checklist: check passport and visa or visa-free eligibility, book flights and stays, set up China Railway 12306, link Alipay or WeChat Pay, sort mobile data and offline maps, pack a Type A/I adapter — plus the small things that make arrival easier. Get the full China travel FAQ at the link.
+- **Link**: https://www.joinchinaquest.com/en/faq
 - **Hashtags**: #ChinaTravel #ChinaTrip #TravelChecklist #FirstTimeInChina #ChinaTravelTips
 
 <!-- pin:china-trip-checklist:end -->
