@@ -108,3 +108,32 @@
 - **Hashtags**: #Xian #ChinaTravel #XianItinerary #ChinaItinerary #TerracottaArmy
 
 <!-- pin:itinerary:xian:end -->
+
+<!-- city:shanghai:start -->
+## Shanghai — 2026-12-17
+
+### Nature — China Nature & Landscapes
+- **Image**: `public/pinterest/shanghai-nature.jpg`
+- **POI**: The Bund
+- **Title**: Shanghai: Where China Gets Wild
+- **Description**: The Bund is the kind of place that makes the map worth opening. Follow this 5-day Shanghai route for the view, the walk and the story behind it.
+- **Link**: https://www.joinchinaquest.com/en/route/shanghai
+- **Hashtags**: #Shanghai #ChinaNature #ChinaTravel #Landscapes
+
+### Food — China Street Food & Cuisine
+- **Image**: `public/pinterest/shanghai-food.jpg`
+- **POI**: Shengjian Bao
+- **Title**: Shanghai: The Ultimate Foodie Destination
+- **Description**: Shengjian Bao is why Shanghai deserves more than a quick stop. Find the right local plate, then build the rest of your route around it.
+- **Link**: https://www.joinchinaquest.com/en/route/shanghai
+- **Hashtags**: #Shanghai #ChinaFood #ChineseCuisine #FoodTravel
+
+### Culture — China Culture & Heritage
+- **Image**: `public/pinterest/shanghai-culture.jpg`
+- **POI**: Huju Opera
+- **Title**: Shanghai: Unlock Its Heritage
+- **Description**: Huju Opera turns a city break into something you remember. Explore Shanghai's heritage, then collect its digital badge on the trip.
+- **Link**: https://www.joinchinaquest.com/en/route/shanghai
+- **Hashtags**: #Shanghai #ChinaCulture #HeritageTravel #ChinaTravel
+
+<!-- city:shanghai:end -->

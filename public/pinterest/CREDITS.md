@@ -22,3 +22,8 @@
 ## Xi'an City Itinerary (xian)
 - layout + editorial day titles: China Quest original
 - thumbnails: `xian-{nature,food,culture}-clean.jpg` (credits above)
+
+## Shanghai (shanghai)
+- nature: The Bund — FENG HE / Pexels — https://www.pexels.com/photo/shanghai-skyline-with-iconic-skyscrapers-at-daytime-38443943/
+- food: Shengjian Bao — Maksym Kozlenko / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2022-09-03_Sheng_Jian_Bao_-_Shanghai_Pan-Fried_Pork_Buns.jpg
+- culture: Huju Opera — 陈文 / CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Thunderstorm_Shanghai_opera_1.jpg

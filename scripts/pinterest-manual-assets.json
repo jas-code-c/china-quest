@@ -60,5 +60,27 @@
       "credit": "Vincent Tan / Pexels",
       "source": "https://www.pexels.com/photo/vibrant-peking-opera-performer-in-traditional-costume-33163350/"
     }
+  },
+  "shanghai": {
+    "nature": {
+      "title": "The Bund",
+      "image": "public/images/pinterest/shanghai-bund-B.jpg",
+      "credit": "FENG HE / Pexels",
+      "source": "https://www.pexels.com/photo/shanghai-skyline-with-iconic-skyscrapers-at-daytime-38443943/",
+      "panel": "lower"
+    },
+    "food": {
+      "title": "Shengjian Bao",
+      "image": "public/images/pinterest/shanghai-shengjian-B.jpg",
+      "credit": "Maksym Kozlenko / CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2022-09-03_Sheng_Jian_Bao_-_Shanghai_Pan-Fried_Pork_Buns.jpg"
+    },
+    "culture": {
+      "title": "Huju Opera",
+      "image": "public/images/pinterest/shanghai-huju-qipao.jpg",
+      "credit": "陈文 / CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Thunderstorm_Shanghai_opera_1.jpg",
+      "panel": "lower"
+    }
   }
 }
