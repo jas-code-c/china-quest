@@ -6,7 +6,7 @@
  *
  * Reads the real route from data/routes.js and the city's three clean images
  * (public/images/cities/<cityId>-{nature,food,culture}-clean.jpg).
- * Supports 5-day routes with exactly 3 stops per day (current Xi'an shape).
+ * Supports 5-day routes with 1–4 stops per day (4 stops compact, 1 stop = ALL DAY).
  *
  * Output:
  *   public/pinterest/<cityId>-itinerary.jpg  (1000×1500)
@@ -73,10 +73,11 @@ const days = route.daysPlan.map((day, i) => {
     label: String(slot.labelKey || '').replace(/^slot_/, '').toUpperCase(),
     name: item.name
   })));
-  if (stops.length !== 3) {
-    console.error(`Day ${day.day} has ${stops.length} stops; City Itinerary B expects exactly 3 per day.`);
+  if (stops.length < 1 || stops.length > 4) {
+    console.error(`Day ${day.day} has ${stops.length} stops; City Itinerary B supports 1–4 stops per day.`);
     process.exit(1);
   }
+  if (stops.length === 1) stops[0].label = 'ALL DAY';
   return {
     n: String(day.day).padStart(2, '0'),
     theme: (cfg.dayTitles || [])[i] || '',
@@ -134,17 +135,23 @@ async function buildSvg() {
       <text x="101" y="${y + 98}" text-anchor="middle" font-family="${FONT_SERIF}" font-size="35" font-weight="700" fill="#FFFFFF">${d.n}</text>
       <text x="101" y="${y + 116}" text-anchor="middle" font-family="${FONT_SANS}" font-size="8" font-weight="800" letter-spacing="2" fill="#E7C77E">DAY</text>
       ${d.theme ? `<text x="916" y="${y + 30}" text-anchor="end" font-family="${FONT_SERIF}" font-size="16.5" font-style="italic" font-weight="700" fill="#8A6A25">${escapeXml(d.theme)}</text>` : ''}`;
+    const n = d.stops.length;
+    const rowYs = n === 1 ? [y + 100] : n === 2 ? [y + 66, y + 120] : n === 3 ? [y + 48, y + 96, y + 144] : [y + 46, y + 82, y + 118, y + 154];
+    const nameSize = n === 1 ? 22 : n === 4 ? 18.2 : 19.5;
+    const sepGap = n === 4 ? 14 : 15;
     d.stops.forEach((stop, j) => {
-      const ry = y + 48 + j * 48;
+      const ry = rowYs[j];
       cards += `
         <text x="172" y="${ry}" font-family="${FONT_SANS}" font-size="10.5" font-weight="800" letter-spacing="1.6" fill="#B0812F">${escapeXml(stop.label)}</text>
-        <text x="270" y="${ry}" font-family="${FONT_SANS}" font-size="19.5" font-weight="700" fill="#183341">${escapeXml(stop.name)}</text>`;
-      if (j < 2) cards += `<line x1="172" y1="${ry + 15}" x2="916" y2="${ry + 15}" stroke="#EFE6D6" stroke-width="1"/>`;
+        <text x="270" y="${ry}" font-family="${FONT_SANS}" font-size="${nameSize}" font-weight="700" fill="#183341">${escapeXml(stop.name)}</text>`;
+      if (j < n - 1) cards += `<line x1="172" y1="${ry + sepGap}" x2="916" y2="${ry + sepGap}" stroke="#EFE6D6" stroke-width="1"/>`;
     });
     cards += `</g>`;
   });
 
   const urlLine = `GET THE FULL ROUTE & MAP → JOINCHINAQUEST.COM/ROUTE/${cityId.toUpperCase()}`;
+  // Long city names (Shanghai, Guangzhou…) must clear the three thumbnails at x≈604
+  const citySize = city.length >= 10 ? 92 : city.length >= 8 ? 104 : 126;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
     <defs>
       <linearGradient id="bgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F3E9"/><stop offset="1" stop-color="#EFE4D1"/></linearGradient>
@@ -157,7 +164,7 @@ async function buildSvg() {
     ${brandMark(58, 54)}
     ${thumbs}
     <text x="60" y="138" font-family="${FONT_SANS}" font-size="11.5" font-weight="800" letter-spacing="2.6" fill="#B0812F">${days.length} DAYS · ${totalStops} STOPS · ONE CLASSIC ROUTE</text>
-    <text x="54" y="266" font-family="${FONT_SERIF}" font-size="126" font-weight="700" letter-spacing="-3" fill="#183341">${escapeXml(city)}</text>
+    <text x="54" y="266" font-family="${FONT_SERIF}" font-size="${citySize}" font-weight="700" letter-spacing="-3" fill="#183341">${escapeXml(city)}</text>
     <text x="58" y="338" font-family="${FONT_SERIF}" font-size="72" font-style="italic" font-weight="700" letter-spacing="-1.5" fill="#2B5B84">in ${numberWord} days.</text>
     <text x="60" y="372" font-family="${FONT_SANS}" font-size="17.5" font-weight="600" fill="#516878">${escapeXml(subtitle)}</text>
     ${cards}

@@ -137,3 +137,14 @@
 - **Hashtags**: #Shanghai #ChinaCulture #HeritageTravel #ChinaTravel
 
 <!-- city:shanghai:end -->
+
+<!-- pin:itinerary:shanghai:start -->
+## Shanghai City Itinerary
+
+- **Image**: `public/pinterest/shanghai-itinerary.jpg`
+- **Title**: Shanghai in 5 Days: The Classic First-Timer Itinerary
+- **Description**: Five days in Shanghai, planned day by day: walk the Bund, eat xiao long bao and pan-fried pork buns, wander Yu Garden and Tianzifang, try a qipao experience and Huju opera, then ride the Maglev and finish at Shanghai Disneyland. Save the route, then open the interactive map and add stops to your own trip.
+- **Link**: https://www.joinchinaquest.com/en/route/shanghai
+- **Hashtags**: #Shanghai #ChinaTravel #ShanghaiItinerary #ChinaItinerary #TheBund
+
+<!-- pin:itinerary:shanghai:end -->
