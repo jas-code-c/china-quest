@@ -152,7 +152,8 @@ const PRIMARY_AIRPORT: Record<string, string> = {
  */
 export const getKlookUrl = (poiName: string) => {
   const klookTarget = `https://www.klook.com/en-US/search/result/?query=${q(poiName)}`;
-  return KL_TP_BASE + encodeURIComponent(klookTarget);
+  // 没配 Travelpayouts 参数时 KL_TP_BASE 为空：必须回裸目标，不能把整条 URL 再编码一次
+  return affiliateLink(klookTarget, KL_TP_BASE);
 };
 
 // ── Welcome Pickups（接送机）────────────────────────────────────

@@ -455,7 +455,7 @@ export default function RouteDetailClient({
       </section>
 
       {/* 内链集群：把城市页权重导向商业页 / 工具页，避免 110 城成为孤岛 */}
-      <RelatedGuides locale={locale} nearby={nearby} />
+      <RelatedGuides locale={locale} cityId={cityId} nearby={nearby} />
 
       {/* 旅行者留言：与分享页共用同一套组件，targetId 用路线 id */}
       <CommentSection targetId={`route_${route.id}`} className="mt-6" />

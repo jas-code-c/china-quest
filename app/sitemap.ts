@@ -74,6 +74,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
     alternates: { languages: { 'x-default': `${SITE_URL}/en/guide/china-travel-budget-2026` } }
   });
+  // Christmas & New Year 2026 seasonal page: English-only, canonical /en
+  entries.push({
+    url: `${SITE_URL}/en/guide/christmas-in-china-2026`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.85,
+    alternates: { languages: { 'x-default': `${SITE_URL}/en/guide/christmas-in-china-2026` } }
+  });
   add('/leaderboard', 0.6, 'daily');
   // 法务页：优先级低，但必须可被发现（联盟审核 + GDPR/CCPA 合规）
   add('/privacy', 0.3, 'monthly');

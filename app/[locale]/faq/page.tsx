@@ -219,6 +219,19 @@ export default async function FaqPage({ params }: { params: { locale: string } }
         </div>
       </section>
 
+      {locale === 'en' ? (
+        <section aria-label="Seasonal travel guide" className="mt-6 rounded-2xl border border-[#E4D5B2] bg-[#FBF9F5] p-4">
+          <Link href="/en/guide/christmas-in-china-2026" className="group block">
+            <strong className="block text-[13px] font-semibold text-ink group-hover:text-[#8A6A25]">
+              Christmas &amp; New Year in China 2026: where to go, weather &amp; itineraries →
+            </strong>
+            <span className="mt-1 block text-[11.5px] leading-relaxed text-gray-500">
+              What stays open over Christmas, the best festive cities and 7-, 10- or 14-day routes with a prefilled planner.
+            </span>
+          </Link>
+        </section>
+      ) : null}
+
       <p className="mt-8 border-t border-[#EAE3D4] pt-4 text-[11.5px] leading-relaxed text-gray-500">{t('faq_note')}</p>
 
       {/* 底部转化引导：唤起 AI 助手 / 回首页逛路线 */}

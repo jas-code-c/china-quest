@@ -8,10 +8,21 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
-export default function RelatedGuides({ locale, nearby = [] }: { locale: string; nearby?: string[] }) {
+const CHRISTMAS_GUIDE_CITY_IDS = new Set([
+  'haerbin', 'shanghai', 'bj', 'chengdu', 'chongqing', 'hongkong', 'macau', 'xian', 'sanya', 'xiamen', 'kunming'
+]);
+
+export default function RelatedGuides({ locale, cityId, nearby = [] }: { locale: string; cityId?: string; nearby?: string[] }) {
   const t = useTranslations();
 
   const items = [
+    ...(locale === 'en' && cityId && CHRISTMAS_GUIDE_CITY_IDS.has(cityId)
+      ? [{
+          href: '/en/guide/christmas-in-china-2026',
+          label: 'Christmas & New Year in China 2026',
+          note: 'Where to go, weather, itineraries and prefilled routes.'
+        }]
+      : []),
     { href: `/${locale}/hotel-guide`, label: t('guides_hotels'), note: t('hotel_meta_title') },
     { href: `/${locale}/faq`, label: t('faq_h1'), note: t('faq_summary') },
     { href: `/${locale}/my-trip`, label: t('mytrip_title'), note: t('mytrip_sub') },

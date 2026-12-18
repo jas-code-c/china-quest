@@ -311,6 +311,17 @@ export default async function HotelGuidePage({ params }: { params: { locale: str
         </Link>
       </div>
 
+      {locale === 'en' ? (
+        <div className="mt-4">
+          <Link
+            href="/en/guide/christmas-in-china-2026"
+            className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E4D5B2] bg-[#FBF9F5] px-4 py-3 text-[12.5px] font-semibold text-glaze transition hover:border-[#D4A843] hover:bg-[#FBF3DD]"
+          >
+            Christmas &amp; New Year in China 2026: where to go &amp; where to stay <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      ) : null}
+
       {/* 页尾强引导：把只看酒店的自然搜索流量导回行程规划（降低 70% 跳出） */}
       <section
         aria-label={t('hotel_cta_title')}

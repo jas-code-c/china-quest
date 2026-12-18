@@ -16,7 +16,8 @@
     "seed:npc": "node scripts/seed-npc-leaderboard.mjs",
     "pinterest:city": "node scripts/gen-pinterest-city.mjs",
     "pinterest:checklist": "node scripts/gen-pinterest-checklist.mjs",
-    "pinterest:itinerary": "node scripts/gen-pinterest-itinerary.mjs"
+    "pinterest:itinerary": "node scripts/gen-pinterest-itinerary.mjs",
+    "pinterest:christmas": "node scripts/gen-pinterest-christmas.mjs"
   },
   "dependencies": {
     "@cloudbase/js-sdk": "^3.11.0",

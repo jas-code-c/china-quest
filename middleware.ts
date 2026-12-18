@@ -89,7 +89,7 @@ function tagVary(res: NextResponse): NextResponse {
  */
 const PUBLIC_PAGE_CACHE = 'public, s-maxage=86400, stale-while-revalidate=604800';
 const PUBLIC_PAGE_PATH =
-  /^\/[^/]+(?:\/(?:route\/[^/]+|hotel-guide|shopping-guide|faq|how-it-works|leaderboard))?\/?$/;
+  /^\/[^/]+(?:\/(?:route\/[^/]+|hotel-guide|shopping-guide|faq|how-it-works|leaderboard|guide\/christmas-in-china-2026))?\/?$/;
 
 function tagPublicCache(res: NextResponse, pathname: string): NextResponse {
   if (res.status === 200 && PUBLIC_PAGE_PATH.test(pathname)) {

@@ -301,6 +301,13 @@ export default function ThreeWeeksChinaWinterPage({ params }: { params: { locale
         </div>
       </section>
 
+      <section className="mt-10">
+        <Link href="/en/guide/christmas-in-china-2026" className="block rounded-2xl border border-[#E4D5B2] bg-[#FBF9F5] p-4 transition hover:border-[#D4A843] hover:bg-[#FBF3DD]">
+          <strong className="block text-[13px] text-ink">Only have Christmas or New Year week? →</strong>
+          <span className="mt-1 block text-[11.5px] leading-relaxed text-gray-500">Christmas &amp; New Year in China 2026: shorter 7-, 10- and 14-day routes, weather and prefilled planners.</span>
+        </Link>
+      </section>
+
       <section className="mt-10 rounded-2xl border border-[#D4A843] bg-[#FBF3DD] p-5 text-center sm:p-7">
         <h2 className="font-serif-cn text-[22px] font-semibold text-[#5A431F]">Build your own version of this route</h2>
         <p className="mx-auto mt-2 max-w-xl text-[12.5px] leading-relaxed text-[#6B5738]">Pick your cities, set the days and let the planner put the transfers in the right order. It opens with this exact four-city winter route.</p>
