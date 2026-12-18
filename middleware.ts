@@ -126,6 +126,15 @@ export default function middleware(req: NextRequest) {
   // skipTrailingSlashRedirect 已关闭 Next 自带 308，避免两跳重定向链。
   const rawPath = req.nextUrl.pathname;
   const cleanPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
+
+  // 圣诞专题页仅 /en 有内容：其他语种切换过来时 301 回英文主 SEO 页，避免 404/错误页。
+  // 放在 next-intl 之前直接返回，保持 canonical 唯一且不产生重复内容。
+  const christmasGuide = cleanPath.match(/^\/([^/]+)\/guide\/christmas-in-china-2026$/);
+  if (christmasGuide && locales.includes(christmasGuide[1] as any) && christmasGuide[1] !== 'en') {
+    const target = new URL(`/en/guide/christmas-in-china-2026${req.nextUrl.search}`, req.url);
+    return NextResponse.redirect(target, 301);
+  }
+
   const alias = cleanPath.match(/^\/([^/]+)\/route\/([^/]+)$/);
   let redirectTo = rawPath !== cleanPath ? cleanPath : '';
   if (alias && locales.includes(alias[1] as any)) {
