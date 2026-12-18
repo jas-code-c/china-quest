@@ -32,5 +32,5 @@
 - thumbnails: `shanghai-{nature,food,culture}-clean.jpg` (credits above)
 
 ## Christmas in China 2026
-- background photo: Shanghai — The Bund (FENG HE / Pexels, via `shanghai-nature-clean.jpg`)
-- layout + copy: China Quest original
+- background photo: Beijing — Forbidden City (netograph .capture / Pexels, via `bj-nature-clean.jpg`)
+- Christmas border + layout + copy: China Quest original
