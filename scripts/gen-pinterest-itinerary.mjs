@@ -151,7 +151,7 @@ async function buildSvg() {
 
   const urlLine = `GET THE FULL ROUTE & MAP → JOINCHINAQUEST.COM/ROUTE/${cityId.toUpperCase()}`;
   // Long city names (Shanghai, Guangzhou…) must clear the three thumbnails at x≈604
-  const citySize = city.length >= 10 ? 92 : city.length >= 8 ? 104 : 126;
+  const citySize = city.length >= 10 ? 92 : city.length >= 7 ? 104 : 126;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
     <defs>
       <linearGradient id="bgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F3E9"/><stop offset="1" stop-color="#EFE4D1"/></linearGradient>

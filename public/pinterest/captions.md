@@ -159,3 +159,25 @@
 - **Hashtags**: #ChristmasInChina #ChinaTravel #ChinaWinter #Harbin #Shanghai
 
 <!-- pin:christmas-in-china-2026:end -->
+
+<!-- pin:itinerary:bj:start -->
+## Beijing City Itinerary
+
+- **Image**: `public/pinterest/bj-itinerary.jpg`
+- **Title**: Beijing in 5 Days: The Classic First-Timer Itinerary
+- **Description**: Five days in Beijing, planned day by day: Tiananmen Square, the Forbidden City, the Temple of Heaven, hutongs and cloisonné, Beihai Park, Qianmen, the Summer Palace, Wangfujing, Peking duck, Peking opera and the Great Wall at Badaling. Save the route, then open the interactive map and add stops to your own trip.
+- **Link**: https://www.joinchinaquest.com/en/route/bj
+- **Hashtags**: #Beijing #ChinaTravel #BeijingItinerary #ChinaItinerary #ForbiddenCity
+
+<!-- pin:itinerary:bj:end -->
+
+<!-- pin:itinerary:chengdu:start -->
+## Chengdu City Itinerary
+
+- **Image**: `public/pinterest/chengdu-itinerary.jpg`
+- **Title**: Chengdu in 5 Days: Pandas, Hotpot & Mountain Escapes
+- **Description**: Five days in Chengdu, planned day by day: meet giant pandas at the breeding base, eat hotpot, Chuan Chuan Xiang skewers and dan dan noodles, see Sichuan opera face-changing, try Shu embroidery and teahouse culture, then day-trip to Dujiangyan and Qingcheng Mountain. Save the route, then open the interactive map and add stops to your own trip.
+- **Link**: https://www.joinchinaquest.com/en/route/chengdu
+- **Hashtags**: #Chengdu #ChinaTravel #ChengduItinerary #ChinaItinerary #SichuanFood
+
+<!-- pin:itinerary:chengdu:end -->

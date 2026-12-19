@@ -24,5 +24,31 @@
     "pinTitle": "Shanghai in 5 Days: The Classic First-Timer Itinerary",
     "pinDescription": "Five days in Shanghai, planned day by day: walk the Bund, eat xiao long bao and pan-fried pork buns, wander Yu Garden and Tianzifang, try a qipao experience and Huju opera, then ride the Maglev and finish at Shanghai Disneyland. Save the route, then open the interactive map and add stops to your own trip.",
     "hashtags": "#Shanghai #ChinaTravel #ShanghaiItinerary #ChinaItinerary #TheBund"
+  },
+  "bj": {
+    "subtitle": "Imperial palaces, Peking duck, hutongs, cloisonné and the Great Wall.",
+    "dayTitles": [
+      "Imperial Icons",
+      "Temple & Hutongs",
+      "Lakeside & Qianmen",
+      "Summer Palace & Wangfujing",
+      "Great Wall Finale"
+    ],
+    "pinTitle": "Beijing in 5 Days: The Classic First-Timer Itinerary",
+    "pinDescription": "Five days in Beijing, planned day by day: Tiananmen Square, the Forbidden City, the Temple of Heaven, hutongs and cloisonné, Beihai Park, Qianmen, the Summer Palace, Wangfujing, Peking duck, Peking opera and the Great Wall at Badaling. Save the route, then open the interactive map and add stops to your own trip.",
+    "hashtags": "#Beijing #ChinaTravel #BeijingItinerary #ChinaItinerary #ForbiddenCity"
+  },
+  "chengdu": {
+    "subtitle": "Pandas, hotpot, teahouses and the green mountains beyond the city.",
+    "dayTitles": [
+      "Pandas & Face-Changing",
+      "Wuhou & Jinli",
+      "Alleys, Noodles & Embroidery",
+      "Dujiangyan & Teahouse",
+      "Mountain & Wontons"
+    ],
+    "pinTitle": "Chengdu in 5 Days: Pandas, Hotpot & Mountain Escapes",
+    "pinDescription": "Five days in Chengdu, planned day by day: meet giant pandas at the breeding base, eat hotpot, Chuan Chuan Xiang skewers and dan dan noodles, see Sichuan opera face-changing, try Shu embroidery and teahouse culture, then day-trip to Dujiangyan and Qingcheng Mountain. Save the route, then open the interactive map and add stops to your own trip.",
+    "hashtags": "#Chengdu #ChinaTravel #ChengduItinerary #ChinaItinerary #SichuanFood"
   }
 }

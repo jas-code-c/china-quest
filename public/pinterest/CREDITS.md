@@ -30,7 +30,13 @@
 ## Shanghai City Itinerary (shanghai)
 - layout + editorial day titles: China Quest original
 - thumbnails: `shanghai-{nature,food,culture}-clean.jpg` (credits above)
-
 ## Christmas in China 2026
 - background photo: Beijing — Forbidden City (netograph .capture / Pexels, via `bj-nature-clean.jpg`)
 - Christmas border + layout + copy: China Quest original
+
+## Beijing City Itinerary (bj)
+- layout + editorial day titles: China Quest original
+- thumbnails: `bj-{nature,food,culture}-clean.jpg` (credits above)
+## Chengdu City Itinerary (chengdu)
+- layout + editorial day titles: China Quest original
+- thumbnails: `chengdu-{nature,food,culture}-clean.jpg` (credits above)
