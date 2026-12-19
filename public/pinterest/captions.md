@@ -181,3 +181,14 @@
 - **Hashtags**: #Chengdu #ChinaTravel #ChengduItinerary #ChinaItinerary #SichuanFood
 
 <!-- pin:itinerary:chengdu:end -->
+
+<!-- pin:check-in-challenge:start -->
+## China Travel Check-in Challenge
+
+- **Image**: `public/pinterest/check-in-challenge.jpg`
+- **Title**: China Travel Check-in Challenge: Collect a Badge for Every City
+- **Description**: Most China guides only tell you where to go. China Quest remembers where you have been: check in at attractions, light up your travel map and collect real landmark badges city by city. One spot unlocks the basic city badge; 100% masters the city. Free to start, no account needed.
+- **Link**: https://www.joinchinaquest.com/en/check-in-challenge
+- **Hashtags**: #ChinaTravel #TravelTracker #ChinaCheckInChallenge #TravelBadges #ChinaTrip
+
+<!-- pin:check-in-challenge:end -->

@@ -40,3 +40,7 @@
 ## Chengdu City Itinerary (chengdu)
 - layout + editorial day titles: China Quest original
 - thumbnails: `chengdu-{nature,food,culture}-clean.jpg` (credits above)
+
+## China Travel Check-in Challenge
+- badge icons: China Quest original city badges (`public/badges/{beijing,shanghai,chengdu}-mastered.svg`)
+- layout + copy: China Quest original
