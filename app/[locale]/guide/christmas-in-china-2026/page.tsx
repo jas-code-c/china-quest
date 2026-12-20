@@ -590,6 +590,10 @@ export default function ChristmasInChinaPage({ params }: { params: { locale: str
       <section className="mt-12" aria-labelledby="related-planning">
         <h2 id="related-planning" className="font-serif-cn text-[22px] font-semibold text-ink">Plan the rest of the trip</h2>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <Link href="/en/guide/china-winter-travel" className="rounded-xl border border-[#E4D5B2] bg-[#FBF9F5] p-4 transition hover:border-[#D4A843] hover:bg-[#FBF3DD]">
+            <strong className="block text-[13px] text-ink">China Winter Travel 2026/27 →</strong>
+            <span className="mt-1 block text-[11.5px] leading-relaxed text-gray-500">The broader December–February guide: snow, hot springs, warm escapes and Spring Festival.</span>
+          </Link>
           <Link href="/en/guide/3-weeks-china-winter-itinerary" className="rounded-xl border border-[#E4D5B2] bg-[#FBF9F5] p-4 transition hover:border-[#D4A843] hover:bg-[#FBF3DD]">
             <strong className="block text-[13px] text-ink">3 Weeks in China in Winter →</strong>
             <span className="mt-1 block text-[11.5px] leading-relaxed text-gray-500">A slower 21-day winter route for Beijing, Xi’an, Chengdu and Shanghai.</span>

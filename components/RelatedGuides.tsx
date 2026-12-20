@@ -12,10 +12,22 @@ const CHRISTMAS_GUIDE_CITY_IDS = new Set([
   'haerbin', 'shanghai', 'bj', 'chengdu', 'chongqing', 'hongkong', 'macau', 'xian', 'sanya', 'xiamen', 'kunming'
 ]);
 
+const WINTER_GUIDE_CITY_IDS = new Set([
+  'haerbin', 'bj', 'xian', 'yanji', 'nanjing', 'chongqing', 'chengdu', 'sanya', 'xiamen', 'kunming', 'dali',
+  'baoshan', 'zhangjiajie', 'shenzhen', 'guangzhou', 'shanghai'
+]);
+
 export default function RelatedGuides({ locale, cityId, nearby = [] }: { locale: string; cityId?: string; nearby?: string[] }) {
   const t = useTranslations();
 
   const items = [
+    ...(locale === 'en' && cityId && WINTER_GUIDE_CITY_IDS.has(cityId)
+      ? [{
+          href: '/en/guide/china-winter-travel',
+          label: 'China Winter Travel Guide 2026/27',
+          note: 'Snow, hot springs, warm escapes and Spring Festival — plus winter routes.'
+        }]
+      : []),
     ...(locale === 'en' && cityId && CHRISTMAS_GUIDE_CITY_IDS.has(cityId)
       ? [{
           href: '/en/guide/christmas-in-china-2026',

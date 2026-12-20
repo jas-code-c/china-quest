@@ -221,6 +221,15 @@ export default async function FaqPage({ params }: { params: { locale: string } }
 
       {locale === 'en' ? (
         <section aria-label="Seasonal travel guide" className="mt-6 rounded-2xl border border-[#E4D5B2] bg-[#FBF9F5] p-4">
+          <Link href="/en/guide/china-winter-travel" className="group block">
+            <strong className="block text-[13px] font-semibold text-ink group-hover:text-[#8A6A25]">
+              China Winter Travel Guide 2026/27: snow, hot springs &amp; warm escapes →
+            </strong>
+            <span className="mt-1 block text-[11.5px] leading-relaxed text-gray-500">
+              Weather by region, the best snow and hot-spring destinations, Spring Festival tips and four prefilled winter routes.
+            </span>
+          </Link>
+          <div className="my-3 h-px bg-[#E7DDCB]" />
           <Link href="/en/guide/christmas-in-china-2026" className="group block">
             <strong className="block text-[13px] font-semibold text-ink group-hover:text-[#8A6A25]">
               Christmas &amp; New Year in China 2026: where to go, weather &amp; itineraries →

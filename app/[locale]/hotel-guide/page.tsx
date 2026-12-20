@@ -312,7 +312,13 @@ export default async function HotelGuidePage({ params }: { params: { locale: str
       </div>
 
       {locale === 'en' ? (
-        <div className="mt-4">
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link
+            href="/en/guide/china-winter-travel"
+            className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E4D5B2] bg-[#FBF9F5] px-4 py-3 text-[12.5px] font-semibold text-glaze transition hover:border-[#D4A843] hover:bg-[#FBF3DD]"
+          >
+            China Winter Travel 2026/27: snow, hot springs &amp; warm stays <span aria-hidden="true">→</span>
+          </Link>
           <Link
             href="/en/guide/christmas-in-china-2026"
             className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E4D5B2] bg-[#FBF9F5] px-4 py-3 text-[12.5px] font-semibold text-glaze transition hover:border-[#D4A843] hover:bg-[#FBF3DD]"
