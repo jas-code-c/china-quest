@@ -44,3 +44,9 @@
 ## China Travel Check-in Challenge
 - badge icons: China Quest original city badges (`public/badges/{beijing,shanghai,chengdu}-mastered.svg`)
 - layout + copy: China Quest original
+
+## Seasonal Collection — December–February
+- snow: Senthilkumar Sivasamy / Pexels (Tibet, China)
+- hot spring: Yaroslav Shuraev / Pexels (illustrative winter hot spring)
+- Harbin Ice & Snow World: Tomskyhaha / CC BY-SA 4.0, via Wikimedia Commons
+- Spring Festival lanterns: 浪 郭 / Pexels

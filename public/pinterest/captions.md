@@ -192,3 +192,14 @@
 - **Hashtags**: #ChinaTravel #TravelTracker #ChinaCheckInChallenge #TravelBadges #ChinaTrip
 
 <!-- pin:check-in-challenge:end -->
+
+<!-- pin:seasonal:dec-feb:start -->
+## China in December–February: Winter Seasonal Collection
+
+- **Image**: `public/pinterest/seasonal-dec-feb.jpg`
+- **Title**: China in December–February: Snow, Hot Springs, Harbin Ice & Spring Festival
+- **Description**: A seasonal collection for December, January and February in China: snow scenery in Tibet, warming outdoor hot springs, Harbin Ice and Snow World after dark and glowing Spring Festival lanterns. Save this winter moodboard, then plan your cold-weather route with China Quest.
+- **Link**: https://www.joinchinaquest.com/en/guide/3-weeks-china-winter-itinerary
+- **Hashtags**: #ChinaWinter #ChinaTravel #HarbinIceFestival #SpringFestival #HotSprings
+
+<!-- pin:seasonal:dec-feb:end -->

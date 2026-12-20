@@ -18,7 +18,8 @@
     "pinterest:checklist": "node scripts/gen-pinterest-checklist.mjs",
     "pinterest:itinerary": "node scripts/gen-pinterest-itinerary.mjs",
     "pinterest:christmas": "node scripts/gen-pinterest-christmas.mjs",
-    "pinterest:checkin": "node scripts/gen-pinterest-checkin.mjs"
+    "pinterest:checkin": "node scripts/gen-pinterest-checkin.mjs",
+    "pinterest:seasonal": "node scripts/gen-pinterest-seasonal.mjs"
   },
   "dependencies": {
     "@cloudbase/js-sdk": "^3.11.0",
