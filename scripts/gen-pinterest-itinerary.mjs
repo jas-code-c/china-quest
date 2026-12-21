@@ -6,7 +6,7 @@
  *
  * Reads the real route from data/routes.js and the city's three clean images
  * (public/images/cities/<cityId>-{nature,food,culture}-clean.jpg).
- * Supports 5-day routes with 1–4 stops per day (4 stops compact, 1 stop = ALL DAY).
+ * Supports 5-day routes with 1–5 stops per day (4–5 stops compact, 1 stop = ALL DAY).
  *
  * Output:
  *   public/pinterest/<cityId>-itinerary.jpg  (1000×1500)
@@ -73,8 +73,8 @@ const days = route.daysPlan.map((day, i) => {
     label: String(slot.labelKey || '').replace(/^slot_/, '').toUpperCase(),
     name: item.name
   })));
-  if (stops.length < 1 || stops.length > 4) {
-    console.error(`Day ${day.day} has ${stops.length} stops; City Itinerary B supports 1–4 stops per day.`);
+  if (stops.length < 1 || stops.length > 5) {
+    console.error(`Day ${day.day} has ${stops.length} stops; City Itinerary B supports 1–5 stops per day.`);
     process.exit(1);
   }
   if (stops.length === 1) stops[0].label = 'ALL DAY';
@@ -136,9 +136,9 @@ async function buildSvg() {
       <text x="101" y="${y + 116}" text-anchor="middle" font-family="${FONT_SANS}" font-size="8" font-weight="800" letter-spacing="2" fill="#E7C77E">DAY</text>
       ${d.theme ? `<text x="916" y="${y + 30}" text-anchor="end" font-family="${FONT_SERIF}" font-size="16.5" font-style="italic" font-weight="700" fill="#8A6A25">${escapeXml(d.theme)}</text>` : ''}`;
     const n = d.stops.length;
-    const rowYs = n === 1 ? [y + 100] : n === 2 ? [y + 66, y + 120] : n === 3 ? [y + 48, y + 96, y + 144] : [y + 46, y + 82, y + 118, y + 154];
-    const nameSize = n === 1 ? 22 : n === 4 ? 18.2 : 19.5;
-    const sepGap = n === 4 ? 14 : 15;
+    const rowYs = n === 1 ? [y + 100] : n === 2 ? [y + 66, y + 120] : n === 3 ? [y + 48, y + 96, y + 144] : n === 4 ? [y + 46, y + 82, y + 118, y + 154] : [y + 44, y + 74, y + 104, y + 134, y + 164];
+    const nameSize = n === 1 ? 22 : n === 4 ? 18.2 : n === 5 ? 17.2 : 19.5;
+    const sepGap = n === 5 ? 12 : n === 4 ? 14 : 15;
     d.stops.forEach((stop, j) => {
       const ry = rowYs[j];
       cards += `

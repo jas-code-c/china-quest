@@ -232,3 +232,14 @@
 - **Hashtags**: #Shenzhen #ChinaCulture #HeritageTravel #ChinaTravel
 
 <!-- city:shenzhen:end -->
+
+<!-- pin:itinerary:shenzhen:start -->
+## Shenzhen City Itinerary
+
+- **Image**: `public/pinterest/shenzhen-itinerary.jpg`
+- **Title**: Shenzhen in 5 Days: Parks, Robotaxis, Drone Delivery & the Coast
+- **Description**: Five days in Shenzhen, planned day by day: Lianhuashan Park, beef hotpot, Guanlan Printmaking Village and Hakka folk customs, Window of the World, roast goose, a robotaxi ride, contemporary art and drone food delivery, Dapeng Fortress and Jiaochangwei seaside, the Shenzhen Museum, Shajing oysters, Civic Center, Huaqiangbei, a robot service hotel, OCT East Resort and Daxia Valley. Save the route, then open the interactive map and add stops to your own trip.
+- **Link**: https://www.joinchinaquest.com/en/route/shenzhen
+- **Hashtags**: #Shenzhen #ChinaTravel #ShenzhenItinerary #ChinaItinerary #DroneDelivery
+
+<!-- pin:itinerary:shenzhen:end -->
