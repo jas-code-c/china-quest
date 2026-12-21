@@ -50,3 +50,8 @@
 - hot spring: Yaroslav Shuraev / Pexels (illustrative winter hot spring)
 - Harbin Ice & Snow World: Tomskyhaha / CC BY-SA 4.0, via Wikimedia Commons
 - Spring Festival lanterns: 浪 郭 / Pexels
+
+## Shenzhen (shenzhen)
+- nature: Ping An Finance Centre — FENG HE / Pexels — https://www.pexels.com/photo/view-of-a-illuminated-shenzhen-downtown-with-skyscrapers-in-the-evening-china-19558153/
+- food: Drone Delivery — Meituan drone via Baijiahao article — https://baijiahao.baidu.com/s?id=1856427897249076984
+- culture: Robotaxi — Wikimedia Commons / CC0 — https://commons.wikimedia.org/wiki/File:GD_%E5%BB%A3%E6%9D%B1_Guangdong_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E6%BF%B1%E6%B2%B3%E5%A4%A7%E9%81%93_Binhe_Blvd_%E5%B0%8F%E9%A6%AC%E6%99%BA%E8%A1%8C_December_2025_N13P_02.jpg

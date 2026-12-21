@@ -203,3 +203,32 @@
 - **Hashtags**: #ChinaWinter #ChinaTravel #HarbinIceFestival #SpringFestival #HotSprings
 
 <!-- pin:seasonal:dec-feb:end -->
+
+<!-- city:shenzhen:start -->
+## Shenzhen — 2026-12-21
+
+### Nature — China Nature & Landscapes
+- **Image**: `public/pinterest/shenzhen-nature.jpg`
+- **POI**: Ping An Finance Centre
+- **Title**: Shenzhen: Where China Gets Wild
+- **Description**: Ping An Finance Centre is the kind of place that makes the map worth opening. Follow this 5-day Shenzhen route for the view, the walk and the story behind it.
+- **Link**: https://www.joinchinaquest.com/en/route/shenzhen
+- **Hashtags**: #Shenzhen #ChinaNature #ChinaTravel #Landscapes
+
+### Food — China Street Food & Cuisine
+- **Image**: `public/pinterest/shenzhen-food.jpg`
+- **POI**: Drone Delivery
+- **Title**: Shenzhen: The Ultimate Foodie Destination
+- **Description**: Drone Delivery is why Shenzhen deserves more than a quick stop. Find the right local plate, then build the rest of your route around it.
+- **Link**: https://www.joinchinaquest.com/en/route/shenzhen
+- **Hashtags**: #Shenzhen #ChinaFood #ChineseCuisine #FoodTravel
+
+### Culture — China Culture & Heritage
+- **Image**: `public/pinterest/shenzhen-culture.jpg`
+- **POI**: Robotaxi
+- **Title**: Shenzhen: Unlock Its Heritage
+- **Description**: Robotaxi turns a city break into something you remember. Explore Shenzhen's heritage, then collect its digital badge on the trip.
+- **Link**: https://www.joinchinaquest.com/en/route/shenzhen
+- **Hashtags**: #Shenzhen #ChinaCulture #HeritageTravel #ChinaTravel
+
+<!-- city:shenzhen:end -->
