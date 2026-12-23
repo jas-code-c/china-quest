@@ -243,3 +243,32 @@
 - **Hashtags**: #Shenzhen #ChinaTravel #ShenzhenItinerary #ChinaItinerary #DroneDelivery
 
 <!-- pin:itinerary:shenzhen:end -->
+
+<!-- city:hangzhou:start -->
+## Hangzhou — 2026-12-23
+
+### Nature — China Nature & Landscapes
+- **Image**: `public/pinterest/hangzhou-nature.jpg`
+- **POI**: West Lake
+- **Title**: Hangzhou: Where China Gets Wild
+- **Description**: West Lake is the kind of place that makes the map worth opening. Follow this 4-day Hangzhou route for the view, the walk and the story behind it.
+- **Link**: https://www.joinchinaquest.com/en/route/hangzhou
+- **Hashtags**: #Hangzhou #ChinaNature #ChinaTravel #Landscapes
+
+### Food — China Street Food & Cuisine
+- **Image**: `public/pinterest/hangzhou-food.jpg`
+- **POI**: West Lake Fish in Vinegar
+- **Title**: Hangzhou: The Ultimate Foodie Destination
+- **Description**: West Lake Fish in Vinegar is why Hangzhou deserves more than a quick stop. Find the right local plate, then build the rest of your route around it.
+- **Link**: https://www.joinchinaquest.com/en/route/hangzhou
+- **Hashtags**: #Hangzhou #ChinaFood #ChineseCuisine #FoodTravel
+
+### Culture — China Culture & Heritage
+- **Image**: `public/pinterest/hangzhou-culture.jpg`
+- **POI**: Longjing Tea
+- **Title**: Hangzhou: Unlock Its Heritage
+- **Description**: Longjing Tea turns a city break into something you remember. Explore Hangzhou's heritage, then collect its digital badge on the trip.
+- **Link**: https://www.joinchinaquest.com/en/route/hangzhou
+- **Hashtags**: #Hangzhou #ChinaCulture #HeritageTravel #ChinaTravel
+
+<!-- city:hangzhou:end -->

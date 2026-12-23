@@ -105,5 +105,28 @@
       "source": "https://commons.wikimedia.org/wiki/File:GD_%E5%BB%A3%E6%9D%B1_Guangdong_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E6%BF%B1%E6%B2%B3%E5%A4%A7%E9%81%93_Binhe_Blvd_%E5%B0%8F%E9%A6%AC%E6%99%BA%E8%A1%8C_December_2025_N13P_02.jpg",
       "panel": "top"
     }
+  },
+  "hangzhou": {
+    "nature": {
+      "title": "West Lake",
+      "image": "public/images/pinterest/hangzhou-westlake-C.jpg",
+      "credit": "Klien S / Pexels",
+      "source": "https://www.pexels.com/photo/scenic-view-of-west-lake-with-traditional-pavilion-35991856/",
+      "panel": "top"
+    },
+    "food": {
+      "title": "West Lake Fish in Vinegar",
+      "image": "public/images/pinterest/hangzhou-vinegar-fish-B-rot.jpg",
+      "credit": "Zheng Zhou / CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:West_Lake_Fish_in_Vinegar_Gravy.jpg",
+      "panel": "lower"
+    },
+    "culture": {
+      "title": "Longjing Tea",
+      "image": "public/images/pinterest/hangzhou-longjing-tea-B.jpg",
+      "credit": "Difference engine / CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Longjing_tea_steeping_in_gaiwan.jpg",
+      "panel": "top"
+    }
   }
 }
