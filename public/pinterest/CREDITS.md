@@ -61,5 +61,5 @@
 
 ## Hangzhou (hangzhou)
 - nature: West Lake — Klien S / Pexels — https://www.pexels.com/photo/scenic-view-of-west-lake-with-traditional-pavilion-35991856/
-- food: West Lake Fish in Vinegar — Zheng Zhou / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:West_Lake_Fish_in_Vinegar_Gravy.jpg
+- food: West Lake Fish in Vinegar — Vesekskiy / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:West_Lake_Fish_in_Vinegar_Gravy_Feb_2026.jpg
 - culture: Longjing Tea — Difference engine / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Longjing_tea_steeping_in_gaiwan.jpg

@@ -109,16 +109,16 @@
   "hangzhou": {
     "nature": {
       "title": "West Lake",
-      "image": "public/images/pinterest/hangzhou-westlake-C.jpg",
+      "image": "public/images/pinterest/hangzhou-westlake-C-shift.jpg",
       "credit": "Klien S / Pexels",
       "source": "https://www.pexels.com/photo/scenic-view-of-west-lake-with-traditional-pavilion-35991856/",
       "panel": "top"
     },
     "food": {
       "title": "West Lake Fish in Vinegar",
-      "image": "public/images/pinterest/hangzhou-vinegar-fish-B-rot.jpg",
-      "credit": "Zheng Zhou / CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:West_Lake_Fish_in_Vinegar_Gravy.jpg",
+      "image": "public/images/pinterest/hangzhou-vinegar-fish-A-rot.jpg",
+      "credit": "Vesekskiy / CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:West_Lake_Fish_in_Vinegar_Gravy_Feb_2026.jpg",
       "panel": "lower"
     },
     "culture": {
