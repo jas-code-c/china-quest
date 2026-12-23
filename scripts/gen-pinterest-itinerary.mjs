@@ -6,7 +6,7 @@
  *
  * Reads the real route from data/routes.js and the city's three clean images
  * (public/images/cities/<cityId>-{nature,food,culture}-clean.jpg).
- * Supports 5-day routes with 1–5 stops per day (4–5 stops compact, 1 stop = ALL DAY).
+ * Supports 4- or 5-day routes with 1–5 stops per day (4–5 stops compact, 1 stop = ALL DAY).
  *
  * Output:
  *   public/pinterest/<cityId>-itinerary.jpg  (1000×1500)
@@ -36,8 +36,8 @@ if (!route) {
   console.error(`Unknown cityId "${cityArg}". Use an id from data/routes.js.`);
   process.exit(1);
 }
-if (!route.hasDayPlan || !Array.isArray(route.daysPlan) || route.daysPlan.length !== 5) {
-  console.error(`Skipped ${cityArg}: City Itinerary B currently supports 5-day routes only.`);
+if (!route.hasDayPlan || !Array.isArray(route.daysPlan) || ![4, 5].includes(route.daysPlan.length)) {
+  console.error(`Skipped ${cityArg}: City Itinerary B currently supports 4- or 5-day routes only.`);
   process.exit(1);
 }
 
@@ -126,17 +126,22 @@ async function buildSvg() {
     </g>`;
   }
 
+  // 5-day routes keep the original rhythm; 4-day routes use taller cards + wider gaps to fill the page.
+  const cardH = days.length === 4 ? 214 : 182;
+  const cardGap = days.length === 4 ? 34 : 12;
+  const dy = (cardH - 182) / 2;
   let cards = '';
   days.forEach((d, i) => {
-    const y = 394 + i * 194;
+    const y = 394 + i * (cardH + cardGap);
+    const cy = y + cardH / 2;
     cards += `<g>
-      <rect x="48" y="${y}" width="904" height="182" rx="24" fill="#FFFDF9" stroke="#E7DDCB" stroke-width="1.4"/>
-      <circle cx="101" cy="${y + 91}" r="43" fill="#2B5B84"/>
-      <text x="101" y="${y + 98}" text-anchor="middle" font-family="${FONT_SERIF}" font-size="35" font-weight="700" fill="#FFFFFF">${d.n}</text>
-      <text x="101" y="${y + 116}" text-anchor="middle" font-family="${FONT_SANS}" font-size="8" font-weight="800" letter-spacing="2" fill="#E7C77E">DAY</text>
+      <rect x="48" y="${y}" width="904" height="${cardH}" rx="24" fill="#FFFDF9" stroke="#E7DDCB" stroke-width="1.4"/>
+      <circle cx="101" cy="${cy}" r="43" fill="#2B5B84"/>
+      <text x="101" y="${cy + 7}" text-anchor="middle" font-family="${FONT_SERIF}" font-size="35" font-weight="700" fill="#FFFFFF">${d.n}</text>
+      <text x="101" y="${cy + 25}" text-anchor="middle" font-family="${FONT_SANS}" font-size="8" font-weight="800" letter-spacing="2" fill="#E7C77E">DAY</text>
       ${d.theme ? `<text x="916" y="${y + 30}" text-anchor="end" font-family="${FONT_SERIF}" font-size="16.5" font-style="italic" font-weight="700" fill="#8A6A25">${escapeXml(d.theme)}</text>` : ''}`;
     const n = d.stops.length;
-    const rowYs = n === 1 ? [y + 100] : n === 2 ? [y + 66, y + 120] : n === 3 ? [y + 48, y + 96, y + 144] : n === 4 ? [y + 46, y + 82, y + 118, y + 154] : [y + 44, y + 74, y + 104, y + 134, y + 164];
+    const rowYs = n === 1 ? [y + 100 + dy] : n === 2 ? [y + 66 + dy, y + 120 + dy] : n === 3 ? [y + 48 + dy, y + 96 + dy, y + 144 + dy] : n === 4 ? [y + 46 + dy, y + 82 + dy, y + 118 + dy, y + 154 + dy] : [y + 44 + dy, y + 74 + dy, y + 104 + dy, y + 134 + dy, y + 164 + dy];
     const nameSize = n === 1 ? 22 : n === 4 ? 18.2 : n === 5 ? 17.2 : 19.5;
     const sepGap = n === 5 ? 12 : n === 4 ? 14 : 15;
     d.stops.forEach((stop, j) => {

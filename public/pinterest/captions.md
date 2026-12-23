@@ -272,3 +272,14 @@
 - **Hashtags**: #Hangzhou #ChinaCulture #HeritageTravel #ChinaTravel
 
 <!-- city:hangzhou:end -->
+
+<!-- pin:itinerary:hangzhou:start -->
+## Hangzhou City Itinerary
+
+- **Image**: `public/pinterest/hangzhou-itinerary.jpg`
+- **Title**: Hangzhou in 4 Days: West Lake, Longjing Tea & Classic Flavours
+- **Description**: Four days in Hangzhou, planned day by day: Broken Bridge on West Lake and Pian Er Chuan noodles, Leifeng Pagoda, Dongpo pork and a Guan kiln ceramics workshop, Xixi Wetland Park, scallion pancake rolls and Yue opera, Lingyin Temple, Feilai Peak, West Lake vinegar fish and Hefang Street. Save the route, then open the interactive map and add stops to your own trip.
+- **Link**: https://www.joinchinaquest.com/en/route/hangzhou
+- **Hashtags**: #Hangzhou #ChinaTravel #HangzhouItinerary #ChinaItinerary #WestLake
+
+<!-- pin:itinerary:hangzhou:end -->
