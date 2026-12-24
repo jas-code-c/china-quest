@@ -320,10 +320,10 @@ export default async function HotelGuidePage({ params }: { params: { locale: str
             China Winter Travel 2026/27: snow, hot springs &amp; warm stays <span aria-hidden="true">→</span>
           </Link>
           <Link
-            href="/en/guide/christmas-in-china-2026"
+            href="/en/guide/china-spring-festival-2027"
             className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E4D5B2] bg-[#FBF9F5] px-4 py-3 text-[12.5px] font-semibold text-glaze transition hover:border-[#D4A843] hover:bg-[#FBF3DD]"
           >
-            Christmas &amp; New Year in China 2026: where to go &amp; where to stay <span aria-hidden="true">→</span>
+            China Spring Festival 2027: where to go, when to book &amp; where to stay <span aria-hidden="true">→</span>
           </Link>
         </div>
       ) : null}

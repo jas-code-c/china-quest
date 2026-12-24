@@ -8,8 +8,9 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
-const CHRISTMAS_GUIDE_CITY_IDS = new Set([
-  'haerbin', 'shanghai', 'bj', 'chengdu', 'chongqing', 'hongkong', 'macau', 'xian', 'sanya', 'xiamen', 'kunming'
+const SPRING_FESTIVAL_GUIDE_CITY_IDS = new Set([
+  'haerbin', 'shanghai', 'bj', 'chengdu', 'chongqing', 'hongkong', 'macau', 'xian', 'sanya', 'xiamen', 'kunming',
+  'guangzhou', 'chaozhou', 'foshan'
 ]);
 
 const WINTER_GUIDE_CITY_IDS = new Set([
@@ -28,11 +29,11 @@ export default function RelatedGuides({ locale, cityId, nearby = [] }: { locale:
           note: 'Snow, hot springs, warm escapes and Spring Festival — plus winter routes.'
         }]
       : []),
-    ...(locale === 'en' && cityId && CHRISTMAS_GUIDE_CITY_IDS.has(cityId)
+    ...(locale === 'en' && cityId && SPRING_FESTIVAL_GUIDE_CITY_IDS.has(cityId)
       ? [{
-          href: '/en/guide/christmas-in-china-2026',
-          label: 'Christmas & New Year in China 2026',
-          note: 'Where to go, weather, itineraries and prefilled routes.'
+          href: '/en/guide/china-spring-festival-2027',
+          label: 'China Spring Festival 2027',
+          note: 'Dates, lantern fairs, temple fairs, itineraries and prefilled routes.'
         }]
       : []),
     { href: `/${locale}/hotel-guide`, label: t('guides_hotels'), note: t('hotel_meta_title') },

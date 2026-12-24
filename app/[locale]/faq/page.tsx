@@ -230,12 +230,12 @@ export default async function FaqPage({ params }: { params: { locale: string } }
             </span>
           </Link>
           <div className="my-3 h-px bg-[#E7DDCB]" />
-          <Link href="/en/guide/christmas-in-china-2026" className="group block">
+          <Link href="/en/guide/china-spring-festival-2027" className="group block">
             <strong className="block text-[13px] font-semibold text-ink group-hover:text-[#8A6A25]">
-              Christmas &amp; New Year in China 2026: where to go, weather &amp; itineraries →
+              China Spring Festival 2027: dates, where to go &amp; itineraries →
             </strong>
             <span className="mt-1 block text-[11.5px] leading-relaxed text-gray-500">
-              What stays open over Christmas, the best festive cities and 7-, 10- or 14-day routes with a prefilled planner.
+              2027 dates and the 9-day holiday, what stays open, the best cities for lantern fairs and 7-, 10- or 12-day routes with a prefilled planner.
             </span>
           </Link>
         </section>

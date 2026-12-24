@@ -74,13 +74,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
     alternates: { languages: { 'x-default': `${SITE_URL}/en/guide/china-travel-budget-2026` } }
   });
-  // Christmas & New Year 2026 seasonal page: English-only, canonical /en
+  // China Spring Festival 2027 seasonal page: English-only, canonical /en (old Christmas page 301s here)
   entries.push({
-    url: `${SITE_URL}/en/guide/christmas-in-china-2026`,
+    url: `${SITE_URL}/en/guide/china-spring-festival-2027`,
     lastModified,
     changeFrequency: 'weekly',
     priority: 0.85,
-    alternates: { languages: { 'x-default': `${SITE_URL}/en/guide/christmas-in-china-2026` } }
+    alternates: { languages: { 'x-default': `${SITE_URL}/en/guide/china-spring-festival-2027` } }
   });
   // China Winter Travel 2026/27: English-only pillar, canonical /en, never localised
   entries.push({

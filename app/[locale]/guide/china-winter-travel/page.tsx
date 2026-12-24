@@ -570,9 +570,9 @@ export default function ChinaWinterTravelPage({ params }: { params: { locale: st
       <section className="mt-12" aria-labelledby="winter-related">
         <h2 id="winter-related" className="font-serif-cn text-[22px] font-semibold text-ink">Plan the rest of the trip</h2>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          <Link href="/en/guide/christmas-in-china-2026" className="rounded-xl border border-[#E4D5B2] bg-[#FBF9F5] p-4 transition hover:border-[#D4A843] hover:bg-[#FBF3DD]">
-            <strong className="block text-[13px] text-ink">Christmas &amp; New Year in China 2026 →</strong>
-            <span className="mt-1 block text-[11.5px] leading-relaxed text-gray-500">What stays open over Christmas, festive city lights and shorter 7-, 10- and 14-day routes.</span>
+          <Link href="/en/guide/china-spring-festival-2027" className="rounded-xl border border-[#E4D5B2] bg-[#FBF9F5] p-4 transition hover:border-[#D4A843] hover:bg-[#FBF3DD]">
+            <strong className="block text-[13px] text-ink">China Spring Festival 2027 →</strong>
+            <span className="mt-1 block text-[11.5px] leading-relaxed text-gray-500">2027 dates, lantern fairs, temple fairs, what stays open and 7-, 10- and 12-day routes.</span>
           </Link>
           <Link href="/en/guide/3-weeks-china-winter-itinerary" className="rounded-xl border border-[#E4D5B2] bg-[#FBF9F5] p-4 transition hover:border-[#D4A843] hover:bg-[#FBF3DD]">
             <strong className="block text-[13px] text-ink">3 Weeks in China in Winter →</strong>

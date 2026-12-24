@@ -306,9 +306,9 @@ export default function ThreeWeeksChinaWinterPage({ params }: { params: { locale
           <strong className="block text-[13px] text-ink">China Winter Travel 2026/27 →</strong>
           <span className="mt-1 block text-[11.5px] leading-relaxed text-gray-500">Snow, hot springs, warm escapes and Spring Festival, with 7- to 14-day winter routes.</span>
         </Link>
-        <Link href="/en/guide/christmas-in-china-2026" className="block rounded-2xl border border-[#E4D5B2] bg-[#FBF9F5] p-4 transition hover:border-[#D4A843] hover:bg-[#FBF3DD]">
-          <strong className="block text-[13px] text-ink">Only have Christmas or New Year week? →</strong>
-          <span className="mt-1 block text-[11.5px] leading-relaxed text-gray-500">Christmas &amp; New Year in China 2026: shorter 7-, 10- and 14-day routes, weather and prefilled planners.</span>
+        <Link href="/en/guide/china-spring-festival-2027" className="block rounded-2xl border border-[#E4D5B2] bg-[#FBF9F5] p-4 transition hover:border-[#D4A843] hover:bg-[#FBF3DD]">
+          <strong className="block text-[13px] text-ink">Travelling over Spring Festival 2027? →</strong>
+          <span className="mt-1 block text-[11.5px] leading-relaxed text-gray-500">China Spring Festival 2027: dates, lantern fairs, what stays open and 7-, 10- and 12-day routes.</span>
         </Link>
       </section>
 

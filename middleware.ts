@@ -89,7 +89,7 @@ function tagVary(res: NextResponse): NextResponse {
  */
 const PUBLIC_PAGE_CACHE = 'public, s-maxage=86400, stale-while-revalidate=604800';
 const PUBLIC_PAGE_PATH =
-  /^\/[^/]+(?:\/(?:route\/[^/]+|hotel-guide|shopping-guide|faq|how-it-works|leaderboard|guide\/(?:christmas-in-china-2026|china-winter-travel)))?\/?$/;
+  /^\/[^/]+(?:\/(?:route\/[^/]+|hotel-guide|shopping-guide|faq|how-it-works|leaderboard|guide\/(?:china-spring-festival-2027|china-winter-travel)))?\/?$/;
 
 function tagPublicCache(res: NextResponse, pathname: string): NextResponse {
   if (res.status === 200 && PUBLIC_PAGE_PATH.test(pathname)) {
@@ -127,9 +127,16 @@ export default function middleware(req: NextRequest) {
   const rawPath = req.nextUrl.pathname;
   const cleanPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
 
-  // 仅 /en 有内容的季节专题页（圣诞、冬季总览）：其他语种路径 301 回英文主 SEO 页，避免 404/错误页。
+  // 旧圣诞专题页已下线：任意语种路径统一 301 到春节专题页（英文主 SEO 页），保留 query，避免 404。
+  const retiredChristmas = cleanPath.match(/^\/([^/]+)\/guide\/christmas-in-china-2026$/);
+  if (retiredChristmas && locales.includes(retiredChristmas[1] as any)) {
+    const target = new URL(`/en/guide/china-spring-festival-2027${req.nextUrl.search}`, req.url);
+    return NextResponse.redirect(target, 301);
+  }
+
+  // 仅 /en 有内容的季节专题页（春节、冬季总览）：其他语种路径 301 回英文主 SEO 页，避免 404/错误页。
   // 放在 next-intl 之前直接返回，保持 canonical 唯一且不产生重复内容。
-  const enOnlyGuide = cleanPath.match(/^\/([^/]+)\/guide\/(christmas-in-china-2026|china-winter-travel)$/);
+  const enOnlyGuide = cleanPath.match(/^\/([^/]+)\/guide\/(china-spring-festival-2027|china-winter-travel)$/);
   if (enOnlyGuide && locales.includes(enOnlyGuide[1] as any) && enOnlyGuide[1] !== 'en') {
     const target = new URL(`/en/guide/${enOnlyGuide[2]}${req.nextUrl.search}`, req.url);
     return NextResponse.redirect(target, 301);
