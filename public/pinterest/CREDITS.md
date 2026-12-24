@@ -30,7 +30,7 @@
 ## Shanghai City Itinerary (shanghai)
 - layout + editorial day titles: China Quest original
 - thumbnails: `shanghai-{nature,food,culture}-clean.jpg` (credits above)
-## Christmas in China 2026
+## Christmas in China 2026 (retired — caption archived in captions-archive.md)
 - background photo: Beijing — Forbidden City (netograph .capture / Pexels, via `bj-nature-clean.jpg`)
 - Christmas border + layout + copy: China Quest original
 
@@ -66,3 +66,7 @@
 ## Hangzhou City Itinerary (hangzhou)
 - layout + editorial day titles: China Quest original
 - thumbnails: `hangzhou-{nature,food,culture}-clean.jpg` (credits above)
+
+## China Spring Festival 2027
+- hero photo: red lanterns — 浪 郭 / Pexels (via `public/images/pinterest/seasonal/spring-festival-lanterns.jpg`)
+- layout + copy: China Quest original

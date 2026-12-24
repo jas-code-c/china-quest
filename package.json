@@ -17,7 +17,7 @@
     "pinterest:city": "node scripts/gen-pinterest-city.mjs",
     "pinterest:checklist": "node scripts/gen-pinterest-checklist.mjs",
     "pinterest:itinerary": "node scripts/gen-pinterest-itinerary.mjs",
-    "pinterest:christmas": "node scripts/gen-pinterest-christmas.mjs",
+    "pinterest:spring-festival": "node scripts/gen-pinterest-spring-festival.mjs",
     "pinterest:checkin": "node scripts/gen-pinterest-checkin.mjs",
     "pinterest:seasonal": "node scripts/gen-pinterest-seasonal.mjs"
   },

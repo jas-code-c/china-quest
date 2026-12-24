@@ -149,17 +149,6 @@
 
 <!-- pin:itinerary:shanghai:end -->
 
-<!-- pin:christmas-in-china-2026:start -->
-## Christmas in China 2026
-
-- **Image**: `public/pinterest/christmas-in-china-2026.jpg`
-- **Title**: Christmas in China: Best Cities & 10-Day Itinerary
-- **Description**: Where to spend Christmas and New Year in China: Shanghai festive lights, Harbin ice sculptures, Beijing winter and a ready-made 10-day Beijing–Harbin–Shanghai route. See what stays open, what to pack and open the prefilled trip planner.
-- **Link**: https://www.joinchinaquest.com/en/guide/christmas-in-china-2026
-- **Hashtags**: #ChristmasInChina #ChinaTravel #ChinaWinter #Harbin #Shanghai
-
-<!-- pin:christmas-in-china-2026:end -->
-
 <!-- pin:itinerary:bj:start -->
 ## Beijing City Itinerary
 
@@ -283,3 +272,15 @@
 - **Hashtags**: #Hangzhou #ChinaTravel #HangzhouItinerary #ChinaItinerary #WestLake
 
 <!-- pin:itinerary:hangzhou:end -->
+
+<!-- pin:spring-festival-2027:start -->
+## China Spring Festival 2027
+
+- **Image**: `public/pinterest/spring-festival-2027.jpg`
+- **Board**: China Travel Guides
+- **Title**: China Spring Festival 2027: Dates, Itineraries & Travel Tips
+- **Description**: Spring Festival (Chinese New Year) 2027 falls on 6 February, with a nine-day public holiday from 5 to 13 February. Trains, flights and hotels sell out fast and small local restaurants close for a few days, but temple fairs, lantern fairs, malls and major attractions stay open. Save this guide for 2027 dates, the best cities for lanterns, temple markets and lion dances, booking timelines and 7-, 10- and 12-day itineraries with a prefilled planner.
+- **Link**: https://www.joinchinaquest.com/en/guide/china-spring-festival-2027
+- **Hashtags**: #ChinaTravel #SpringFestival2027 #ChineseNewYear #ChinaItinerary #VisitChina
+
+<!-- pin:spring-festival-2027:end -->
