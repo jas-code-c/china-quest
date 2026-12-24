@@ -149,6 +149,93 @@ async function heroBuffer(card) {
     .toBuffer();
 }
 
+/* ---------- Spring Festival (年味) decorations ---------- */
+const CREAM = '#F6F0E4';
+const RED = '#C8322B';
+const RED_DEEP = '#A9281F';
+const GOLD = '#D9B56A';
+const GOLD_LIGHT = '#F3D38C';
+const FU_FONT = "Songti SC, STSong, SimSun, serif";
+
+/** Circular paper-cut window flower (窗花), centred at cx,cy with radius r. */
+function papercut(cx, cy, r) {
+  const f = (v) => v.toFixed(1);
+  let g = `<g transform="translate(${cx} ${cy})">`;
+  g += `<circle r="${f(r)}" fill="${RED}"/>`;
+  // scalloped outer edge
+  for (let i = 0; i < 20; i++) {
+    const a = (i / 20) * Math.PI * 2;
+    g += `<circle cx="${f(Math.cos(a) * r)}" cy="${f(Math.sin(a) * r)}" r="${f(r * 0.075)}" fill="${CREAM}"/>`;
+  }
+  // gold rim
+  g += `<circle r="${f(r * 0.855)}" fill="none" stroke="${GOLD_LIGHT}" stroke-width="${f(r * 0.022)}" opacity=".9"/>`;
+  // ring of petals (cream cut-outs)
+  for (let i = 0; i < 12; i++) {
+    const ang = (i / 12) * 360;
+    g += `<ellipse cx="0" cy="${f(-r * 0.6)}" rx="${f(r * 0.08)}" ry="${f(r * 0.165)}" fill="${CREAM}" transform="rotate(${ang})"/>`;
+    g += `<ellipse cx="0" cy="${f(-r * 0.6)}" rx="${f(r * 0.028)}" ry="${f(r * 0.07)}" fill="${RED}" transform="rotate(${ang})"/>`;
+    // small diamond between petals
+    const rad = ((i + 0.5) / 12) * Math.PI * 2;
+    g += `<rect x="${f(-r * 0.055)}" y="${f(-r * 0.055)}" width="${f(r * 0.11)}" height="${f(r * 0.11)}" fill="${CREAM}" transform="translate(${f(Math.cos(rad) * r * 0.55)} ${f(Math.sin(rad) * r * 0.55)}) rotate(45)"/>`;
+  }
+  // inner flower
+  g += `<circle r="${f(r * 0.36)}" fill="none" stroke="${CREAM}" stroke-width="${f(r * 0.03)}" opacity=".92"/>`;
+  for (let i = 0; i < 8; i++) {
+    const ang = (i / 8) * 360;
+    g += `<ellipse cx="0" cy="${f(-r * 0.245)}" rx="${f(r * 0.05)}" ry="${f(r * 0.095)}" fill="${CREAM}" transform="rotate(${ang})"/>`;
+  }
+  g += `<circle r="${f(r * 0.15)}" fill="${CREAM}"/>`;
+  g += `<circle r="${f(r * 0.085)}" fill="${RED}"/>`;
+  g += '</g>';
+  return g;
+}
+
+/** Red diamond 福 sticker, upright character, slight tilt. */
+function fuSticker(cx, cy, side, tilt = -5) {
+  const h = side / 2;
+  return `<g filter="url(#stickerShadow)">
+    <g transform="translate(${cx} ${cy}) rotate(${45 + tilt})">
+      <rect x="${-h}" y="${-h}" width="${side}" height="${side}" rx="5" fill="url(#fuRed)"/>
+      <rect x="${-h + 4.5}" y="${-h + 4.5}" width="${side - 9}" height="${side - 9}" rx="3" fill="none" stroke="${GOLD_LIGHT}" stroke-width="1.8" opacity=".95"/>
+    </g>
+    <text x="${cx}" y="${cy + side * 0.25}" text-anchor="middle" font-family="${FU_FONT}" font-weight="900" font-size="${side * 0.62}" fill="${GOLD_LIGHT}">福</text>
+  </g>`;
+}
+
+/** Hanging red lantern. topY = string start y. */
+function lantern(cx, topY, w, h, stringLen, tasselLen) {
+  const bt = topY + stringLen;
+  const cy = bt + h / 2;
+  const f = (v) => v.toFixed(1);
+  const capW = w * 0.46;
+  let g = `<g>`;
+  g += `<line x1="${cx}" y1="${topY}" x2="${cx}" y2="${bt}" stroke="${RED_DEEP}" stroke-width="2"/>`;
+  g += `<rect x="${f(cx - capW / 2)}" y="${bt - 5}" width="${f(capW)}" height="8" rx="2.5" fill="url(#goldCap)"/>`;
+  g += `<ellipse cx="${cx}" cy="${f(cy)}" rx="${f(w / 2)}" ry="${f(h / 2)}" fill="url(#lanternRed)"/>`;
+  g += `<ellipse cx="${cx}" cy="${f(cy)}" rx="${f(w / 2)}" ry="${f(h / 2)}" fill="none" stroke="${RED_DEEP}" stroke-width="1.4" opacity=".55"/>`;
+  g += `<ellipse cx="${cx}" cy="${f(cy)}" rx="${f(w / 3.1)}" ry="${f(h / 2)}" fill="none" stroke="${GOLD_LIGHT}" stroke-width="1.3" opacity=".62"/>`;
+  g += `<ellipse cx="${cx}" cy="${f(cy)}" rx="${f(w / 9)}" ry="${f(h / 2)}" fill="none" stroke="${GOLD_LIGHT}" stroke-width="1.1" opacity=".52"/>`;
+  g += `<rect x="${f(cx - capW / 2)}" y="${f(bt + h - 3)}" width="${f(capW)}" height="8" rx="2.5" fill="url(#goldCap)"/>`;
+  // tassel
+  const ty = bt + h + 5;
+  g += `<line x1="${cx}" y1="${ty}" x2="${cx}" y2="${ty + tasselLen * 0.28}" stroke="${GOLD}" stroke-width="2"/>`;
+  g += `<circle cx="${cx}" cy="${f(ty + tasselLen * 0.28 + 3)}" r="3.4" fill="${GOLD}"/>`;
+  g += `<line x1="${cx}" y1="${f(ty + tasselLen * 0.28 + 6)}" x2="${cx}" y2="${ty + tasselLen}" stroke="${RED}" stroke-width="3" stroke-linecap="round"/>`;
+  g += `<line x1="${cx - 4}" y1="${f(ty + tasselLen * 0.58)}" x2="${cx - 4}" y2="${ty + tasselLen}" stroke="${RED}" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`;
+  g += `<line x1="${cx + 4}" y1="${f(ty + tasselLen * 0.58)}" x2="${cx + 4}" y2="${ty + tasselLen}" stroke="${RED}" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`;
+  g += '</g>';
+  return g;
+}
+
+/** Small gold auspicious-cloud curl pair, centred at cx,cy. */
+function cloudCurl(cx, cy, s, flip = 1) {
+  return `<g transform="translate(${cx} ${cy}) scale(${flip} 1)" fill="none" stroke="${GOLD}" stroke-width="${(2.4 / s).toFixed(2)}" stroke-linecap="round" opacity=".85">
+    <path d="M ${-34 * s} 0 H ${-6 * s} C ${2 * s} 0 ${2 * s} ${-13 * s} ${-8 * s} ${-13 * s} C ${-17 * s} ${-13 * s} ${-17 * s} ${-1 * s} ${-8 * s} ${-1 * s}"/>
+    <path d="M ${-6 * s} 0 C ${4 * s} 0 ${4 * s} ${13 * s} ${14 * s} ${13 * s} C ${24 * s} ${13 * s} ${24 * s} ${2 * s} ${15 * s} ${2 * s}"/>
+    <path d="M ${14 * s} ${13 * s} H ${34 * s}"/>
+  </g>`;
+}
+
 function buildSvg(card, heroUri) {
   const size = card.titleSize;
   const lineHeight = Math.round(size * 1.03);
@@ -182,6 +269,18 @@ function buildSvg(card, heroUri) {
       <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#173042" flood-opacity=".18"/>
     </filter>
     <clipPath id="heroClip"><rect x="56" y="650" width="888" height="420" rx="28"/></clipPath>
+    <linearGradient id="lanternRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B3261E"/><stop offset=".5" stop-color="#E04336"/><stop offset="1" stop-color="#B3261E"/>
+    </linearGradient>
+    <linearGradient id="goldCap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C79A45"/><stop offset=".5" stop-color="#F3D38C"/><stop offset="1" stop-color="#C79A45"/>
+    </linearGradient>
+    <linearGradient id="fuRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D8463A"/><stop offset="1" stop-color="#B02B22"/>
+    </linearGradient>
+    <filter id="stickerShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#3A0E0A" flood-opacity=".35"/>
+    </filter>
   </defs>
 
   <!-- warm paper base + soft decorative rings -->
@@ -191,6 +290,15 @@ function buildSvg(card, heroUri) {
   <circle cx="905" cy="110" r="268" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="20"/>
   <circle cx="20" cy="1360" r="170" fill="#E9DCC5" opacity=".3"/>
   <path d="M-20 1210 C 120 1170 220 1250 330 1212" fill="none" stroke="#D9B56A" stroke-opacity=".26" stroke-width="2" stroke-dasharray="4 9"/>
+
+  <!-- 年味: paper-cut window flowers in the bottom corners -->
+  ${papercut(2, 1404, 150)}
+  ${papercut(998, 1404, 150)}
+
+  <!-- 年味: hanging red lanterns in the top gap -->
+  ${lantern(600, 0, 46, 54, 20, 38)}
+  ${lantern(547, 0, 32, 38, 10, 26)}
+  ${lantern(653, 0, 32, 38, 10, 26)}
 
   <!-- eyebrow pill + theme pill -->
   <g font-family="${SANS}">
@@ -213,6 +321,8 @@ function buildSvg(card, heroUri) {
   <rect x="56" y="650" width="888" height="420" rx="28" fill="#1A1210" filter="url(#photoShadow)"/>
   <image href="${heroUri}" x="56" y="650" width="888" height="420" preserveAspectRatio="xMidYMid slice" clip-path="url(#heroClip)"/>
   <rect x="56.6" y="650.6" width="886.8" height="418.8" rx="27.4" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.2"/>
+  <!-- 年味: 福 sticker pasted on the photo's top-right corner -->
+  ${fuSticker(902, 690, 62, -6)}
 
   <!-- frosted fact label on photo -->
   <g font-family="${SANS}">
@@ -228,6 +338,8 @@ function buildSvg(card, heroUri) {
 
   <!-- topic strip -->
   <text x="500" y="1268" text-anchor="middle" font-family="${SANS}" font-size="11" font-weight="800" letter-spacing="2.6" fill="#A89154">${esc(card.strip)}</text>
+  ${cloudCurl(138, 1264, 0.9, 1)}
+  ${cloudCurl(862, 1264, 0.9, -1)}
 
   <!-- footer watermark -->
   <g font-family="${SANS}">
