@@ -284,3 +284,63 @@
 - **Hashtags**: #ChinaTravel #SpringFestival2027 #ChineseNewYear #ChinaItinerary #VisitChina
 
 <!-- pin:spring-festival-2027:end -->
+
+<!-- pin:spring-dinner:start -->
+## The Reunion Dinner: China’s Most Important Meal
+
+- **Image**: `public/pinterest/spring-dinner.jpg`
+- **Board**: China Street Food & Cuisine
+- **Title**: The Reunion Dinner: China’s Most Important Meal
+- **Description**: The reunion dinner — nian ye fan — is the meal that matters most in the Chinese calendar: a round table of fish, dumplings and hotpot on New Year’s Eve (5 February 2027). Here is what to expect, where travellers can join a family-style feast, and how to book ahead for Spring Festival 2027. Read the free guide for dates, cities and 7–12 day itineraries.
+- **Link**: https://www.joinchinaquest.com/en/guide/china-spring-festival-2027
+- **Hashtags**: #ChineseNewYear #ReunionDinner #SpringFestival2027 #ChinaTravel #ChineseFood
+
+<!-- pin:spring-dinner:end -->
+
+<!-- pin:spring-temple-fair:start -->
+## Temple Fairs: The Heart of Chinese New Year
+
+- **Image**: `public/pinterest/spring-temple-fair.jpg`
+- **Board**: China Culture & Heritage
+- **Title**: Temple Fairs: The Heart of Chinese New Year
+- **Description**: Temple fairs (miao hui) are the heart of Chinese New Year: red lanterns, sugar figures, street snacks and festive crowds — from Beijing’s Changdian fair in Liulichang to temple courtyards across the country. Find out when and where to go for Spring Festival 2027, what stays open, and how to plan a route with the free China Quest guide.
+- **Link**: https://www.joinchinaquest.com/en/guide/china-spring-festival-2027
+- **Hashtags**: #SpringFestival2027 #TempleFair #ChineseNewYear #ChinaTravel #StreetFood
+
+<!-- pin:spring-temple-fair:end -->
+
+<!-- pin:spring-lanterns:start -->
+## China’s Most Magical Lantern Festivals
+
+- **Image**: `public/pinterest/spring-lanterns.jpg`
+- **Board**: China Travel Guides
+- **Title**: China’s Most Magical Lantern Festivals
+- **Description**: From Xi’an’s lantern-lit City Wall to Shanghai’s Yu Garden, lantern festivals are the most magical nights of Spring Festival — and many run into the Lantern Festival on 20 February 2027. See where and when to catch them, plus 7–12 day itineraries and booking tips in the free Spring Festival 2027 guide.
+- **Link**: https://www.joinchinaquest.com/en/guide/china-spring-festival-2027
+- **Hashtags**: #LanternFestival #SpringFestival2027 #XiAn #ChinaTravel #ChineseNewYear
+
+<!-- pin:spring-lanterns:end -->
+
+<!-- pin:spring-parade:start -->
+## Spring Festival Parades & Floats
+
+- **Image**: `public/pinterest/spring-parade.jpg`
+- **Board**: China Travel Guides
+- **Title**: Spring Festival Parades & Floats
+- **Description**: Spring Festival parades bring lion dances, drum troupes and giant flower floats to the streets — from Hong Kong’s Lunar New Year night parade to Guangzhou’s Chinese New Year parade. Here is when and where to watch for Spring Festival 2027, plus booking tips and routes from the free China Quest guide.
+- **Link**: https://www.joinchinaquest.com/en/guide/china-spring-festival-2027
+- **Hashtags**: #SpringFestival2027 #ChineseNewYearParade #HongKong #Guangzhou #ChinaTravel
+
+<!-- pin:spring-parade:end -->
+
+<!-- pin:spring-lion-dance:start -->
+## Lion Dances: Where to Watch Them in China
+
+- **Image**: `public/pinterest/spring-lion-dance.jpg`
+- **Board**: China Culture & Heritage
+- **Title**: Lion Dances: Where to Watch Them in China
+- **Description**: Lion dances (xing shi) are the sound of Spring Festival in Guangdong: drumbeats, high-pole leaps and red lanterns from Foshan’s ancestral temple to Guangzhou and Chaozhou. Find where to watch lion dances for Spring Festival 2027, when to go, and 7–12 day itineraries in the free China Quest guide.
+- **Link**: https://www.joinchinaquest.com/en/guide/china-spring-festival-2027
+- **Hashtags**: #LionDance #SpringFestival2027 #Foshan #Guangzhou #ChinaTravel
+
+<!-- pin:spring-lion-dance:end -->

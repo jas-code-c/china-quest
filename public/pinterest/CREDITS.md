@@ -70,3 +70,11 @@
 ## China Spring Festival 2027
 - hero photo: red lanterns — 浪 郭 / Pexels (via `public/images/pinterest/seasonal/spring-festival-lanterns.jpg`)
 - layout + copy: China Quest original
+
+## Spring Festival 2027 — themed pin set (5)
+- `spring-dinner.jpg`: Pexels photo 32860317 — Change C.C / Pexels — https://www.pexels.com/photo/sumptuous-chinese-banquet-spread-on-large-table-32860317/
+- `spring-temple-fair.jpg`: Commons File:Liulichang East St during Changdian Temple Fair (20240210144753).jpg — N509FZ / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Liulichang_East_St_during_Changdian_Temple_Fair_(20240210144753).jpg
+- `spring-lanterns.jpg`: Commons File:Lantern dragon on the City wall of Xi'an.JPG — Kivinchoa / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Lantern_dragon_on_the_City_wall_of_Xi%27an.JPG
+- `spring-parade.jpg`: Commons File:Float Guangzhou for the 1st. Guangzhou Chinese New Year Parade.jpg — PQ77wd / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Float_Guangzhou_for_the_1st._Guangzhou_Chinese_New_Year_Parade.jpg
+- `spring-lion-dance.jpg`: Commons File:佛山祖庙的醒狮表演 (Lion Dance at Foshan Ancestral Temple).jpg — Hexocat / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:%E4%BD%9B%E5%B1%B1%E7%A5%96%E5%BA%99%E7%9A%84%E9%86%92%E7%8B%AE%E8%A1%A8%E6%BC%94_(Lion_Dance_at_Foshan_Ancestral_Temple).jpg
+- layout + copy: China Quest original

@@ -18,6 +18,7 @@
     "pinterest:checklist": "node scripts/gen-pinterest-checklist.mjs",
     "pinterest:itinerary": "node scripts/gen-pinterest-itinerary.mjs",
     "pinterest:spring-festival": "node scripts/gen-pinterest-spring-festival.mjs",
+    "pinterest:spring-collection": "node scripts/gen-pinterest-spring-collection.mjs",
     "pinterest:checkin": "node scripts/gen-pinterest-checkin.mjs",
     "pinterest:seasonal": "node scripts/gen-pinterest-seasonal.mjs"
   },
