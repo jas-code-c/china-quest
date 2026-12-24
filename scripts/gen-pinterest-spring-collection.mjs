@@ -41,16 +41,16 @@ const CARDS = [
     titleSize: 86,
     subtitle: 'Where to experience it as a traveler',
     photo: 'public/images/pinterest/spring/spring-dinner.jpg',
-    focusY: 0.62,
-    label: { kicker: 'NEW YEAR’S EVE · 5 FEB 2027', title: 'The reunion table', note: 'Fish, dumplings & hotpot' },
+    focusY: 0.30,
+    label: { kicker: 'NEW YEAR’S EVE · 5 FEB 2027', title: 'The reunion table', note: 'Fish, braised pork & stir-fries' },
     strip: 'REUNION DINNER · WHERE TO GO · BOOKING TIPS',
-    creditShort: 'PHOTO: CHANGE C.C / PEXELS',
+    creditShort: 'AI-GENERATED ILLUSTRATION · CHINA QUEST',
     board: 'China Street Food & Cuisine',
     pinTitle: 'The Reunion Dinner: China’s Most Important Meal',
     pinDescription:
       'The reunion dinner — nian ye fan — is the meal that matters most in the Chinese calendar: a round table of fish, dumplings and hotpot on New Year’s Eve (5 February 2027). Here is what to expect, where travellers can join a family-style feast, and how to book ahead for Spring Festival 2027. Read the free guide for dates, cities and 7–12 day itineraries.',
     hashtags: '#ChineseNewYear #ReunionDinner #SpringFestival2027 #ChinaTravel #ChineseFood',
-    creditLine: 'Pexels photo 32860317 — Change C.C / Pexels — https://www.pexels.com/photo/sumptuous-chinese-banquet-spread-on-large-table-32860317/'
+    creditLine: 'AI-generated illustration (text-to-image, no stock photo used) — China Quest original'
   },
   {
     slug: 'spring-temple-fair',

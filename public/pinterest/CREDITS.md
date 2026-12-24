@@ -72,7 +72,7 @@
 - layout + copy: China Quest original
 
 ## Spring Festival 2027 — themed pin set (5)
-- `spring-dinner.jpg`: Pexels photo 32860317 — Change C.C / Pexels — https://www.pexels.com/photo/sumptuous-chinese-banquet-spread-on-large-table-32860317/
+- `spring-dinner.jpg`: AI-generated illustration (text-to-image, no stock photo used) — China Quest original
 - `spring-temple-fair.jpg`: Commons File:Liulichang East St during Changdian Temple Fair (20240210144753).jpg — N509FZ / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Liulichang_East_St_during_Changdian_Temple_Fair_(20240210144753).jpg
 - `spring-lanterns.jpg`: Commons File:Lantern dragon on the City wall of Xi'an.JPG — Kivinchoa / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Lantern_dragon_on_the_City_wall_of_Xi%27an.JPG
 - `spring-parade.jpg`: Commons File:Float Guangzhou for the 1st. Guangzhou Chinese New Year Parade.jpg — PQ77wd / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Float_Guangzhou_for_the_1st._Guangzhou_Chinese_New_Year_Parade.jpg
