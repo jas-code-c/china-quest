@@ -1,8 +1,7 @@
-# 部署环境变量清单（Vercel）
+# 部署环境变量清单（Railway）
 
 > 本地放 `.env.local`（已在 `.gitignore` 里，不会入库）；
-> Vercel 在 **Project → Settings → Environment Variables** 里逐条添加，
-> 至少勾选 **Production**，建议同时勾 Preview。
+> 线上在 Railway 服务的 **Variables** 里逐条添加。
 >
 > 改完任何变量都要 **Redeploy**（尤其 `NEXT_PUBLIC_*`，它在 build 时被内联进产物）。
 
@@ -43,7 +42,7 @@
 | 变量名 | 说明 |
 | --- | --- |
 | `WEATHER_API_KEY` | 旧变量名的兜底别名（`QWEATHER_API_KEY` 为空时才会用），新部署不必配 |
-| `PORT` | 本地 `npm run start` 用；Vercel 自动注入，无需配置 |
+| `PORT` | 本地 `npm run start` 用；Railway 自动注入，无需配置 |
 | `TRIP_AID` | **Trip.com 联盟 AID**（推荐，无 `NEXT_PUBLIC_` 前缀，仅服务端读取）。必须和 SID 一起填 |
 | `TRIP_SID` | **Trip.com 联盟 SID**。与 AID 一起填入 Railway 环境变量，改完 **Redeploy** |
 | `NEXT_PUBLIC_TRIP_AID` / `NEXT_PUBLIC_TRIP_SID` | 旧变量名，代码仍兼容；建议迁移到 `TRIP_AID` / `TRIP_SID` 后删除 |
@@ -71,7 +70,7 @@
    | --- | --- |
    | `joinchinaquest.com` | **正式域名（必填）** |
    | `www.joinchinaquest.com` | 若也解析了 www，一并加上 |
-   | `https://<项目名>.vercel.app` | Preview / 首次上线自检用 |
+   | `https://<项目名>.up.railway.app` | Preview / 首次上线自检用 |
 
    只填 `https://` 形式的完整地址；漏掉正式域名时，浏览器端 SDK 的请求会被判为非法来源而被拒
    （表现：登录弹不出来、打卡写不进云端、留言读取返回 `unauthenticated`，但页面本身不报错）。
@@ -82,35 +81,10 @@
 ## 三·五、分享图的运行时依赖
 
 路线页的分享图（`/api/og/<cityId>`）用 **sharp** 现场裁成 1200×630：上游取城市实景（约 520KB）→ 压到 60~260KB。
-sharp 是原生模块，`npm install` 时会按平台装对应二进制，Vercel 的 Node runtime 直接可用；
+sharp 是原生模块，`npm install` 时会按平台装对应二进制，Railway 的 Node 运行时直接可用；
 若将来把该路由挪到 edge runtime 会直接报错（libvips 跑不了），所以文件里写了 `export const runtime = 'nodejs'`。
 
 ## 四、安全检查
 
 - `.env.local` 含真实密钥，已在 `.gitignore` 中排除；`.env.example` 只放占位符，可入库。
 - 若这些 Key 曾经被提交过或贴到聊天里，建议部署前在服务商后台**轮换一次**。
-
----
-
-## 附：清理记录（2026-11-08）
-
-- `scripts/cleanup-dead-guide-keys.mjs` 删除了 `guide_step_1..8` + `guide_btn`
-  （9 key × 17 语种 = 153 条），全部经 `JSON.parse` 复校验，17 个文件结构合法。
-- 清理后：
-  - `✓ Compiled successfully` / `✓ Generating static pages (89/89)` / 构建日志 0 Error
-  - 17 语种 × 首页 + FAQ 共 34 页：0 `MISSING_MESSAGE`
-  - 引导弹窗仍正常（3 步、标题、按钮；无 key 泄漏）
-
-## 附：文案完成度（2026-11-10 更新）
-
-17 个语种 × 231 条 POI 长释义 / 1153 条短条目已全部译完，不存在「缺译回退英文」的路线页。
-`utils/i18n` 与 next-intl 仍保留「目标语种 → 英文 → 中文 → key」的兜底链，只作保险。
-
-## 附：上线后自检清单（SEO / 分享卡片）
-
-1. `https://joinchinaquest.com/robots.txt` → 含 `Sitemap: https://joinchinaquest.com/sitemap.xml`
-2. `https://joinchinaquest.com/sitemap.xml` → 1751 条（首页 + FAQ + 排行榜 + 100 路线，各 × 17 语种）
-3. `curl -s https://joinchinaquest.com/de | grep -E "og:image|og:url|canonical"` → 域名必须是 joinchinaquest.com
-4. 分享卡片调试：X 用 `https://cards-dev.twitter.com/validator`，Facebook/WhatsApp 用 `https://developers.facebook.com/tools/debug/`
-   （改过 `og:*` 后需在这些工具里 **Scrape Again** 清缓存）
-5. 换域名后 CloudBase「WEB 安全域名」是否已加 `joinchinaquest.com`（见上文第三节第 1 条）

@@ -30,7 +30,7 @@
 ## Shanghai City Itinerary (shanghai)
 - layout + editorial day titles: China Quest original
 - thumbnails: `shanghai-{nature,food,culture}-clean.jpg` (credits above)
-## Christmas in China 2026 (retired — caption archived in captions-archive.md)
+## Christmas in China 2026 (retired — image removed in 2026-12-26 cleanup; caption archived in captions-archive.md)
 - background photo: Beijing — Forbidden City (netograph .capture / Pexels, via `bj-nature-clean.jpg`)
 - Christmas border + layout + copy: China Quest original
 

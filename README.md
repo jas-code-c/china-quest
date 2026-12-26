@@ -80,7 +80,7 @@ env -u NODE_OPTIONS npm start         # 服务必须后台启动（cmd & 会被�
 
 Web 侧是**纯 API 转发 + 两层缓存**：
 - `lib/qweather.ts`：`fetch(..., { cache:'force-cache', next:{ revalidate:21600 } })`，同城市 6 小时内不回源；
-- `app/api/weather/route.ts`：`GET /api/weather?location=<id>&lang=<locale>`，响应头 `s-maxage=21600, stale-while-revalidate=86400`，Vercel 边缘节点直接命中；失败返回 `no-store`，防污染缓存。
+- `app/api/weather/route.ts`：`GET /api/weather?location=<id>&lang=<locale>`，响应头 `s-maxage=21600, stale-while-revalidate=86400`，CDN / 边缘缓存直接命中；失败返回 `no-store`，防污染缓存。
 - `weatherLang()`：和风只支持 14 语，id/ms/nl 等回退 en，避免接口报错。
 - 爬虫（`bot|spider|crawl|...` UA）`allowFetch=false`，只复用内存缓存、冷命中返无害兜底，**绝不调用和风**，防止搜索引擎爬 17 语种页面把额度吃光。
 - 坐标来自 `data/cities.js` 静态预置，不依赖地理编码 API。
@@ -109,7 +109,7 @@ Web 侧是**纯 API 转发 + 两层缓存**：
 
 ## 6. 校验脚本清单（`scripts/`）
 
-保留的 20 个脚本分三类，均已实测可跑；一次性补丁脚本（已应用的 `add-*` / `fill-*` / `patch-*` 等）已清理，备份见 `outputs/web-scripts-backup-2026-11-26.tar.gz`。
+保留的 29 个脚本分五类，均已实测可跑；一次性补丁脚本（已应用的 `add-*` / `fill-*` / `patch-*` 等）已清理，备份见 `outputs/web-scripts-backup-2026-11-26.tar.gz`。
 
 **构建 / 数据校验**
 ```bash
@@ -143,6 +143,23 @@ node scripts/build-china-geo.mjs              # 中国地图 GeoJSON
 node scripts/indexnow.mjs                     # IndexNow 推送（= npm run indexnow）
 node scripts/gen-city-images.mjs / gen-city-images-wiki.mjs / emit-city-images.mjs  # 城市实景图
 python3 scripts/make-brand-assets.py [og]     # 品牌图 / 分享图（从 cities.js 数条目）
+```
+
+**Pinterest / 社交海报生成（`npm run pinterest:*`，输出到 `public/pinterest/` 并幂等更新 captions.md / CREDITS.md）**
+```bash
+npm run pinterest:city -- <cityId>   # 城市三图（nature / food / culture），配置在 scripts/pinterest-manual-assets.json
+npm run pinterest:itinerary -- <cityId>  # 城市 City Itinerary，配置在 scripts/pinterest-itinerary.json
+npm run pinterest:checklist          # 行前清单
+npm run pinterest:checkin            # 城市打卡挑战
+npm run pinterest:seasonal           # 12–2 月 Seasonal Collection
+npm run pinterest:spring-festival    # 春节专题单图
+npm run pinterest:spring-collection  # 春节 5 张年味系列
+```
+
+**其他**
+```bash
+node scripts/gen-client-message-keys.mjs  # lib/client-message-keys.ts 辅助生成
+npm run seed:npc                          # 排行榜 NPC 种子数据
 ```
 
 **翻译铁律**：不得用 `AI_API_KEY` 跑批量翻译（用户真实额度）；由模型在对话中给出译文，脚本只做纯文本搬运；非中日语种新增文案必须扫 CJK 泄漏。
